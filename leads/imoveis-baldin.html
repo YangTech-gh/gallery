@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Imóveis Baldin — conceito Yang Tech</title>
 <meta name="description" content="Conceito demonstrativo Yang Tech para a Imóveis Baldin, SJBV: catálogo, agendamento de visita e CRM. Não é o site oficial.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+
 <style>
 :root{--bg:#f7f5f0;--ink:#16181d;--mut:#6a6e78;--blue:#1d3fae;--line:#ddd8cc;--dark:#101216}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
@@ -126,7 +126,40 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 *{backdrop-filter:none!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet"><script src="https://code.iconify.design/3/3.1.0/iconify.min.js" defer></script>
+<style id="cine-css">
+:root{--cine-bg:#f7f5f0;--cine-ink:#16181d;--cine-acc:#1d3fae;--cine-acc2:#a8842c;--cine-r:12px;--bg:#f7f5f0;--ink:#16181d;--acc:#1d3fae;--accent:#1d3fae;--acc2:#a8842c;--accent2:#a8842c}
+html{scroll-behavior:smooth}html,body{overflow-x:clip;max-width:100%}
+body{background:var(--cine-bg)!important;color:var(--cine-ink);font-family:'Inter',sans-serif!important}
+h1,h2,h3,.big,.logo{font-family:'Instrument Serif',serif!important;letter-spacing:.01em}
+h1{font-size:clamp(2.4rem,9vw,6.2rem);line-height:.98;text-wrap:balance}
+h2{font-size:clamp(1.9rem,6vw,3.6rem);line-height:1.04;text-wrap:balance}
+img,video{max-width:100%}section{min-height:auto!important}
+::selection{background:var(--cine-acc);color:var(--cine-bg)}
+.cine-progress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;background:linear-gradient(90deg,var(--cine-acc),var(--cine-acc2));transform-origin:0 50%;transform:scaleX(0);z-index:9999;pointer-events:none}
+.btn,.cta,.send,.fab,.hdr-wa,.call{background:var(--cine-acc)!important;color:#ffffff!important;border-radius:var(--cine-r)!important;min-height:44px}
+.chip,.pill{border-radius:var(--cine-r)}
+.card,.demo,.sale,.contact{border-radius:var(--cine-r);box-shadow:0 24px 60px -28px rgba(0,0,0,.45)}
+.hero img,.hero-photo img,.heroimg{border-radius:var(--cine-r);filter:saturate(1.12) contrast(1.06)}
+input,select,textarea{max-width:100%;font-size:16px}
+.cine{position:relative;padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,72px);overflow:clip;background:linear-gradient(160deg,var(--cine-bg),color-mix(in srgb,var(--cine-acc) 14%,var(--cine-bg)))}
+.cine-head{width:min(1180px,calc(100% - 40px));margin:0 auto 28px}
+.cine-kicker{text-transform:uppercase;letter-spacing:.32em;font-size:.72rem;font-weight:700;color:var(--cine-acc)}
+.cine-head h2{margin:.35rem 0 0}
+.cine-icons{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cine-icons span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid color-mix(in srgb,var(--cine-ink) 28%,transparent);border-radius:999px;font-weight:600;font-size:.92rem}
+.cine-icons .iconify{font-size:1.25rem;color:var(--cine-acc)}
+.cine-viewport{overflow:clip}
+.cine-track{display:flex;gap:clamp(14px,3vw,28px);padding:6px max(20px,calc((100% - 1180px)/2)) 18px;width:max-content;max-width:none;will-change:transform}
+.cine-card{flex:0 0 min(440px,80svw);margin:0}
+.cine-card figure{margin:0;overflow:clip;border-radius:var(--cine-r);box-shadow:0 30px 70px -30px rgba(0,0,0,.55)}
+.cine-card img{display:block;width:100%;height:min(56svh,480px);object-fit:cover;transform:scale(1.08)}
+.cine-card figcaption{padding:12px 4px 0;font-size:.82rem;opacity:.75}
+.cine-h2icon{color:var(--cine-acc);margin-right:.35em;vertical-align:-.08em;font-size:.82em}
+@media (max-width:720px){.cine{padding:44px 0 36px}.cine-head{width:calc(100% - 32px)}.cine-track{padding-left:16px;padding-right:16px}.cine-card{flex-basis:82svw}.cine-card img{height:52svh}h1{font-size:clamp(2.3rem,12vw,3.4rem)}h2{font-size:clamp(1.8rem,9vw,2.5rem)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head><body><div class="cine-progress" aria-hidden="true"></div>
 <div class="concept"><span>Conceito demonstrativo · <b>Yang Tech</b></span><span>Não é o oficial</span></div>
 <header><div class="logo">Imóveis <span>Baldin</span><small>Imobiliária · SJBV</small></div>
 <nav><a href="#catalogo">Catálogo</a><a href="#agendar">Agendar visita</a><a href="#crm">CRM</a><a href="#contato">Contato</a></nav></header>
@@ -142,7 +175,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 <figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption>
 </div>
 <section id="catalogo">
-<div class="sec-head"><div><p class="num">01 — CATÁLOGO</p><h2>Encontre pelo<br>seu jeito <em>de morar</em></h2></div>
+<div class="sec-head"><div><p class="num">01 — CATÁLOGO</p><h2><span class="iconify cine-h2icon" data-icon="material-symbols:home" aria-hidden="true"></span>Encontre pelo<br>seu jeito <em>de morar</em></h2></div>
 <p>Filtre por tipo e número de quartos, busque por característica e ordene como quiser. Depois agende a visita ou jogue o interesse direto no CRM.</p></div>
 <div class="disclaimer"><b>Listagens demonstrativas.</b> Os 8 imóveis abaixo, suas características e fotos são exemplos fictícios para mostrar o funcionamento do catálogo. Não são imóveis reais e não exibem preços reais — valores, disponibilidade e imóveis de verdade: fale com a Imóveis Baldin pelo <a href="tel:+551936233199">(19) 3623-3199</a>.</div>
 <div class="filters">
@@ -158,7 +191,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 <div class="empty" id="empty" hidden><p><b>Nenhum exemplo com esses filtros</b><br>Experimente outro tipo ou número de quartos.</p><button id="emptyReset">Limpar filtros</button></div>
 </section>
 <section class="visit-sec" id="agendar">
-<div class="sec-head"><div><p class="num">02 — AGENDAR VISITA · DEMONSTRAÇÃO</p><h2>Agende a visita<br>sem sair <em>do celular</em></h2></div>
+<div class="sec-head"><div><p class="num">02 — AGENDAR VISITA · DEMONSTRAÇÃO</p><h2><span class="iconify cine-h2icon" data-icon="material-symbols:home" aria-hidden="true"></span>Agende a visita<br>sem sair <em>do celular</em></h2></div>
 <p>Preencha como um cliente faria. Ao confirmar, a visita fictícia entra direto na coluna “Visita agendada” do CRM abaixo — do jeito que aconteceria no sistema real.</p></div>
 <form id="bookForm">
 <div><label for="bk-name">Seu nome (exemplo)</label><input id="bk-name" type="text" placeholder="Nome do interessado" autocomplete="off"></div>
@@ -172,14 +205,14 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 <p style="color:var(--mut);font-size:14px">Simulação: nenhum dado sai desta página.</p></div>
 </form></section>
 <section class="crm-sec" id="crm">
-<div class="sec-head"><div><p class="num">03 — CRM · DEMONSTRAÇÃO</p><h2>Nenhum interessado<br>fica <em>sem retorno</em></h2></div>
+<div class="sec-head"><div><p class="num">03 — CRM · DEMONSTRAÇÃO</p><h2><span class="iconify cine-h2icon" data-icon="material-symbols:home" aria-hidden="true"></span>Nenhum interessado<br>fica <em>sem retorno</em></h2></div>
 <p>Painel interno de exemplo: interesses do catálogo e visitas agendadas caem aqui. Avance ou volte cada lead de etapa como a equipe faria no dia a dia.</p></div>
 <div class="kanban" id="kanban"></div>
 <button class="reset-crm" id="resetCrm">Reiniciar CRM de exemplo</button>
 </section>
 <section>
 <p class="num">COMO FUNCIONA</p>
-<div class="sec-head" style="margin-top:12px"><h2>Da tela<br>à <em>chave na mão</em></h2></div>
+<div class="sec-head" style="margin-top:12px"><h2><span class="iconify cine-h2icon" data-icon="material-symbols:home" aria-hidden="true"></span>Da tela<br>à <em>chave na mão</em></h2></div>
 <div class="steps">
 <div><b>1</b><div><h3>Explore o catálogo</h3><p>Filtros rápidos no celular, fotos grandes e características claras.</p></div></div>
 <div><b>2</b><div><h3>Agende a visita</h3><p>Escolha dia e horário; a equipe recebe o pedido já organizado.</p></div></div>
@@ -195,8 +228,9 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 <a class="btn" href="https://wa.me/551936233199" target="_blank" rel="noopener">Chamar no WhatsApp</a>
 <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=R+Get%C3%BAlio+Vargas+551%2C+SJBV" target="_blank" rel="noopener">Como chegar</a>
 </section>
+<section class="cine" aria-label="Galeria ilustrativa"><div class="cine-head"><p class="cine-kicker">Cena a cena</p><h2><span class="iconify cine-h2icon" data-icon="material-symbols:home" aria-hidden="true"></span>Endereços que chamam</h2><div class="cine-icons"><span><span class="iconify" data-icon="material-symbols:home" aria-hidden="true"></span>Catálogo</span><span><span class="iconify" data-icon="material-symbols:key" aria-hidden="true"></span>Chaves</span><span><span class="iconify" data-icon="material-symbols:calendar-month" aria-hidden="true"></span>Visitas</span><span><span class="iconify" data-icon="material-symbols:handshake" aria-hidden="true"></span>Confiança</span></div></div><div class="cine-viewport"><div class="cine-track"><div class="cine-card"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa — não retrata o local, a equipe ou clientes"><figcaption>Foto ilustrativa · Unsplash — não retrata o local, a equipe ou clientes</figcaption></figure></div><div class="cine-card"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa — não retrata o local, a equipe ou clientes"><figcaption>Foto ilustrativa · Unsplash — não retrata o local, a equipe ou clientes</figcaption></figure></div></div></div></section>
 <section class="sale">
-<p class="kicker">Yang Tech · Conceito</p><h2>Gostou deste <em>conceito?</em></h2>
+<p class="kicker">Yang Tech · Conceito</p><h2><span class="iconify cine-h2icon" data-icon="material-symbols:home" aria-hidden="true"></span>Gostou deste <em>conceito?</em></h2>
 <p>Transformamos esta demonstração no site + catálogo + CRM reais da sua imobiliária.</p>
 <a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20imoveis-baldin%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
 <a class="mail" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></section>
@@ -245,7 +279,7 @@ a.innerHTML=`<figure><img loading="lazy" src="${U(p.img)}" alt="${p.name}, foto 
 a.querySelector(".visit").onclick=()=>{$("#bk-prop").value=p.name;
 document.querySelector("#agendar").scrollIntoView({behavior:"smooth"});};
 a.querySelector(".to-crm").onclick=e=>{addLead("Interessado(a) exemplo",p.name+" ("+p.ref.toLowerCase()+") · veio do catálogo",0);
-e.target.textContent="No CRM ✓";setTimeout(()=>e.target.textContent="+ CRM",1800);};
+e.target.textContent="No CRM ";setTimeout(()=>e.target.textContent="+ CRM",1800);};
 c.append(a);});
 if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
 gsap.from("#catalog .prop",{y:34,opacity:0,duration:.7,stagger:.06,ease:"power3.out",overwrite:true});}
@@ -299,4 +333,45 @@ gsap.from("h1",{y:56,opacity:0,duration:1.1,ease:"power3.out"});
 gsap.to(".hero-photo img",{yPercent:-9,ease:"none",scrollTrigger:{trigger:".hero-photo",start:"top bottom",end:"bottom top",scrub:true}});
 $$("section .sec-head, .steps > div, .col").forEach(el=>
 gsap.from(el,{y:38,opacity:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%"}}));}
-</script><script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='↑ Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script></body></html>
+</script><script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='↑ Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script>
+<script id="cine-js">
+(function(){
+ if(!window.gsap||!window.ScrollTrigger)return;
+ gsap.registerPlugin(ScrollTrigger);
+ var mm=gsap.matchMedia();
+ gsap.to('.cine-progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+ mm.add('(prefers-reduced-motion: no-preference)',function(){
+  var hero=document.querySelector('.hero');
+  if(hero){
+   var himg=hero.querySelector('img'),htitle=hero.querySelector('h1');
+   if(himg)gsap.fromTo(himg,{yPercent:-6,scale:1.12},{yPercent:8,scale:1.2,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+   if(htitle)gsap.to(htitle,{y:-46,opacity:.25,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+   if(hero.offsetHeight<=window.innerHeight*1.15)ScrollTrigger.create({trigger:hero,start:'top top',end:'+=55%',pin:true,pinSpacing:true,anticipatePin:1});
+  }
+  var track=document.querySelector('.cine-track'),cine=document.querySelector('.cine');
+  if(track&&cine){
+   var dist=function(){return Math.max(0,track.scrollWidth-window.innerWidth+32)};
+   var end=function(){return '+='+(dist()+window.innerHeight*.35)};
+   gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:cine,start:'top top',end:end,pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+   gsap.utils.toArray('.cine-card img').forEach(function(img){
+    gsap.fromTo(img,{xPercent:-4},{xPercent:4,ease:'none',scrollTrigger:{trigger:cine,start:'top top',end:end,scrub:true,invalidateOnRefresh:true}});
+   });
+  }
+  gsap.utils.toArray('main section,body>section,.sale,.contact').forEach(function(sec){
+   if(sec.classList.contains('cine')||sec.classList.contains('hero'))return;
+   gsap.from(sec,{y:56,opacity:0,duration:1,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:sec,start:'top 86%',once:true}});
+  });
+  gsap.utils.toArray('.card,.chip,.facts>*,.steps>*').forEach(function(el,i){
+   gsap.from(el,{y:34,opacity:0,duration:.8,delay:(i%4)*.07,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:el,start:'top 92%',once:true}});
+  });
+  gsap.utils.toArray('img').forEach(function(img){
+   if(img.closest('.hero')||img.closest('.cine'))return;
+   gsap.fromTo(img,{yPercent:-4,scale:1.1},{yPercent:4,scale:1.1,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  var mq=document.querySelector('.marquee');
+  if(mq)gsap.to(mq,{skewX:-3,ease:'none',scrollTrigger:{trigger:mq,start:'top bottom',end:'bottom top',scrub:true}});
+ });
+ window.addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body></html>

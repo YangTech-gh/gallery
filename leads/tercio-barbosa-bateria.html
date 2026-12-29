@@ -4,7 +4,7 @@
 <title>Escola de Bateria Tércio Barbosa — conceito Yang Tech</title>
 <meta name="description" content="Conceito demonstrativo Yang Tech para Escola de Bateria Tércio Barbosa, Poços de Caldas/MG: Aula experimental + grade de horários + mensalidade. Não é o site oficial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>:root{--bg:#111014;--ink:#f5efe4;--acc:#ffb000;--acc2:#ff5c28;--dark:#000000;--serif:'Bebas Neue',sans-serif;--sans:'Barlow',sans-serif}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
@@ -158,7 +158,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 <p class="num">01 — Sistema demonstrativo</p>
 <h2>Aula experimental<br><em>direto do celular</em></h2>
 <p class="sec-p">Sistema proposto para este negócio: aula experimental + grade de horários + mensalidade. Abaixo, uma versão clicável — do jeito que o cliente usaria, com o resumo caindo no WhatsApp (35) 98844-4396.</p>
-<div class="demo" id="demo"><h3>Agende a aula experimental (demo)</h3><p class="hint">Demonstração interativa: escolha, veja o resumo e envie para o WhatsApp do negócio. Itens marcados como exemplo são fictícios; nenhum preço é exibido.</p><div class="metro"><div class="dot" id="metroDot">♩</div><div><b>Metrônomo de aquecimento</b><br><span id="bpmVal">90 BPM</span><br><input id="bpm" type="range" min="50" max="160" value="90" aria-label="Andamento em BPM"></div><button type="button" id="metroBtn">▶ Ligar metrônomo</button></div><div class="q"><p>Seu nível hoje</p><div class="chips" data-group="0"></div></div><div class="q"><p>Horário preferido (demo)</p><div class="chips" data-group="1"></div></div><div class="field"><label class="flabel" for="f-nome">Seu nome</label><input id="f-nome" type="text" data-field="nome" autocomplete="off" placeholder="Seu nome"></div><div class="progress"><i id="bar"></i></div><div class="summary" id="summary" role="status"></div><a class="send off" id="send" href="#" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="note">Ao tocar, o WhatsApp abre com o resumo preenchido — você revisa antes de enviar.</p></div>
+<div class="demo" id="demo"><h3>Agende a aula experimental (demo)</h3><p class="hint">Demonstração interativa: escolha, veja o resumo e envie para o WhatsApp do negócio. Itens marcados como exemplo são fictícios; nenhum preço é exibido.</p><div class="metro"><div class="dot" id="metroDot"><iconify-icon icon="ri:music-2-line" aria-hidden="true"></iconify-icon></div><div><b>Metrônomo de aquecimento</b><br><span id="bpmVal">90 BPM</span><br><input id="bpm" type="range" min="50" max="160" value="90" aria-label="Andamento em BPM"></div><button type="button" id="metroBtn">▶ Ligar metrônomo</button></div><div class="q"><p>Seu nível hoje</p><div class="chips" data-group="0"></div></div><div class="q"><p>Horário preferido (demo)</p><div class="chips" data-group="1"></div></div><div class="field"><label class="flabel" for="f-nome">Seu nome</label><input id="f-nome" type="text" data-field="nome" autocomplete="off" placeholder="Seu nome"></div><div class="progress"><i id="bar"></i></div><div class="summary" id="summary" role="status"></div><a class="send off" id="send" href="#" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="note">Ao tocar, o WhatsApp abre com o resumo preenchido — você revisa antes de enviar.</p></div>
 </section>
 <section style="padding-top:0">
 <p class="num">02 — Como funciona</p>
@@ -196,7 +196,7 @@ if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.fro
 $$('[data-group]').forEach(el=>{const g=D.groups[+el.dataset.group];chipGroup(el,g.label,g.options);});
 $$('[data-field]').forEach(inp=>inp.addEventListener('input',()=>{fields[inp.dataset.field]=inp.value.trim();update();}));
 $$('.check').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!on);
-b.querySelector('.box').textContent=on?'':'✓';update();});
+b.querySelector('.box').innerHTML=on?'':'<iconify-icon icon="ri:music-2-line"></iconify-icon>';update();});
 let interest='';
 $$('.prop button').forEach(b=>b.onclick=()=>{interest=b.dataset.item;$$('.prop button').forEach(x=>x.setAttribute('aria-pressed',x===b));addLead(interest);update();});
 $$('[data-filter]').forEach(b=>b.onclick=()=>{$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -237,4 +237,57 @@ scrollTrigger:{trigger:el,start:'top 88%'}}));
 const mq=$('.marquee div');if(mq)gsap.to(mq,{xPercent:-50,repeat:-1,duration:22,ease:'none'});
 }
 </script>
-<script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='↑ Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script></body></html>
+<script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script><!--yt-cine-v3--><style id="yt-cine-v3-css">
+/* yt-cine-v3 */
+:root{--cine-acc:#ffd23f;--cine-acc2:#ff5d8f;--cine-pin:#100d2b;--cine-ink:#fff8e1}
+html,body{overflow-x:clip;max-width:100%}
+body{font-family:'Rajdhani',sans-serif}
+h1,h2,.logo{font-family:'Bebas Neue',sans-serif}
+::selection{background:var(--cine-acc);color:#141414}
+.yt-cine-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:99998;background:linear-gradient(90deg,var(--cine-acc),var(--cine-acc2));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.yt-cine-chapter{position:relative;min-height:92svh;display:grid;place-items:center;text-align:center;padding:clamp(56px,10vw,120px) clamp(20px,6vw,80px);background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,var(--cine-acc) 34%,transparent),transparent 55%),radial-gradient(100% 80% at 85% 100%,color-mix(in srgb,var(--cine-acc2) 30%,transparent),transparent 55%),var(--cine-pin);color:var(--cine-ink);overflow:hidden}
+.yt-cine-chapter .yt-cine-kicker{letter-spacing:.32em;text-transform:uppercase;font-size:clamp(.68rem,2.4vw,.85rem);font-weight:700;opacity:.85;margin:0 0 18px}
+.yt-cine-chapter .yt-cine-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,9vw,7.2rem);line-height:.98;font-weight:700;margin:0 auto;max-width:12ch;text-wrap:balance;overflow-wrap:break-word}
+.yt-cine-chapter .yt-cine-icons{display:flex;gap:clamp(18px,5vw,44px);justify-content:center;margin-top:clamp(24px,5vw,44px);font-size:clamp(1.7rem,6vw,2.6rem);color:var(--cine-acc)}
+.yt-cine-h2icon{color:var(--cine-acc);font-size:.82em;margin-right:.35em;vertical-align:-.08em}
+figure,.hero-img{overflow:hidden}
+img{max-width:100%}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cine-acc);outline-offset:3px}
+@media(hover:hover){.card,section .card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.18);border-color:var(--cine-acc)}}
+@media(max-width:700px){.yt-cine-chapter{min-height:78svh;padding:64px 20px}.yt-cine-chapter .yt-cine-title{font-size:clamp(2.35rem,12vw,4rem)}h1{overflow-wrap:break-word}}
+@media(prefers-reduced-motion:reduce){.yt-cine-progress{display:none}}
+</style><script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script><script src="../vendor/gsap/gsap.min.js" defer></script><script src="../vendor/gsap/ScrollTrigger.min.js" defer></script><script id="yt-cine-v3-js">
+(function(){
+ var ICONS=["ri:music-2-line","ri:disc-line","ri:timer-line"];
+ function init(){
+  if(document.querySelector('.yt-cine-chapter'))return true;
+  var hero=document.querySelector('.hero')||document.querySelector('main section,section');
+  var h1=document.querySelector('h1');
+  if(!hero&&!h1)return false;
+  var prog=document.createElement('div');prog.className='yt-cine-progress';prog.setAttribute('aria-hidden','true');document.body.appendChild(prog);
+  var ch=document.createElement('section');ch.className='yt-cine-chapter';ch.setAttribute('aria-label','Escola de Bateria Tércio Barbosa');
+  ch.innerHTML='<div><p class="yt-cine-kicker">Escola de Bateria Tércio Barbosa</p><p class="yt-cine-title">SENTA. PEGA A BAQUETA. TOCA.</p><div class="yt-cine-icons"><iconify-icon icon="ri:music-2-line" aria-hidden="true"></iconify-icon><iconify-icon icon="ri:disc-line" aria-hidden="true"></iconify-icon><iconify-icon icon="ri:timer-line" aria-hidden="true"></iconify-icon></div></div>';
+  var anchor=hero||h1.closest('section')||h1.parentElement;
+  if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(ch,anchor.nextSibling)}else{document.body.appendChild(ch)}
+  document.querySelectorAll('h2').forEach(function(h,i){if(h.querySelector('.yt-cine-h2icon'))return;var ic=document.createElement('iconify-icon');ic.setAttribute('icon',ICONS[i%ICONS.length]);ic.className='yt-cine-h2icon';ic.setAttribute('aria-hidden','true');h.insertBefore(ic,h.firstChild)});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger)return true;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to(prog,{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+  var tl=gsap.timeline({scrollTrigger:{trigger:ch,start:'top top',end:'+=85%',scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
+  tl.fromTo(ch.querySelector('.yt-cine-kicker'),{y:36,opacity:0,letterSpacing:'.6em'},{y:0,opacity:.85,letterSpacing:'.32em',ease:'power2.out'},0)
+    .fromTo(ch.querySelector('.yt-cine-title'),{yPercent:46,scale:.9,opacity:.15},{yPercent:0,scale:1,opacity:1,ease:'power2.out'},0)
+    .fromTo(ch.querySelectorAll('.yt-cine-icons iconify-icon'),{y:44,opacity:0,rotate:-10},{y:0,opacity:1,rotate:0,stagger:.12,ease:'back.out(1.6)'},.25)
+    .to(ch.querySelector('.yt-cine-title'),{yPercent:-14,scale:1.05,opacity:.28,ease:'power1.in'},.75);
+  if(h1)gsap.to(h1,{yPercent:-10,opacity:.35,ease:'none',scrollTrigger:{trigger:anchor,start:'top top',end:'bottom top',scrub:true}});
+  document.querySelectorAll('img').forEach(function(im){
+    if(im.naturalWidth&&im.naturalWidth<220)return;
+    gsap.fromTo(im,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:'none',scrollTrigger:{trigger:im.parentElement||im,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  document.querySelectorAll('h2').forEach(function(h){gsap.from(h,{x:-28,opacity:0,duration:.85,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:h,start:'top 88%',once:true}})});
+  ScrollTrigger.refresh();
+  return true;
+ }
+ if(!(window.gsap&&init())){var n=0,t=setInterval(function(){if((window.gsap&&init())||++n>60)clearInterval(t)},250)}
+})();
+</script><!--/yt-cine-v3--></body></html>

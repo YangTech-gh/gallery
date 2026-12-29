@@ -4,7 +4,7 @@
 <title>Select Decorações — Poços de Caldas · MG · conceito Yang Tech</title>
 <meta name="description" content="Conceito demonstrativo Yang Tech para Select Decorações (Poços de Caldas · MG): vitrine virtual de decoração e presentes com pedido direto no WhatsApp. Não é o site oficial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@500;600;700&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Karla:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf5f0;--ink:#3a2e2a;--accent:#a85751;--accent2:#68785a;--soft:#ecdfd2;--card:color-mix(in srgb,var(--bg) 82%,#fff)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
@@ -88,13 +88,31 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 *{backdrop-filter:none!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style><style>
+/* benchmark-20261229: padrao award adaptado, ver yangtech/benchmarks-categorias.md */
+:root{--bm-accent:#a85751;--bm-dark:#17352e}
+html,body{overflow-x:clip}
+h1{text-wrap:balance;}
+.hero img,.hero-photo img,img.hero-img{border-radius:3px;filter:sepia(.1) saturate(1.02)}
+.bm-ic{font-size:1.35em;vertical-align:-.28em;color:var(--bm-accent);margin-right:.35em}
+.bm-word{display:inline-block;will-change:transform}
+a,button,.chip{min-height:48px}
+:focus-visible{outline:3px solid var(--bm-accent);outline-offset:3px}
+.bm-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:clamp(28px,6vw,56px) auto;max-width:1100px;padding-inline:20px}
+.bm-strip figure{margin:0;overflow:hidden;border-radius:3px}
+.bm-strip img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(.1) saturate(1.02)}
+.bm-strip figcaption{grid-column:1/-1;font-size:12.5px;opacity:.72;text-align:center}
+@media(max-width:700px){h1{font-size:clamp(2.35rem,12.5vw,3.6rem)!important;line-height:1.02!important}
+ .bm-strip{gap:10px;padding-inline:16px} body{padding-bottom:env(safe-area-inset-bottom)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.gallery img{outline:1px solid color-mix(in srgb,var(--bm-accent) 55%,transparent);outline-offset:6px} .kicker{letter-spacing:.26em}
 </style></head>
 <body data-demo="catalogo" data-wa="5535992778963" data-name="Select Decorações">
 <div class="concept"><span>Conceito demonstrativo · <b>Yang Tech</b></span><span>não é o site oficial</span></div>
 <header><div class="logo">Select Decorações<small>Decoração e presentes · Poços de Caldas · MG</small></div><a class="tel" href="https://wa.me/5535992778963" target="_blank" rel="noopener">(35) 99277-8963</a></header>
 <main>
 <div class="hero">
-<p class="kicker reveal">Decoração e presentes — Poços de Caldas · MG</p>
+<p class="kicker reveal"><iconify-icon class="bm-ic" icon="mdi:lamp-outline" aria-hidden="true"></iconify-icon>Decoração e presentes — Poços de Caldas · MG</p>
 <h1 class="reveal">Objetos que mudam o clima da casa.</h1>
 <p class="lede reveal">Loja de decoração e presentes na Rua Mato Grosso, em Poços de Caldas — a ficha já diz 'loja virtual'. Este conceito dá a ela uma vitrine de verdade, com pedido em um toque.</p>
 <div class="reveal"><a class="cta" href="#demo">Montar pedido</a><a class="cta ghost" href="https://wa.me/5535992778963" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -171,4 +189,92 @@ if(window.gsap){gsap.registerPlugin(ScrollTrigger);
  gsap.to('.marquee-track',{xPercent:-50,duration:22,ease:'none',repeat:-1});
 }
 </script>
-<script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='↑ Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script></body></html>
+<script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script><!--yt-cine-v3--><style id="yt-cine-v3-css">
+/* yt-cine-v3 */
+:root{--cine-acc:#c9a86a;--cine-acc2:#7fb069;--cine-pin:#17352e;--cine-ink:#f2ead8}
+html,body{overflow-x:clip;max-width:100%}
+body{font-family:'Karla',sans-serif}
+h1,h2,.logo{font-family:'Libre Baskerville',serif}
+::selection{background:var(--cine-acc);color:#141414}
+.yt-cine-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:99998;background:linear-gradient(90deg,var(--cine-acc),var(--cine-acc2));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.yt-cine-chapter{position:relative;min-height:92svh;display:grid;place-items:center;text-align:center;padding:clamp(56px,10vw,120px) clamp(20px,6vw,80px);background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,var(--cine-acc) 34%,transparent),transparent 55%),radial-gradient(100% 80% at 85% 100%,color-mix(in srgb,var(--cine-acc2) 30%,transparent),transparent 55%),var(--cine-pin);color:var(--cine-ink);overflow:hidden}
+.yt-cine-chapter .yt-cine-kicker{letter-spacing:.32em;text-transform:uppercase;font-size:clamp(.68rem,2.4vw,.85rem);font-weight:700;opacity:.85;margin:0 0 18px}
+.yt-cine-chapter .yt-cine-title{font-family:'Libre Baskerville',serif;font-size:clamp(2.5rem,9vw,7.2rem);line-height:.98;font-weight:700;margin:0 auto;max-width:12ch;text-wrap:balance;overflow-wrap:break-word}
+.yt-cine-chapter .yt-cine-icons{display:flex;gap:clamp(18px,5vw,44px);justify-content:center;margin-top:clamp(24px,5vw,44px);font-size:clamp(1.7rem,6vw,2.6rem);color:var(--cine-acc)}
+.yt-cine-h2icon{color:var(--cine-acc);font-size:.82em;margin-right:.35em;vertical-align:-.08em}
+figure,.hero-img{overflow:hidden}
+img{max-width:100%}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cine-acc);outline-offset:3px}
+@media(hover:hover){.card,section .card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.18);border-color:var(--cine-acc)}}
+@media(max-width:700px){.yt-cine-chapter{min-height:78svh;padding:64px 20px}.yt-cine-chapter .yt-cine-title{font-size:clamp(2.35rem,12vw,4rem)}h1{overflow-wrap:break-word}}
+@media(prefers-reduced-motion:reduce){.yt-cine-progress{display:none}}
+</style><script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script><script src="../vendor/gsap/gsap.min.js" defer></script><script src="../vendor/gsap/ScrollTrigger.min.js" defer></script><script id="yt-cine-v3-js">
+(function(){
+ var ICONS=["mdi:sofa-outline","mdi:gift-outline","mdi:home-heart"];
+ function init(){
+  if(document.querySelector('.yt-cine-chapter'))return true;
+  var hero=document.querySelector('.hero')||document.querySelector('main section,section');
+  var h1=document.querySelector('h1');
+  if(!hero&&!h1)return false;
+  var prog=document.createElement('div');prog.className='yt-cine-progress';prog.setAttribute('aria-hidden','true');document.body.appendChild(prog);
+  var ch=document.createElement('section');ch.className='yt-cine-chapter';ch.setAttribute('aria-label','Select Decorações');
+  ch.innerHTML='<div><p class="yt-cine-kicker">Select Decorações</p><p class="yt-cine-title">Objetos que mudam o clima da casa.</p><div class="yt-cine-icons"><iconify-icon icon="mdi:sofa-outline" aria-hidden="true"></iconify-icon><iconify-icon icon="mdi:gift-outline" aria-hidden="true"></iconify-icon><iconify-icon icon="mdi:home-heart" aria-hidden="true"></iconify-icon></div></div>';
+  var anchor=hero||h1.closest('section')||h1.parentElement;
+  if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(ch,anchor.nextSibling)}else{document.body.appendChild(ch)}
+  document.querySelectorAll('h2').forEach(function(h,i){if(h.querySelector('.yt-cine-h2icon'))return;var ic=document.createElement('iconify-icon');ic.setAttribute('icon',ICONS[i%ICONS.length]);ic.className='yt-cine-h2icon';ic.setAttribute('aria-hidden','true');h.insertBefore(ic,h.firstChild)});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger)return true;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to(prog,{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+  var tl=gsap.timeline({scrollTrigger:{trigger:ch,start:'top top',end:'+=85%',scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
+  tl.fromTo(ch.querySelector('.yt-cine-kicker'),{y:36,opacity:0,letterSpacing:'.6em'},{y:0,opacity:.85,letterSpacing:'.32em',ease:'power2.out'},0)
+    .fromTo(ch.querySelector('.yt-cine-title'),{yPercent:46,scale:.9,opacity:.15},{yPercent:0,scale:1,opacity:1,ease:'power2.out'},0)
+    .fromTo(ch.querySelectorAll('.yt-cine-icons iconify-icon'),{y:44,opacity:0,rotate:-10},{y:0,opacity:1,rotate:0,stagger:.12,ease:'back.out(1.6)'},.25)
+    .to(ch.querySelector('.yt-cine-title'),{yPercent:-14,scale:1.05,opacity:.28,ease:'power1.in'},.75);
+  if(h1)gsap.to(h1,{yPercent:-10,opacity:.35,ease:'none',scrollTrigger:{trigger:anchor,start:'top top',end:'bottom top',scrub:true}});
+  document.querySelectorAll('img').forEach(function(im){
+    if(im.naturalWidth&&im.naturalWidth<220)return;
+    gsap.fromTo(im,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:'none',scrollTrigger:{trigger:im.parentElement||im,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  document.querySelectorAll('h2').forEach(function(h){gsap.from(h,{x:-28,opacity:0,duration:.85,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:h,start:'top 88%',once:true}})});
+  ScrollTrigger.refresh();
+  return true;
+ }
+ if(!(window.gsap&&init())){var n=0,t=setInterval(function(){if((window.gsap&&init())||++n>60)clearInterval(t)},250)}
+})();
+</script><!--/yt-cine-v3-->
+<script>/* benchmark-20261229 cinematic GSAP */
+(function(){var motion="float";
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(!window.gsap)return; if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+ var heroImg=document.querySelector(".hero img,img.hero-img,.hero-photo img");
+ if(heroImg&&window.ScrollTrigger){gsap.fromTo(heroImg,{scale:1.16,yPercent:-3},{scale:1,yPercent:3,ease:"none",
+   scrollTrigger:{trigger:heroImg.closest(".hero")||heroImg,start:"top top",end:"bottom top",scrub:motion==="soft"?1.6:.7}});}
+ var h1=document.querySelector("h1");
+ if(h1&&!h1.dataset.bmSplit){h1.dataset.bmSplit="1";
+   var walk=function(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+     if(c.nodeType===3&&c.textContent.trim()){var f=document.createDocumentFragment();
+       c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;
+         if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(" "));}
+         else{var s=document.createElement("span");s.className="bm-word";s.textContent=w;f.appendChild(s);}});
+       n.replaceChild(f,c);}
+     else if(c.nodeType===1&&c.tagName!=="BR"&&!c.classList.contains("small"))walk(c);});};
+   walk(h1);
+   gsap.from(".bm-word",{yPercent:110,opacity:0,rotate:motion==="bounce"?4:0,duration:motion==="soft"?1.25:.9,
+     ease:motion==="bounce"?"back.out(1.7)":motion==="mech"?"power4.out":"power3.out",stagger:.055,delay:.08});}
+ if(window.ScrollTrigger){
+   gsap.utils.toArray("section h2").forEach(function(h){gsap.from(h,{y:44,opacity:0,
+     filter:motion==="soft"?"blur(8px)":"blur(0px)",duration:motion==="soft"?1.3:.85,ease:"power3.out",
+     scrollTrigger:{trigger:h,start:"top 88%"}});});
+   gsap.utils.toArray(".gallery img,.gal img,.photos img,.bm-strip img").forEach(function(img,i){
+     gsap.fromTo(img,{yPercent:-4},{yPercent:4,ease:"none",scrollTrigger:{trigger:img,start:"top bottom",end:"bottom top",scrub:1}});});
+ }
+ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+   document.querySelectorAll(".cta,.btn,.send").forEach(function(el){
+     el.addEventListener("mousemove",function(e){var r=el.getBoundingClientRect();
+       gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.14,y:(e.clientY-r.top-r.height/2)*.22,duration:.35});});
+     el.addEventListener("mouseleave",function(){gsap.to(el,{x:0,y:0,duration:.5,ease:"elastic.out(1,.5)"});});});
+ }
+})();
+</script>
+</body></html>
