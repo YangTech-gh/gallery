@@ -164,6 +164,77 @@ footer.site b{color:var(--cream);font-family:var(--serif);font-size:1.1rem}
 .lb figcaption{color:var(--cream);margin-top:1rem;font-weight:600}
 .lb button{position:absolute;background:rgba(247,241,228,.1);border:1px solid var(--line-l);color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.3rem}
 .lb .close{top:20px;right:20px}.lb .prev{left:16px;top:50%}.lb .next{right:16px;top:50%}
+
+.meta-strip{display:flex;gap:.6rem 1.4rem;flex-wrap:wrap;margin-top:1.6rem;padding-top:1.3rem;border-top:1px solid var(--line-l);font-size:.88rem;color:#cdd8ea}
+.meta-strip b{color:var(--gold-l)}
+.illus{position:relative}.illus figcaption{position:absolute;left:.8rem;bottom:.8rem;background:rgba(4,12,24,.82);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.32rem .7rem;border-radius:999px}
+.director{background:var(--paper);border-bottom:1px solid var(--line)}
+.dir-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.dir-photos{position:sticky;top:104px}
+.dir-main{border-radius:180px 180px var(--r) var(--r);overflow:hidden;border:1px solid rgba(201,163,92,.55);box-shadow:0 34px 70px rgba(20,35,58,.18)}
+.dir-main img{width:100%;aspect-ratio:4/4.7;object-fit:cover;object-position:center 16%}
+.dir-stock{margin-top:1rem;border-radius:var(--r);overflow:hidden}
+.dir-stock img{width:100%;aspect-ratio:16/7.5;object-fit:cover}
+.dir-name{font-size:clamp(2rem,4.4vw,3.2rem);margin:.8rem 0 .6rem}
+.dir-role{font-weight:800;color:var(--gold-d);letter-spacing:.04em}
+.dir-bio{color:var(--muted);display:grid;gap:1rem;margin:1.3rem 0}
+.dir-bio strong{color:var(--ink)}
+.cred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.6rem 0}
+.cred{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:1rem;background:#fff}
+.cred b{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);display:block;margin-bottom:.35rem}
+.cred span{font-family:var(--serif);font-size:1.02rem;line-height:1.35;display:block}
+.chiprow{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.6rem}
+.chiprow span{font-size:.8rem;font-weight:700;background:rgba(201,163,92,.16);border:1px solid rgba(134,99,31,.35);color:var(--ink);border-radius:999px;padding:.4rem .85rem}
+.linkrow{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn.outline{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn.outline:hover{background:var(--navy);color:var(--cream)}
+.who{font-weight:800;color:var(--gold-d);margin-top:.2rem}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.team-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;gap:.55rem;transition:transform .4s var(--ease),box-shadow .4s}
+.team-card:hover{transform:translateY(-5px);box-shadow:0 26px 50px rgba(20,35,58,.12)}
+.team-card .mono{width:58px;height:58px;border-radius:50%;background:var(--navy);color:var(--gold-l);display:grid;place-items:center;font-family:var(--serif);font-size:1.25rem;border:1px solid var(--gold)}
+.team-card h3{font-size:1.35rem}.team-card .area{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.team-card p{color:var(--muted);font-size:.94rem;flex:1}
+.team-card button{align-self:flex-start;background:none;border:none;font-weight:800;color:var(--navy);text-decoration:underline;text-underline-offset:4px;padding:0}
+.food-band{margin-top:1rem;display:grid;grid-template-columns:1.15fr .85fr;border-radius:26px;overflow:hidden;background:var(--navy);color:var(--cream)}
+.food-band figure{min-height:280px}.food-band figure img{width:100%;height:100%;object-fit:cover}
+.food-band .fb-txt{padding:clamp(1.6rem,3.5vw,2.6rem);align-self:center}
+.food-band h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:.6rem 0 .8rem}.food-band p{color:#cdd8ea}
+.tech{background:radial-gradient(900px 540px at 0 0,#1b4476 0%,transparent 55%),var(--navy);color:var(--cream);overflow:hidden}
+.tech-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:start;position:relative}
+.tech-list{display:grid;gap:.65rem}
+.tech-btn{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;text-align:left;background:rgba(247,241,228,.05);border:1px solid var(--line-l);color:var(--cream);border-radius:14px;padding:.95rem 1.2rem;font-weight:700;transition:.3s}
+.tech-btn small{color:#aebdd4;font-weight:500;display:block}
+.tech-btn:hover,.tech-btn[aria-pressed="true"]{background:rgba(201,163,92,.16);border-color:var(--gold);transform:translateX(5px)}
+.tech-out{background:var(--cream);color:var(--ink);border-radius:24px;padding:clamp(1.5rem,3vw,2.3rem);position:sticky;top:104px}
+.tech-out h3{font-size:1.8rem;margin:.5rem 0 .7rem}.tech-out p{color:var(--muted)}
+.tech-stock{border-radius:24px;overflow:hidden;margin-top:1rem}
+.tech-stock img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.routine{margin-top:2.4rem;display:grid;grid-template-columns:.85fr 1.15fr;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.routine figure{min-height:260px}.routine figure img{width:100%;height:100%;object-fit:cover}
+.routine .r-txt{padding:clamp(1.6rem,3.5vw,2.6rem);align-self:center}
+.routine h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:.6rem 0 .8rem}.routine p{color:var(--muted)}
+.contact{background:var(--paper);border-block:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.contact-card{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:1.4rem;background:#fff}
+.contact-card b{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-d);display:block;margin-bottom:.6rem}
+.contact-card p{color:var(--muted)}.contact-card a{font-weight:800;color:var(--navy);text-underline-offset:3px}
+.map-band{margin-top:1rem;border-radius:24px;background:var(--navy);color:var(--cream);padding:clamp(1.6rem,3.5vw,2.4rem);display:flex;justify-content:space-between;gap:1.4rem;align-items:center;flex-wrap:wrap}
+.map-band h3{font-size:clamp(1.5rem,3vw,2.1rem)}.map-band p{color:#cdd8ea;margin-top:.4rem}
+footer.site .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem;width:100%}
+footer.site h3{color:var(--cream);font-size:1.05rem;margin-bottom:.7rem}
+footer.site ul{list-style:none;display:grid;gap:.4rem}
+footer.site .fine{width:100%;border-top:1px solid var(--line-l);padding-top:1.2rem;font-size:.82rem}
+
+.about-photos>figure:first-child{width:82%}
+.about-photos>figure:first-child .a1{width:100%}
+.about-photos>figure:last-child{position:absolute;right:0;bottom:0;width:52%}
+.about-photos>figure:last-child .a2{position:static;width:100%}
+@media(max-width:1180px){.nav nav{gap:.95rem}.nav nav a{font-size:.86rem}.brand span{font-size:1.08rem}}
+
+@media(max-width:920px){.dir-grid,.tech-grid,.food-band,.routine{grid-template-columns:1fr}.dir-photos,.tech-out{position:static}.team-grid{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr 1fr}.cred-grid{grid-template-columns:1fr 1fr}footer.site .cols{grid-template-columns:1fr}}
+@media(max-width:540px){.team-grid,.contact-grid,.cred-grid{grid-template-columns:1fr}}
+
 @media(max-width:920px){
 .hero-grid,.panel,.sel-grid,.about-grid,.faq-grid,.sale-card{grid-template-columns:1fr}
 .hero-art{min-height:460px;max-width:520px;width:100%}
@@ -197,9 +268,9 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 <span>Lobo Mayer<small>Clínica · Poços de Caldas</small></span></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu" aria-label="Navegação principal">
-<a href="#especialidades">Especialidades</a><a href="#cuidar">O que cuidar</a>
-<a href="#clinica">A clínica</a><a href="#galeria">Galeria</a>
-<a href="#jornada">Jornada</a><a href="#faq">Dúvidas</a>
+<a href="#diretor">Diretor</a><a href="#especialidades">Especialidades</a>
+<a href="#equipe">Equipe</a><a href="#tecnologias">Tecnologias</a>
+<a href="#galeria">Tour</a><a href="#jornada">Jornada</a><a href="#contato">Contato</a><a href="#faq">Dúvidas</a>
 <a class="btn" href="#yangtech">Este conceito</a>
 </nav></div></header>
 
@@ -223,6 +294,12 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 <button class="chip" data-note="Voz, fala, audição e deglutição reabilitadas com método." aria-pressed="false">Fonoaudiologia</button>
 </div>
 <p class="hero-note" id="heroNote" aria-live="polite">Movimento sem dor: articulações, coluna, lesões e dor crônica.</p>
+<div class="meta-strip" aria-label="Informações da clínica a confirmar">
+<span><b>Direção médica*</b> Dr. Franz Maier · CRM 61337</span>
+<span><b>Endereço*</b> R. Ceará, 500 — Centro</span>
+<span><b>Horário*</b> Seg–Sex · 08–18h</span>
+<span><b>Telefone*</b> (35) 3714-2601</span>
+</div>
 </div>
 <div class="hero-art" id="heroArt">
 <div class="ring" aria-hidden="true"></div>
@@ -233,6 +310,47 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </div>
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 </section>
+
+
+<section class="director" id="diretor"><div class="wrap">
+<div class="sec-head rv">
+<p class="eyebrow">Direção médica</p>
+<h2>Quem comanda o <em>cuidado</em></h2>
+<p class="lead">A clínica tem nome, rosto e responsabilidade médica — não é uma vitrine genérica de procedimentos.</p>
+</div>
+<div class="dir-grid">
+<div class="dir-photos rv">
+<figure class="dir-main"><img src="lobomayer-assets/lobomayer-dr.jpg" alt="Dr. Franz G. F. Maier, diretor médico da Clínica Lobo Mayer" loading="lazy"></figure>
+<figure class="dir-stock illus"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1100&q=80&auto=format&fit=crop" alt="Pessoa treinando com halteres em academia — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+</div>
+<div class="rv d1">
+<p class="eyebrow">Diretor médico · Ortopedia · Dor · Regenerativa</p>
+<h3 class="dir-name">Dr. Franz G. F. Maier</h3>
+<p class="dir-role">Fundador e Diretor Médico da Clínica Lobo Mayer · CRM 61337 · RQE 38385*</p>
+<div class="dir-bio">
+<p>Ortopedista, especialista em <strong>Medicina Intervencionista da Dor</strong>, <strong>Nutrologia Esportiva</strong> e <strong>Medicina Regenerativa</strong>.</p>
+<p>Formado em 2013 pela <strong>Universidade Alzira Vellano (UNIFENAS)</strong>, com residência em Ortopedia e Traumatologia no Hospital Universitário Alzira Vellano (2014–2017), construiu sua trajetória para devolver às pessoas o que a dor, o trauma ou a rotina tiraram: movimento, desempenho e qualidade de vida.</p>
+<p>É pós-graduado em <strong>Medicina Intervencionista da Dor</strong> pelo Hospital Albert Einstein e em <strong>Nutrologia Esportiva</strong> pela Associação Brasileira de Nutrologia (ABRAN), além de formação em procedimentos minimamente invasivos pelo Orthoregen Internacional Course. É membro da <strong>SBED</strong>, membro fundador da <strong>SBRET</strong> (Sociedade Brasileira de Regeneração Tecidual) e da <strong>SMBTOC</strong> (Terapia por Ondas de Choque).</p>
+<p>No comando da Lobo Mayer, coordena um time multidisciplinar para alinhar ortopedia de alta performance, estética avançada e medicina preventiva — com a tecnologia e a calma necessárias para um cuidado sério.</p>
+</div>
+<div class="cred-grid" aria-label="Formação e credenciais publicadas pela clínica, a confirmar">
+<div class="cred"><b>Formação</b><span>Medicina — UNIFENAS · 2013</span></div>
+<div class="cred"><b>Residência</b><span>Ortopedia &amp; Traumatologia · HUAV · 2014–2017</span></div>
+<div class="cred"><b>Pós · Dor</b><span>Medicina Intervencionista — Einstein</span></div>
+<div class="cred"><b>Pós · Nutrologia</b><span>Nutrologia Esportiva — ABRAN</span></div>
+<div class="cred"><b>CRM*</b><span>61337 · MG</span></div>
+<div class="cred"><b>RQE*</b><span>38385</span></div>
+</div>
+<p class="eyebrow">Recursos da sua prática</p>
+<div class="chiprow"><span>Medicina Intervencionista da Dor</span><span>Ondas de Choque</span><span>Magnetoterapia</span><span>Radiofrequência</span><span>Termografia</span><span>Infiltrações por ultrassom</span><span>Nutrologia Esportiva</span><span>Bioimpedância</span></div>
+<div class="linkrow">
+<a class="btn darkb" href="https://drfranzmaier.com.br" target="_blank" rel="noopener">Ver site do Dr. Franz</a>
+<a class="btn outline" href="#equipe">Conhecer a equipe</a>
+</div>
+<p class="disclaimer" style="color:var(--muted)">* Credenciais reproduzidas do conteúdo publicado pela própria clínica, a confirmar com ela antes de qualquer publicação oficial deste conceito.</p>
+</div>
+</div>
+</div></section>
 
 <section id="especialidades"><div class="wrap">
 <div class="sec-head rv">
@@ -259,10 +377,35 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </div>
 </div></section>
 
+
+<section id="equipe" style="padding-top:0"><div class="wrap">
+<div class="sec-head rv">
+<p class="eyebrow">Equipe · Especialistas</p>
+<h2>Cinco áreas, <em>responsáveis</em> nomeados</h2>
+<p class="lead">Quem responde por cada especialidade — para você saber com quem vai falar antes de ligar. Toque para abrir a área no explorador acima.</p>
+</div>
+<div class="team-grid">
+<article class="team-card rv"><span class="mono" aria-hidden="true">FM</span><p class="area">Ortopedia Regenerativa</p><h3>Dr. Franz G. F. Maier</h3><p>Diretor médico · CRM 61337 · RQE 38385*. Fraturas, lesões esportivas, articulações, coluna e dor crônica, com abordagens regenerativas.</p><button data-area="orto">Ver ortopedia ↑</button></article>
+<article class="team-card rv"><span class="mono" aria-hidden="true">JL</span><p class="area">Otorrinolaringologia &amp; Face</p><h3>Dr. José Antonio A. Lobo</h3><p>CRM 23118-S*. Ouvido, nariz, garganta e cirurgias estéticas e funcionais da face, com formação e experiência dedicadas.</p><button data-area="otorrino">Ver otorrino &amp; face ↑</button></article>
+<article class="team-card rv"><span class="mono" aria-hidden="true">IM</span><p class="area">Estética Avançada &amp; Nutrologia</p><h3>Drª Izabella T. Lobo Maier</h3><p>Medicina estética avançada e nutrologia voltadas a bem-estar, performance e qualidade de vida, com plano individualizado e bioimpedância.</p><button data-area="nutro">Ver nutrologia &amp; estética ↑</button></article>
+<article class="team-card rv"><span class="mono" aria-hidden="true">DE</span><p class="area">Dermatologia</p><h3>Equipe de Dermatologia</h3><p>Avaliação clínica da pele com foco em saúde, prevenção e cuidado contínuo, integrada ao histórico do paciente.</p><button data-area="dermato">Ver dermatologia ↑</button></article>
+<article class="team-card rv"><span class="mono" aria-hidden="true">FO</span><p class="area">Fonoaudiologia</p><h3>Equipe de Fonoaudiologia</h3><p>Avaliação e terapia da voz, fala, audição e deglutição, integradas ao otorrino e aos demais especialistas.</p><button data-area="fono">Ver fonoaudiologia ↑</button></article>
+<article class="team-card rv"><span class="mono" aria-hidden="true">LM</span><p class="area">Cuidado integrado</p><h3>Um time, um plano</h3><p>Quando o caso pede mais de uma área, o encaminhamento acontece dentro da própria casa — conversado, não empurrado.</p><button data-area="orto">Começar pelo explorador ↑</button></article>
+</div>
+<div class="food-band rv">
+<figure class="illus"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80&auto=format&fit=crop" alt="Mesa com alimentos frescos e coloridos — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+<div class="fb-txt">
+<p class="eyebrow" style="color:var(--gold-l)">Nutrologia · Rotina real</p>
+<h3>Comer bem também é tratamento — quando vira hábito</h3>
+<p>Na nutrologia da casa, o plano parte da sua composição corporal e da sua rotina: bioimpedância, planos nutricionais personalizados e suplementação apenas quando a avaliação indica. Sem dieta da moda, sem promessa milagrosa.</p>
+</div>
+</div>
+</div></section>
+
 <section id="clinica"><div class="wrap about-grid">
 <div class="about-photos rv">
-<img class="a1" src="lobomayer-assets/01.jpg" alt="Três profissionais da Clínica Lobo Mayer em consultório" loading="lazy">
-<img class="a2" src="lobomayer-assets/04.jpg" alt="Profissional da clínica atendendo em mesa de consultório com prateleiras iluminadas" loading="lazy">
+<figure class="illus"><img class="a1" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1000&q=80&auto=format&fit=crop" alt="Pessoa em postura de yoga ao ar livre — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+<figure class="illus"><img class="a2" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80&auto=format&fit=crop" alt="Pessoa meditando ao pôr do sol — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
 </div>
 <div class="rv d1">
 <p class="eyebrow">A clínica</p>
@@ -279,11 +422,32 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </div>
 </div></section>
 
+
+<section class="tech dark" id="tecnologias"><div class="wrap">
+<div class="sec-head rv">
+<p class="eyebrow">Tecnologias &amp; recursos</p>
+<h2>Tecnologia moderna, <em>com critério</em></h2>
+<p class="lead">Os recursos citados pela clínica, explicados sem jargão. Toque em cada um — a indicação, porém, só nasce da avaliação do seu caso.</p>
+</div>
+<div class="tech-grid">
+<div class="tech-list rv" id="techList" role="group" aria-label="Recursos tecnológicos da clínica"></div>
+<div class="rv d1">
+<article class="tech-out" id="techOut" aria-live="polite"></article>
+<figure class="tech-stock illus"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1100&q=80&auto=format&fit=crop" alt="Pessoa em treino funcional com cordas em academia escura — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+</div>
+</div>
+</div></section>
+
 <section class="gallery" id="galeria"><div class="wrap">
 <div class="sec-head rv">
-<p class="eyebrow">Galeria</p>
+<p class="eyebrow">Tour pela clínica · Galeria</p>
 <h2>A Lobo Mayer <em>por dentro</em></h2>
-<p class="lead">Fotos reais da clínica e da equipe. Toque para ampliar — e assista ao vídeo do espaço quando quiser.</p>
+<p class="lead">Da recepção à sala de tratamento — um espaço pensado para acolher. Fotos reais da clínica e da equipe: toque para ampliar, assista ao vídeo do espaço e continue no Instagram.</p>
+<div class="linkrow" style="margin-top:1.2rem">
+<a class="btn darkb" href="https://www.instagram.com/clinicalobomayer/" target="_blank" rel="noopener">Continuar no Instagram · @clinicalobomayer</a>
+<a class="btn outline" href="#contato">Agendar visita</a>
+</div>
+<p class="lead" style="font-size:.95rem;margin-top:1rem">Acompanhe bastidores e novos recursos no <strong>@clinicalobomayer</strong>*.</p>
 </div>
 <div class="g-grid" id="gGrid"></div>
 <video class="tour rv" controls preload="none" poster="lobomayer-assets/01.jpg" aria-label="Vídeo da Clínica Lobo Mayer">
@@ -300,9 +464,40 @@ Seu navegador não reproduz este vídeo.
 </div>
 <div class="steps rv" id="steps"><div class="bar" id="stepBar"></div></div>
 <article class="step-detail" id="stepDetail" aria-live="polite"></article>
+<div class="routine rv">
+<figure class="illus"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1000&q=80&auto=format&fit=crop" alt="Tigela de salada colorida com vegetais frescos — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+<div class="r-txt">
+<p class="eyebrow">Entre uma consulta e outra</p>
+<h3>O plano continua na sua rotina</h3>
+<p>Acompanhamento não é só retorno marcado: é movimento orientado, alimentação possível, sono cuidado e reavaliação no prazo certo. É assim que ortopedia, nutrologia, dermatologia, otorrino e fono conversam fora do consultório também.</p>
+</div>
+</div>
 </div></section>
 
-<section id="faq" style="padding-top:0"><div class="wrap faq-grid">
+
+<section class="contact" id="contato"><div class="wrap">
+<div class="sec-head rv">
+<p class="eyebrow">Contato · Venha nos visitar</p>
+<h2>No coração de <em>Poços de Caldas</em></h2>
+<p class="lead">Endereço central, fácil acesso e estacionamento próximo — para encaixar o cuidado na rotina, não o contrário.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card rv"><b>Endereço*</b><p>R. Ceará, 500 — Centro<br>Poços de Caldas · MG<br>CEP 37701-712</p></div>
+<div class="contact-card rv"><b>Telefone &amp; WhatsApp*</b><p><a href="tel:+553537142601">(35) 3714-2601</a><br><a href="https://wa.me/5535997542383" target="_blank" rel="noopener">WhatsApp (35) 99754-2383</a><br>Agendamento direto</p></div>
+<div class="contact-card rv"><b>Horário*</b><p>Segunda a sexta<br>08:00 – 18:00<br>Sábados, domingos e feriados · Fechado</p></div>
+<div class="contact-card rv"><b>Online*</b><p><a href="mailto:contato@lobomayer.com.br">contato@lobomayer.com.br</a><br><a href="https://www.instagram.com/clinicalobomayer/" target="_blank" rel="noopener">@clinicalobomayer</a><br><a href="https://www.facebook.com/ClinicaLoboMayer/" target="_blank" rel="noopener">Facebook da clínica</a></p></div>
+</div>
+<div class="map-band rv">
+<div><h3>Rua Ceará, 500</h3><p>Clínica Lobo Mayer · Centro de Poços de Caldas — toque para abrir a rota no mapa.</p></div>
+<div class="linkrow">
+<a class="btn" href="https://maps.app.goo.gl/uYkyV7fyNdCckoTo9" target="_blank" rel="noopener">Como chegar · Abrir mapa</a>
+<a class="btn ghost" href="tel:+553537142601">Ligar agora</a>
+</div>
+</div>
+<p class="disclaimer" style="color:var(--muted)">* Contatos, horários e redes reproduzidos do conteúdo publicado pela clínica, a confirmar com ela antes de qualquer publicação oficial.</p>
+</div></section>
+
+<section id="faq"><div class="wrap faq-grid">
 <div class="rv">
 <p class="eyebrow">Dúvidas frequentes</p>
 <h2 style="margin:.8rem 0 1rem">Perguntas <em>honestas</em>, respostas diretas</h2>
@@ -325,17 +520,31 @@ Seu navegador não reproduz este vídeo.
 </div>
 </div>
 <div class="visit rv d1" aria-label="Informações da clínica a confirmar">
-<div><b>Endereço*</b><p>R. Ceará, 500 — Centro<br>Poços de Caldas · MG</p></div>
+<div><b>Endereço*</b><p>R. Ceará, 500 — Centro<br>Poços de Caldas · MG · CEP 37701-712<br><a href="https://maps.app.goo.gl/uYkyV7fyNdCckoTo9" target="_blank" rel="noopener" style="color:var(--gold-l)">Como chegar →</a></p></div>
 <div><b>Telefone*</b><p>(35) 3714-2601<br>WhatsApp (35) 99754-2383</p></div>
-<div><b>Horário*</b><p>Segunda a sexta<br>08:00 – 18:00</p></div>
+<div><b>Horário*</b><p>Segunda a sexta<br>08:00 – 18:00<br>@clinicalobomayer</p></div>
 </div>
 <p class="disclaimer">* Dados exibidos como exemplo neste conceito, a confirmar e atualizar com a clínica antes de qualquer publicação oficial.</p>
 </div></section>
 </main>
 
 <footer class="site"><div class="wrap">
-<div><b>Clínica Lobo Mayer</b><br>Conceito de site criado pela Yang Tech — não é o site oficial.</div>
-<div>Yang Tech · <a href="https://wa.me/5519999148596" target="_blank" rel="noopener">+55 19 99914-8596</a> · <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></div>
+<div class="cols">
+<div><b>Clínica Lobo Mayer</b><br>Conceito de site criado pela Yang Tech — não é o site oficial e não houve contato prévio com a clínica.<br><br>Rua Ceará, 500 — Centro · Poços de Caldas, MG · CEP 37701-712*<br>Direção médica: Dr. Franz G. F. Maier · CRM 61337 · RQE 38385*</div>
+<div><h3>Especialidades</h3><ul>
+<li><a href="#especialidades">Ortopedia &amp; Regenerativa</a></li>
+<li><a href="#especialidades">Otorrinolaringologia &amp; Face</a></li>
+<li><a href="#especialidades">Dermatologia</a></li>
+<li><a href="#especialidades">Nutrologia &amp; Estética</a></li>
+<li><a href="#especialidades">Fonoaudiologia</a></li></ul></div>
+<div><h3>Contato*</h3><ul>
+<li><a href="tel:+553537142601">(35) 3714-2601</a></li>
+<li><a href="https://wa.me/5535997542383" target="_blank" rel="noopener">WhatsApp · (35) 99754-2383</a></li>
+<li><a href="https://maps.app.goo.gl/uYkyV7fyNdCckoTo9" target="_blank" rel="noopener">Como chegar</a></li>
+<li><a href="https://www.instagram.com/clinicalobomayer/" target="_blank" rel="noopener">@clinicalobomayer</a></li>
+<li>Seg–Sex · 08:00–18:00</li></ul></div>
+</div>
+<p class="fine">* Endereço, contatos, horários, redes sociais e credenciais (CRM/RQE e formação) reproduzidos do conteúdo publicado pela própria clínica, a confirmar e atualizar com ela antes de qualquer publicação oficial. Fotos da clínica e da equipe são reais; imagens de estilo de vida são ilustrativas (Unsplash), identificadas na legenda. Sem depoimentos, estatísticas ou resultados inventados.<br><br>Yang Tech · <a href="https://wa.me/5519999148596" target="_blank" rel="noopener">+55 19 99914-8596</a> · <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></p>
 </div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -367,23 +576,23 @@ if(wm&&scrollY<innerHeight)wm.style.translate='0 '+(scrollY*+wm.dataset.para)+'p
 requestAnimationFrame(loop);})();})();
 
 const AREAS=[
-{id:'orto',tab:'Ortopedia',title:'Ortopedia & Medicina Regenerativa',img:'lobomayer-assets/03.jpg',alt:'Profissional em centro cirúrgico com instrumentais organizados',
+{id:'orto',who:'Dr. Franz G. F. Maier · CRM 61337*',tab:'Ortopedia',title:'Ortopedia & Medicina Regenerativa',img:'lobomayer-assets/03.jpg',alt:'Profissional em centro cirúrgico com instrumentais organizados',
 desc:'Diagnóstico e tratamento de fraturas, lesões esportivas, articulações, coluna e dor crônica — com abordagens regenerativas e minimamente invasivas quando indicadas.',
 focus:['Ondas de choque extracorpóreas','Magnetoterapia de alta intensidade','Infiltrações guiadas por ultrassom','Radiofrequência para dor crônica'],
 tags:['Dor no joelho ou ombro','Lesão esportiva','Dor na coluna','Pós-fratura']},
-{id:'otorrino',tab:'Otorrino & Face',title:'Otorrinolaringologia & Cirurgia da Face',img:'lobomayer-assets/04.jpg',alt:'Profissional da clínica em consultório',
+{id:'otorrino',who:'Dr. José Antonio A. Lobo · CRM 23118-S*',tab:'Otorrino & Face',title:'Otorrinolaringologia & Cirurgia da Face',img:'lobomayer-assets/04.jpg',alt:'Profissional da clínica em consultório',
 desc:'Cuidado de ouvido, nariz e garganta, além de cirurgias funcionais e estéticas da face — respirar bem, ouvir bem e se reconhecer no espelho.',
 focus:['Rinosseptoplastia funcional e estética','Cirurgia endoscópica dos seios da face','Plástica auricular e blefaroplastia','Avaliação de apneia do sono'],
 tags:['Nariz entupido','Ronco e apneia','Infecções de ouvido','Harmonia facial']},
-{id:'dermato',tab:'Dermatologia',title:'Dermatologia',img:'lobomayer-assets/02.jpg',alt:'Campanha de cuidados com o sol da dermatologia da clínica',
+{id:'dermato',who:'Equipe de Dermatologia',tab:'Dermatologia',title:'Dermatologia',img:'lobomayer-assets/02.jpg',alt:'Campanha de cuidados com o sol da dermatologia da clínica',
 desc:'Avaliação clínica da pele com foco em saúde, prevenção e cuidado contínuo — integrada ao seu histórico e às demais condições acompanhadas na clínica.',
 focus:['Mapeamento corporal e prevenção do câncer de pele','Acne, rosácea e dermatites','Procedimentos minimamente invasivos','Fotoenvelhecimento e rejuvenescimento'],
 tags:['Manchas e pintas','Acne adulta','Pele sensível','Prevenção anual']},
-{id:'nutro',tab:'Nutrologia & Estética',title:'Nutrologia & Estética Avançada',img:'lobomayer-assets/05.webp',alt:'Profissional em frente à fachada da Clínica Lobo Mayer',
+{id:'nutro',who:'Drª Izabella T. Lobo Maier*',tab:'Nutrologia & Estética',title:'Nutrologia & Estética Avançada',img:'lobomayer-assets/05.webp',alt:'Profissional em frente à fachada da Clínica Lobo Mayer',
 desc:'Nutrologia e medicina estética voltadas a bem-estar, performance e qualidade de vida — com avaliação de composição corporal e plano individualizado.',
 focus:['Bioimpedância e composição corporal','Planos nutricionais personalizados','Estética facial com ácido hialurônico','Suplementação orientada por avaliação'],
 tags:['Energia e performance','Composição corporal','Estética facial','Hábitos e rotina']},
-{id:'fono',tab:'Fonoaudiologia',title:'Fonoaudiologia',img:'lobomayer-assets/01.jpg',alt:'Equipe da Clínica Lobo Mayer em consultório',
+{id:'fono',who:'Equipe de Fonoaudiologia',tab:'Fonoaudiologia',title:'Fonoaudiologia',img:'lobomayer-assets/01.jpg',alt:'Equipe da Clínica Lobo Mayer em consultório',
 desc:'Avaliação e terapia da voz, fala, audição e deglutição — integradas ao trabalho dos otorrinos e dos demais especialistas da clínica.',
 focus:['Reabilitação vocal profissional','Terapia de linguagem e fala','Audiometria e impedanciometria','Disfagia orofaríngea'],
 tags:['Voz rouca ou cansada','Atraso de fala','Audição','Deglutição']}];
@@ -396,7 +605,7 @@ const p=document.createElement('article');p.className='panel'+(i===0?' on':'');
 p.id='panel-'+a.id;p.role='tabpanel';p.setAttribute('aria-labelledby','tab-'+a.id);
 p.innerHTML='<figure class="ph"><img src="'+a.img+'" alt="'+a.alt+'" loading="lazy"></figure><div>'
 +'<p class="eyebrow">Especialidade '+String(i+1).padStart(2,'0')+' / 05</p><h3>'+a.title+'</h3><p>'+a.desc+'</p>'
-+'<ul class="focus">'+a.focus.map(f=>'<li>'+f+'</li>').join('')+'</ul>'
++'<p class="who">'+a.who+'</p><ul class="focus">'+a.focus.map(f=>'<li>'+f+'</li>').join('')+'</ul>'
 +'<div class="tags">'+a.tags.map(t=>'<span>'+t+'</span>').join('')+'</div></div>';
 panelsEl.append(p);});
 function activate(id){AREAS.forEach(a=>{$('#tab-'+a.id).setAttribute('aria-selected',a.id===id);
@@ -429,7 +638,8 @@ const PHOTOS=[
 {src:'lobomayer-assets/01.jpg',cap:'Equipe em consultório'},
 {src:'lobomayer-assets/04.jpg',cap:'Atendimento na clínica'},
 {src:'lobomayer-assets/02.jpg',cap:'Dermatologia · cuidados com o sol'},
-{src:'lobomayer-assets/03.jpg',cap:'Precisão em centro cirúrgico',wide:true}];
+{src:'lobomayer-assets/03.jpg',cap:'Precisão em centro cirúrgico',wide:true},
+{src:'lobomayer-assets/dr.webp',cap:'Dr. Franz em frente à clínica'}];
 const g=$('#gGrid');
 PHOTOS.forEach((p,i)=>{const b=document.createElement('button');
 b.className='g-item rv'+(p.wide?' wide':'');
@@ -465,10 +675,15 @@ showStep(0);
 
 const FAQ=[
 ['Este é o site oficial da Clínica Lobo Mayer?','Não. É um conceito criado pela Yang Tech para apresentar uma proposta de site. Ainda não houve contato com a clínica. Se você é da equipe e gostou, fale com a Yang Tech pelo WhatsApp +55 19 99914-8596 ou pelo e-mail earth.tupa@gmail.com.'],
-['Como agendo uma consulta?','Neste conceito, os telefones exibidos são exemplos a confirmar com a clínica. Na versão oficial, o agendamento pode ser direto por WhatsApp, telefone ou formulário — do jeito que a clínica preferir trabalhar.'],
+['Como agendo uma consulta?','Pelos canais publicados pela clínica — telefone (35) 3714-2601 e WhatsApp (35) 99754-2383, de segunda a sexta, das 08:00 às 18:00. Neste conceito esses dados estão marcados como a confirmar; na versão oficial, o agendamento pode ser direto por WhatsApp, telefone ou formulário, do jeito que a clínica preferir trabalhar.'],
+['Onde fica a clínica? Tem estacionamento?','Na R. Ceará, 500, Centro de Poços de Caldas · MG (CEP 37701-712), com fácil acesso e estacionamento próximo, segundo o conteúdo publicado pela clínica. Use o botão “Como chegar” na seção de contato para abrir a rota no mapa.'],
 ['Preciso saber exatamente qual especialista procurar?','Não. Use o seletor “O que você quer cuidar primeiro?” como ponto de partida. Na avaliação, se outra área da clínica for mais indicada, o encaminhamento acontece dentro da própria casa.'],
-['As fotos são reais?','Sim. Todas as imagens desta página são fotos reais da clínica e da equipe, sem fotos geradas por IA e sem depoimentos ou números inventados.'],
-['O que muda se a clínica aprovar o conceito?','Textos, contatos, horários, equipe e agendamento são revisados com a clínica, o site ganha domínio próprio e sai do modo conceito. A estrutura visual e interativa que você está vendo é a base.']];
+['Quem é o diretor médico e quem atende em cada área?','A direção médica é do Dr. Franz G. F. Maier (CRM 61337 · RQE 38385), também responsável pela ortopedia regenerativa. O otorrino e cirurgia da face é do Dr. José Antonio A. Lobo (CRM 23118-S) e a estética avançada e nutrologia, da Drª Izabella T. Lobo Maier; dermatologia e fonoaudiologia são atendidas pelas equipes das áreas. Credenciais a confirmar com a clínica.'],
+['Quais tecnologias a clínica utiliza?','As citadas no conteúdo publicado: ondas de choque extracorpóreas, magnetoterapia de alta intensidade, infiltrações guiadas por ultrassom, radiofrequência, termografia e bioimpedância, entre outros recursos. Veja a seção Tecnologias — e lembre: a indicação de cada recurso depende da avaliação do seu caso, sem promessa de resultado.'],
+['O que levo na primeira consulta?','Documento de identificação, lista de medicamentos em uso e exames anteriores relacionados à queixa, se tiver. Chegue com alguns minutos de folga para o cadastro na recepção.'],
+['A clínica atende convênios?','Essa informação não consta do conteúdo público usado neste conceito e precisa ser confirmada diretamente com a clínica pelo telefone (35) 3714-2601 antes do agendamento.'],
+['As fotos são reais?','As fotos da clínica, da fachada e da equipe são reais. As imagens de estilo de vida (treino, yoga, alimentação, meditação) são fotos ilustrativas do Unsplash, sempre identificadas como “imagem ilustrativa” — nunca apresentadas como médicos ou pacientes da clínica. Sem depoimentos ou números inventados.'],
+['O que muda se a clínica aprovar o conceito?','Textos, credenciais, contatos, horários, equipe e agendamento são revisados e confirmados com a clínica, o site ganha domínio próprio e sai do modo conceito. A estrutura visual e interativa que você está vendo é a base.']];
 const acc=$('#acc');
 FAQ.forEach(([q,a],i)=>{const item=document.createElement('div');item.className='acc-item';
 item.innerHTML='<button class="acc-btn" aria-expanded="false">'+q+'<span class="pm">+</span></button><div class="acc-body"><p>'+a+'</p></div>';
@@ -479,6 +694,28 @@ $('.acc-body',it).style.maxHeight='0px';$('.acc-btn',it).setAttribute('aria-expa
 if(!open){item.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';
 btn.setAttribute('aria-expanded','true');}});
 acc.append(item);if(i===0)btn.click();});
+
+
+$$('[data-area]').forEach(b=>b.addEventListener('click',()=>{activate(b.dataset.area);
+$('#especialidades').scrollIntoView({behavior:reduced?'auto':'smooth'});}));
+
+const TECH=[
+{t:'Ondas de choque extracorpóreas',s:'Ortopedia regenerativa',d:'Recurso não invasivo citado pela clínica para quadros musculoesqueléticos selecionados. A indicação, o número de sessões e o que esperar são definidos na avaliação ortopédica — sem promessa de resultado.'},
+{t:'Magnetoterapia de alta intensidade',s:'Dor e regeneração',d:'Tecnologia magnética usada como coadjuvante em planos de dor e recuperação, quando o especialista julga adequada ao caso.'},
+{t:'Infiltrações guiadas por ultrassom',s:'Precisão no alvo',d:'Procedimentos minimamente invasivos guiados por imagem, para atingir o ponto certo com mais precisão e segurança.'},
+{t:'Radiofrequência para dor crônica',s:'Medicina intervencionista da dor',d:'Recurso da medicina intervencionista da dor para casos crônicos selecionados, sempre após diagnóstico e conversa sobre alternativas.'},
+{t:'Termografia',s:'Leitura térmica do corpo',d:'Exame de imagem térmica que pode apoiar a investigação de padrões de dor e inflamação, como complemento — nunca substituto — do exame clínico.'},
+{t:'Bioimpedância',s:'Composição corporal',d:'Avaliação da composição corporal que orienta os planos de nutrologia e performance: massa muscular, gordura e hidratação como ponto de partida mensurável.'},
+{t:'Ultrassom',s:'Diagnóstico e guia',d:'Imagem em tempo real para diagnóstico musculoesquelético e para guiar procedimentos com precisão.'},
+{t:'Nutrologia esportiva',s:'Performance e rotina',d:'Estratégia nutricional e de suplementação orientada por avaliação, alinhada ao treino, ao sono e aos objetivos reais de cada paciente.'}];
+const techList=$('#techList'),techOut=$('#techOut');
+function showTech(i){$$('.tech-btn',techList).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+techOut.innerHTML='<p class="eyebrow">Recurso '+String(i+1).padStart(2,'0')+' / '+String(TECH.length).padStart(2,'0')+'</p><h3>'+TECH[i].t+'</h3><p>'+TECH[i].d+'</p><p style="margin-top:1rem;font-size:.85rem">Indicação somente após avaliação presencial.</p>';}
+TECH.forEach((t,i)=>{const b=document.createElement('button');b.className='tech-btn';
+b.setAttribute('aria-pressed',i===0);
+b.innerHTML='<span>'+t.t+'<small>'+t.s+'</small></span><span aria-hidden="true">→</span>';
+b.addEventListener('click',()=>showTech(i));techList.append(b);});
+showTech(0);
 
 const burger=$('#burger'),menu=$('#menu');
 burger.addEventListener('click',()=>{const open=menu.classList.toggle('open');

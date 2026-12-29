@@ -9,6 +9,7 @@
 <meta property="og:title" content="Dra. Gisela Ramalho Safady — conceito de site Yang Tech">
 <meta property="og:description" content="Proposta navegável criada pela Yang Tech. Ainda não é o site oficial.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 :root{
   --ink:#241019; --plum:#35101f; --plum2:#4a1730; --wine:#6e1f3c; --rose:#b8546b;
@@ -305,6 +306,30 @@ footer{background:#160710;color:#cfae9c;padding:52px 0 120px;font-size:.88rem}
   .reveal{opacity:1;transform:none}
   .mq-track,.orbit,.scroll-hint::after{animation:none!important}
 }
+
+/* stock editorial (labelled illustrative) */
+.gi-tag{display:inline-block;background:rgba(36,16,25,.9);color:#fbeedd;border:1px solid rgba(227,192,127,.7);border-radius:99px;padding:6px 12px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.gi-strip{position:relative;border-radius:32px;overflow:hidden;margin:clamp(44px,7vw,84px) auto 0;box-shadow:0 40px 80px -50px rgba(53,16,31,.55)}
+.gi-strip img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:76% 50%;transition:transform 1.2s var(--ease)}
+.gi-strip:hover img{transform:scale(1.04)}
+.gi-strip figcaption{position:absolute;left:clamp(18px,4vw,44px);bottom:clamp(18px,4vw,36px);background:rgba(255,253,249,.96);border-radius:20px;padding:20px 24px;max-width:min(440px,calc(100% - 36px));box-shadow:0 24px 50px -24px rgba(36,16,25,.55)}
+.gi-strip figcaption b{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.15;display:block;color:var(--wine);margin-bottom:8px}
+.gi-strip figcaption p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.gi-about-photo{position:relative;border-radius:28px;overflow:hidden;margin-top:22px;border:1px solid rgba(227,192,127,.45)}
+.gi-about-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 62%;transition:transform 1.2s var(--ease)}
+.gi-about-photo:hover img{transform:scale(1.05)}
+.gi-about-photo .gi-tag{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px)}
+.gi-banner{display:grid;grid-template-columns:6fr 5fr;border-radius:32px;overflow:hidden;background:var(--plum);color:#fdf3e9;margin-top:clamp(8px,2vw,20px)}
+.gi-banner figure{position:relative;min-height:320px}
+.gi-banner figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gi-banner:hover figure img{transform:scale(1.05)}
+.gi-banner figure .gi-tag{position:absolute;left:16px;bottom:16px}
+.gi-banner .gi-banner-copy{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.gi-banner h3{font-size:clamp(1.7rem,3vw,2.4rem)}
+.gi-banner p{color:#eed9cb;font-size:.96rem}
+.slide img.bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+@media(max-width:820px){.gi-strip img{aspect-ratio:4/3;object-position:72% 50%}.gi-banner{grid-template-columns:1fr}.gi-banner figure{min-height:240px}}
+@media(max-width:520px){.gi-strip figcaption{padding:14px 16px;left:12px;bottom:12px}.gi-strip figcaption b{font-size:1.22rem}.gi-strip figcaption p{font-size:.82rem;margin-bottom:8px}.float-card{max-width:188px}.fc-2{bottom:44%}.fc-1{bottom:1%}.arch-cap{bottom:13%;font-size:.7rem}}
 </style>
 </head>
 <body>
@@ -400,6 +425,8 @@ footer{background:#160710;color:#cfae9c;padding:52px 0 120px;font-size:.88rem}
   </div>
 </div>
 
+<div class="wrap"><figure class="gi-strip reveal"><img src="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=1600&h=686&q=80" srcset="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=900&h=386&q=80 900w, https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=1600&h=686&q=80 1600w" sizes="(max-width:900px) 92vw, 1140px" alt="Imagem ilustrativa de mãe segurando o bebê ao colo — não são a Dra. Gisela nem uma paciente dela" loading="lazy" decoding="async"><figcaption><b>Cada fase, um cuidado.</b><p>Da primeira consulta ao pós-parto, o acompanhamento muda com você.</p><span class="gi-tag">Imagem ilustrativa · Unsplash — não é a Dra. nem paciente</span></figcaption></figure></div>
+
 <!-- SELECTOR -->
 <section class="selector" id="fases">
   <div class="wrap">
@@ -439,13 +466,14 @@ footer{background:#160710;color:#cfae9c;padding:52px 0 120px;font-size:.88rem}
 <!-- ABOUT -->
 <section class="about" id="sobre">
   <div class="wrap about-grid">
-    <div class="mono-card reveal" id="mono-card">
+    <div class="reveal"><div class="mono-card" id="mono-card">
       <span class="big" aria-hidden="true">GRS</span>
       <b>Dra. Gisela Ramalho Safady</b>
       <p>Ginecologia e Obstetrícia<br>São João da Boa Vista — SP</p>
       <div class="rule" aria-hidden="true"></div>
       <p style="font-size:.8rem">Monograma ilustrativo deste conceito.<br>Foto e credenciais oficiais entram na versão aprovada por ela.</p>
     </div>
+    <figure class="gi-about-photo"><img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1000&h=625&q=80" srcset="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=700&h=438&q=80 700w, https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1000&h=625&q=80 1000w" sizes="(max-width:900px) 92vw, 500px" alt="Imagem ilustrativa dos pés de um recém-nascido enrolado em manta — não é um paciente da Dra. Gisela" loading="lazy" decoding="async"><span class="gi-tag">Imagem ilustrativa · Unsplash — não é paciente</span></figure></div>
     <div class="reveal">
       <span class="eyebrow">Sobre a médica</span>
       <h2 style="margin:16px 0 22px">Uma trajetória dedicada à <em>saúde da mulher</em> na cidade</h2>
@@ -485,7 +513,7 @@ footer{background:#160710;color:#cfae9c;padding:52px 0 120px;font-size:.88rem}
     <div class="sec-head reveal">
       <span class="eyebrow">Atmosfera do conceito</span>
       <h2>Uma identidade <em>editorial e acolhedora</em></h2>
-      <p class="lead">Painéis de arte abstrata criados para esta proposta — <strong>ilustrativos, não são fotos do consultório</strong>. Arraste, use as setas ou os pontos para navegar.</p>
+      <p class="lead">Painéis de arte e uma foto de banco de imagens, todos <strong>ilustrativos — nenhum é foto do consultório, da Dra. Gisela ou de pacientes</strong>. Arraste, use as setas ou os pontos para navegar.</p>
     </div>
     <div class="gal-viewport reveal">
       <div class="gal-track" id="gal-track"></div>
@@ -525,6 +553,13 @@ footer{background:#160710;color:#cfae9c;padding:52px 0 120px;font-size:.88rem}
     </div>
   </div>
 </section>
+
+<section style="padding-top:0;padding-bottom:0" aria-labelledby="bemestar-h"><div class="wrap"><div class="gi-banner reveal">
+<figure><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&h=900&q=80" srcset="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&h=600&q=80 800w, https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&h=900&q=80 1200w" sizes="(max-width:820px) 92vw, 620px" alt="Imagem ilustrativa de alimentos frescos variados vistos de cima" loading="lazy" decoding="async"><span class="gi-tag">Imagem ilustrativa · Unsplash</span></figure>
+<div class="gi-banner-copy"><span class="eyebrow" style="color:var(--champ-l)">Bem-estar</span><h3 id="bemestar-h">O cuidado continua fora da consulta</h3>
+<p>Sono, movimento e alimentação fazem parte da conversa em cada fase — sempre como orientação geral, ajustada ao seu caso em consulta. Esta foto é apenas ilustrativa e não é uma recomendação nutricional.</p>
+<a class="btn btn-gold" href="#contato">Conversar sobre a sua fase</a></div>
+</div></div></section>
 
 <!-- FAQ -->
 <section class="faq" id="faq">
@@ -671,8 +706,9 @@ var STEPS=[
 var SLIDES=[
  {tag:"Painel ilustrativo 01",title:"Rosé & vinho",text:"A paleta do conceito: tons de rosé e vinho profundo com dourado champanhe — feminina, editorial e premium, sem cair no óbvio.",c:["#f6ddd2","#c96f7d","#35101f"]},
  {tag:"Painel ilustrativo 02",title:"O arco",text:"O arco é a forma-assinatura da identidade: acolhimento e passagem entre fases da vida, repetido no hero, nos cartões e nos detalhes.",c:["#f9e8d8","#d98a7e","#6e1f3c"]},
- {tag:"Painel ilustrativo 03",title:"Pétalas em linha",text:"Ilustrações de linha fina inspiradas em pétalas substituem fotos de banco de imagem — na versão oficial, entram fotos reais do consultório.",c:["#eef0e2","#8a9a7b","#2c4136"]},
- {tag:"Painel ilustrativo 04",title:"Tipografia editorial",text:"Serifada clássica para títulos e sans limpa para o texto: leitura confortável, hierarquia clara e ar de revista de luxo.",c:["#fbeed3","#d9a45b","#4a2c10"]}
+ {tag:"Painel ilustrativo 03",title:"Pétalas em linha",text:"Ilustrações de linha fina inspiradas em pétalas convivem com fotos de banco identificadas — na versão oficial, entram fotos reais do consultório.",c:["#eef0e2","#8a9a7b","#2c4136"]},
+ {tag:"Painel ilustrativo 04",title:"Tipografia editorial",text:"Serifada clássica para títulos e sans limpa para o texto: leitura confortável, hierarquia clara e ar de revista de luxo.",c:["#fbeed3","#d9a45b","#4a2c10"]},
+ {tag:"Foto ilustrativa · Unsplash",title:"Leveza também é cuidado",text:"Imagem de banco de imagens, identificada como ilustrativa — não é uma paciente da Dra. Gisela. Na versão oficial, fotos reais aprovadas por ela ocupam este espaço.",img:"https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1400&h=900&q=80",alt:"Imagem ilustrativa de bebê de óculos de sol sobre boia colorida — não é um paciente da Dra. Gisela"}
 ];
 
 var FAQS=[
@@ -791,7 +827,7 @@ renderStep(0);
 /* ---------- gallery ---------- */
 var track=document.getElementById("gal-track"), dotsEl=document.getElementById("gal-dots"), galCount=document.getElementById("gal-count");
 SLIDES.forEach(function(s,i){
-  track.appendChild(el('<article class="slide">'+artSVG(s.c,"gal"+i)
+  track.appendChild(el('<article class="slide">'+(s.img?'<img class="bg-photo" src="'+s.img+'" alt="'+s.alt+'" loading="lazy" decoding="async">':artSVG(s.c,"gal"+i))
     +'<div class="slide-card"><span class="tag">'+s.tag+' · não é foto do consultório</span><h3>'+s.title+'</h3><p>'+s.text+'</p></div></article>'));
   var d=el('<button class="dot" aria-label="Ir para o painel '+(i+1)+'" aria-current="'+(i===0)+'"></button>');
   d.addEventListener("click",function(){goSlide(i);});

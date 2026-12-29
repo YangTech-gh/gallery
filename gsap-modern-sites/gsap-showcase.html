@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Laboratório interativo de motion da Yang Tech: 10 demos reais de GSAP rodando nesta página — playground com controles, ScrollTrigger, Flip, Draggable, MotionPath, DrawSVG e mais, com arquivos locais, sem CDN.">
+<meta name="description" content="Laboratório interativo de motion da Yang Tech: 10 demos reais de GSAP rodando nesta página — playground com controles, ScrollTrigger, Flip, Draggable, MotionPath, DrawSVG e mais, com a biblioteca em arquivos locais (sem CDN de biblioteca).">
 <title>GSAP Lab — Motion interativo | Yang Tech</title>
 <meta name="theme-color" content="#06060a">
 <meta name="color-scheme" content="dark">
@@ -59,6 +59,14 @@ header{position:fixed;inset:0 0 auto;z-index:100;background:rgba(6,6,10,.82);bac
 .marquee{margin-top:clamp(52px,8vw,84px);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;background:rgba(255,255,255,.02)}
 .marquee-track{display:inline-flex;gap:52px;padding-right:52px;will-change:transform;font:700 clamp(13px,1.6vw,18px) ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .marquee-track i{color:var(--acid);font-style:normal}
+.photo-strip{display:grid;grid-template-columns:1.35fr .85fr 1fr;gap:16px;align-items:start;padding:clamp(36px,6vw,64px) 0 0}
+.photo-strip figure{position:relative;margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.photo-strip img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.photo-strip figure:hover img{transform:scale(1.05)}
+.photo-strip .wide{aspect-ratio:16/10}.photo-strip .tall{aspect-ratio:4/5;margin-top:34px}.photo-strip .square{aspect-ratio:1}
+.photo-strip figcaption{position:absolute;left:14px;bottom:14px;background:rgba(6,6,10,.86);color:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.photo-strip figcaption b{color:var(--acid)}
+@media(max-width:760px){.photo-strip{grid-template-columns:1fr}.photo-strip .tall{margin-top:0;aspect-ratio:16/10}.photo-strip .square{aspect-ratio:16/10}}
 section.lab{padding:clamp(72px,10vw,120px) 0;border-top:1px solid var(--line)}
 section.lab.alt{background:var(--bg2)}
 .sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end;margin-bottom:44px}
@@ -202,7 +210,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area
    <span class="line"><span><em>interativo</em></span></span>
    <span class="line"><span class="thin" id="splitLine">de verdade.</span></span>
   </h1>
-  <p class="sub">Nada de vídeo nem promessa: <strong>10 demos rodando nesta página</strong>, com GSAP 3.15.0 servido dos arquivos locais do projeto (<code>vendor/gsap/</code>) — <strong>zero CDN</strong>. Mexa nos controles, arraste, role e veja o código de cada efeito.</p>
+  <p class="sub">Nada de vídeo nem promessa: <strong>10 demos rodando nesta página</strong>, com GSAP 3.15.0 servido dos arquivos locais do projeto (<code>vendor/gsap/</code>) — <strong>sem CDN de biblioteca</strong> (só as fotos ilustrativas vêm do Unsplash). Mexa nos controles, arraste, role e veja o código de cada efeito.</p>
   <div class="ctas">
    <a class="btn primary magnetic" href="#playground">Abrir o playground</a>
    <a class="btn magnetic" href="#demos">Ver as demos</a>
@@ -211,12 +219,18 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area
   <div class="hero-stats">
    <div><strong data-count="10">10</strong><span>demos nesta página</span></div>
    <div><strong id="pluginCount">—</strong><span>arquivos GSAP carregados</span></div>
-   <div><strong>0</strong><span>chamadas a CDN</span></div>
+   <div><strong>Local</strong><span>biblioteca em vendor/gsap/</span></div>
    <div><strong>3.15.0</strong><span>versão local do GSAP</span></div>
   </div>
  </div>
  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 </div>
+
+<div class="shell"><div class="photo-strip" aria-label="Fotos ilustrativas de tecnologia e design">
+ <figure class="wide"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Placa de circuito em detalhe (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption><b>Hardware</b> · imagem ilustrativa</figcaption></figure>
+ <figure class="tall"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80" alt="Mão desenhando em tablet com caneta digital (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption><b>Design</b> · imagem ilustrativa</figcaption></figure>
+ <figure class="square"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=80" alt="Wireframes de interface fixados em um quadro (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption><b>Interface</b> · imagem ilustrativa</figcaption></figure>
+</div></div>
 
 <section class="lab" id="playground">
  <div class="shell">
@@ -440,7 +454,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area
    <article class="h-card"><span class="num">02 / TIMELINE</span><h3>Playground ao vivo</h3><p>Controles reais de duração, stagger e easing, com o código gerado na hora para copiar a ideia.</p></article>
    <article class="h-card"><span class="num">03 / FLIP + DRAG</span><h3>Layout e toque</h3><p>Cards que trocam de lugar sem teleportar e um card que você arrasta e joga com inércia.</p></article>
    <article class="h-card"><span class="num">04 / SVG + TEXTO</span><h3>Traço e palavra</h3><p>DrawSVG desenhando, ScrambleText embaralhando e TextPlugin digitando — demos 05 a 08 acima.</p></article>
-   <article class="h-card"><span class="num">05 / LOCAL</span><h3>Sem CDN</h3><p>Todos os arquivos vêm de vendor/gsap/ dentro do próprio projeto. Depois de carregada, a página não depende de rede para animar.</p></article>
+   <article class="h-card"><span class="num">05 / LOCAL</span><h3>Biblioteca local</h3><p>Os arquivos do GSAP vêm de vendor/gsap/ dentro do próprio projeto — sem CDN de biblioteca. Só as fotos ilustrativas são externas (Unsplash).</p></article>
   </div>
  </div>
 </div>
@@ -456,6 +470,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area
    <tbody id="catalogBody"></tbody>
   </table></div>
   <div class="note"><strong>Créditos e licença:</strong> GSAP é da GreenSock (Webflow). Os arquivos locais trazem o cabeçalho de licença padrão do GSAP — termos em <a href="https://gsap.com/standard-license" rel="noopener" style="color:var(--acid)">gsap.com/standard-license</a>. Esta página é uma demonstração técnica da Yang Tech: nenhuma demo aqui promete resultado comercial, só mostra o comportamento real de cada efeito no seu navegador.</div>
+  <div class="note" style="border-style:solid"><strong>Quer motion assim no seu site?</strong> Este laboratório é uma demonstração da Yang Tech — sem estatísticas inventadas: o que você viu rodando aqui é o que entregamos. <a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20GSAP%20Lab%20da%20Yang%20Tech%20e%20quero%20motion%20assim%20no%20meu%20site." target="_blank" rel="noopener" style="color:var(--acid);font-weight:700">WhatsApp +55 19 99914-8596</a> · <a href="mailto:earth.tupa@gmail.com" style="color:var(--acid);font-weight:700">earth.tupa@gmail.com</a></div>
   <div class="controls" style="margin-top:28px">
    <a class="btn primary" href="../index.html">← Voltar para a galeria Yang Tech</a>
    <a class="btn" href="#top">↑ Voltar ao topo</a>
@@ -699,7 +714,7 @@ $("#drawPlay").addEventListener("click",drawIt);
 if(window.ScrollTrigger&&!reduced){
  ScrollTrigger.create({trigger:"#drawPath",start:"top 85%",once:true,onEnter:drawIt});
 }else{drawIt();}
-var words=["Yang Tech","Motion","ScrollTrigger","Playground","Sem CDN"];
+var words=["Yang Tech","Motion","ScrollTrigger","Playground","GSAP local"];
 var wordEl=$("#scrambleWord"),wi=0;
 function scrambleTo(w){
  wi=words.indexOf(w);
@@ -722,7 +737,7 @@ var phrases=[
  "gsap.to('.card', {y:0, opacity:1, stagger:0.08});",
  "ScrollTrigger: a animação segue o seu scroll.",
  "Flip: o layout muda, ninguém teleporta.",
- "Tudo servido de vendor/gsap/ — zero CDN."
+ "GSAP servido de vendor/gsap/ — sem CDN de biblioteca."
 ];
 if(window.TextPlugin&&!reduced){
  var typeTl=gsap.timeline({repeat:-1});

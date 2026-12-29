@@ -9,6 +9,7 @@
 <meta property="og:title" content="Clínica Sanare — conceito de site Yang Tech">
 <meta property="og:description" content="Proposta navegável criada pela Yang Tech. Ainda não é o site oficial.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 :root{
  --ink:#07181d;--ink2:#0b242c;--ink3:#12333d;--paper:#f6f1e7;--paper2:#efe7d8;
@@ -132,6 +133,33 @@ input[type=range]{width:100%;accent-color:var(--amber);height:32px;cursor:pointe
 .selector-out p{color:var(--mut);line-height:1.7;max-width:62ch}
 .disclaimer{font-size:.8rem;color:var(--mut);margin-top:18px;line-height:1.6}
 @media(max-width:620px){.selector-out{grid-template-columns:1fr}}
+
+/* stock editorial (labelled illustrative) */
+.sa-tag{display:inline-block;background:rgba(7,24,29,.9);color:var(--amber2);border:1px solid rgba(233,169,92,.65);border-radius:99px;padding:6px 12px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.sa-strip{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);margin-top:clamp(44px,7vw,80px)}
+.sa-strip img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 58%;display:block;transition:transform 1.2s var(--ease)}
+.sa-strip:hover img{transform:scale(1.04)}
+.sa-strip figcaption{position:absolute;inset:auto 0 0 0;padding:70px clamp(20px,4vw,44px) 24px;background:linear-gradient(0deg,rgba(7,24,29,.94),transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sa-strip figcaption b{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.12;max-width:20ch}
+.sa-about-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(26px,4vw,56px);align-items:stretch;margin-top:52px}
+.sa-about-split figure{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:340px}
+.sa-about-split figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%;display:block;transition:transform 1.2s var(--ease)}
+.sa-about-split figure:hover img{transform:scale(1.05)}
+.sa-about-split figure .sa-tag{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px)}
+.sa-about-split .principles{grid-template-columns:1fr;margin-top:0}
+.sa-split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(26px,4vw,56px);align-items:center;margin-top:48px;background:#fffdf8;border:1px solid var(--line-d);border-radius:26px;overflow:hidden}
+.sa-split figure{position:relative;align-self:stretch;min-height:300px}
+.sa-split figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.sa-split:hover figure img{transform:scale(1.05)}
+.sa-split figure .sa-tag{position:absolute;left:14px;bottom:14px}
+.sa-split .sa-split-copy{padding:clamp(26px,4vw,44px) clamp(26px,4vw,44px) clamp(26px,4vw,44px) 0}
+.sa-split h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;margin-bottom:12px}
+.sa-split p{color:var(--mut-d);line-height:1.75;max-width:52ch}
+.sa-contact-photo{position:relative;border-radius:18px;overflow:hidden;margin-bottom:18px}
+.sa-contact-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 42%;display:block;transition:transform 1.2s var(--ease)}
+.sa-contact-photo:hover img{transform:scale(1.05)}
+.sa-contact-photo .sa-tag{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px)}
+@media(max-width:860px){.sa-about-split,.sa-split{grid-template-columns:1fr}.sa-about-split figure{min-height:280px}.sa-split figure{min-height:240px}.sa-split .sa-split-copy{padding:0 24px 28px}.sa-strip img{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -288,6 +316,8 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
 @media(max-width:560px){.sale{left:12px;right:12px;bottom:12px;max-width:none;padding:17px 19px}body{padding-bottom:190px}}
 </style>
 
+<div class="wrap" style="padding:0 clamp(18px,5vw,72px);max-width:1384px;margin:0 auto"><figure class="sa-strip reveal"><img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1600&h=686&q=80" srcset="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&h=386&q=80 900w, https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1600&h=686&q=80 1600w" sizes="(max-width:900px) 92vw, 1200px" alt="Imagem ilustrativa de óculos de sol diante do mar — não é um produto da Clínica Sanare" loading="lazy" decoding="async"><figcaption><b>Ver bem é viver a paisagem.</b><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figcaption></figure></div>
+
 <!-- SERVICES EXPLORER -->
 <section id="cuidados" class="light" aria-labelledby="cuidados-h">
  <div class="wrap">
@@ -321,10 +351,13 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
   <div class="kicker reveal">A clínica</div>
   <h2 id="sobre-h" class="reveal">Escuta antes da técnica. <i>Clareza depois dela.</i></h2>
   <p class="lead reveal">Nesta proposta, a Sanare se apresenta sem números inventados e sem depoimentos fabricados: apenas princípios de atendimento que a clínica pode validar, ajustar ou substituir pelos seus dados reais.</p>
-  <div class="principles">
+  <div class="sa-about-split">
+   <figure class="reveal"><img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&h=1200&q=80" srcset="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=650&h=867&q=80 650w, https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&h=1200&q=80 900w" sizes="(max-width:860px) 92vw, 480px" alt="Imagem ilustrativa de óculos de grau sobre mesa de madeira ao entardecer — não é um produto da Clínica Sanare" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figure>
+   <div class="principles">
    <article class="principle reveal"><span class="n">01</span><h3>Consulta completa</h3><p>Da refração ao fundo de olho, a avaliação é apresentada como um todo — não como exames soltos sem explicação.</p></article>
    <article class="principle reveal"><span class="n">02</span><h3>Linguagem clara</h3><p>Cada achado traduzido para a sua rotina: dirigir, ler, trabalhar na tela, cuidar dos filhos.</p></article>
    <article class="principle reveal"><span class="n">03</span><h3>Acompanhamento</h3><p>O retorno faz parte do plano desde a primeira visita, para crianças, adultos e idosos.</p></article>
+   </div>
   </div>
  </div>
 </section>
@@ -335,6 +368,10 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
   <div class="kicker reveal">Processo</div>
   <h2 id="processo-h" class="reveal">Da ligação ao retorno, <i>em quatro tempos.</i></h2>
   <p class="lead reveal">Percorra a linha do tempo: cada etapa mostra o que preparar e o que esperar.</p>
+  <div class="sa-split reveal">
+   <figure><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&h=800&q=80" srcset="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=700&h=560&q=80 700w, https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&h=800&q=80 1000w" sizes="(max-width:860px) 92vw, 520px" alt="Imagem ilustrativa de óculos de grau sobre um livro — não é um produto da Clínica Sanare" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash</span></figure>
+   <div class="sa-split-copy"><h3>Traga os óculos que você usa hoje</h3><p>Eles contam metade da história: grau atual, adaptação e o que já não funciona. Junto com receitas e exames anteriores, ajudam a consulta a começar do ponto certo — sem repetir o que já foi medido.</p></div>
+  </div>
   <div class="timeline reveal">
    <div class="tl-track" role="tablist" aria-label="Etapas do atendimento" id="tlTrack"><span class="tl-fill" id="tlFill"></span></div>
    <div class="tl-panel" id="tlPanel" aria-live="polite"></div>
@@ -347,7 +384,7 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
  <div class="wrap">
   <div class="kicker reveal">Galeria ilustrativa</div>
   <h2 id="galeria-h" class="reveal">Instrumentos do olhar, <i>desenhados.</i></h2>
-  <p class="lead reveal">Nenhuma foto de banco de imagens fingindo ser a clínica: são ilustrações editoriais em código, prontas para serem trocadas por fotos reais do espaço e da equipe.</p>
+  <p class="lead reveal">Nesta galeria, ilustrações editoriais em código. As fotos de banco usadas em outras seções são identificadas como ilustrativas — nenhuma finge ser a clínica, a equipe ou um paciente.</p>
   <div class="gal reveal" id="gal">
    <div class="gal-stage" id="galStage"></div>
    <div class="gal-controls">
@@ -398,6 +435,7 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
     </div>
    </div>
    <div class="addr-card reveal">
+    <figure class="sa-contact-photo"><img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1000&h=563&q=80" srcset="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=700&h=394&q=80 700w, https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1000&h=563&q=80 1000w" sizes="(max-width:900px) 92vw, 520px" alt="Imagem ilustrativa de óculos de sol em close — não é um produto da Clínica Sanare" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figure>
     <svg viewBox="0 0 520 300" role="img" aria-label="Mapa esquemático ilustrativo, sem escala, indicando o bairro Jardim Santo André">
      <rect width="520" height="300" fill="#0b242c"/>
      <g stroke="#2a5563" stroke-width="14" stroke-linecap="round"><path d="M-10 210 H530"/><path d="M120 -10 V310"/><path d="M330 -10 C310 110 370 200 350 310"/><path d="M-10 80 C150 60 330 110 530 70"/></g>
@@ -415,7 +453,7 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
 </main>
 
 <footer>
- <div><span class="fmark">Clínica Sanare</span><br>Conceito de site Yang Tech — não é o site oficial.<br>Sem depoimentos, estatísticas ou fotos inventadas.</div>
+ <div><span class="fmark">Clínica Sanare</span><br>Conceito de site Yang Tech — não é o site oficial.<br>Sem depoimentos ou estatísticas inventadas; fotos de banco identificadas como ilustrativas.</div>
  <div>São João da Boa Vista, SP<br><a href="tel:+551936337007">(19) 3633-7007</a></div>
  <div id="yangtech">Quer este site para a sua clínica?<br><a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20do%20site%20da%20Cl%C3%ADnica%20Sanare%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer">WhatsApp Yang Tech · +55 19 99914-8596</a><br><a href="mailto:earth.tupa@gmail.com?subject=Conceito%20Cl%C3%ADnica%20Sanare">earth.tupa@gmail.com</a></div>
 </footer>

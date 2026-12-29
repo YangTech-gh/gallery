@@ -7,6 +7,7 @@
 <meta name="description" content="Termos de uso e licença do site do Dr. Franz Maier — Medicina Intervencionista da Dor em Poços de Caldas, MG.">
 <meta name="theme-color" content="#06060a">
 <meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306060a' stroke='%23c5ff32' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%23c5ff32' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#06060a;--bg2:#0b0b12;--card:#0e0e16;--paper:#f4f3ee;--body:#d9d8d1;--muted:#b3b2aa;--line:rgba(244,243,238,.14);--acid:#c5ff32;--orange:#ff6b35;--radius:20px;--pad:clamp(20px,4.5vw,56px)}
@@ -100,7 +101,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area
  .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{header,#progress,.next,.toc,.toc-mobile{display:none}body{background:#fff;color:#111}section.clause{border-color:#ccc;background:#fff}h1,section.clause h2,strong{color:#000}.lead,.meta span{color:#333}}
+.hero-strip{position:relative;margin-top:36px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.hero-strip img{display:block;width:100%;height:clamp(140px,24vw,220px);object-fit:cover;filter:saturate(.82) brightness(.86)}
+.hero-strip figcaption{position:absolute;left:14px;bottom:14px;background:rgba(6,6,10,.86);color:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+.yang-strip{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;border:1px dashed rgba(197,255,50,.45);border-radius:var(--radius);padding:20px 24px;margin-top:28px;color:var(--muted)}
+.yang-strip strong{color:var(--paper)}
+.yang-strip a{font-weight:700}
+@media print{header,#progress,.next,.toc,.toc-mobile,.hero-strip,.yang-strip{display:none}body{background:#fff;color:#111}section.clause{border-color:#ccc;background:#fff}h1,section.clause h2,strong{color:#000}.lead,.meta span{color:#333}}
 </style>
 </head>
 <body>
@@ -122,6 +129,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area
   <h1>Licença e<br><em>Termos de Uso</em></h1>
   <p class="lead">As regras de uso do site do Dr. Franz Maier, em linguagem direta: o que o site é, o que ele não substitui, quem é o dono do conteúdo e como falar com o responsável.</p>
   <div class="meta"><span>Última atualização <strong>30/08/2026</strong></span><span>Titular <strong>Dr. Franz Maier</strong></span><span>CRM/MG <strong>61337</strong></span><span>Leitura <strong>≈ 4 min</strong></span></div>
+
+  <figure class="hero-strip"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80" alt="Mãos assinando um documento sobre a mesa (imagem ilustrativa de banco)" style="object-position:50% 62%" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
  </div></div>
  <div class="shell"><div class="layout">
   <aside class="toc" aria-label="Índice"><h2>Nesta página</h2><ol><li><a href="#aceitacao">Aceitação dos Termos</a></li><li><a href="#sobre">Sobre o Site</a></li><li><a href="#responsabilidade">Isenção de Responsabilidade Médica</a></li><li><a href="#propriedade">Propriedade Intelectual</a></li><li><a href="#links">Links Externos</a></li><li><a href="#privacidade">Privacidade e Dados Pessoais</a></li><li><a href="#publicidade">Publicidade e Google Ads</a></li><li><a href="#disponibilidade">Disponibilidade do Site</a></li><li><a href="#legislacao">Legislação Aplicável</a></li><li><a href="#alteracoes">Alterações nestes Termos</a></li><li><a href="#contato">Contato</a></li></ol></aside>
@@ -204,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area
   <a href="licenca.html">Licença</a>
   <a href="politica-de-cookies.html">Cookies</a>
  </nav>
-</div></div></footer>
+</div><div class="yang-strip"><span><strong>Página redesenhada pela Yang Tech.</strong> Quer um site assim para a sua clínica ou empresa?</span><span><a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20legal%20na%20galeria%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a> · <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></span></div></div></footer>
 
 <script>
 (function(){

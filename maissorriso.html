@@ -122,7 +122,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
 .filters button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 18px;font-weight:600;color:var(--ink2)}
 .filters button.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px;grid-auto-flow:dense}
 .g-item{border:0;padding:0;border-radius:24px;overflow:hidden;position:relative;background:var(--sand);text-align:left}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .g-item:hover img{transform:scale(1.07)}
@@ -313,7 +313,7 @@ footer{padding:44px 0 110px;border-top:1px solid var(--line)}
 <section class="gallery" id="galeria"><div class="wrap">
  <div class="sec-head reveal">
   <div><p class="eyebrow">Galeria do conceito</p><h2>Ambiente, detalhe<br>e <em>sorriso.</em></h2></div>
-  <p>Filtre por tema e toque para ampliar. Todas as imagens são ilustrativas desta proposta — no site final, entram fotos reais e autorizadas da clínica.</p>
+  <p>Filtre por tema e toque para ampliar. As imagens são ilustrativas desta proposta; as de banco (Unsplash) estão identificadas como tal e não mostram pacientes nem a equipe. No site final, entram fotos reais e autorizadas da clínica.</p>
  </div>
  <div class="filters" id="filters" role="group" aria-label="Filtrar galeria">
   <button class="active" data-f="all">Tudo</button><button data-f="sorriso">Sorrisos</button>
@@ -418,7 +418,7 @@ services.forEach((s,i)=>{
  b.setAttribute('aria-selected',!i);b.innerHTML=`<small>0${i+1}</small><strong>${s.name}</strong><span class="arr">→</span>`;
  b.onclick=()=>selectSvc(i);svcList.appendChild(b);
 });
-let svcCur=0;
+let svcCur=0,svcFirst=true;
 function selectSvc(i){
  if(i===svcCur&&$('#svcTitle').textContent)return;svcCur=i;const s=services[i];
  $$('.svc-btn').forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-selected',j===i)});
@@ -428,7 +428,7 @@ function selectSvc(i){
   $('#svcTag').textContent=s.tag;$('#svcTitle').textContent=s.name;$('#svcDesc').textContent=s.desc;
   $('#svcPoints').innerHTML=s.points.map(p=>`<li>${p}</li>`).join('');
   $('#svcStep').textContent=s.step;$('#svcPlan').textContent=s.plan;
- },reduced?0:220);
+ },(reduced||svcFirst)?0:220);svcFirst=false;
 }
 selectSvc(0);
 svcList.addEventListener('keydown',e=>{
@@ -496,11 +496,14 @@ const gallery=[
  {img:7,cat:'clinica',cls:'wide',t:'Ambiente clínico',s:'Clínica'},
  {img:2,cat:'detalhe',cls:'',t:'Harmonização',s:'Detalhe'},
  {img:8,cat:'clinica',cls:'',t:'Atendimento em detalhe',s:'Clínica'},
+ {src:'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=82',cat:'clinica',cls:'wide',t:'Ambiente clínico',s:'Clínica',stock:true},
+ {src:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=82',cat:'sorriso',cls:'tall',t:'Sorriso aberto',s:'Sorriso',stock:true},
+ {src:'https://images.unsplash.com/photo-1609840112855-9ab5ad8f66e4?auto=format&fit=crop&w=900&q=82',cat:'detalhe',cls:'',t:'Prevenção no dia a dia',s:'Detalhe',stock:true},
 ];
 const gGrid=$('#gGrid');
 gallery.forEach((g,i)=>{
  const b=document.createElement('button');b.className='g-item '+g.cls;b.dataset.cat=g.cat;b.dataset.i=i;
- b.innerHTML=`<img src="${A(g.img)}" alt="${g.t} (imagem ilustrativa)" loading="lazy"><figcaption><small>${g.s} · ilustrativa</small>${g.t}</figcaption>`;
+ b.innerHTML=`<img src="${g.src||A(g.img)}" alt="${g.t} (imagem ilustrativa${g.stock?' de banco, não é paciente nem equipe':''})" loading="lazy" decoding="async"><figcaption><small>${g.s} · ${g.stock?'banco · ':''}ilustrativa</small>${g.t}</figcaption>`;
  b.onclick=()=>openLb(i);gGrid.appendChild(b);
 });
 $('#filters').addEventListener('click',e=>{
@@ -511,8 +514,8 @@ $('#filters').addEventListener('click',e=>{
 let lbCur=0;const lb=$('#lightbox');
 function openLb(i){lbCur=i;renderLb();lb.classList.add('open');document.body.style.overflow='hidden';$('#lbClose').focus()}
 function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
-function renderLb(){const g=gallery[lbCur];$('#lbImg').src=A(g.img);$('#lbImg').alt=g.t+' (imagem ilustrativa)';
- $('#lbCap').textContent=g.t+' — imagem ilustrativa do conceito';$('#lbCount').textContent=(lbCur+1)+' / '+gallery.length}
+function renderLb(){const g=gallery[lbCur];$('#lbImg').src=g.src||A(g.img);$('#lbImg').alt=g.t+' (imagem ilustrativa'+(g.stock?' de banco':'')+')';
+ $('#lbCap').textContent=g.t+' — imagem ilustrativa'+(g.stock?' de banco (Unsplash), não é paciente nem equipe':'')+' do conceito';$('#lbCount').textContent=(lbCur+1)+' / '+gallery.length}
 $('#lbClose').onclick=closeLb;
 $('#lbPrev').onclick=()=>{lbCur=(lbCur-1+gallery.length)%gallery.length;renderLb()};
 $('#lbNext').onclick=()=>{lbCur=(lbCur+1)%gallery.length;renderLb()};

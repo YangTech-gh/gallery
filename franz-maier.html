@@ -8,6 +8,7 @@
 <meta property="og:description" content="Você não precisa viver com a dor. Conceito Yang Tech, ainda não é o site oficial.">
 <meta property="og:image" content="franzmayer-assets/FRONT-DR.jpg">
 <link rel="icon" href="franzmayer-assets/logo-azul.png">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -86,7 +87,7 @@ section{padding:clamp(80px,10vw,146px) 0;position:relative}
 h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.04;text-transform:uppercase}
 h2 em{text-transform:none;font-style:italic;color:var(--gold2)}
 .manifesto p.big{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.7rem,3.6vw,3rem);line-height:1.32;max-width:1050px}
-.manifesto .dim{color:rgba(243,238,227,.34)}.manifesto em{color:var(--gold2)}
+.manifesto .dim{color:rgba(243,238,227,.54)}.manifesto em{color:var(--gold2)}
 .counters{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
 .counter{background:var(--ink);padding:34px 30px}
 .counter b{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2.8rem,5vw,4.4rem);color:var(--gold2);line-height:1;display:block}
@@ -220,6 +221,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 .reveal{opacity:1;transform:none}html{scroll-behavior:auto}.sale{transform:none}.chip{display:none}.hero .glow{display:none}}
+
+/* stock editorial (labelled illustrative) */
+.fz-tag{display:inline-block;background:rgba(9,13,18,.88);color:var(--gold2);border:1px solid rgba(201,168,106,.65);border-radius:99px;padding:6px 12px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.fz-strip{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);margin:0 0 clamp(56px,8vw,96px)}
+.fz-strip img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 42%;filter:saturate(.85);transition:transform 1.2s var(--ease)}
+.fz-strip:hover img{transform:scale(1.04)}
+.fz-strip figcaption{position:absolute;inset:auto 0 0 0;padding:64px clamp(20px,4vw,44px) 24px;background:linear-gradient(0deg,rgba(9,13,18,.94),transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.fz-strip figcaption b{font-family:Fraunces,serif;font-weight:400;font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.1;display:block;max-width:18ch}
+.fz-split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,5vw,72px);align-items:center}
+.fz-split figure{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.fz-split figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;filter:saturate(.82);transition:transform 1.2s var(--ease)}
+.fz-split figure:hover img{transform:scale(1.05)}
+.fz-split figure .fz-tag{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px)}
+.fz-split p{color:var(--mut);margin:20px 0 28px;max-width:54ch}.fz-split p b{color:var(--ivory)}
+@media(max-width:860px){.fz-split{grid-template-columns:1fr}.fz-strip img{aspect-ratio:4/3}.fz-split figure img{aspect-ratio:16/11}}
 </style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="Principal"><a class="brand" href="#inicio">Dr. Franz <em>Maier</em></a>
@@ -257,6 +273,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
 <div class="counter"><b data-count="4">0</b><span>etapas, do diagnóstico ao movimento</span></div>
 </div></div></section>
 
+<div class="wrap"><figure class="fz-strip reveal"><img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1600&h=686&q=80" srcset="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&h=386&q=80 900w, https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1600&h=686&q=80 1600w" sizes="(max-width:900px) 92vw, 1200px" alt="Imagem ilustrativa de laboratório com equipamentos de análise — não é o consultório do Dr. Franz Maier" loading="lazy" decoding="async"><figcaption><b>Tecnologia a serviço do diagnóstico.</b><span class="fz-tag">Imagem ilustrativa · Unsplash — não é o consultório</span></figcaption></figure></div>
 <section id="tratamentos" style="padding-top:0"><div class="wrap">
 <div class="sec-head reveal"><div><p class="mono">01 — Tratamentos · explore</p><h2>Tecnologia que<br><em>trata a causa</em></h2></div>
 <p style="color:var(--mut);max-width:370px">Passe o cursor, toque ou use as setas do teclado. Cada indicação nasce de uma avaliação individual.</p></div>
@@ -283,6 +300,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
 <article class="rpanel reveal" id="rpanel" aria-live="polite"></article>
 </div></div></section>
 
+<section style="padding-top:0" aria-labelledby="cirurgia-h"><div class="wrap"><div class="fz-split">
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1000&h=1250&q=80" srcset="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=700&h=875&q=80 700w, https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1000&h=1250&q=80 1000w" sizes="(max-width:860px) 92vw, 520px" alt="Imagem ilustrativa de equipe em centro cirúrgico — não são o Dr. Franz Maier nem seus pacientes" loading="lazy" decoding="async"><span class="fz-tag">Imagem ilustrativa · Unsplash — não é o Dr. Franz nem paciente</span></figure>
+<div class="reveal"><p class="mono" style="color:var(--gold2)">Transparência</p><h2 id="cirurgia-h" style="margin:16px 0 8px">E quando o caminho<br><em>é cirúrgico?</em></h2>
+<p>A proposta é <b>evitar cirurgia sempre que possível</b> — não a qualquer custo. Se a avaliação mostrar que o procedimento cirúrgico é o indicado, isso é dito com clareza, com os porquês, os riscos e as alternativas sobre a mesa.</p>
+<a class="btn ghost magnetic" href="https://wa.me/5535997542383?text=Ol%C3%A1!%20Gostaria%20de%20uma%20avalia%C3%A7%C3%A3o%20sobre%20minha%20dor." target="_blank" rel="noopener">Pedir uma avaliação honesta →</a></div>
+</div></div></section>
 <section id="sobre"><div class="wrap"><div class="about">
 <div class="ph reveal"><div class="card tilt"><img src="franzmayer-assets/dr-franz.webp" alt="Retrato do Dr. Franz Maier" loading="lazy"></div>
 <div class="badge"><b>Poços de Caldas — MG</b><span>centro da cidade</span></div></div>
@@ -383,12 +406,11 @@ const faqs=[
 ['Como agendo?','Pelo WhatsApp, no botão desta página. Você conta onde dói e a equipe encontra o melhor horário para a sua avaliação.'],
 ['Onde fica o atendimento?','Em Poços de Caldas — MG, no centro da cidade. Endereço e horários confirmados no agendamento.']];
 const gallery=[
-['franzmayer-assets/FRONT-DR.jpg','Consultório & tecnologia','Dr. Franz Maier entre os equipamentos de terapia','50% 20%',''],
-['franzmayer-assets/dr-franz.webp','Dr. Franz Maier','Retrato','50% 12%',''],
-['franzmayer-assets/FRONT-DR.jpg','Detalhe — ultrassom','Imagem guiando cada procedimento','88% 55%',''],
-['franzmayer-assets/FRONT-DR.jpg','Detalhe — terapias','Equipamentos de ondas e magnetoterapia','18% 60%',''],
-['franzmayer-assets/logo-branco.png','Identidade','Marca do Dr. Franz Maier','50% 50%','logo'],
-['franzmayer-assets/dr-franz.webp','Detalhe — retrato','Ortopedia e medicina da dor','50% 4%','']];
+['franzmayer-assets/FRONT-DR.jpg','Consultório & tecnologia','Foto real: Dr. Franz Maier entre os equipamentos de terapia','50% 20%',''],
+['https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=900&h=1125&q=80','Modelo anatômico','Imagem ilustrativa (Unsplash) — não é do consultório','50% 42%',''],
+['franzmayer-assets/dr-franz.webp','Dr. Franz Maier','Foto real: retrato do Dr. Franz Maier','50% 12%',''],
+['https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=900&h=1125&q=80','Profissional de saúde','Imagem ilustrativa (Unsplash) — não é o Dr. Franz Maier','50% 18%',''],
+['franzmayer-assets/logo-branco.png','Identidade','Marca do Dr. Franz Maier','50% 50%','logo']];
 
 /* ---- marquee ---- */
 const words=treats.slice(0,8).map(t=>t[0]);

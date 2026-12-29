@@ -41,6 +41,10 @@ const IMG = {
   sorriso1: "./assets/sorriso-1.jpg",
   sorriso2: "./assets/sorriso-2.jpg",
   logo: "./assets/logo-greybackground.png",
+  // Banco (Unsplash), identificadas como ilustrativas na interface — não são
+  // pacientes, equipe nem o espaço real da clínica.
+  stockSmile: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=82",
+  stockClinic: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1600&q=82",
 };
 
 const WA_YANG =
@@ -73,7 +77,7 @@ const SERVICES = [
   { n: "01", tag: "Prevenção", icon: Stethoscope, title: "Avaliação & limpeza", img: IMG.sorriso2, pos: "50% 30%", text: "Escuta, exame e profilaxia com conversa clara sobre cada achado — sem pressa, sem empurrar tratamento.", items: ["Avaliação completa", "Limpeza dental", "Odontopediatria"], first: "Começa com conversa e exame: você sai sabendo exatamente como está o seu sorriso." },
   { n: "02", tag: "Precisão", icon: ShieldCheck, title: "Endodontia", img: IMG.bw, pos: "50% 20%", text: "Tratamento de canal com técnica para preservar o dente natural e aliviar a dor com segurança.", items: ["Canal", "Retratamento", "Urgências"], first: "A avaliação localiza a causa da dor e define se o dente pode — e deve — ser preservado." },
   { n: "03", tag: "Estrutura", icon: Gem, title: "Implantes & próteses", img: IMG.sorriso1, pos: "50% 35%", text: "Planejamento restaurador para devolver função e confiança ao mastigar, falar e sorrir.", items: ["Implantodontia", "Próteses", "Reabilitação"], first: "Planejamento individual: opções, tempos e investimento apresentados antes da decisão." },
-  { n: "04", tag: "Estética", icon: Sparkles, title: "Lentes & clareamento", img: IMG.sorriso1, pos: "50% 55%", text: "Estética do sorriso com leveza e intenção — harmonia que continua sendo você.", items: ["Lentes", "Clareamento", "Restaurações estéticas"], first: "A avaliação entende o que você quer mudar — e o que faz sentido preservar." },
+  { n: "04", tag: "Estética", icon: Sparkles, title: "Lentes & clareamento", img: IMG.stockSmile, pos: "50% 38%", stock: true, text: "Estética do sorriso com leveza e intenção — harmonia que continua sendo você.", items: ["Lentes", "Clareamento", "Restaurações estéticas"], first: "A avaliação entende o que você quer mudar — e o que faz sentido preservar." },
   { n: "05", tag: "Harmonização", icon: ScanFace, title: "Harmonização facial", img: IMG.hero, pos: "62% 16%", text: "Botox e preenchimento com olhar conservador: realçar, nunca transformar.", items: ["Botox", "Preenchimento", "Planejamento facial"], first: "Planejamento facial conservador, pensado para o seu rosto — não para um padrão." },
   { n: "06", tag: "Saúde", icon: Leaf, title: "Periodontia", img: IMG.sorriso2, pos: "50% 60%", text: "Cuidado com gengiva e suporte dos dentes, base de qualquer sorriso saudável.", items: ["Gengiva", "Manutenção", "Acompanhamento"], first: "Avaliação da gengiva e um plano de manutenção que cabe na sua rotina." },
 ];
@@ -105,6 +109,7 @@ const GALLERY = [
   { src: IMG.bw, alt: "Bruna e Isabela em retrato preto e branco", cap: "As fundadoras, em preto e branco" },
   { src: IMG.sorriso1, alt: "Sorriso em imagem institucional da Oral Harmony", cap: "Imagem institucional da clínica" },
   { src: IMG.sorriso2, alt: "Sorriso em imagem institucional da Oral Harmony", cap: "Imagem institucional da clínica" },
+  { src: IMG.stockClinic, alt: "Consultório odontológico claro e organizado (imagem ilustrativa de banco)", cap: "Ambiente clínico — imagem ilustrativa de banco" },
 ];
 
 const FAQ = [
@@ -403,6 +408,7 @@ export default function Home() {
               <figure className="explorer-img">
                 <img src={svc.img} alt="" aria-hidden="true" style={{ objectPosition: svc.pos }} loading="lazy" />
                 <span className="explorer-ghost" aria-hidden="true">{svc.n}</span>
+                {"stock" in svc && svc.stock && <span className="explorer-stock">Imagem ilustrativa de banco</span>}
               </figure>
               <div className="explorer-copy">
                 <span className="service-tag">{svc.tag}</span>
@@ -477,7 +483,7 @@ export default function Home() {
 
         {/* GALERIA + LIGHTBOX */}
         <section className="section gallery">
-          <div className="meta" data-reveal><span>04 / Olhar</span><span>Imagens da clínica · toque para ampliar</span></div>
+          <div className="meta" data-reveal><span>04 / Olhar</span><span>Clínica + ilustrativas identificadas · toque para ampliar</span></div>
           <h2 data-reveal>Beleza sem exagero, <em>detalhe sem pressa.</em></h2>
           <div className="gallery-grid">
             {GALLERY.map((g, i) => (
@@ -487,7 +493,7 @@ export default function Home() {
               </button>
             ))}
             <div className="gallery-note" data-reveal>
-              <p>Sem antes-e-depois inventado: aqui só entram imagens reais da clínica, publicadas com autorização de cada paciente.</p>
+              <p>Sem antes-e-depois inventado: imagens da clínica e, quando forem de banco, identificadas como ilustrativas — nunca como pacientes ou equipe.</p>
               <a href="https://www.instagram.com/oral.harmony/" target="_blank" rel="noreferrer">Ver no Instagram <ArrowUpRight size={16} /></a>
             </div>
           </div>
