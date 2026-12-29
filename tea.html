@@ -11,6 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=800&q=82" imagesrcset="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=480&q=82 480w, https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=800&q=82 800w, https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1200&q=82 1200w" imagesizes="(max-width:960px) 92vw, 560px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#FFF7E8;--paper:#FFFDF7;--ink:#25122E;--ink2:#57435F;--plum:#3B1D4E;--coral:#C22E1B;--amber:#F2A007;--teal:#0E7C7B;--sky:#2F6FDE;--pink:#C2185B;--mint:#CDEEDB;--lilac:#E7D9F5;--sun:#FFE3A3;--line:2px solid var(--ink);--shadow:8px 8px 0 var(--ink);--ease:cubic-bezier(.22,1,.36,1)}
@@ -187,6 +189,40 @@ footer{background:var(--ink);color:var(--cream);padding:56px 0 170px}
 .no-anim .reveal,.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s var(--ease)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
+<style>/* mobile+performance */
+html,body{overflow-x:clip}img,video{max-width:100%}img{height:auto}
+a,button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){.marquee-track,.strip-track{animation:none!important}}
+#programas,#sobre,#processo,#galeria,#faq,#contato,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(hover:none){.btn:hover,.focus-btn:hover,.program-btn:hover,.principle:hover,.step:hover,.g-item:hover img,.q-opt:hover{transform:none}}
+@media(max-width:640px){
+.wrap{width:calc(100% - 32px)}section{padding:64px 0}
+.hero h1{font-size:clamp(2.6rem,12.5vw,3.6rem);overflow-wrap:break-word}
+.sec-head h2{font-size:clamp(2.1rem,10vw,2.8rem)}.cta h2{font-size:clamp(2.3rem,11vw,3.2rem)}
+header{backdrop-filter:blur(8px)}.logo{min-height:48px}.icon-btn{min-height:48px}
+.concept a{display:inline-flex;align-items:center;min-height:44px}
+.btn{min-height:52px}.focus-btn,.filter-btn,.q-opt{min-height:48px}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.hero-visual{min-height:410px}.photo-card.main{inset:30px 4px 92px 18px}
+.photo-card.small{width:48%;height:160px}.sticker.s1{padding:10px 12px;font-size:.9rem}
+.orbit{width:320px;height:320px;animation:none}.blob.a{width:110px;height:110px}.blob.b{width:72px;height:72px}
+.blob,.photo-card,.sticker{will-change:auto}
+.marquee{transform:none}.marquee-track{font-size:1.05rem;animation-duration:38s}
+.program-btn{min-height:60px;padding:15px 16px}.program-panel{box-shadow:6px 6px 0 var(--amber)}
+.panel-body{padding:22px}.selector-card,.result{padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.principle{padding:20px}.about-photo{min-height:300px}.step{padding:18px}
+.g-item{min-height:240px}dialog{max-width:calc(100vw - 24px)}dialog::backdrop{backdrop-filter:blur(3px)}
+.dialog-body{padding:12px}.dialog-body img{max-height:60svh}
+.cta::before{width:180px;height:180px}.cta::after{width:110px;height:110px}
+.sale{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-height:56svh;overflow:auto;padding:18px}
+.sale .x{width:44px;height:44px}.sale a{min-height:48px}
+}
+@media(max-width:430px){
+.hero-actions .btn{flex:1 1 100%}.focus-btn{flex:1 1 auto}
+.nav{gap:10px}.logo{font-size:1rem}.icon-btn{padding:10px 12px}
+.progress{min-width:140px}.step-detail{padding:18px}.sale .row a{flex:1 1 100%;justify-content:center}
+}
+</style>
 </head>
 <body>
 <div class="concept">✦ <b>Conceito Yang Tech</b> — proposta navegável, ainda <b>não é o site oficial</b> da clínica e não houve contato com ela. Conteúdo, imagens e contato a confirmar. <a href="#venda">Quero um site assim →</a></div>
@@ -217,8 +253,8 @@ footer{background:var(--ink);color:var(--cream);padding:56px 0 170px}
  <div class="hero-visual" id="heroVisual">
   <div class="orbit" data-depth="8" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="blob a" data-depth="22" aria-hidden="true"></div><div class="blob b" data-depth="30" aria-hidden="true"></div>
-  <figure class="photo-card main" data-depth="12"><img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1200&q=82" alt="Criança rindo sentada em um banco ao ar livre (imagem ilustrativa de banco)"><figcaption>Imagem ilustrativa</figcaption></figure>
-  <figure class="photo-card small" data-depth="26"><img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=800&q=82" alt="Materiais de artesanato coloridos sobre uma mesa (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption>Criar também é comunicar</figcaption></figure>
+  <figure class="photo-card main" data-depth="12"><img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1200&q=82" srcset="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=480&q=82 480w, https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=800&q=82 800w, https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1200&q=82 1200w" sizes="(max-width:960px) 92vw, 560px" width="1200" height="900" loading="eager" decoding="async" fetchpriority="high" alt="Criança rindo sentada em um banco ao ar livre (imagem ilustrativa de banco)"><figcaption>Imagem ilustrativa</figcaption></figure>
+  <figure class="photo-card small" data-depth="26"><img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=800&q=82" srcset="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=480&q=82 480w, https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=800&q=82 800w" sizes="(max-width:960px) 46vw, 280px" width="800" height="600" alt="Materiais de artesanato coloridos sobre uma mesa (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption>Criar também é comunicar</figcaption></figure>
   <div class="sticker s1" data-depth="34">sem pressa,<br>com presença ✦</div>
   <div class="sticker s2" data-depth="18">Família dentro do processo<span>metas combinadas, revisadas e explicadas em linguagem simples</span></div>
  </div>
@@ -255,7 +291,7 @@ footer{background:var(--ink);color:var(--cream);padding:56px 0 170px}
   <article class="principle reveal"><div class="ico" aria-hidden="true">♡</div><h3>Rede, não ilha</h3><p>Escola e outros profissionais entram na conversa quando a família autoriza. Cuidado compartilhado.</p></article>
  </div>
  <div class="about-split">
-  <figure class="about-photo reveal"><img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1200&q=82" alt="Crianças brincando em um gramado entre árvores (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
+  <figure class="about-photo reveal"><img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1200&q=82" srcset="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=480&q=82 480w, https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=82 800w, https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1200&q=82 1200w" sizes="(max-width:960px) 92vw, 600px" width="1200" height="900" alt="Crianças brincando em um gramado entre árvores (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
   <div class="about-copy reveal"><span class="eyebrow" style="color:var(--amber)">Transparência deste conceito</span>
    <h3>O que ainda <em>não sabemos</em> — e não inventamos.</h3>
    <p>Este material foi criado pela Yang Tech como proposta visual. Não houve contato com a clínica, por isso não exibimos:</p>
@@ -318,14 +354,15 @@ footer{background:var(--ink);color:var(--cream);padding:56px 0 170px}
 </aside>
 
 <dialog id="lightbox" aria-label="Imagem ampliada"><div class="dialog-body">
- <img id="lightboxImg" src="" alt="">
+ <img id="lightboxImg" src="" alt="" decoding="async">
  <div class="dialog-row"><div><strong id="lightboxTitle"></strong><div style="color:var(--ink2);font-size:.9rem">Imagem de banco, ilustrativa — não é a clínica.</div></div>
  <button class="btn primary" id="lightboxClose">Fechar ✕</button></div>
 </div></dialog>
 
-<script src="vendor/gsap/gsap.min.js"></script>
-<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script defer src="vendor/gsap/gsap.min.js"></script>
+<script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
+document.addEventListener('DOMContentLoaded',function(){
 (function(){
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -341,7 +378,7 @@ $$("#focusRow .focus-btn").forEach(b=>b.addEventListener("click",()=>{
  if(window.gsap&&!reduced)gsap.fromTo(w,{y:14,opacity:0,rotate:-2},{y:0,opacity:1,rotate:0,duration:.55,ease:"back.out(2)"});
 }));
 const visual=$("#heroVisual");
-if(visual&&!reduced&&matchMedia("(pointer:fine)").matches){
+if(visual&&!reduced&&matchMedia("(pointer:fine)").matches&&innerWidth>820){
  visual.addEventListener("pointermove",e=>{const r=visual.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   $$("#heroVisual [data-depth]").forEach(el=>{const d=+el.dataset.depth;el.style.translate=`${-x*d}px ${-y*d}px`;});});
  visual.addEventListener("pointerleave",()=>$$("#heroVisual [data-depth]").forEach(el=>el.style.translate=""));
@@ -364,7 +401,7 @@ const list=$("#programList"),panel=$("#programPanel");
 list.innerHTML=programs.map((p,i)=>`<button class="program-btn" role="tab" id="tab-${p.id}" aria-selected="${i===0}" data-i="${i}"><span><b>${p.name}</b><small>${p.sub}</small></span><span class="num">0${i+1}</span></button>`).join("");
 function showProgram(i){const p=programs[i];
  $$(".program-btn").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- panel.innerHTML=`<figure class="panel-media"><img src="${p.img}" alt="${p.alt}"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
+ panel.innerHTML=`<figure class="panel-media"><img src="${p.img}" srcset="${p.img.replace("w=1000","w=480")} 480w, ${p.img.replace("w=1000","w=800")} 800w, ${p.img} 1000w" sizes="(max-width:960px) 92vw, 520px" width="1000" height="750" alt="${p.alt}" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
  <div class="panel-body"><span class="eyebrow" style="color:var(--coral)">Programa 0${i+1} · proposta de conteúdo</span><h3>${p.title}</h3><p>${p.text}</p>
  <div class="panel-tags">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
  <ul class="checklist">${p.checks.map(c=>`<li>${c}</li>`).join("")}</ul>
@@ -421,7 +458,7 @@ const gallery=[
  ["Ponte com a escola","cuidar",IMG.classroom,"Sala de aula em atividade"]];
 const cats=[["todos","Todos"],["brincar","Brincar"],["criar","Criar"],["cuidar","Cuidar"]];
 $("#filters").innerHTML=cats.map((c,i)=>`<button class="filter-btn" data-cat="${c[0]}" aria-pressed="${i===0}">${c[1]}</button>`).join("");
-$("#gallery").innerHTML=gallery.map(g=>`<button class="g-item" data-cat="${g[1]}" data-title="${g[0]}"><img src="${g[2]}" alt="${g[3]} (imagem ilustrativa de banco)" loading="lazy"><span>${g[0]}<small>imagem ilustrativa · toque para ampliar</small></span></button>`).join("");
+$("#gallery").innerHTML=gallery.map(g=>`<button class="g-item" data-cat="${g[1]}" data-title="${g[0]}"><img src="${g[2]}" srcset="${g[2].replace("w=1000","w=480")} 480w, ${g[2].replace("w=1000","w=800")} 800w, ${g[2]} 1000w" sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 300px" width="1000" height="750" alt="${g[3]} (imagem ilustrativa de banco)" loading="lazy" decoding="async"><span>${g[0]}<small>imagem ilustrativa · toque para ampliar</small></span></button>`).join("");
 $("#filters").addEventListener("click",e=>{const b=e.target.closest(".filter-btn");if(!b)return;
  $$(".filter-btn").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
  $$(".g-item").forEach(item=>{item.hidden=b.dataset.cat!=="todos"&&item.dataset.cat!==b.dataset.cat;});});
@@ -451,6 +488,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
  $$(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"},onComplete:()=>el.classList.add("in")}));
 }else{document.body.classList.add("no-anim");}
 })();
+});
 </script>
 </body>
 </html>

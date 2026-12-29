@@ -333,3 +333,51 @@ figure{margin:0}.parallax{overflow:hidden;border-radius:22px;position:relative}
   .hero-chip,.hero-badge svg:first-child,.scroll-cue span,.explorer-progress{animation:none!important}
   .motion-ok [data-reveal]{opacity:1;transform:none}
 }
+
+/* ===== Mobile/perf: 360/390, 44px, sale card compacto, menos animacao/blur ===== */
+html,body{overflow-x:clip}
+.concept-bar a{display:inline-flex;align-items:center;min-height:44px}
+.brand{min-height:44px}
+.mobile-nav button{min-height:52px}
+.sell-x{width:44px;height:44px;top:.35rem;right:.35rem}
+.sell-card strong{padding-right:2.6rem}
+.sell-contacts a{min-height:44px}
+.oral:has(.sell-card) .footer{padding-bottom:15rem}
+.section,.contact{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.section[id],.contact[id]{scroll-margin-top:88px}
+#clinica{content-visibility:visible}
+@media(max-width:760px){
+ .header{backdrop-filter:blur(8px);padding-inline:1rem}
+ .concept-bar{padding:.35rem .8rem}
+ .hero-ghost{font-size:5.2rem}
+ .orb-a{width:18rem;height:18rem;filter:blur(28px)}
+ .orb-b{display:none}
+ .hero-chip{animation:none;backdrop-filter:blur(6px)}
+ .hero-badge svg:first-child{animation:none}
+ .marquee-track{animation-duration:46s}
+ .motion-ok [data-reveal]{transform:translateY(16px);transition-duration:.55s}
+ .areas-tabs button{padding:.95rem .8rem;gap:.55rem;min-height:64px}
+ .areas-tabs button b{font-size:1.12rem}
+ .areas-tabs button small{font-size:.58rem;letter-spacing:.07em}
+ .areas-tabs button svg{flex:0 0 auto}
+ .explorer-item{padding:.95rem 1rem}
+ .timeline-steps{margin-top:-21px}
+ .timeline-step{font-size:.92rem;padding-inline:.15rem}
+ .lightbox{backdrop-filter:blur(6px)}
+ .lightbox-thumbs{gap:.45rem;max-width:calc(100vw - 20px)}
+ .lightbox-thumbs button{width:52px;height:52px}
+ .sell-card{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;padding:.85rem 1rem;border-radius:16px;backdrop-filter:blur(8px);max-height:none;overflow:visible}
+ .sell-card strong{font-size:.9rem;margin-bottom:.65rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sell-card>p:not(.sell-contacts),.sell-contacts{display:none}
+ .sell-row{flex-wrap:nowrap}
+ .sell-main{flex:1 1 auto;justify-content:center;white-space:nowrap}
+ .sell-alt{flex:0 0 auto;white-space:nowrap}
+ .oral:has(.sell-card) .footer{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom))}
+ .section,.contact{contain-intrinsic-size:auto 1200px}
+ #cuidados{contain-intrinsic-size:auto 1500px}#seu-sorriso{contain-intrinsic-size:auto 1350px}
+ .gallery{contain-intrinsic-size:auto 1150px}#processo,.faq,.contact{contain-intrinsic-size:auto 950px}
+}
+@media(hover:none){
+ .btn:hover,.service:hover,.goal:hover,.explorer-item:hover{transform:none}
+ .gallery-item:hover img{transform:none}
+}

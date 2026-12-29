@@ -12,6 +12,8 @@
 <title>Mais Sorriso — Conceito Yang Tech</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23211712'/%3E%3Cpath d='M14 24c6 14 30 14 36 0' fill='none' stroke='%23E8B98A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="maissorriso-assets/0%20(1).jpeg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -181,6 +183,37 @@ footer{padding:44px 0 110px;border-top:1px solid var(--line)}
  footer{padding-bottom:130px}.lb-btn{width:46px;height:46px}.lb-prev{left:8px}.lb-next{right:8px}
 }
 </style>
+<style>/* mobile+performance */
+html,body{overflow-x:clip}img,video{max-width:100%}img{height:auto}
+a,button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){.marquee-track,.strip-track{animation:none!important}}
+#sobre,#jornada,#galeria,#faq,#yang,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(hover:none){.btn:hover,.goal:hover,.g-item:hover img,.svc-btn:hover{transform:none}.svc-btn:hover{padding-left:8px}}
+@media(max-width:640px){
+.wrap{width:calc(100% - 32px)}section{padding:64px 0}
+.hero h1{font-size:clamp(3rem,14.5vw,3.8rem);overflow-wrap:break-word}h2{font-size:clamp(2.3rem,11vw,3rem)}
+header,.float-card,.contact-box{backdrop-filter:blur(8px)}
+.logo{min-height:44px}.burger{width:48px;height:48px}.links a{display:flex;align-items:center;min-height:44px}
+.concept a{display:inline-flex;align-items:center;min-height:44px}
+.btn{min-height:48px;justify-content:center}.filters button{min-height:44px}.faq-q{min-height:56px}
+.tl-nav button{width:48px;height:48px}.foot a{display:inline-flex;align-items:center;min-height:44px}
+.hero:before{font-size:6.5rem}.hero-visual{min-height:440px}.arch{inset:0 0 72px 8%}
+.arch img,.float-card,.badge-rot{will-change:auto}.badge-rot svg{animation:none}
+.float-a{right:12%}.marquee-track{font-size:1.15rem;animation-duration:38s}
+.g-grid{grid-auto-rows:150px;gap:10px}.g-item figcaption{font-size:.88rem;padding:36px 12px 12px}
+.svc-btn strong{font-size:1.35rem}.goal{padding:18px}.result{padding:22px}.tl-detail{padding:22px}
+.sale-card{padding:26px 20px;border-radius:28px}.contact-box{padding:20px}
+.contact-box a.big{font-size:1.55rem;overflow-wrap:anywhere}
+.sale-pill{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none}
+.sale-pill .go{display:inline-flex;align-items:center;min-height:48px}
+.sale-pill .x{width:44px;height:44px;top:-16px;right:-4px}
+}
+@media(max-width:430px){
+.hero-cta .btn{flex:1 1 100%}.svc-btn{grid-template-columns:32px 1fr auto;padding:18px 2px}
+.svc-btn .arr{width:38px;height:38px}.principles div{grid-template-columns:44px 1fr}
+.faq-a p{padding-right:2px}.hero-visual{min-height:420px}
+}
+</style>
 </head>
 <body>
 
@@ -217,14 +250,14 @@ footer{padding:44px 0 110px;border-top:1px solid var(--line)}
    <div class="hero-note"><i>✦</i><span>Imagens ilustrativas de conceito. Nenhum resultado, preço ou depoimento é prometido nesta proposta.</span></div>
   </div>
   <div class="hero-visual" id="heroVisual">
-   <div class="arch" data-depth="8"><img id="heroImg" src="maissorriso-assets/0%20(1).jpeg" alt="Mulher sorrindo de perfil em ambiente claro e acolhedor (imagem ilustrativa)" fetchpriority="high"></div>
+   <div class="arch" data-depth="8"><img id="heroImg" src="maissorriso-assets/0%20(1).jpeg" alt="Mulher sorrindo de perfil em ambiente claro e acolhedor (imagem ilustrativa)" width="1376" height="768" loading="eager" decoding="async" fetchpriority="high"></div>
    <div class="badge-rot" data-depth="26" aria-hidden="true">
     <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
     <text font-size="10.5" letter-spacing="3.2" fill="#9A3F1D" font-weight="700"><textPath href="#circ">MAIS SORRISO · CONCEITO · YANG TECH · </textPath></text></svg>
     <span class="core">⌒</span>
    </div>
    <div class="float-card float-b" data-depth="20">
-    <img src="maissorriso-assets/0%20(3).jpeg" alt="Sorriso amplo em close (imagem ilustrativa)">
+    <img src="maissorriso-assets/0%20(3).jpeg" alt="Sorriso amplo em close (imagem ilustrativa)" width="1376" height="768" loading="lazy" decoding="async">
     <span>Estética natural</span>
    </div>
    <div class="float-card float-a" data-depth="16">
@@ -245,7 +278,7 @@ footer{padding:44px 0 110px;border-top:1px solid var(--line)}
  <div class="ex-grid">
   <div class="svc-list" role="tablist" aria-label="Tratamentos" id="svcList"></div>
   <article class="svc-panel reveal" aria-live="polite">
-   <div class="svc-media" id="svcMedia"><img id="svcImg" src="maissorriso-assets/0%20(3).jpeg" alt=""><span class="svc-tag" id="svcTag"></span></div>
+   <div class="svc-media" id="svcMedia"><img id="svcImg" src="maissorriso-assets/0%20(3).jpeg" alt="" width="1376" height="768" loading="lazy" decoding="async"><span class="svc-tag" id="svcTag"></span></div>
    <div class="svc-body">
     <h3 id="svcTitle"></h3><p id="svcDesc"></p>
     <ul class="svc-points" id="svcPoints"></ul>
@@ -279,8 +312,8 @@ footer{padding:44px 0 110px;border-top:1px solid var(--line)}
 
 <section class="about" id="sobre"><div class="wrap about-grid">
  <div class="about-media reveal">
-  <img class="main" src="maissorriso-assets/0%20(7).jpeg" alt="Ambiente clínico claro com instrumental organizado (imagem ilustrativa)" loading="lazy">
-  <img class="small" src="maissorriso-assets/0%20(6).jpeg" alt="Detalhe de trabalho laboratorial odontológico (imagem ilustrativa)" loading="lazy">
+  <img class="main" src="maissorriso-assets/0%20(7).jpeg" alt="Ambiente clínico claro com instrumental organizado (imagem ilustrativa)" width="1376" height="768" loading="lazy" decoding="async">
+  <img class="small" src="maissorriso-assets/0%20(6).jpeg" alt="Detalhe de trabalho laboratorial odontológico (imagem ilustrativa)" width="1376" height="768" loading="lazy" decoding="async">
  </div>
  <div class="reveal">
   <p class="eyebrow">A clínica — texto de conceito</p>
@@ -370,7 +403,7 @@ footer{padding:44px 0 110px;border-top:1px solid var(--line)}
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
  <button class="lb-btn lb-close" id="lbClose" aria-label="Fechar">×</button>
  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Imagem anterior">←</button>
- <figure><img id="lbImg" src="" alt=""><figcaption><span id="lbCap"></span><span id="lbCount"></span></figcaption></figure>
+ <figure><img id="lbImg" src="" alt="" decoding="async"><figcaption><span id="lbCap"></span><span id="lbCount"></span></figcaption></figure>
  <button class="lb-btn lb-next" id="lbNext" aria-label="Próxima imagem">→</button>
 </div>
 
@@ -384,7 +417,7 @@ const burger=$('#burger'),menu=$('#menu');
 burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'×':'☰'};
 menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.textContent='☰'}});
 const hv=$('#heroVisual'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduced){
+if(!reduced&&matchMedia('(pointer:fine)').matches&&innerWidth>820){
  hv.addEventListener('pointermove',e=>{
   const r=hv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   $$('#heroVisual [data-depth]').forEach(el=>{const d=+el.dataset.depth;el.style.transform=`translate(${x*d}px,${y*d}px)`});
@@ -503,7 +536,7 @@ const gallery=[
 const gGrid=$('#gGrid');
 gallery.forEach((g,i)=>{
  const b=document.createElement('button');b.className='g-item '+g.cls;b.dataset.cat=g.cat;b.dataset.i=i;
- b.innerHTML=`<img src="${g.src||A(g.img)}" alt="${g.t} (imagem ilustrativa${g.stock?' de banco, não é paciente nem equipe':''})" loading="lazy" decoding="async"><figcaption><small>${g.s} · ${g.stock?'banco · ':''}ilustrativa</small>${g.t}</figcaption>`;
+ b.innerHTML=`<img src="${g.src||A(g.img)}"${g.stock?` srcset="${g.src.replace(/w=\d+/,'w=480')} 480w, ${g.src.replace(/w=\d+/,'w=800')} 800w, ${g.src} ${g.src.match(/w=(\d+)/)[1]}w" sizes="(max-width:640px) 92vw, 420px"`:''} alt="${g.t} (imagem ilustrativa${g.stock?' de banco, não é paciente nem equipe':''})" width="1376" height="768" loading="lazy" decoding="async"><figcaption><small>${g.s} · ${g.stock?'banco · ':''}ilustrativa</small>${g.t}</figcaption>`;
  b.onclick=()=>openLb(i);gGrid.appendChild(b);
 });
 $('#filters').addEventListener('click',e=>{

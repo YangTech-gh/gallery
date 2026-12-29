@@ -44,8 +44,12 @@ const IMG = {
   // Banco (Unsplash), identificadas como ilustrativas na interface — não são
   // pacientes, equipe nem o espaço real da clínica.
   stockSmile: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=82",
-  stockClinic: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1600&q=82",
+  stockClinic: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1024&q=78",
 };
+const stockSmileSrcSet =
+  "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=480&q=70 480w, https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=80 1000w";
+const stockClinicSrcSet =
+  "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=640&q=70 640w, https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1024&q=78 1024w, https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1600&q=82 1600w";
 
 const WA_YANG =
   "https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20de%20site%20da%20Oral%20Harmony%20na%20galeria%20da%20Yang%20Tech%20e%20quero%20conversar%20sobre%20colocar%20no%20ar.";
@@ -77,7 +81,7 @@ const SERVICES = [
   { n: "01", tag: "Prevenção", icon: Stethoscope, title: "Avaliação & limpeza", img: IMG.sorriso2, pos: "50% 30%", text: "Escuta, exame e profilaxia com conversa clara sobre cada achado — sem pressa, sem empurrar tratamento.", items: ["Avaliação completa", "Limpeza dental", "Odontopediatria"], first: "Começa com conversa e exame: você sai sabendo exatamente como está o seu sorriso." },
   { n: "02", tag: "Precisão", icon: ShieldCheck, title: "Endodontia", img: IMG.bw, pos: "50% 20%", text: "Tratamento de canal com técnica para preservar o dente natural e aliviar a dor com segurança.", items: ["Canal", "Retratamento", "Urgências"], first: "A avaliação localiza a causa da dor e define se o dente pode — e deve — ser preservado." },
   { n: "03", tag: "Estrutura", icon: Gem, title: "Implantes & próteses", img: IMG.sorriso1, pos: "50% 35%", text: "Planejamento restaurador para devolver função e confiança ao mastigar, falar e sorrir.", items: ["Implantodontia", "Próteses", "Reabilitação"], first: "Planejamento individual: opções, tempos e investimento apresentados antes da decisão." },
-  { n: "04", tag: "Estética", icon: Sparkles, title: "Lentes & clareamento", img: IMG.stockSmile, pos: "50% 38%", stock: true, text: "Estética do sorriso com leveza e intenção — harmonia que continua sendo você.", items: ["Lentes", "Clareamento", "Restaurações estéticas"], first: "A avaliação entende o que você quer mudar — e o que faz sentido preservar." },
+  { n: "04", tag: "Estética", icon: Sparkles, title: "Lentes & clareamento", img: IMG.stockSmile, srcSet: stockSmileSrcSet, pos: "50% 38%", stock: true, text: "Estética do sorriso com leveza e intenção — harmonia que continua sendo você.", items: ["Lentes", "Clareamento", "Restaurações estéticas"], first: "A avaliação entende o que você quer mudar — e o que faz sentido preservar." },
   { n: "05", tag: "Harmonização", icon: ScanFace, title: "Harmonização facial", img: IMG.hero, pos: "62% 16%", text: "Botox e preenchimento com olhar conservador: realçar, nunca transformar.", items: ["Botox", "Preenchimento", "Planejamento facial"], first: "Planejamento facial conservador, pensado para o seu rosto — não para um padrão." },
   { n: "06", tag: "Saúde", icon: Leaf, title: "Periodontia", img: IMG.sorriso2, pos: "50% 60%", text: "Cuidado com gengiva e suporte dos dentes, base de qualquer sorriso saudável.", items: ["Gengiva", "Manutenção", "Acompanhamento"], first: "Avaliação da gengiva e um plano de manutenção que cabe na sua rotina." },
 ];
@@ -109,7 +113,7 @@ const GALLERY = [
   { src: IMG.bw, alt: "Bruna e Isabela em retrato preto e branco", cap: "As fundadoras, em preto e branco" },
   { src: IMG.sorriso1, alt: "Sorriso em imagem institucional da Oral Harmony", cap: "Imagem institucional da clínica" },
   { src: IMG.sorriso2, alt: "Sorriso em imagem institucional da Oral Harmony", cap: "Imagem institucional da clínica" },
-  { src: IMG.stockClinic, alt: "Consultório odontológico claro e organizado (imagem ilustrativa de banco)", cap: "Ambiente clínico — imagem ilustrativa de banco" },
+  { src: IMG.stockClinic, srcSet: stockClinicSrcSet, alt: "Consultório odontológico claro e organizado (imagem ilustrativa de banco)", cap: "Ambiente clínico — imagem ilustrativa de banco" },
 ];
 
 const FAQ = [
@@ -134,7 +138,7 @@ function InstagramIcon({ size = 17 }: { size?: number }) {
 function Wordmark() {
   return (
     <a className="brand" href="#inicio" aria-label="Oral Harmony, início">
-      <img className="brand-mark" src={IMG.logo} alt="" aria-hidden="true" width="44" height="44" />
+      <img className="brand-mark" src={IMG.logo} alt="" aria-hidden="true" width="44" height="44" decoding="async" fetchPriority="low" />
       <span className="brand-type"><strong>ORAL</strong><em>HARMONY</em></span>
     </a>
   );
@@ -145,7 +149,7 @@ export default function Home() {
   const heroRef = useRef<HTMLElement>(null);
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [word, setWord] = useState(0);
   const [area, setArea] = useState(0);
   const [service, setService] = useState(0);
@@ -159,10 +163,15 @@ export default function Home() {
   const [sell, setSell] = useState(() => {
     try { return !sessionStorage.getItem("yt-oral-off"); } catch { return true; }
   });
+  const [sellReady, setSellReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setSellReady(true), 1600);
+    return () => clearTimeout(t);
+  }, []);
 
   const go = useCallback((id: string) => {
     setMenu(false);
-    document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+    document.querySelector(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, []);
 
   /* Reveal on scroll + parallax + header/progress — sem biblioteca, respeita reduced-motion */
@@ -177,16 +186,24 @@ export default function Home() {
     );
     el.querySelectorAll("[data-reveal]").forEach((n) => io.observe(n));
 
+    const parallaxImgs = reduced || window.matchMedia("(max-width: 760px), (pointer: coarse)").matches
+      ? []
+      : Array.from(el.querySelectorAll<HTMLElement>(".parallax img"));
     let raf = 0;
+    let wasScrolled = false;
     const onScroll = () => {
-      cancelAnimationFrame(raf);
+      if (raf) return;
       raf = requestAnimationFrame(() => {
+        raf = 0;
         const y = window.scrollY;
-        setScrolled(y > 24);
+        const isScrolled = y > 24;
+        if (isScrolled !== wasScrolled) { wasScrolled = isScrolled; setScrolled(isScrolled); }
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        setProgress(max > 0 ? Math.min(1, y / max) : 0);
-        if (!reduced) {
-          el.querySelectorAll<HTMLElement>(".parallax img").forEach((img) => {
+        if (progressRef.current) {
+          progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+        }
+        if (parallaxImgs.length) {
+          parallaxImgs.forEach((img) => {
             const r = img.parentElement!.getBoundingClientRect();
             if (r.bottom < 0 || r.top > window.innerHeight) return;
             const off = ((r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight) * -34;
@@ -203,14 +220,14 @@ export default function Home() {
   /* Rotator de palavra do hero */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setWord((w) => (w + 1) % ROTATOR.length), 2600);
+    const t = setInterval(() => { if (!document.hidden) setWord((w) => (w + 1) % ROTATOR.length); }, 2600);
     return () => clearInterval(t);
   }, []);
 
   /* Explorador: avanço automático pausável */
   useEffect(() => {
-    if (svcPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setService((s) => (s + 1) % SERVICES.length), 6500);
+    if (svcPaused || window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 760px), (pointer: coarse)").matches) return;
+    const t = setInterval(() => { if (!document.hidden) setService((s) => (s + 1) % SERVICES.length); }, 6500);
     return () => clearInterval(t);
   }, [svcPaused, service]);
 
@@ -244,7 +261,7 @@ export default function Home() {
 
   return (
     <div ref={root} className="oral" id="inicio">
-      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+      <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
       <div className="concept-bar" role="note">
         <span>Conceito Yang Tech</span> Proposta navegável — ainda não é o site oficial da Oral Harmony.
         <a href="../index.html">Ver galeria</a>
@@ -300,7 +317,7 @@ export default function Home() {
           <div className="hero-visual">
             <span className="hero-arch" aria-hidden="true" />
             <figure className="hero-img parallax">
-              <img src={IMG.hero} alt="Bruna e Isabela, fundadoras da Oral Harmony" />
+              <img src={IMG.hero} alt="Bruna e Isabela, fundadoras da Oral Harmony" width="1198" height="2100" fetchPriority="high" decoding="async" />
               <figcaption>Bruna · Endodontia&ensp;—&ensp;Isabela · Implantodontia</figcaption>
             </figure>
             <span className="hero-chip chip-a"><ShieldCheck size={15} /> Endodontia</span>
@@ -353,7 +370,7 @@ export default function Home() {
             </div>
             <div className="areas-panel" key={AREAS[area].id}>
               <figure className="areas-img">
-                <img src={IMG.hero} alt="Bruna e Isabela, fundadoras da Oral Harmony" style={{ objectPosition: AREAS[area].pos }} loading="lazy" />
+                <img src={IMG.hero} alt="Bruna e Isabela, fundadoras da Oral Harmony" style={{ objectPosition: AREAS[area].pos }} loading="lazy" decoding="async" />
               </figure>
               <div className="areas-copy">
                 <p className="kicker"><i /> {AREAS[area].who} · {AREAS[area].area}</p>
@@ -367,8 +384,8 @@ export default function Home() {
           </div>
 
           <div className="about-photos">
-            <figure className="parallax tall" data-reveal><img src={IMG.bw} alt="Bruna e Isabela em retrato preto e branco" loading="lazy" /><figcaption>As fundadoras</figcaption></figure>
-            <figure className="parallax wide" data-reveal><img src={IMG.sorriso1} alt="Sorriso em imagem institucional da Oral Harmony" loading="lazy" /><figcaption>Estética com naturalidade</figcaption></figure>
+            <figure className="parallax tall" data-reveal><img src={IMG.bw} alt="Bruna e Isabela em retrato preto e branco" loading="lazy" decoding="async" /><figcaption>As fundadoras</figcaption></figure>
+            <figure className="parallax wide" data-reveal><img src={IMG.sorriso1} alt="Sorriso em imagem institucional da Oral Harmony" loading="lazy" decoding="async" /><figcaption>Estética com naturalidade</figcaption></figure>
             <blockquote data-reveal>“Cuidado tranquilo. Técnica segura. Resultados que continuam sendo você.”<cite>— Oral Harmony</cite></blockquote>
           </div>
         </section>
@@ -406,7 +423,7 @@ export default function Home() {
             </div>
             <article className="explorer-panel" key={svc.n}>
               <figure className="explorer-img">
-                <img src={svc.img} alt="" aria-hidden="true" style={{ objectPosition: svc.pos }} loading="lazy" />
+                <img src={svc.img} srcSet={"srcSet" in svc ? svc.srcSet : undefined} sizes="(max-width:760px) calc(100vw - 40px), 560px" alt="" aria-hidden="true" style={{ objectPosition: svc.pos }} loading="lazy" decoding="async" fetchPriority="low" />
                 <span className="explorer-ghost" aria-hidden="true">{svc.n}</span>
                 {"stock" in svc && svc.stock && <span className="explorer-stock">Imagem ilustrativa de banco</span>}
               </figure>
@@ -488,7 +505,7 @@ export default function Home() {
           <div className="gallery-grid">
             {GALLERY.map((g, i) => (
               <button key={g.src + i} className={`gallery-item gi-${i}`} data-reveal onClick={() => setLightbox(i)} aria-label={`Ampliar: ${g.cap}`}>
-                <img src={g.src} alt={g.alt} loading="lazy" />
+                <img src={g.src} srcSet={"srcSet" in g ? g.srcSet : undefined} sizes="(max-width:760px) 50vw, 420px" alt={g.alt} loading="lazy" decoding="async" fetchPriority="low" />
                 <span className="gallery-cap">{g.cap} <ArrowUpRight size={14} /></span>
               </button>
             ))}
@@ -569,7 +586,7 @@ export default function Home() {
 
         {/* CONTACT / BOOKING */}
         <section className="contact" id="contato">
-          <figure className="contact-img parallax" aria-hidden="true"><img src={IMG.bw} alt="" loading="lazy" /></figure>
+          <figure className="contact-img parallax" aria-hidden="true"><img src={IMG.bw} alt="" loading="lazy" decoding="async" /></figure>
           <div className="contact-inner">
             <p className="kicker light" data-reveal><i /> Agendamento demonstrativo · conceito</p>
             <h2 data-reveal>Vamos desenhar um cuidado que <em>faça sentido para você.</em></h2>
@@ -597,7 +614,7 @@ export default function Home() {
       {lightbox !== null && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={GALLERY[lightbox].cap} onClick={() => setLightbox(null)}>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={GALLERY[lightbox].src} alt={GALLERY[lightbox].alt} />
+            <img src={GALLERY[lightbox].src} srcSet={"srcSet" in GALLERY[lightbox] ? GALLERY[lightbox].srcSet : undefined} sizes="94vw" alt={GALLERY[lightbox].alt} decoding="async" />
             <figcaption>{GALLERY[lightbox].cap} · {lightbox + 1} de {GALLERY.length}</figcaption>
           </figure>
           <button className="lightbox-x" aria-label="Fechar" onClick={() => setLightbox(null)}><X size={22} /></button>
@@ -606,14 +623,14 @@ export default function Home() {
           <div className="lightbox-thumbs" onClick={(e) => e.stopPropagation()}>
             {GALLERY.map((g, i) => (
               <button key={i} className={i === lightbox ? "active" : ""} onClick={() => setLightbox(i)} aria-label={`Ver imagem ${i + 1}: ${g.cap}`}>
-                <img src={g.src} alt="" aria-hidden="true" />
+                <img src={g.src} alt="" aria-hidden="true" loading="lazy" decoding="async" fetchPriority="low" />
               </button>
             ))}
           </div>
         </div>
       )}
 
-      {sell && (
+      {sell && sellReady && (
         <aside className="sell-card" aria-label="Proposta Yang Tech">
           <button className="sell-x" aria-label="Fechar" onClick={() => { setSell(false); try { sessionStorage.setItem("yt-oral-off", "1"); } catch { /* ok */ } }}><X size={16} /></button>
           <strong>Conceito criado pela Yang Tech</strong>

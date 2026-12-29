@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#06060a">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306060a' stroke='%23c5ff32' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%23c5ff32' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#06060a;--bg2:#0b0b12;--card:#0e0e16;--paper:#f4f3ee;--body:#d9d8d1;--muted:#b3b2aa;--line:rgba(244,243,238,.14);--acid:#c5ff32;--orange:#ff6b35;--radius:20px;--pad:clamp(20px,4.5vw,56px)}
@@ -107,6 +108,41 @@ footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area
 .yang-strip{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;border:1px dashed rgba(197,255,50,.45);border-radius:var(--radius);padding:20px 24px;margin-top:28px;color:var(--muted)}
 .yang-strip strong{color:var(--paper)}
 .yang-strip a{font-weight:700}
+
+/* Mobile/perf: 360/390 sem overflow, alvos 44px, tabelas/TOC com scroll proprio */
+html,body{overflow-x:clip}img,svg,video{max-width:100%;height:auto}
+#progress{width:100%;transform:scaleX(0);transform-origin:0 50%}
+.brand,.foot a,.contact a,.yang-strip a{min-height:44px}
+.foot a,.yang-strip a{display:inline-flex;align-items:center}
+.contact a{display:inline-flex;align-items:center;overflow-wrap:anywhere}
+.toc a{min-height:44px}
+section.clause p,section.clause li,td,.lead{overflow-wrap:break-word}
+section.clause a{overflow-wrap:anywhere}
+.table-wrap{max-width:100%;overscroll-behavior-x:contain;scrollbar-gutter:stable}
+.table-wrap:focus-visible{outline:3px solid var(--acid);outline-offset:2px}
+pre,code.snippet{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+section.clause{content-visibility:auto;contain-intrinsic-size:auto 560px}
+@media(max-width:640px){
+ header{background:rgba(6,6,10,.96);backdrop-filter:blur(8px)}
+ .nav{flex-wrap:nowrap;gap:10px;padding:10px 16px}
+ .brand{flex:none}.brand small{display:none}
+ .nav nav{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:auto;padding-bottom:2px}
+ .nav nav::-webkit-scrollbar{display:none}
+ .nav nav a{flex:none;white-space:nowrap;padding:12px 11px}
+ .shell{padding-inline:16px}
+ .hero{padding-top:44px}h1{font-size:clamp(38px,11.5vw,52px)}
+ .kicker{letter-spacing:.14em;flex-wrap:wrap}
+ .meta span{padding:8px 11px}
+ .layout{gap:16px}
+ .toc-mobile{padding:4px 16px}
+ section.clause{padding:24px 18px;contain-intrinsic-size:auto 640px}
+ .contact{grid-template-columns:1fr}
+ .table-wrap{margin-inline:-4px}
+ th,td{padding:11px 13px}
+ .yang-strip{padding:16px}.yang-strip>span{min-width:0;overflow-wrap:anywhere}
+ .foot{gap:8px 24px}
+}
+@media(hover:none){.btn.primary:hover{transform:none;box-shadow:none}}
 @media print{header,#progress,.next,.toc,.toc-mobile,.hero-strip,.yang-strip{display:none}body{background:#fff;color:#111}section.clause{border-color:#ccc;background:#fff}h1,section.clause h2,strong{color:#000}.lead,.meta span{color:#333}}
 </style>
 </head>
@@ -130,7 +166,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area
   <p class="lead">As regras de uso do site do Dr. Franz Maier, em linguagem direta: o que o site é, o que ele não substitui, quem é o dono do conteúdo e como falar com o responsável.</p>
   <div class="meta"><span>Última atualização <strong>30/08/2026</strong></span><span>Titular <strong>Dr. Franz Maier</strong></span><span>CRM/MG <strong>61337</strong></span><span>Leitura <strong>≈ 4 min</strong></span></div>
 
-  <figure class="hero-strip"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80" alt="Mãos assinando um documento sobre a mesa (imagem ilustrativa de banco)" style="object-position:50% 62%" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
+  <figure class="hero-strip"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=75" srcset="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=75 800w,https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=78 1200w,https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80 1600w" sizes="(max-width:640px) calc(100vw - 32px),(max-width:1180px) calc(100vw - 80px),1100px" width="1600" height="900" fetchpriority="low" alt="Mãos assinando um documento sobre a mesa (imagem ilustrativa de banco)" style="object-position:50% 62%" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
  </div></div>
  <div class="shell"><div class="layout">
   <aside class="toc" aria-label="Índice"><h2>Nesta página</h2><ol><li><a href="#aceitacao">Aceitação dos Termos</a></li><li><a href="#sobre">Sobre o Site</a></li><li><a href="#responsabilidade">Isenção de Responsabilidade Médica</a></li><li><a href="#propriedade">Propriedade Intelectual</a></li><li><a href="#links">Links Externos</a></li><li><a href="#privacidade">Privacidade e Dados Pessoais</a></li><li><a href="#publicidade">Publicidade e Google Ads</a></li><li><a href="#disponibilidade">Disponibilidade do Site</a></li><li><a href="#legislacao">Legislação Aplicável</a></li><li><a href="#alteracoes">Alterações nestes Termos</a></li><li><a href="#contato">Contato</a></li></ol></aside>
@@ -217,9 +253,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area
 
 <script>
 (function(){
- var bar=document.getElementById('progress');
- function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';}
- addEventListener('scroll',onScroll,{passive:true});onScroll();
+ var bar=document.getElementById('progress'),raf=0;
+ function paint(){raf=0;var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';}
+ function onScroll(){if(!raf)raf=requestAnimationFrame(paint);}
+ addEventListener('scroll',onScroll,{passive:true});paint();
  var links=[].slice.call(document.querySelectorAll('.toc a'));
  if('IntersectionObserver' in window&&links.length){
   var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});

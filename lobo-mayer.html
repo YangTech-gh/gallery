@@ -13,6 +13,8 @@
 <meta name="theme-color" content="#07182e">
 <link rel="icon" type="image/webp" href="lobomayer-assets/favicon.webp">
 <link rel="apple-touch-icon" href="lobomayer-assets/apple-touch-icon.webp">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="lobomayer-assets/dr.webp" fetchpriority="high">
 <style>
 :root{--navy:#07182e;--navy2:#0b2340;--navy3:#12325a;--cream:#f7f1e4;--paper:#fffaf0;--ink:#14233a;--muted:#4c5a70;--gold:#c9a35c;--gold-d:#86631f;--gold-l:#ecd9ac;--line:rgba(20,35,58,.14);--line-l:rgba(247,241,228,.18);--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--r:22px;--max:1180px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
@@ -254,6 +256,33 @@ footer.site .fine{width:100%;border-top:1px solid var(--line-l);padding-top:1.2r
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
+<style>/* mobile+performance */
+html,body{overflow-x:clip}img,video{max-width:100%}img{height:auto}
+a,button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){.marquee-track,.strip-track{animation:none!important}}
+#especialidades,#equipe,#clinica,#galeria,#jornada,#contato,#faq,#yangtech,footer.site{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(hover:none){.btn:hover,.feel:hover,.tech-btn:hover,.team-card:hover,.panel:hover .ph img,.g-item:hover img{transform:none}}
+@media(max-width:640px){
+.wrap{width:min(var(--max),100% - 32px)}section{padding:3.5rem 0}
+.hero h1{font-size:clamp(2.35rem,11.5vw,3rem);overflow-wrap:break-word}h2{font-size:clamp(1.9rem,9vw,2.4rem)}
+header{backdrop-filter:blur(8px)}.brand,.burger{min-height:44px}.burger{min-width:44px}
+.concept a,.nav nav a{display:inline-flex;align-items:center;min-height:44px}
+.btn{min-height:48px;justify-content:center}.chip,.tab{min-height:44px}.team-card button{min-height:44px}
+footer.site ul a,footer.site .fine a{display:inline-flex;align-items:center;min-height:44px}
+.hero{padding-top:2.6rem}.hero-art{min-height:380px}.hero-main{inset:0 0 10% 8%}.hero-card{width:42%}
+.hero .wm{font-size:9rem}.ring{width:220px;height:220px;animation:none}.selector::before{font-size:10rem}
+.marquee-track{font-size:1.05rem;gap:2rem;animation-duration:38s}
+.g-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.g-item.wide{grid-column:span 2}
+.g-item figcaption{font-size:.82rem;padding:2rem .7rem .7rem}
+.panel{padding:1.1rem}.acc-btn{min-height:56px}.lb button{width:48px;height:48px}.lb .prev{left:8px}.lb .next{right:8px}
+video.tour{aspect-ratio:16/10}.sale-card{padding:1.25rem;border-radius:22px}.sale-actions .btn{width:100%}
+.visit div,.contact-card{padding:1rem}.step-detail{padding:1.2rem}
+}
+@media(max-width:430px){
+.hero-cta .btn{flex:1 1 100%}.meta-strip{font-size:.82rem}.dir-name{font-size:2rem}
+.hero-art{min-height:350px}.principles{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <div class="concept" role="note"><div class="wrap">
@@ -303,8 +332,8 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </div>
 <div class="hero-art" id="heroArt">
 <div class="ring" aria-hidden="true"></div>
-<figure class="hero-main" data-depth="10"><img src="lobomayer-assets/dr.webp" alt="Profissional da Clínica Lobo Mayer em frente à fachada azul e dourada da clínica" fetchpriority="high"></figure>
-<figure class="hero-card" data-depth="22"><img src="lobomayer-assets/01.jpg" alt="Equipe da Clínica Lobo Mayer de jaleco branco em consultório claro" loading="lazy"></figure>
+<figure class="hero-main" data-depth="10"><img src="lobomayer-assets/dr.webp" alt="Profissional da Clínica Lobo Mayer em frente à fachada azul e dourada da clínica" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high"></figure>
+<figure class="hero-card" data-depth="22"><img src="lobomayer-assets/01.jpg" alt="Equipe da Clínica Lobo Mayer de jaleco branco em consultório claro" width="1440" height="1800" loading="lazy" decoding="async"></figure>
 <div class="hero-badge" data-depth="30"><b>Cinco especialidades, um só endereço</b><span>Centro de Poços de Caldas · MG</span></div>
 </div>
 </div>
@@ -320,8 +349,8 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </div>
 <div class="dir-grid">
 <div class="dir-photos rv">
-<figure class="dir-main"><img src="lobomayer-assets/lobomayer-dr.jpg" alt="Dr. Franz G. F. Maier, diretor médico da Clínica Lobo Mayer" loading="lazy"></figure>
-<figure class="dir-stock illus"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1100&q=80&auto=format&fit=crop" alt="Pessoa treinando com halteres em academia — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+<figure class="dir-main"><img src="lobomayer-assets/lobomayer-dr.jpg" alt="Dr. Franz G. F. Maier, diretor médico da Clínica Lobo Mayer" width="1080" height="1440" loading="lazy" decoding="async"></figure>
+<figure class="dir-stock illus"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1100&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=480&q=80&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1100&q=80&auto=format&fit=crop 1100w" sizes="(max-width:920px) 92vw, 520px" width="1100" height="516" alt="Pessoa treinando com halteres em academia — imagem ilustrativa" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
 </div>
 <div class="rv d1">
 <p class="eyebrow">Diretor médico · Ortopedia · Dor · Regenerativa</p>
@@ -393,7 +422,7 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 <article class="team-card rv"><span class="mono" aria-hidden="true">LM</span><p class="area">Cuidado integrado</p><h3>Um time, um plano</h3><p>Quando o caso pede mais de uma área, o encaminhamento acontece dentro da própria casa — conversado, não empurrado.</p><button data-area="orto">Começar pelo explorador ↑</button></article>
 </div>
 <div class="food-band rv">
-<figure class="illus"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80&auto=format&fit=crop" alt="Mesa com alimentos frescos e coloridos — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+<figure class="illus"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=480&q=80&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80&auto=format&fit=crop 1200w" sizes="(max-width:920px) 92vw, 620px" width="1200" height="800" alt="Mesa com alimentos frescos e coloridos — imagem ilustrativa" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
 <div class="fb-txt">
 <p class="eyebrow" style="color:var(--gold-l)">Nutrologia · Rotina real</p>
 <h3>Comer bem também é tratamento — quando vira hábito</h3>
@@ -404,8 +433,8 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 
 <section id="clinica"><div class="wrap about-grid">
 <div class="about-photos rv">
-<figure class="illus"><img class="a1" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1000&q=80&auto=format&fit=crop" alt="Pessoa em postura de yoga ao ar livre — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
-<figure class="illus"><img class="a2" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80&auto=format&fit=crop" alt="Pessoa meditando ao pôr do sol — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+<figure class="illus"><img class="a1" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1000&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=480&q=80&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1000&q=80&auto=format&fit=crop 1000w" sizes="(max-width:920px) 76vw, 480px" width="1000" height="1100" alt="Pessoa em postura de yoga ao ar livre — imagem ilustrativa" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+<figure class="illus"><img class="a2" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=480&q=80&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80&auto=format&fit=crop 800w" sizes="(max-width:920px) 48vw, 300px" width="800" height="920" alt="Pessoa meditando ao pôr do sol — imagem ilustrativa" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
 </div>
 <div class="rv d1">
 <p class="eyebrow">A clínica</p>
@@ -433,7 +462,7 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 <div class="tech-list rv" id="techList" role="group" aria-label="Recursos tecnológicos da clínica"></div>
 <div class="rv d1">
 <article class="tech-out" id="techOut" aria-live="polite"></article>
-<figure class="tech-stock illus"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1100&q=80&auto=format&fit=crop" alt="Pessoa em treino funcional com cordas em academia escura — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+<figure class="tech-stock illus"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1100&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=480&q=80&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1100&q=80&auto=format&fit=crop 1100w" sizes="(max-width:920px) 92vw, 520px" width="1100" height="619" alt="Pessoa em treino funcional com cordas em academia escura — imagem ilustrativa" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
 </div>
 </div>
 </div></section>
@@ -450,7 +479,7 @@ html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 <p class="lead" style="font-size:.95rem;margin-top:1rem">Acompanhe bastidores e novos recursos no <strong>@clinicalobomayer</strong>*.</p>
 </div>
 <div class="g-grid" id="gGrid"></div>
-<video class="tour rv" controls preload="none" poster="lobomayer-assets/01.jpg" aria-label="Vídeo da Clínica Lobo Mayer">
+<video class="tour rv" controls playsinline preload="none" width="1280" height="656" poster="lobomayer-assets/01.jpg" aria-label="Vídeo da Clínica Lobo Mayer">
 <source src="lobomayer-assets/video-clinica.mp4" type="video/mp4">
 Seu navegador não reproduz este vídeo.
 </video>
@@ -465,7 +494,7 @@ Seu navegador não reproduz este vídeo.
 <div class="steps rv" id="steps"><div class="bar" id="stepBar"></div></div>
 <article class="step-detail" id="stepDetail" aria-live="polite"></article>
 <div class="routine rv">
-<figure class="illus"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1000&q=80&auto=format&fit=crop" alt="Tigela de salada colorida com vegetais frescos — imagem ilustrativa" loading="lazy"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
+<figure class="illus"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1000&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=480&q=80&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1000&q=80&auto=format&fit=crop 1000w" sizes="(max-width:920px) 92vw, 520px" width="1000" height="750" alt="Tigela de salada colorida com vegetais frescos — imagem ilustrativa" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa · Unsplash</figcaption></figure>
 <div class="r-txt">
 <p class="eyebrow">Entre uma consulta e outra</p>
 <h3>O plano continua na sua rotina</h3>
@@ -550,7 +579,7 @@ Seu navegador não reproduz este vídeo.
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
 <button class="close" id="lbClose" aria-label="Fechar">×</button>
 <button class="prev" id="lbPrev" aria-label="Foto anterior">‹</button>
-<figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+<figure><img id="lbImg" alt="" decoding="async"><figcaption id="lbCap"></figcaption></figure>
 <button class="next" id="lbNext" aria-label="Próxima foto">›</button>
 </div>
 
@@ -565,7 +594,7 @@ $$('.chip').forEach(ch=>ch.addEventListener('click',()=>{
 $$('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
 ch.setAttribute('aria-pressed','true');const n=$('#heroNote');n.style.opacity=0;
 setTimeout(()=>{n.textContent=ch.dataset.note;n.style.opacity=1},reduced?0:180);}));
-(()=>{if(reduced)return;const art=$('#heroArt'),layers=$$('[data-depth]',art),wm=$('[data-para]');
+(()=>{if(reduced||!matchMedia('(pointer:fine)').matches||innerWidth<821)return;const art=$('#heroArt'),layers=$$('[data-depth]',art),wm=$('[data-para]');
 let tx=0,ty=0,cx=0,cy=0;
 art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();
 tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
@@ -603,7 +632,7 @@ b.setAttribute('aria-controls','panel-'+a.id);b.setAttribute('aria-selected',i==
 b.textContent=a.tab;b.addEventListener('click',()=>activate(a.id));tabsEl.append(b);
 const p=document.createElement('article');p.className='panel'+(i===0?' on':'');
 p.id='panel-'+a.id;p.role='tabpanel';p.setAttribute('aria-labelledby','tab-'+a.id);
-p.innerHTML='<figure class="ph"><img src="'+a.img+'" alt="'+a.alt+'" loading="lazy"></figure><div>'
+p.innerHTML='<figure class="ph"><img src="'+a.img+'" alt="'+a.alt+'" width="900" height="1035" loading="lazy" decoding="async"></figure><div>'
 +'<p class="eyebrow">Especialidade '+String(i+1).padStart(2,'0')+' / 05</p><h3>'+a.title+'</h3><p>'+a.desc+'</p>'
 +'<p class="who">'+a.who+'</p><ul class="focus">'+a.focus.map(f=>'<li>'+f+'</li>').join('')+'</ul>'
 +'<div class="tags">'+a.tags.map(t=>'<span>'+t+'</span>').join('')+'</div></div>';
@@ -643,7 +672,7 @@ const PHOTOS=[
 const g=$('#gGrid');
 PHOTOS.forEach((p,i)=>{const b=document.createElement('button');
 b.className='g-item rv'+(p.wide?' wide':'');
-b.innerHTML='<img src="'+p.src+'" alt="'+p.cap+'" loading="lazy"><figcaption>'+p.cap+'</figcaption>';
+b.innerHTML='<img src="'+p.src+'" alt="'+p.cap+'" width="900" height="1080" loading="lazy" decoding="async"><figcaption>'+p.cap+'</figcaption>';
 b.addEventListener('click',()=>openLb(i));g.append(b);});
 let lbI=0;const lb=$('#lb');
 function openLb(i){lbI=i;renderLb();lb.classList.add('open');$('#lbClose').focus();}

@@ -161,6 +161,41 @@ input[type=range]{width:100%;accent-color:var(--amber);height:32px;cursor:pointe
 .sa-contact-photo .sa-tag{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px)}
 @media(max-width:860px){.sa-about-split,.sa-split{grid-template-columns:1fr}.sa-about-split figure{min-height:280px}.sa-split figure{min-height:240px}.sa-split .sa-split-copy{padding:0 24px 28px}.sa-strip img{aspect-ratio:4/3}}
 </style>
+<style>/* mobile+performance */
+html,body{overflow-x:clip}img,video{max-width:100%}img{height:auto}
+a,button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){.marquee-track,.strip-track{animation:none!important}}
+section:not(#hero),footer,.sa-strip{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(hover:none){.btn:hover,.tab:hover,.principle:hover,.sa-strip:hover img,.sa-about-split figure:hover img,.sa-split:hover figure img,.sa-contact-photo:hover img{transform:none}}
+@media(max-width:640px){
+section{padding:64px 18px}#hero{min-height:auto;padding-top:40px;padding-bottom:56px}
+h1{font-size:clamp(2.35rem,11vw,3.1rem);overflow-wrap:break-word}h2{font-size:clamp(1.95rem,9vw,2.6rem)}
+nav{padding:12px 16px;backdrop-filter:blur(8px)}.brand{display:flex;flex-direction:column;justify-content:center;min-height:44px}
+.burger{width:48px;height:48px}.nav-links a{display:flex;align-items:center;min-height:48px}
+.concept a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.eyebrow{letter-spacing:.14em;font-size:.66rem;padding:8px 12px}
+.orb.a{width:300px;height:300px}.orb.b{width:220px;height:220px}.orb,.iris-card{will-change:auto}
+#heroCanvas{opacity:.35}.iris-card{padding:18px;backdrop-filter:blur(8px)}
+input[type=range]{height:44px}.strip span{font-size:1rem;padding:0 18px}.strip-track{animation-duration:38s}
+.tab{flex:0 0 86%;min-height:56px}.panel{padding:22px;min-height:0}.selector{padding:22px}.chip{min-height:48px}
+.sa-strip figcaption{padding:56px 18px 18px}.sa-strip figcaption b{font-size:1.35rem}
+.sa-split .sa-split-copy{padding:0 20px 24px}.principle{padding:24px 20px}
+.tl-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal-stage{min-height:0}.gal-copy{padding:24px 20px}
+.dot{width:28px;height:44px;background:transparent;position:relative}
+.dot::after{content:"";position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);border-radius:99px;background:rgba(246,241,231,.25)}
+.dot.on{width:40px;background:transparent}.dot.on::after{background:var(--amber)}
+.faq-q{min-height:60px;padding:18px}.row .val{font-size:1.1rem;overflow-wrap:anywhere}.addr-card{padding:20px}
+.sale{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none;max-height:58svh;overflow:auto;padding:16px 18px;backdrop-filter:blur(8px)}
+.sale .x{width:44px;height:44px;top:4px;right:4px}.sale a{min-height:48px}
+body{padding-bottom:240px}footer a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:430px){
+.hero-actions{flex-direction:column}.hero-actions .btn{width:100%;justify-content:center}
+.chips .chip{flex:1 1 auto}.selector-out .big{font-size:2rem}
+.tl-track{grid-template-columns:minmax(0,1fr)}.sale .acts a{flex:1 1 100%;justify-content:center}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#inicio">Pular para o conteúdo</a>
@@ -316,7 +351,7 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
 @media(max-width:560px){.sale{left:12px;right:12px;bottom:12px;max-width:none;padding:17px 19px}body{padding-bottom:190px}}
 </style>
 
-<div class="wrap" style="padding:0 clamp(18px,5vw,72px);max-width:1384px;margin:0 auto"><figure class="sa-strip reveal"><img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1600&h=686&q=80" srcset="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&h=386&q=80 900w, https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1600&h=686&q=80 1600w" sizes="(max-width:900px) 92vw, 1200px" alt="Imagem ilustrativa de óculos de sol diante do mar — não é um produto da Clínica Sanare" loading="lazy" decoding="async"><figcaption><b>Ver bem é viver a paisagem.</b><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figcaption></figure></div>
+<div class="wrap" style="padding:0 clamp(18px,5vw,72px);max-width:1384px;margin:0 auto"><figure class="sa-strip reveal"><img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1600&h=686&q=80" srcset="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=640&h=274&q=80 640w, https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&h=386&q=80 900w, https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1600&h=686&q=80 1600w" sizes="(max-width:900px) 92vw, 1200px" alt="Imagem ilustrativa de óculos de sol diante do mar — não é um produto da Clínica Sanare" width="1600" height="686" loading="lazy" decoding="async"><figcaption><b>Ver bem é viver a paisagem.</b><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figcaption></figure></div>
 
 <!-- SERVICES EXPLORER -->
 <section id="cuidados" class="light" aria-labelledby="cuidados-h">
@@ -352,7 +387,7 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
   <h2 id="sobre-h" class="reveal">Escuta antes da técnica. <i>Clareza depois dela.</i></h2>
   <p class="lead reveal">Nesta proposta, a Sanare se apresenta sem números inventados e sem depoimentos fabricados: apenas princípios de atendimento que a clínica pode validar, ajustar ou substituir pelos seus dados reais.</p>
   <div class="sa-about-split">
-   <figure class="reveal"><img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&h=1200&q=80" srcset="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=650&h=867&q=80 650w, https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&h=1200&q=80 900w" sizes="(max-width:860px) 92vw, 480px" alt="Imagem ilustrativa de óculos de grau sobre mesa de madeira ao entardecer — não é um produto da Clínica Sanare" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figure>
+   <figure class="reveal"><img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&h=1200&q=80" srcset="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=650&h=867&q=80 650w, https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&h=1200&q=80 900w" sizes="(max-width:860px) 92vw, 480px" alt="Imagem ilustrativa de óculos de grau sobre mesa de madeira ao entardecer — não é um produto da Clínica Sanare" width="900" height="1200" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figure>
    <div class="principles">
    <article class="principle reveal"><span class="n">01</span><h3>Consulta completa</h3><p>Da refração ao fundo de olho, a avaliação é apresentada como um todo — não como exames soltos sem explicação.</p></article>
    <article class="principle reveal"><span class="n">02</span><h3>Linguagem clara</h3><p>Cada achado traduzido para a sua rotina: dirigir, ler, trabalhar na tela, cuidar dos filhos.</p></article>
@@ -369,7 +404,7 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
   <h2 id="processo-h" class="reveal">Da ligação ao retorno, <i>em quatro tempos.</i></h2>
   <p class="lead reveal">Percorra a linha do tempo: cada etapa mostra o que preparar e o que esperar.</p>
   <div class="sa-split reveal">
-   <figure><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&h=800&q=80" srcset="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=700&h=560&q=80 700w, https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&h=800&q=80 1000w" sizes="(max-width:860px) 92vw, 520px" alt="Imagem ilustrativa de óculos de grau sobre um livro — não é um produto da Clínica Sanare" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash</span></figure>
+   <figure><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&h=800&q=80" srcset="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=700&h=560&q=80 700w, https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&h=800&q=80 1000w" sizes="(max-width:860px) 92vw, 520px" alt="Imagem ilustrativa de óculos de grau sobre um livro — não é um produto da Clínica Sanare" width="1000" height="800" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash</span></figure>
    <div class="sa-split-copy"><h3>Traga os óculos que você usa hoje</h3><p>Eles contam metade da história: grau atual, adaptação e o que já não funciona. Junto com receitas e exames anteriores, ajudam a consulta a começar do ponto certo — sem repetir o que já foi medido.</p></div>
   </div>
   <div class="timeline reveal">
@@ -435,7 +470,7 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
     </div>
    </div>
    <div class="addr-card reveal">
-    <figure class="sa-contact-photo"><img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1000&h=563&q=80" srcset="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=700&h=394&q=80 700w, https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1000&h=563&q=80 1000w" sizes="(max-width:900px) 92vw, 520px" alt="Imagem ilustrativa de óculos de sol em close — não é um produto da Clínica Sanare" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figure>
+    <figure class="sa-contact-photo"><img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1000&h=563&q=80" srcset="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=700&h=394&q=80 700w, https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1000&h=563&q=80 1000w" sizes="(max-width:900px) 92vw, 520px" alt="Imagem ilustrativa de óculos de sol em close — não é um produto da Clínica Sanare" width="1000" height="563" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figure>
     <svg viewBox="0 0 520 300" role="img" aria-label="Mapa esquemático ilustrativo, sem escala, indicando o bairro Jardim Santo André">
      <rect width="520" height="300" fill="#0b242c"/>
      <g stroke="#2a5563" stroke-width="14" stroke-linecap="round"><path d="M-10 210 H530"/><path d="M120 -10 V310"/><path d="M330 -10 C310 110 370 200 350 310"/><path d="M-10 80 C150 60 330 110 530 70"/></g>
@@ -469,9 +504,10 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
  </div>
 </aside>
 
-<script src="vendor/gsap/gsap.min.js" onerror="this.remove()"></script>
-<script src="vendor/gsap/ScrollTrigger.min.js" onerror="this.remove()"></script>
+<script defer src="vendor/gsap/gsap.min.js" onerror="this.remove()"></script>
+<script defer src="vendor/gsap/ScrollTrigger.min.js" onerror="this.remove()"></script>
 <script>
+document.addEventListener('DOMContentLoaded',function(){
 (function(){
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -520,17 +556,19 @@ range.addEventListener('input',setFocus);setFocus();
 /* hero canvas particles + parallax */
 var cv=$('#heroCanvas'),ctx=cv.getContext('2d'),pts=[],mx=.5,my=.5;
 function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
- pts=Array.from({length:Math.min(90,cv.width/14)},function(){return{x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,s:Math.random()*.35+.08,o:Math.random()*.6+.15};});}
+ pts=Array.from({length:innerWidth<640?28:Math.min(90,cv.width/14)},function(){return{x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,s:Math.random()*.35+.08,o:Math.random()*.6+.15};});}
 size();addEventListener('resize',size);
+var cvOn=true;new IntersectionObserver(function(es){cvOn=es[0].isIntersecting;}).observe(cv);
 (function loop(){
- ctx.clearRect(0,0,cv.width,cv.height);
+ if(cvOn&&!document.hidden){ctx.clearRect(0,0,cv.width,cv.height);
  pts.forEach(function(p){p.y-=p.s;if(p.y<-4){p.y=cv.height+4;p.x=Math.random()*cv.width;}
   ctx.beginPath();ctx.arc(p.x+(mx-.5)*22*p.r,p.y+(my-.5)*22*p.r,p.r,0,7);
-  ctx.fillStyle='rgba(244,205,150,'+p.o+')';ctx.fill();});
+  ctx.fillStyle='rgba(244,205,150,'+p.o+')';ctx.fill();});}
  if(!reduced)requestAnimationFrame(loop);
 })();
 var hero=$('#hero');
 hero.addEventListener('pointermove',function(e){
+ if(!matchMedia('(pointer:fine)').matches||innerWidth<821)return;
  var r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;
  if(reduced)return;
  $$('[data-depth]',hero).forEach(function(el){var d=+el.dataset.depth;
@@ -663,7 +701,7 @@ function go(i){
  $$('.dot',dots).forEach(function(s,j){s.classList.toggle('on',j===cur);});
  count.textContent='Ilustração '+(cur+1)+' de '+SLIDES.length;
 }
-function restart(){clearInterval(timer);if(!reduced)timer=setInterval(function(){go(cur+1);},6500);}
+function restart(){clearInterval(timer);if(!reduced)timer=setInterval(function(){if(!document.hidden)go(cur+1);},innerWidth<640?9000:6500);}
 $('#galPrev').addEventListener('click',function(){go(cur-1);restart();});
 $('#galNext').addEventListener('click',function(){go(cur+1);restart();});
 var tx=null;
@@ -729,10 +767,11 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
  $$('.principle').forEach(function(el,i){
   gsap.from(el,{y:46,opacity:0,duration:.9,delay:i*.08,ease:'power3.out',
    scrollTrigger:{trigger:el,start:'top 88%'},clearProps:'transform,opacity'});});
- gsap.to('.orb.a',{y:120,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.to('.orb.b',{y:-90,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1}});
+ if(innerWidth>820){gsap.to('.orb.a',{y:120,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.orb.b',{y:-90,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1}});}
 }
 })();
+});
 </script>
 </body>
 </html>

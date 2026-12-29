@@ -21,3 +21,26 @@ img,video{max-width:100%}a,button{min-height:44px}
 .yt-reveal.yt-in{opacity:1;transform:none}
 @media(max-width:640px){.yt-nav{width:calc(100% - 24px);justify-content:space-around;bottom:12px}.yt-nav a{padding:11px 8px;font-size:12px}.yt-sell{left:12px;bottom:76px}.yt-top{bottom:76px}body{padding-bottom:84px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.yt-reveal{opacity:1;transform:none}}
+
+/* Mobile/perf: sale card compacto (nao cobre CTA), 44px, safe-area, menos blur/animacao */
+html,body{overflow-x:clip}
+.yt-progress{width:100%;transform:scaleX(0);transform-origin:0 50%}
+.yt-nav a{min-height:44px}
+.yt-sell .x{width:44px;height:44px;min-height:44px;top:4px;right:4px}
+.yt-sell strong{padding-right:40px}
+body.yt-has-sell{padding-bottom:120px}
+@media(max-width:640px){
+ .yt-nav{bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;backdrop-filter:blur(8px)}
+ .yt-nav a{min-height:44px;padding:11px 8px}
+ .yt-top{right:12px;bottom:calc(72px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+ .yt-sell{left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:none;padding:12px 14px;border-radius:16px;backdrop-filter:blur(8px)}
+ .yt-sell strong{font-size:14px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .yt-sell p{font-size:11.5px;line-height:1.35;margin:0 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .yt-sell .row{flex-wrap:nowrap}
+ .yt-sell a{flex:1 1 auto;justify-content:center;padding:11px 12px;white-space:nowrap}
+ .yt-sell a.alt{flex:0 0 auto}
+ body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ body.yt-has-sell{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
+ .yt-reveal{transform:translateY(12px);transition-duration:.45s}
+}
+@media(hover:none){.yt-nav a:hover{background:transparent;color:#fff}}
