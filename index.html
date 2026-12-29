@@ -1,2211 +1,287 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="Yang Tech - Solucoes Digitais Enterprise. Design motion-first para marcas que se recusam a ser estaticas." />
-  <title>Yang Tech / Solucoes Digitais</title>
-  <link rel="preconnect" href="https://images.unsplash.com" />
-  <script defer src="vendor/babylon.js" onerror="this.remove()"></script>
-  <style>
-    :root {
-      --bg: #06060a;
-      --paper: #f1f0eb;
-      --muted: #7a7975;
-      --line: rgba(241,240,235,.1);
-      --acid: #c5ff32;
-      --orange: #ff6b35;
-      --blue: #6d7cff;
-      --red: #ff3b3b;
-      --purple: #a855f7;
-      --green: #22c55e;
-      --radius: 20px;
-      --pad: clamp(20px, 4vw, 60px);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: var(--bg); scroll-behavior: auto; color-scheme: dark; }
-    body { color: var(--paper); background: var(--bg); font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-    img { display: block; max-width: 100%; }
-    :focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
-
-    @media (scripting: none) {
-      .reveal-el { opacity: 1 !important; transform: none !important; visibility: visible !important; }
-    }
-
-    /* UTILITIES */
-    .shell { width: min(1440px, 100%); margin: 0 auto; padding: 0 var(--pad); }
-    .full-screen { min-height: 100svh; position: relative; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
-    .kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--acid); font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; }
-    .kicker::before { content: ""; width: 30px; height: 1px; background: currentColor; }
-    .micro { color: var(--muted); font: 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
-    .ghost-btn { border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.03); padding: 12px 22px; color: var(--muted); font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: all .25s; white-space: nowrap; }
-    .ghost-btn:hover { color: var(--paper); border-color: var(--acid); background: rgba(197,255,50,.08); }
-    .char-reveal { display: inline-block; overflow: hidden; vertical-align: top; }
-    .char-reveal .char { display: inline-block; transform: translateY(110%); will-change: transform; }
-
-    /* LOADING SCREEN */
-    .loader { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; transition: opacity .7s ease, visibility .7s; }
-    .loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
-    .loader-brand { font: 800 16px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .35em; text-transform: uppercase; color: var(--paper); }
-    .loader-bar { width: 200px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
-    .loader-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--acid), var(--green), var(--acid)); border-radius: 2px; }
-
-    /* TOPBAR */
-    .topbar { position: fixed; z-index: 100; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 20px var(--pad); padding-top: max(20px, env(safe-area-inset-top)); pointer-events: none; transition: background .4s, backdrop-filter .4s, padding .4s; }
-    .topbar.scrolled { background: rgba(6,6,10,.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 14px var(--pad); }
-    .topbar > * { pointer-events: auto; }
-    .brand { display: flex; align-items: center; gap: 12px; font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--paper); }
-    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--acid); border-radius: 50%; font-size: 11px; color: var(--acid); transition: background .3s, color .3s; }
-    .brand:hover .brand-mark { background: var(--acid); color: var(--bg); }
-    .toplinks { display: flex; gap: 24px; font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .14em; }
-    .toplinks a { opacity: .6; transition: opacity .25s, color .25s; position: relative; }
-    .toplinks a:hover, .toplinks a.active { opacity: 1; color: var(--acid); }
-    .toplinks a::after { content: ""; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--acid); transition: width .3s; }
-    .toplinks a:hover::after { width: 100%; }
-    .lang-switcher { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; margin-left: 20px; }
-    .lang-btn { padding: 6px 14px; font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); transition: all .2s; cursor: pointer; min-width: 44px; min-height: 44px; }
-    .lang-btn.active { background: var(--acid); color: var(--bg); }
-    .lang-btn:hover:not(.active) { color: var(--paper); }
-
-    /* Mobile nav */
-    .menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; }
-    .menu-toggle span { display: block; width: 22px; height: 1.5px; background: var(--paper); position: relative; transition: transform .3s, opacity .3s; }
-    .menu-toggle span::before, .menu-toggle span::after { content: ''; position: absolute; left: 0; width: 100%; height: 100%; background: var(--paper); transition: transform .3s; }
-    .menu-toggle span::before { transform: translateY(-7px); }
-    .menu-toggle span::after { transform: translateY(7px); }
-    .menu-toggle.is-open span { background: transparent; }
-    .menu-toggle.is-open span::before { transform: rotate(45deg); }
-    .menu-toggle.is-open span::after { transform: rotate(-45deg); }
-    .mobile-nav { position: fixed; inset: 0; z-index: 9998; background: rgba(6,6,10,.97); backdrop-filter: blur(20px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s, visibility .4s; }
-    .mobile-nav.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
-    .mobile-nav a { font: 600 1.5rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .12em; opacity: .8; transition: opacity .2s, color .2s; }
-    .mobile-nav a:hover { opacity: 1; color: var(--acid); }
-
-    /* HERO */
-    .hero { min-height: 100svh; position: relative; display: flex; align-items: center; isolation: isolate; padding: 100px 0 140px; }
-    .hero-bg { position: absolute; inset: 0; z-index: -2; }
-    .hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .12; filter: grayscale(.5) contrast(1.15); }
-    .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,6,10,.2) 0%, rgba(6,6,10,.6) 50%, var(--bg) 100%); }
-    .hero-inner { display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; align-items: center; width: min(1440px, 100%); margin: 0 auto; padding: 0 var(--pad); position: relative; z-index: 2; }
-    .hero-eyebrow { margin-bottom: 24px; }
-    .hero-title { font-size: clamp(42px, 6.5vw, 100px); font-weight: 200; line-height: .92; letter-spacing: -.04em; margin: 0; }
-    .hero-title em { font-style: normal; font-weight: 700; color: var(--acid); }
-    .hero-title .line { display: block; overflow: hidden; }
-    .hero-title .line > span { display: block; transform: translateY(115%); }
-    .hero-sub { margin-top: 32px; max-width: 420px; font-size: 15px; line-height: 1.75; color: var(--muted); font-weight: 300; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-    .hero-cta { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border: 1px solid var(--line); border-radius: 99px; font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; transition: all .3s; }
-    .hero-cta svg { width: 16px; height: 16px; fill: currentColor; }
-    .hero-cta.primary { border-color: var(--acid); color: var(--acid); }
-    .hero-cta.primary:hover { background: rgba(197,255,50,.08); }
-    .hero-cta.secondary { color: var(--muted); }
-    .hero-cta.secondary:hover { border-color: var(--paper); color: var(--paper); }
-    .hero-meta { display: flex; gap: 40px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
-    .hero-meta-item { display: flex; flex-direction: column; gap: 6px; }
-    .hero-meta-item strong { font-size: clamp(24px, 3vw, 40px); font-weight: 200; letter-spacing: -.03em; }
-    .hero-meta-item span { font: 500 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; }
-
-    /* ASCII GLOBE */
-    .hero-orb-wrap { position: relative; height: 70vh; display: flex; align-items: center; justify-content: center; }
-    .hero-orb { position: relative; cursor: crosshair; }
-    .orb-ascii { position: relative; pointer-events: none; }
-    .orb-ascii pre { font: 8px/9px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--paper); letter-spacing: 0; margin: 0; padding: 0; white-space: pre; text-align: center; user-select: none; display: block; }
-
-    /* HERO MARQUEE */
-    .hero-marquee { position: absolute; bottom: 0; left: 0; right: 0; padding: 18px 0; border-top: 1px solid var(--line); background: rgba(6,6,10,.8); backdrop-filter: blur(8px); overflow: hidden; white-space: nowrap; z-index: 3; }
-    .hero-marquee-track { display: inline-flex; gap: 48px; animation: marqueeScroll 25s linear infinite; }
-    .hero-marquee-item { font: 700 clamp(12px, 1.5vw, 18px)/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .18em; color: var(--muted); opacity: .4; }
-    .hero-marquee-item .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--acid); margin-right: 14px; vertical-align: middle; }
-    @keyframes marqueeScroll { to { transform: translateX(-50%); } }
-    .scroll-note { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); color: var(--muted); font: 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .16em; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 3; }
-    .scroll-note::after { content: ""; width: 1px; height: 24px; background: linear-gradient(to bottom, var(--acid), transparent); animation: scrollPulse 2s ease-in-out infinite; }
-    @keyframes scrollPulse { 0%, 100% { opacity: .3; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.4); } }
-
-    /* FULL-SCREEN IMAGE SECTIONS */
-    .img-section { min-height: 100svh; position: relative; display: flex; align-items: center; overflow: hidden; }
-    .img-section-bg { position: absolute; inset: 0; z-index: -1; }
-    .img-section-bg img { width: 100%; height: 100%; object-fit: cover; }
-    .img-section-bg::after { content: ""; position: absolute; inset: 0; }
-    .img-section.left-overlay .img-section-bg::after { background: linear-gradient(90deg, var(--bg) 0%, rgba(6,6,10,.85) 40%, rgba(6,6,10,.2) 100%); }
-    .img-section.right-overlay .img-section-bg::after { background: linear-gradient(-90deg, var(--bg) 0%, rgba(6,6,10,.85) 40%, rgba(6,6,10,.2) 100%); }
-    .img-section.center-overlay .img-section-bg::after { background: radial-gradient(ellipse at center, rgba(6,6,10,.9) 0%, rgba(6,6,10,.5) 60%, rgba(6,6,10,.3) 100%); }
-    .img-content { position: relative; z-index: 2; width: min(1440px, 100%); margin: 0 auto; padding: 80px var(--pad); }
-    .img-content.narrow { max-width: 600px; }
-    .img-content.narrow.left { margin-right: auto; }
-    .img-content.narrow.right { margin-left: auto; }
-    .img-content h2 { font-size: clamp(40px, 6.5vw, 96px); font-weight: 200; line-height: .9; letter-spacing: -.06em; text-transform: uppercase; margin: 20px 0 0; }
-    .img-content p { margin-top: 24px; font-size: 15px; line-height: 1.75; color: var(--muted); max-width: 480px; }
-
-    /* DIGITAL SECTION — centered, interactive Babylon field bg */
-    .digital-section { min-height: 100svh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border-top: 1px solid var(--line); background: #030305; }
-    .digital-babylon { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
-    .digital-section::before, .digital-section::after { content: ""; position: absolute; left: 0; right: 0; height: 140px; z-index: 1; pointer-events: none; }
-    .digital-section::before { top: 0; background: linear-gradient(180deg, var(--bg), transparent); }
-    .digital-section::after { bottom: 0; background: linear-gradient(0deg, var(--bg), transparent); }
-    .digital-inner { position: relative; z-index: 2; width: min(1080px, 100%); margin: 0 auto; padding: clamp(90px, 14vh, 160px) var(--pad); display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .digital-inner .kicker::after { content: ""; width: 30px; height: 1px; background: currentColor; }
-    .digital-inner h2 { font-size: clamp(42px, 7vw, 104px); font-weight: 200; line-height: .9; letter-spacing: -.05em; text-transform: uppercase; margin: 20px 0 0; }
-    .digital-inner > p { margin-top: 26px; max-width: 620px; font-size: 15px; line-height: 1.8; color: var(--muted); }
-    .feature-grid { margin-top: clamp(44px, 7vh, 72px); width: 100%; max-width: 920px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-    .feature-item { position: relative; isolation: isolate; background: rgba(6,6,10,.66); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 28px 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; transition: background .35s; }
-    .feature-item::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 0%, rgba(197,255,50,.09), transparent 65%); opacity: 0; transition: opacity .35s; }
-    .feature-item:hover { background: rgba(6,6,10,.85); }
-    .feature-item:hover::before { opacity: 1; }
-    .feature-item .fi-num { font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--acid); letter-spacing: .16em; }
-    .feature-item .fi-text { font-size: 13px; color: var(--paper); line-height: 1.65; }
-
-    /* HORIZONTAL GALLERY */
-    .gallery-wrapper { overflow: hidden; position: relative; }
-    .gallery-pin { display: flex; flex-wrap: nowrap; gap: 32px; padding: 0 var(--pad); width: max-content; }
-    .gallery-intro { min-width: 45vw; display: flex; flex-direction: column; justify-content: center; padding-right: 60px; flex-shrink: 0; }
-    .gallery-intro h2 { font-size: clamp(40px, 6vw, 88px); font-weight: 200; line-height: .9; letter-spacing: -.06em; text-transform: uppercase; margin: 16px 0 0; }
-    .gallery-intro p { margin-top: 20px; color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 380px; }
-    .g-card { flex-shrink: 0; width: clamp(260px, 22vw, 340px); min-height: 320px; border-radius: var(--radius); overflow: hidden; position: relative; display: flex; flex-direction: column; background: rgba(255,255,255,.02); transition: transform .5s cubic-bezier(.22,1,.36,1); cursor: pointer; isolation: isolate; }
-    .g-card::before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:conic-gradient(from var(--rainbow-angle,0deg),#ff3b3b,#ff6b35,#c5ff32,#22c55e,#6d7cff,#a855f7,#ff3b3b); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:rainbowBorder 4s linear infinite; z-index:-1; }
-    .g-card:hover { transform: translateY(-6px); }
-    @property --rainbow-angle { syntax:'<angle>'; inherits:false; initial-value:0deg; }
-    @keyframes rainbowBorder { to { --rainbow-angle:360deg; } }
-    .g-card-visual { flex: 1; position: relative; overflow: hidden; min-height: 160px; }
-    .g-card-visual img, .g-card-visual iframe { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22,1,.36,1), filter .5s; filter: grayscale(.3) brightness(.85); }
-    .g-card:hover .g-card-visual img { transform: scale(1.06); filter: grayscale(0) brightness(1); }
-    .g-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,6,10,.55) 0%, rgba(6,6,10,.1) 35%, transparent 60%); z-index: 2; pointer-events: none; }
-    .g-card-initial { position:absolute; inset:0; display:grid; place-items:center; background:#0c0e14; }
-    .g-card-initial span { font:200 clamp(64px,10vw,120px)/1 Inter,sans-serif; color:rgba(241,240,235,.07); letter-spacing:-.06em; transition:color .5s; }
-    .g-card:hover .g-card-initial span { color:rgba(241,240,235,.14); }
-    .g-card-number { position: absolute; top: 16px; right: 18px; z-index: 3; font: 800 clamp(48px, 5vw, 72px)/1 Inter, sans-serif; letter-spacing: -.06em; opacity: .06; color: var(--paper); }
-    .g-card-tag { position: absolute; top: 16px; left: 18px; z-index: 3; font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .14em; color: var(--acid); background: rgba(6,6,10,.7); padding: 5px 10px; border-radius: 4px; backdrop-filter: blur(8px); }
-    .g-card-body { padding: 24px; position: relative; z-index: 3; background: var(--bg); }
-    .g-card-title { font-size: clamp(20px, 2.2vw, 28px); font-weight: 600; letter-spacing: -.04em; line-height: 1.05; margin: 0; }
-    .g-card-desc { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .g-card-services { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
-    .g-card-services span { font: 500 8px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); transition: border-color .3s, color .3s; }
-    .g-card:hover .g-card-services span { border-color: rgba(197,255,50,.25); color: var(--paper); }
-    .g-card-result { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font: 500 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--acid); letter-spacing: .04em; text-transform: uppercase; }
-    .g-card-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--acid); font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .12em; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
-    .g-card:hover .g-card-cta { opacity: 1; transform: translateY(0); }
-    .g-card-cta::after { content: "\2197"; }
-    .gallery-progress { position: absolute; bottom: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--acid), var(--green), var(--acid)); z-index: 10; width: 0%; }
-
-
-
-    /* PROCESS SECTION — pinned, scrubbed operating system */
-    /* STATS */
-    .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; padding: 80px 0; border-top: 1px solid var(--line); }
-    .stat { text-align: center; padding: 36px 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.015); transition: border-color .3s, background .3s; }
-    .stat:hover { border-color: rgba(197,255,50,.25); background: rgba(197,255,50,.02); }
-    .stat-num { display: block; font-size: clamp(36px,5vw,64px); font-weight: 900; letter-spacing: -.06em; color: var(--acid); }
-    .stat-label { display: block; margin-top: 10px; color: var(--muted); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .1em; }
-
-    /* CAPABILITIES */
-    .cap-section { border-top: 1px solid var(--line); padding: 120px 0; }
-    .cap-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-    .cap-cell { padding: 40px 28px; background: var(--bg); display: flex; flex-direction: column; gap: 14px; transition: background .3s; }
-    .cap-cell:hover { background: rgba(255,255,255,.025); }
-    .cap-icon { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 12px; display: grid; place-items: center; font: 600 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--acid); transition: border-color .3s; }
-    .cap-cell:hover .cap-icon { border-color: var(--acid); }
-    .cap-cell h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.03em; }
-    .cap-cell p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-    .cap-cell .cap-tag { margin-top: auto; font: 500 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; opacity: .5; }
-
-    /* CONTACT */
-    .contact-section { min-height: 100svh; position: relative; display: flex; align-items: center; overflow: hidden; border-top: 1px solid var(--line); }
-    .contact-bg { position: absolute; inset: 0; z-index: -1; }
-    .contact-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .1; filter: grayscale(.6); }
-    .contact-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--bg) 0%, rgba(6,6,10,.9) 50%, rgba(6,6,10,.7) 100%); }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: min(1440px, 100%); margin: 0 auto; padding: 100px var(--pad); position: relative; z-index: 2; }
-    .contact-left h3 { margin: 0 0 18px; font-size: clamp(32px, 4.5vw, 56px); font-weight: 200; letter-spacing: -.04em; line-height: 1; }
-    .contact-left p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; max-width: 400px; }
-    .contact-channels { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
-    .contact-ch { position:relative; overflow:hidden; display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; transition: border-color .3s, background .3s, transform .3s; }
-    .contact-ch:hover { border-color: var(--acid); background: rgba(197,255,50,.03); transform: translateX(6px); }
-    .contact-ch svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
-    .contact-ch span { color: var(--muted); font-size: 10px; margin-left: auto; text-transform: uppercase; letter-spacing: .1em; }
-    .contact-right { display: flex; flex-direction: column; gap: 20px; }
-    .contact-card { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.02); transition: border-color .3s; }
-    .contact-card:hover { border-color: rgba(197,255,50,.15); }
-    .contact-card-label { font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--acid); letter-spacing: .14em; text-transform: uppercase; }
-    .contact-card-list { margin: 18px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 2; }
-    .contact-card-list li::marker { color: var(--acid); }
-    .contact-card-text { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-
-    /* FOOTER */
-    footer { padding: 60px 0 100px; padding-bottom: max(100px, calc(40px + env(safe-area-inset-bottom))); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 24px; color: var(--muted); font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .magnet { display: inline-flex; align-items: center; gap: 12px; border: 1px solid var(--acid); border-radius: 99px; padding: 18px 26px; color: var(--acid); text-transform: uppercase; font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; cursor: pointer; transition: background .25s; }
-    .magnet:hover { background: rgba(197,255,50,.06); }
-    .magnet i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-
-    /* TOAST */
-    .toast { position: fixed; z-index: 200; right: 20px; bottom: max(20px, calc(20px + env(safe-area-inset-bottom))); max-width: 300px; padding: 14px 18px; border: 1px solid var(--acid); border-radius: 12px; background: #0d110a; color: var(--acid); font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; transform: translateY(140%); opacity: 0; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    #babylonBg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -10; pointer-events: none; opacity: .2; }
-
-    /* RESPONSIVE */
-    @media (max-width: 1024px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      .hero-orb-wrap { height: 40vh; }
-      .orb-ascii pre { font-size: 6.5px; line-height: 7.3px; }
-      .plugin-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .gallery-intro { min-width:0; }
-      .g-card { width:100%; min-height:0; }
-      .digital-section { min-height:auto; }
-      .digital-inner { padding-top:80px; padding-bottom:80px; }    }
-    @media (max-width: 900px) {
-      .stats-row { grid-template-columns: repeat(2,1fr); }
-      .cap-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .img-section.left-overlay .img-section-bg::after,
-      .img-section.right-overlay .img-section-bg::after { background: linear-gradient(180deg, rgba(6,6,10,.7) 0%, rgba(6,6,10,.92) 100%); }
-    }
-    /* ── MOBILE: ≤600px (phone) ── */
-    @media (max-width: 600px) {
-      /* Topbar */
-      .toplinks { display: none; }
-      .menu-toggle { display: flex; }
-      .lang-switcher { margin-left: auto; }
-      .lang-btn { min-height: 48px; min-width: 48px; padding: 8px 16px; font-size: 10px; }
-      .topbar { padding: 14px var(--pad); padding-top: max(14px, env(safe-area-inset-top)); }
-      .topbar.scrolled { padding: 10px var(--pad); }
-
-      /* Mobile nav — full-height, large touch targets */
-      .mobile-nav { gap: 0; padding: 80px 0 40px; justify-content: flex-start; }
-      .mobile-nav a { display: flex; align-items: center; width: 100%; padding: 16px 32px; font-size: 1.2rem; min-height: 56px; }
-
-      /* Hero */
-      .hero { padding: 80px 0 120px; }
-      .hero-title { font-size: clamp(32px, 12vw, 56px); }
-      .hero-sub { font-size: 14px; max-width: 100%; }
-      .hero-orb-wrap { height: 35vh; }
-      .orb-ascii pre { font-size: 5px; line-height: 5.5px; }
-      .hero-meta { flex-direction: column; gap: 14px; }
-      .hero-ctas { flex-direction: column; }
-      .hero-cta { width: 100%; justify-content: center; min-height: 48px; }
-      .hero-marquee { padding: 14px 0; }
-
-      /* Gallery — single column */
-      .gallery-wrapper.full-screen { min-height: auto; padding: 64px 0; }
-      .gallery-pin { width: 100%; max-width: 100%; display: grid; grid-template-columns: 1fr; gap: 16px; padding: 0 var(--pad); transform: none !important; }
-      .g-card { width: 100%; min-height: 280px; }
-      .g-card-visual { min-height: 140px; }
-      .g-card-body { padding: 20px 16px; }
-      .g-card-cta { opacity: 1; transform: none; }
-
-      /* Image sections */
-      .img-section { min-height: 65svh; overflow: hidden; }
-      .img-content { padding: 48px var(--pad); }
-      .img-content.narrow { max-width: 100%; }
-      .img-content h2 { font-size: clamp(28px, 7vw, 48px); letter-spacing: -.04em; }
-      .img-content p { font-size: 13px; line-height: 1.7; max-width: 100%; }
-
-      /* Digital section */
-      .feature-grid { grid-template-columns: 1fr; }
-      .digital-inner > p { font-size: 14px; }
-      .feature-item { padding: 22px 18px; }
-
-      /* Contact */
-      .contact-section { min-height: auto; padding: 72px 0; }
-      .contact-grid { padding: 60px var(--pad); gap: 40px; }
-      .contact-left h3 { font-size: clamp(26px, 6vw, 40px); }
-      .contact-channels { gap: 10px; }
-      .contact-ch { padding: 14px 16px; min-height: 52px; }
-
-      /* Capabilities */
-      .cap-section { padding: 72px 0; }
-      .cap-cell { padding: 28px 20px; }
-
-      /* Stats */
-      .stats-row { padding: 60px 0; gap: 12px; grid-template-columns: 1fr 1fr; }
-      .stat { padding: 24px 12px; }
-
-      /* Section heads */
-      .section-head { display: block; }
-      .section-head p { margin-top: 16px; }
-
-      /* Footer */
-      footer { flex-direction: column; text-align: center; padding-bottom: max(40px, calc(40px + env(safe-area-inset-bottom))); }
-
-      /* Cursor */
-      .cursor-preview { display: none; }
-    }
-    @media (min-width:601px) and (max-width:1024px) {
-      .gallery-wrapper.full-screen { min-height:auto; padding:88px 0; }
-      .gallery-pin.gallery-tablet { width:100%; max-width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; padding:0 var(--pad); transform:none!important; }
-      .gallery-tablet .gallery-intro { grid-column:1/-1; min-width:0; max-width:100%; padding:0 0 24px; }
-      .gallery-tablet .g-card { width:100%; min-height:360px; }
-      .gallery-tablet .g-card:last-child { grid-column:1/-1; width:min(50%,340px); justify-self:center; }
-    }
-    @media (max-width:360px) {
-      :root { --pad:16px; }
-      .topbar { padding-left:12px; padding-right:12px; }
-      .brand { gap:8px; }
-      .brand-mark { width:32px; height:32px; }
-      .lang-btn { min-width:44px; min-height:48px; padding-inline:12px; }
-      .menu-toggle { width:44px; height:48px; }
-      .mobile-nav a { padding: 14px 24px; font-size: 1.1rem; min-height: 52px; }
-      .hero-title { font-size:clamp(28px,10.4vw,44px); }
-      html,body { max-width:100%; overflow-x:clip!important; }
-      .hero-marquee { max-width:100vw; overflow-x:hidden; }
-      .hero-meta-item strong { font-size: 28px; }
-      .hero-meta-item span { font-size: 8px; }
-      .stats-row { grid-template-columns: 1fr; gap: 10px; }
-      .stat-num { font-size: 36px; }
-      .contact-grid { padding: 48px var(--pad); }
-      .cap-grid { grid-template-columns: 1fr; }
-
-      /* ASCII: scale down on phones */
-      .ascii-deco { font-size: 5px; line-height: 5.5px; }
-      .cap-cell .ascii-icon { font-size: 6px; bottom: -8px; right: -8px; }
-      .stat .ascii-bg { inset: -15px; font-size: 5px; line-height: 6px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .001ms !important;
-        scroll-behavior: auto !important;
-      }
-      .hero-title .line > span { transform: none !important; opacity: 1 !important; }
-      .reveal-el { opacity: 1 !important; transform: none !important; }
-      .scroll-note::after { animation: none; opacity: .5; }
-      #babylonBg { display: none !important; }
-      .digital-babylon { display: none !important; }
-      .hero-orb-wrap { display: none !important; }
-      .hero-marquee-track { animation: none; }
-      .char-reveal .char { transform: none !important; }
-      .g-card:hover { transform: none; }
-      .contact-ch:hover { transform: none; }
-    }
-    @media (hover: none) and (pointer: coarse) { a, button, [role="button"] { touch-action: manipulation; } }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
-
-    /* ─── ASCII SITE-WIDE EFFECTS ─── */
-    .hero-cta, .ghost-btn, .magnet, .contact-ch, .lang-btn {
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-cta::before, .ghost-btn::before, .magnet::before,
-    .contact-ch::before, .lang-btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(90deg, transparent 0px, rgba(197,255,50,.07) 1px, transparent 2px, transparent 5px);
-      transform: translateX(-101%);
-      transition: transform .55s cubic-bezier(.22,1,.36,1);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .hero-cta:hover::before, .ghost-btn:hover::before, .magnet:hover::before,
-    .contact-ch:hover::before, .lang-btn:hover::before {
-      transform: translateX(101%);
-    }
-    .hero-cta > *, .ghost-btn > *, .magnet > *,
-    .contact-ch > *, .lang-btn > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    [data-ascii-deco] { position: relative; overflow: hidden; }
-
-    .ascii-deco {
-      font: 8px/10px ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--acid);
-      white-space: pre;
-      pointer-events: none;
-      user-select: none;
-      position: absolute;
-      opacity: .025;
-      transition: opacity .7s cubic-bezier(.22,1,.36,1);
-      z-index: 0;
-      letter-spacing: 0;
-      will-change: opacity;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-    [data-ascii-deco]:hover > .ascii-deco { opacity: .16; }
-
-    .ascii-deco.pos-tr { top: 0; right: 0; }
-    .ascii-deco.pos-tl { top: 0; left: 0; }
-    .ascii-deco.pos-bl { bottom: 0; left: 0; }
-    .ascii-deco.pos-br { bottom: 0; right: 0; }
-    .ascii-deco.pos-bleed-r { top: 0; right: 0; }
-    .ascii-deco.pos-bleed-l { top: 0; left: 0; }
-    .ascii-deco.pos-bleed-b { bottom: 0; left: 0; }
-    .ascii-deco.pos-center-r { top: 0; right: 0; }
-    .ascii-deco.pos-center-l { top: 0; left: 0; }
-
-    .cap-cell { position: relative; overflow: hidden; }
-    .cap-cell .ascii-icon {
-      font: 8px/10px ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--acid);
-      opacity: 0;
-      position: absolute;
-      bottom: -12px;
-      right: -12px;
-      pointer-events: none;
-      transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
-      white-space: pre;
-      transform: translateY(12px);
-    }
-    .cap-cell:hover .ascii-icon { opacity: .2; transform: translateY(0); }
-
-    .stat { position: relative; overflow: hidden; }
-    .stat .ascii-bg {
-      position: absolute;
-      inset: -30px;
-      display: grid;
-      place-items: center;
-      font: 7px/9px ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--acid);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .6s;
-      overflow: hidden;
-    }
-    .stat:hover .ascii-bg { opacity: .1; }
-
-    .hero-ascii-scan {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--acid), transparent);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 200;
-      transition: none;
-    }
-    .hero-ascii-scan.active {
-      animation: asciiScanLine .5s ease-out forwards;
-    }
-    @keyframes asciiScanLine {
-      0% { top: 0; opacity: .6; }
-      100% { top: 100vh; opacity: 0; }
-    }
-
-    .ascii-click-ring {
-      position: absolute;
-      border: 1px solid var(--acid);
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 10;
-    }
-
-    /* =========================================================
-       MODERN UI/UX PATCH (index.html)
-       - Section eyebrow accent line
-       - Capabilities icon tiles
-       - Services band (between hero and projects)
-       - Vocabulary ticker / motion strip
-       - Animated stat counters
-       - Modern 4-column footer
-       ========================================================= */
-    .section-eyebrow-bar{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;margin-bottom:54px;padding-bottom:24px;border-bottom:1px solid var(--line);}
-    .section-eyebrow-bar .seb-left .kicker{margin-bottom:14px;}
-    .section-eyebrow-bar h2{margin:0;font-size:clamp(38px,6vw,84px);font-weight:200;line-height:.92;letter-spacing:-.06em;text-transform:uppercase;max-width:18ch;}
-    .section-eyebrow-bar .seb-right{max-width:42ch;font-size:14px;line-height:1.7;color:var(--muted);text-align:right;}
-    @media(max-width:760px){.section-eyebrow-bar{grid-template-columns:1fr;gap:18px;}.section-eyebrow-bar .seb-right{text-align:left;}}
-
-    /* ── SERVICES BAND ── */
-    .services-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:100px 0 110px;background:linear-gradient(180deg,rgba(197,255,50,.018),transparent 60%);}
-    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
-    @media(max-width:1024px) and (min-width:601px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-    .service-cell{position:relative;padding:36px 32px 32px;background:var(--bg);display:flex;flex-direction:column;gap:18px;transition:background .3s;isolation:isolate;}
-    .service-cell::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 100% 0%,rgba(197,255,50,.07),transparent 55%);opacity:0;transition:opacity .35s;}
-    .service-cell:hover{background:rgba(255,255,255,.028);}
-    .service-cell:hover::before{opacity:1;}
-    .service-cell svg{width:32px;height:32px;stroke:var(--acid);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.22,1,.36,1);}
-    .service-cell:hover svg{transform:translateY(-3px) rotate(-3deg);}
-    .service-cell h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.03em;line-height:1.2;}
-    .service-cell p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;}
-    .service-cell .service-meta{margin-top:auto;display:flex;align-items:center;gap:10px;font:500 9px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.55;}
-    .service-cell .service-meta i{width:18px;height:1px;background:var(--muted);}
-    .service-cell:hover .service-meta{color:var(--acid);opacity:1;}
-    .service-cell:hover .service-meta i{background:var(--acid);}
-
-    /* ── SERVICES MOBILE: centered header + alternating zigzag cards ── */
-    @media(max-width:600px){
-      .section-eyebrow-bar{justify-items:center;text-align:center;}
-      .section-eyebrow-bar .seb-left{display:flex;flex-direction:column;align-items:center;}
-      .section-eyebrow-bar h2{max-width:none;margin-inline:auto;font-size:clamp(30px,9vw,44px);}
-      .section-eyebrow-bar .seb-right{text-align:center;margin-inline:auto;}
-      .services-grid{display:flex;flex-direction:column;background:none;border:0;border-radius:0;overflow:visible;}
-      .service-cell{width:min(88%,360px);margin-bottom:14px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.02);}
-      .service-cell:nth-child(odd){align-self:flex-start;border-top-left-radius:6px;}
-      .service-cell:nth-child(even){align-self:flex-end;border-top-right-radius:6px;}
-    }
-
-    /* ── VOCABULARY TICKER ── */
-    .vocab-strip{position:relative;padding:34px 0;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;}
-    .vocab-strip::before,.vocab-strip::after{content:"";position:absolute;top:0;bottom:0;width:140px;z-index:2;pointer-events:none;}
-    .vocab-strip::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
-    .vocab-strip::after{right:0;background:linear-gradient(270deg,var(--bg),transparent);}
-    .vocab-track{display:flex;width:max-content;gap:0;animation:vocabScroll 38s linear infinite;align-items:center;}
-    .vocab-track:hover{animation-play-state:paused;}
-    .vocab-item{display:inline-flex;align-items:center;gap:24px;padding:0 30px;font:600 clamp(13px,1.3vw,18px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);}
-    .vocab-item .vdot{width:7px;height:7px;border-radius:50%;background:var(--acid);}
-    .vocab-item:nth-child(odd) .vdot{background:var(--blue);}
-    .vocab-item:nth-child(3n) .vdot{background:var(--green);}
-    .vocab-item:nth-child(4n) .vdot{background:var(--orange);}
-    @keyframes vocabScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    @media(prefers-reduced-motion:reduce){.vocab-track{animation:none!important;}}
-
-    /* ── STAT COUNTERS ── */
-    .stats-strip{padding:88px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);position:relative;overflow:hidden;}
-    @media(max-width:600px){.services-band{padding:64px 0 72px;}.service-cell{padding:28px 20px 24px;}.stats-strip{padding:60px 0;}}
-    .stats-strip::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 90% at 50% 50%,rgba(197,255,50,.04),transparent);pointer-events:none;}
-    .stats-strip-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
-    @media(max-width:760px){.stats-strip-inner{grid-template-columns:repeat(2,1fr);}}
-    .stat-item{padding:14px 28px 14px 0;border-right:1px solid var(--line);position:relative;}
-    .stat-item:last-child{border-right:0;}
-    .stat-num{font:200 clamp(48px,6vw,84px)/1 Inter,sans-serif;letter-spacing:-.06em;color:var(--paper);}
-    .stat-num sup,.stat-num b{font:500 14px/1 ui-monospace,monospace;color:var(--acid);vertical-align:super;margin-left:6px;letter-spacing:.06em;text-transform:uppercase;}
-    .stat-label{margin-top:18px;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
-
-    /* ── TESTIMONIAL / CLIENT LOGO MOCK ── */
-    .client-mosaic{padding:100px 0;border-top:1px solid var(--line);}
-    .client-mosaic-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;}
-    @media(max-width:900px){.client-mosaic-grid{grid-template-columns:repeat(3,1fr);}}
-    @media(max-width:600px){.client-mosaic-grid{grid-template-columns:repeat(2,1fr);}.client-mosaic{padding:72px 0;}.client-mosaic-cell{padding:20px 16px;min-height:100px;}}
-    .client-mosaic-cell{padding:30px 22px;background:var(--bg);display:flex;flex-direction:column;gap:6px;min-height:120px;transition:background .3s;}
-    .client-mosaic-cell:hover{background:rgba(255,255,255,.028);}
-    .client-mosaic-cell .cmc-name{font:700 13px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);}
-    .client-mosaic-cell .cmc-meta{font:500 9px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
-    .client-mosaic-cell .cmc-tag{margin-top:auto;display:inline-flex;align-items:center;gap:7px;font:500 9px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acid);}
-    .client-mosaic-cell .cmc-tag i{width:14px;height:1px;background:var(--acid);}
-
-    /* ── MODERN FOOTER ── */
-    .modern-footer{border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(255,255,255,.02));padding:84px 0 36px;}
-    .modern-footer-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:48px;padding-bottom:64px;border-bottom:1px solid var(--line);}
-    @media(max-width:900px){.modern-footer-top{grid-template-columns:1fr 1fr;gap:36px;}}
-    @media(max-width:560px){.modern-footer-top{grid-template-columns:1fr;}}
-    .mf-brand h4{font:700 11px/1 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--paper);margin:0 0 16px;}
-    .mf-brand p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;max-width:30ch;}
-    .mf-col h5{font:700 10px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acid);margin:0 0 22px;}
-    .mf-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
-    .mf-col a{color:var(--muted);font-size:13px;line-height:1.4;transition:color .2s;display:inline-flex;align-items:center;gap:8px;}
-    .mf-col a:hover{color:var(--paper);}
-    .mf-col a::before{content:"→";opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s;color:var(--acid);}
-    .mf-col a:hover::before{opacity:1;transform:translateX(0);}
-    .footer-social-row{margin-top:24px;display:flex;gap:8px;}
-    .footer-social-row a{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);transition:color .2s,border-color .2s,background .2s;}
-    .footer-social-row a:hover{color:var(--acid);border-color:var(--acid);background:rgba(197,255,50,.06);}
-    .footer-social-row svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;}
-    .modern-footer-bottom{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-top:24px;font:500 10px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
-    @media(max-width:560px){.modern-footer-bottom{flex-direction:column;align-items:flex-start;gap:12px;}}
-    .mf-status{display:inline-flex;align-items:center;gap:8px;color:var(--muted);}
-    .mf-status i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(34,197,94,.6);animation:mfPulse 2.4s ease-in-out infinite;}
-    @keyframes mfPulse{0%,100%{opacity:.4;}50%{opacity:1;}}
-
-    /* ── Cap cell modernization — real SVG icons next to small number ── */
-    .cap-cell .cap-icon{position:relative;}
-    .cap-cell .cap-icon i.cap-icon-tag{position:absolute;top:-10px;right:-14px;font:700 8px/1 ui-monospace,monospace;color:var(--muted);opacity:.55;}
-    .cap-icon-svg{width:18px;height:18px;stroke:var(--acid);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yang Tech — Sites que vendem para clínicas e marcas | Poços de Caldas · São João da Boa Vista</title>
+<meta name="description" content="A Yang Tech cria sites premium, rápidos e feitos para converter: agendamento pelo WhatsApp, Google, motion design e páginas de proposta prontas para aprovar. Veja 7 conceitos reais para clínicas da região.">
+<meta property="og:title" content="Yang Tech — Sites que vendem">
+<meta property="og:description" content="7 conceitos de sites para clínicas da região, prontos para aprovar. Hero, agendamento, WhatsApp e motion em uma página só.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306060a' stroke='%23c5ff32' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%23c5ff32' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#06060a;--bg2:#0b0b12;--paper:#f4f3ee;--muted:#a7a69f;--line:rgba(244,243,238,.12);--acid:#c5ff32;--orange:#ff6b35;--radius:22px;--pad:clamp(20px,4.5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--acid);outline-offset:3px;border-radius:6px}
+.shell{width:min(1280px,100%);margin:0 auto;padding:0 var(--pad)}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--acid);font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase}
+.kicker::before{content:"";width:30px;height:1px;background:currentColor}
+h2{font-size:clamp(32px,4.6vw,58px);font-weight:750;letter-spacing:-.03em;line-height:1.02;margin:18px 0 16px}
+h2 em{font-style:normal;color:var(--acid)}
+.lead{color:var(--muted);font-size:clamp(15px,1.6vw,18px);max-width:660px}
+section{padding:clamp(72px,10vw,130px) 0}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acid),var(--orange));z-index:200}
+header{position:fixed;inset:0 0 auto;z-index:100;transition:background .3s}
+header.scrolled{background:rgba(6,6,10,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);width:min(1280px,100%);margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font:800 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em}
+.brand b{display:grid;place-items:center;width:38px;height:38px;border:1.5px solid var(--acid);border-radius:50%;color:var(--acid);font-size:15px}
+.nav nav{display:flex;gap:28px;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.nav nav a{opacity:.65;transition:.25s;padding:10px 0}.nav nav a:hover{opacity:1;color:var(--acid)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:99px;border:1px solid var(--line);font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;transition:.25s;white-space:nowrap}
+.btn.primary{background:var(--acid);color:#0a0f00;border-color:var(--acid)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(197,255,50,.25)}
+.btn.ghost:hover{border-color:var(--paper)}
+.btn.small{min-height:44px;padding:11px 20px}
+.menu-btn{display:none;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--paper);font-size:20px;cursor:pointer}
+.mobile-menu{display:none;flex-direction:column;gap:6px;padding:12px var(--pad) 24px;background:rgba(6,6,10,.96);backdrop-filter:blur(18px)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 4px;border-bottom:1px solid var(--line);font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.hero{position:relative;padding:clamp(140px,18vh,190px) 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:80%;background:radial-gradient(600px 380px at 18% 20%,rgba(197,255,50,.14),transparent 60%),radial-gradient(700px 420px at 85% 10%,rgba(124,140,255,.16),transparent 60%),radial-gradient(500px 340px at 60% 55%,rgba(255,107,53,.10),transparent 60%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,6.8vw,92px);font-weight:800;letter-spacing:-.04em;line-height:.96;margin:22px 0 24px}
+.hero h1 em{font-style:normal;color:var(--acid)}
+.hero h1 .thin{font-weight:250;color:var(--muted)}
+.hero p.sub{font-size:clamp(16px,1.8vw,20px);color:var(--muted);max-width:560px}
+.hero p.sub strong{color:var(--paper)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin:36px 0 18px}
+.micro{font:600 11px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.proof{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.proof div strong{display:block;font-size:clamp(26px,3vw,38px);font-weight:750;letter-spacing:-.02em}
+.proof div span{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-cards{position:relative;display:grid;gap:16px}
+.mock{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg2);transition:transform .35s,border-color .35s}
+.mock:hover{transform:translateY(-5px);border-color:rgba(197,255,50,.5)}
+.mock img{height:190px;width:100%;object-fit:cover}
+.mock .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.mock .bar span{color:var(--acid)}
+.mock.offset{margin-left:clamp(0px,4vw,56px)}
+.marquee{margin-top:clamp(56px,8vw,90px);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;background:rgba(255,255,255,.02)}
+.marquee-track{display:inline-flex;gap:52px;animation:scroll 28s linear infinite;font:700 clamp(13px,1.6vw,18px) ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.marquee-track i{color:var(--acid);font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent);transition:.3s}
+.card:hover{border-color:rgba(197,255,50,.45);transform:translateY(-4px)}
+.card .num{font:800 12px ui-monospace,Menlo,monospace;color:var(--acid);letter-spacing:.2em}
+.card h3{font-size:21px;margin:16px 0 10px}.card p{color:var(--muted);font-size:15px}
+.cases{background:var(--bg2);border-block:1px solid var(--line)}
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:52px}
+.case{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;transition:.3s}
+.case:hover{border-color:rgba(197,255,50,.5);transform:translateY(-4px)}
+.case .thumb{position:relative;height:260px;overflow:hidden;display:block}
+.case .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.case:hover .thumb img{transform:scale(1.05)}
+.badge{position:absolute;top:16px;left:16px;background:rgba(6,6,10,.82);backdrop-filter:blur(8px);border:1px solid rgba(197,255,50,.55);color:var(--acid);border-radius:99px;padding:8px 14px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.case .body{padding:28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.case h3{font-size:26px;letter-spacing:-.02em}
+.case .where{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.case p{color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:7px 12px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.case .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+.case .foot small{color:var(--muted);font-size:13px;max-width:260px}
+.note{margin-top:28px;border:1px dashed rgba(197,255,50,.4);border-radius:18px;padding:20px 24px;color:var(--muted);font-size:15px}
+.note strong{color:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px;counter-reset:step}
+.step{border-top:2px solid var(--line);padding-top:24px}
+.step::before{counter-increment:step;content:"0" counter(step);font:800 13px ui-monospace,Menlo,monospace;color:var(--acid);letter-spacing:.2em}
+.step h3{margin:14px 0 8px;font-size:19px}.step p{color:var(--muted);font-size:14.5px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;align-items:stretch}
+.pack{border:1px solid var(--line);border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;background:var(--bg2)}
+.pack.featured{border-color:var(--acid);background:linear-gradient(180deg,rgba(197,255,50,.09),var(--bg2) 55%);position:relative}
+.pack .flag{position:absolute;top:-14px;left:30px;background:var(--acid);color:#0a0f00;border-radius:99px;padding:7px 14px;font:800 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.pack h3{font-size:15px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.pack .price{font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;margin:18px 0 4px}
+.pack .price small{font-size:14px;color:var(--muted);font-weight:600}
+.pack .for{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+.pack ul{list-style:none;display:grid;gap:12px;margin-bottom:30px;flex:1}
+.pack li{padding-left:26px;position:relative;color:#d8d7d0;font-size:15px}
+.pack li::before{content:"✓";position:absolute;left:0;color:var(--acid);font-weight:800}
+.fine{margin-top:22px;color:var(--muted);font-size:13.5px}
+.faq{max-width:860px;margin-top:44px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:24px 4px;font-size:18px;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:20px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acid);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 4px 26px;max-width:720px}
+.final{position:relative;text-align:center;overflow:hidden}
+.final::before{content:"";position:absolute;inset:auto -10% -40%;height:90%;background:radial-gradient(700px 420px at 50% 100%,rgba(197,255,50,.16),transparent 65%);pointer-events:none}
+.final h2{font-size:clamp(40px,6vw,76px)}.final .lead{margin:0 auto}.final .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:center}
+.foot a:hover{color:var(--acid)}
+.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;background:#22c55e;color:#04140a;border-radius:99px;padding:16px 24px;font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 16px 40px rgba(34,197,94,.35);transition:.25s}
+.wa-float:hover{transform:translateY(-3px)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.marquee-track{animation:none}html{scroll-behavior:auto}}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.grid3,.packs,.case-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav nav{display:none}.menu-btn{display:grid;place-items:center}.nav .btn{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.case .thumb{height:210px}.mock img{height:150px}.wa-float{left:20px;text-align:center}}
+</style>
 </head>
 <body>
-  <div class="loader" id="loader" aria-hidden="true">
-    <span class="loader-brand">Yang Tech</span>
-    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+<div id="progress" aria-hidden="true"></div>
+<header id="header">
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Yang Tech — início"><b>Y</b> YANG&nbsp;TECH</a>
+    <nav aria-label="Principal"><a href="#conceitos">Conceitos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#pacotes">Pacotes</a><a href="#faq">FAQ</a></nav>
+    <a class="btn primary small" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20a%20galeria%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim%20para%20minha%20empresa." target="_blank" rel="noopener">Pedir meu site</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
   </div>
-
-  <a href="#top" class="sr-only">Pular para conteudo</a>
-  <canvas id="babylonBg" aria-hidden="true"></canvas>
-  <div class="cursor-preview" id="cursorPreview" aria-hidden="true"></div>
-
-  <header class="topbar" id="topbar">
-    <a class="brand" href="#top" aria-label="Yang Tech home">
-      <span class="brand-mark">Y</span>
-      <span>Yang Tech</span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
-    <nav class="toplinks" aria-label="Navegacao principal">
-      <a href="#projects" data-i18n="navProjects">Projetos</a>
-      <a href="#capabilities" data-i18n="navCapabilities">Capacidades</a>
-      <a href="#contact" data-i18n="navContact">Contato</a>
-    </nav>
-    <div class="lang-switcher">
-      <button class="lang-btn active" data-lang="pt" aria-pressed="true" aria-label="Portugues">PT</button>
-      <button class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
-    </div>
-  </header>
-
-  <div class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
-    <a href="#projects" data-i18n="navProjects">Projetos</a>
-    <a href="#capabilities" data-i18n="navCapabilities">Capacidades</a>
-    <a href="#contact" data-i18n="navContact">Contato</a>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#conceitos">Conceitos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#pacotes">Pacotes</a><a href="#faq">FAQ</a>
+    <a href="https://wa.me/5519999148596" target="_blank" rel="noopener">WhatsApp →</a>
   </div>
-
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-bg">
-        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80&auto=format" alt="" loading="eager" />
+</header>
+<main id="top">
+<section class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="kicker">Yang Tech · Design + Engenharia</span>
+      <h1>Sua clínica merece um site que <em>agenda paciente</em>, <span class="thin">não só um cartão de visita.</span></h1>
+      <p class="sub">Criamos <strong>conceitos completos antes de você pagar qualquer coisa</strong>: hero que prende, serviços claros, botão de WhatsApp em tudo e presença no Google. Abaixo estão <strong>7 propostas reais</strong> para clínicas de Poços de Caldas e São João da Boa Vista — abra, navegue e imagine a sua.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#conceitos">Ver os 7 conceitos ↓</a>
+        <a class="btn ghost" href="mailto:earth.tupa@gmail.com?subject=Quero%20um%20site%20Yang%20Tech%20para%20minha%20cl%C3%ADnica">Pedir por e-mail</a>
       </div>
-      <div class="hero-inner">
-        <div class="hero-left">
-          <span class="kicker hero-eyebrow reveal-el" data-i18n="heroEyebrow">Solucoes Digitais Enterprise</span>
-          <h1 id="heroTitle" class="hero-title">
-            <span class="line"><span data-i18n="heroLine1">Nos desenhamos</span></span>
-            <span class="line"><span><em data-i18n="heroLine2">Solucoes Digitais</em></span></span>
-            <span class="line"><span data-i18n="heroLine3">perfeitas para sua necessidade</span></span>
-          </h1>
-          <p class="hero-sub reveal-el" data-i18n="heroSub">Precisando de Sistemas, Aplicativos ou Automacoes? Entre em contato.</p>
-          <div class="hero-ctas reveal-el">
-            <a href="https://instagram.com/yang.techno" target="_blank" rel="noopener noreferrer" class="hero-cta primary" aria-label="Instagram Yang Tech">
-              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-              Instagram
-            </a>
-            <a href="mailto:public.yangtech@gmail.com" class="hero-cta secondary" aria-label="Email Yang Tech">
-              <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-              Gmail
-            </a>
-          </div>
-          <div class="hero-meta">
-            <div class="hero-meta-item reveal-el"><strong>48K+</strong><span data-i18n="heroMeta1">Linhas de Codigo</span></div>
-            <div class="hero-meta-item reveal-el"><strong>108K+</strong><span data-i18n="heroMeta2">Arquivos Entregues</span></div>
-            <div class="hero-meta-item reveal-el"><strong>98%</strong><span data-i18n="heroMeta3">Retencao de Clientes</span></div>
-          </div>
-        </div>
-        <div class="hero-orb-wrap" aria-hidden="true">
-          <div class="hero-orb" id="heroOrb">
-            <div class="orb-ascii"><pre id="orbAscii"></pre></div>
-          </div>
-        </div>
-      </div>
-      <div class="scroll-note reveal-el" data-i18n="scrollNote">Role para explorar</div>
-      <div class="hero-marquee" aria-hidden="true">
-        <div class="hero-marquee-track" id="marqueeTrack">
-          <span class="hero-marquee-item"><span class="dot"></span>GSAP</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Design Engineering</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Motion Systems</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Enterprise UX</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Scroll Narratives</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Brand Identity</span>
-          <span class="hero-marquee-item"><span class="dot"></span>E-Commerce</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Automacoes</span>
-          <span class="hero-marquee-item"><span class="dot"></span>GSAP</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Design Engineering</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Motion Systems</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Enterprise UX</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Scroll Narratives</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Brand Identity</span>
-          <span class="hero-marquee-item"><span class="dot"></span>E-Commerce</span>
-          <span class="hero-marquee-item"><span class="dot"></span>Automacoes</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES BAND -->
-    <section class="services-band shell" id="services" aria-labelledby="servicesHeading">
-      <div class="section-eyebrow-bar">
-        <div class="seb-left">
-          <span class="kicker reveal-el" data-i18n="kickerServices">02 / Serviços</span>
-          <h2 id="servicesHeading" class="reveal-el" data-i18n="servicesH2">O que entregamos, com clareza.</h2>
-        </div>
-        <p class="seb-right reveal-el" data-i18n="servicesDesc">A Yang Tech trabalha em frentes bem delimitadas. Cada serviço é uma camada do mesmo sistema — para que a soma valha mais do que as partes.</p>
-      </div>
-      <div class="services-grid">
-        <article class="service-cell reveal-el" data-reveal>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
-          <h3 data-i18n="svc1Title">Motion Design Systems</h3>
-          <p data-i18n="svc1Desc">Tokens de animação, bibliotecas de componentes GSAP e padrões de Easing. Engenheiros e designers falam a mesma língua.</p>
-          <span class="service-meta"><i></i><span data-i18n="svc1Meta">Lobo Mayer · Gisele</span></span>
-        </article>
-        <article class="service-cell reveal-el" data-reveal>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          <h3 data-i18n="svc2Title">Plataformas Enterprise</h3>
-          <p data-i18n="svc2Desc">Dashboards, SaaS, sistemas internos. UX calma, performance alta e acessibilidade verificada em cada fluxo crítico.</p>
-          <span class="service-meta"><i></i><span data-i18n="svc2Meta">Sanare · Mais Sorriso</span></span>
-        </article>
-        <article class="service-cell reveal-el" data-reveal>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5l7-2v16M3 19h14M10 3v16M17 19V8h-7"/></svg>
-          <h3 data-i18n="svc3Title">Narrativas de Scroll</h3>
-          <p data-i18n="svc3Desc">Landing pages editoriais, relatórios anuais e estudos de caso que transformam a leitura passiva em exploração ativa.</p>
-          <span class="service-meta"><i></i><span data-i18n="svc3Meta">Todos os projetos</span></span>
-        </article>
-        <article class="service-cell reveal-el" data-reveal>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M9 6V3h6v3"/></svg>
-          <h3 data-i18n="svc4Title">E-Commerce de Luxo</h3>
-          <p data-i18n="svc4Desc">Varejo digital de marca premium. Configuradores de produto, comércio editorial e micro-interações refinadas para conferir valor.</p>
-          <span class="service-meta"><i></i><span data-i18n="svc4Meta">Gisele · Tea</span></span>
-        </article>
-        <article class="service-cell reveal-el" data-reveal>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>
-          <h3 data-i18n="svc5Title">Design Engineering</h3>
-          <p data-i18n="svc5Desc">Pipelines Figma-to-code, budgets de performance GSAP e tokens de motion reutilizáveis. Entregáveis que escalam.</p>
-          <span class="service-meta"><i></i><span data-i18n="svc5Meta">Pipeline interno</span></span>
-        </article>
-        <article class="service-cell reveal-el" data-reveal>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <h3 data-i18n="svc6Title">Consultoria em Motion</h3>
-          <p data-i18n="svc6Desc">Auditoria, estratégia e implementação para times em produção. Profiling, acessibilidade e documentação para handoff limpo.</p>
-          <span class="service-meta"><i></i><span data-i18n="svc6Meta">Clientes enterprise</span></span>
-        </article>
-      </div>
-    </section>
-
-    <!-- VOCABULARY MOTION TICKER (additive band between services and gallery) -->
-    <div class="vocab-strip" aria-hidden="true">
-      <div class="vocab-track">
-        <span class="vocab-item"><i class="vdot"></i>ScrollTrigger</span>
-        <span class="vocab-item"><i class="vdot"></i>Flip</span>
-        <span class="vocab-item"><i class="vdot"></i>MotionPath</span>
-        <span class="vocab-item"><i class="vdot"></i>SplitText</span>
-        <span class="vocab-item"><i class="vdot"></i>Draggable</span>
-        <span class="vocab-item"><i class="vdot"></i>Observer</span>
-        <span class="vocab-item"><i class="vdot"></i>DrawSVG</span>
-        <span class="vocab-item"><i class="vdot"></i>MorphSVG</span>
-        <span class="vocab-item"><i class="vdot"></i>ScrambleText</span>
-        <span class="vocab-item"><i class="vdot"></i>Physics2D</span>
-        <span class="vocab-item"><i class="vdot"></i>ScrollSmoother</span>
-        <span class="vocab-item"><i class="vdot"></i>Inertia</span>
-        <span class="vocab-item"><i class="vdot"></i>ScrollTrigger</span>
-        <span class="vocab-item"><i class="vdot"></i>Flip</span>
-        <span class="vocab-item"><i class="vdot"></i>MotionPath</span>
-        <span class="vocab-item"><i class="vdot"></i>SplitText</span>
-        <span class="vocab-item"><i class="vdot"></i>Draggable</span>
-        <span class="vocab-item"><i class="vdot"></i>Observer</span>
-        <span class="vocab-item"><i class="vdot"></i>DrawSVG</span>
-        <span class="vocab-item"><i class="vdot"></i>MorphSVG</span>
-        <span class="vocab-item"><i class="vdot"></i>ScrambleText</span>
-        <span class="vocab-item"><i class="vdot"></i>Physics2D</span>
-        <span class="vocab-item"><i class="vdot"></i>ScrollSmoother</span>
-        <span class="vocab-item"><i class="vdot"></i>Inertia</span>
+      <p class="micro">Sem compromisso · Resposta em até 1 dia útil · @tupa.levi</p>
+      <div class="proof">
+        <div><strong>7</strong><span>Conceitos navegáveis</span></div>
+        <div><strong>1 página</strong><span>Tudo que converte</span></div>
+        <div><strong>WhatsApp</strong><span>Agendamento direto</span></div>
+        <div><strong>7+ anos</strong><span>Full-stack + design</span></div>
       </div>
     </div>
-
-    <!-- HORIZONTAL PROJECT GALLERY -->
-    <section class="full-screen gallery-wrapper" id="projects" aria-labelledby="projectsHeading">
-      <div class="gallery-progress" id="galleryProgress"></div>
-      <div class="gallery-pin gallery-tablet" id="galleryPin">
-        <div class="gallery-intro">
-          <span class="kicker reveal-el" data-i18n="kicker1">01 / Trabalhos Selecionados</span>
-          <h2 id="projectsHeading" class="reveal-el" data-i18n="projectsH2">Prospecções<br>recentes.</h2>
-          <p class="reveal-el" data-i18n="projectsDesc">Cada projeto comeca com um problema de negocio e termina com um resultado mensuravel. Role horizontalmente para explorar.</p>
-        </div>
-        <a href="lobo-mayer.html" class="g-card reveal-el" aria-label="Abrir projeto Lobo Mayer">
-          <div class="g-card-visual">
-            <div class="g-card-initial"><span>L</span></div>
-            <div class="g-card-overlay"></div>
-            <span class="g-card-tag" data-i18n="cvLabel1">Enterprise / Marca</span>
-            <span class="g-card-number">01</span>
-          </div>
-          <div class="g-card-body">
-            <h3 class="g-card-title">Lobo Mayer</h3>
-            <p class="g-card-desc" data-i18n="cardDesc1">Clinica odontologica de referencia na regiao. Proposta de website gratuito como parte do programa de prospeccao regional por sua importancia comunitaria.</p>
-            <div class="g-card-services"><span>Proposta Gratuita</span><span>Regiao Estrategica</span></div>
-            <div class="g-card-result"><b>Status:</b> <span>Em prospecção — aguardando aprovação</span></div>
-            <span class="g-card-cta">Ver proposta</span>
-          </div>
-        </a>
-        <a href="sanare.html" class="g-card reveal-el" aria-label="Abrir projeto Sanare">
-          <div class="g-card-visual">
-            <div class="g-card-initial"><span>S</span></div>
-            <div class="g-card-overlay"></div>
-            <span class="g-card-tag" data-i18n="cvLabel2">Saude / Plataforma</span>
-            <span class="g-card-number">02</span>
-          </div>
-          <div class="g-card-body">
-            <h3 class="g-card-title">Sanare</h3>
-            <p class="g-card-desc" data-i18n="cardDesc2">Clinica de saude com atendimento comunitario. Proposta de website gratuito devido ao impacto social e importancia regional.</p>
-            <div class="g-card-services"><span>Proposta Gratuita</span><span>Saude Publica</span></div>
-            <div class="g-card-result"><b>Status:</b> <span>Em prospecção — aguardando aprovação</span></div>
-            <span class="g-card-cta">Ver proposta</span>
-          </div>
-        </a>
-        <a href="gisele.html" class="g-card reveal-el" aria-label="Abrir projeto Gisele">
-          <div class="g-card-visual">
-            <div class="g-card-initial"><span>G</span></div>
-            <div class="g-card-overlay"></div>
-            <span class="g-card-tag" data-i18n="cvLabel3">Moda / E-Commerce</span>
-            <span class="g-card-number">03</span>
-          </div>
-          <div class="g-card-body">
-            <h3 class="g-card-title">Gisele</h3>
-            <p class="g-card-desc" data-i18n="cardDesc3">Presenca digital de nivel editorial para moda de luxo. Parallax de produto, transicoes suaves no carrinho e micro-interacoes com hover.</p>
-            <div class="g-card-services"><span>MotionPath</span><span>DrawSVG</span><span>quickTo</span><span>E-Commerce</span></div>
-            <div class="g-card-result"><b data-i18n="resultLabel">Resultado:</b> <span data-i18n="cardResult3">67% sessoes mais longas, 2,8x conversoes</span></div>
-            <span class="g-card-cta" data-i18n="viewCase">Ver estudo de caso</span>
-          </div>
-        </a>
-        <a href="maissorriso.html" class="g-card reveal-el" aria-label="Abrir projeto Mais Sorriso">
-          <div class="g-card-visual">
-            <div class="g-card-initial"><span>M</span></div>
-            <div class="g-card-overlay"></div>
-            <span class="g-card-tag" data-i18n="cvLabel4">Arquitetura / Portfolio</span>
-            <span class="g-card-number">04</span>
-          </div>
-          <div class="g-card-body">
-            <h3 class="g-card-title">Mais Sorriso</h3>
-            <p class="g-card-desc" data-i18n="cardDesc4">Iniciativa comunitaria de saude bucal. Proposta de website gratuito como reconhecimento da importancia do servico para a regiao.</p>
-            <div class="g-card-services"><span>Proposta Gratuita</span><span>Impacto Social</span></div>
-            <div class="g-card-result"><b>Status:</b> <span>Em prospecção — aguardando aprovação</span></div>
-            <span class="g-card-cta">Ver proposta</span>
-          </div>
-        </a>
-        <a href="tea.html" class="g-card reveal-el" aria-label="Abrir projeto Tea">
-          <div class="g-card-visual">
-            <div class="g-card-initial"><span>T</span></div>
-            <div class="g-card-overlay"></div>
-            <span class="g-card-tag" data-i18n="cvLabel5">Lifestyle / Marca</span>
-            <span class="g-card-number">05</span>
-          </div>
-          <div class="g-card-body">
-            <h3 class="g-card-title">Tea</h3>
-            <p class="g-card-desc" data-i18n="cardDesc5">Sistemas de motion organico para marca artesanal. Caminhos SVG desenhados a mao, parallax suave e padroes ricos em textura.</p>
-            <div class="g-card-services"><span>MotionPath</span><span>DrawSVG</span><span>ScrollTrigger</span><span>Organico</span></div>
-            <div class="g-card-result"><b data-i18n="resultLabel">Resultado:</b> <span data-i18n="cardResult5">89% de recall de marca</span></div>
-            <span class="g-card-cta" data-i18n="viewCase">Ver estudo de caso</span>
-          </div>
-        </a>
-        <a href="oral-harmony/" class="g-card reveal-el" aria-label="Abrir projeto Oral Harmony">
-          <div class="g-card-visual">
-            <div class="g-card-initial"><span>O</span></div>
-            <div class="g-card-overlay"></div>
-            <span class="g-card-tag" data-i18n="cvLabel6">Odontologia / React + GSAP</span>
-            <span class="g-card-number">06</span>
-          </div>
-          <div class="g-card-body">
-            <h3 class="g-card-title">Oral Harmony</h3>
-            <p class="g-card-desc" data-i18n="cardDesc6">Clínica de odontologia e harmonização em Poços de Caldas. React, GSAP premium com SplitText, Flip, Draggable e motion editorial.</p>
-            <div class="g-card-services"><span>React</span><span>GSAP Premium</span><span>Tailwind</span><span>Odontologia</span></div>
-            <div class="g-card-result"><b data-i18n="resultLabel">Resultado:</b> <span data-i18n="cardResult6">Motion editorial completo, 100% React</span></div>
-            <span class="g-card-cta" data-i18n="viewCase">Ver estudo de caso</span>
-          </div>
-        </a>
-        <a href="franz-maier.html" class="g-card reveal-el" aria-label="Abrir projeto Dr. Franz Maier">
-          <div class="g-card-visual">
-            <div class="g-card-initial"><span>F</span></div>
-            <div class="g-card-overlay"></div>
-            <span class="g-card-tag" data-i18n="cvLabel7">Medicina / Marca</span>
-            <span class="g-card-number">07</span>
-          </div>
-          <div class="g-card-body">
-            <h3 class="g-card-title">Dr. Franz Maier</h3>
-            <p class="g-card-desc" data-i18n="cardDesc7">Medicina intervencionista da dor em Poços de Caldas. Site single-page com dark/light toggle, GSAP ScrollTrigger e identidade visual premium.</p>
-            <div class="g-card-services"><span>GSAP</span><span>ScrollTrigger</span><span>ScrollSmoother</span><span>Medicina</span></div>
-            <div class="g-card-result"><b data-i18n="resultLabel">Resultado:</b> <span data-i18n="cardResult7">Presença digital completa, dark/light premium</span></div>
-            <span class="g-card-cta" data-i18n="viewCase">Ver estudo de caso</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- DIGITAL SECTION — centered, interactive Babylon field -->
-    <section class="digital-section" aria-labelledby="digitalH2">
-      <canvas class="digital-babylon" id="digitalBabylon" aria-hidden="true"></canvas>
-      <div class="digital-inner" data-ascii-deco data-ascii-w="70" data-ascii-h="28" data-ascii-mode="pulse" data-ascii-fps="2" data-ascii-pos="bleed-r">
-        <span class="kicker reveal-el" data-i18n="kickerDigital">Solucoes Digitais</span>
-        <h2 id="digitalH2" class="char-reveal-target" data-i18n="digitalH2">Tecnologia encontra<br>precisao de design.</h2>
-        <p class="reveal-el" data-i18n="digitalDesc">Nao construimos apenas sites. Arquitetamos ecossistemas digitais completos onde cada pixel tem proposito, cada animacao comunica significado e cada interacao gera resultados mensuraveis.</p>
-        <div class="feature-grid">
-          <div class="feature-item reveal-el">
-            <span class="fi-num">01</span>
-            <span class="fi-text" data-i18n="feat1">Arquitetura de Motion — sistemas de animacao escalaveis</span>
-          </div>
-          <div class="feature-item reveal-el">
-            <span class="fi-num">02</span>
-            <span class="fi-text" data-i18n="feat2">Design Engineering — componentes prontos para producao</span>
-          </div>
-          <div class="feature-item reveal-el">
-            <span class="fi-num">03</span>
-            <span class="fi-text" data-i18n="feat3">Performance Budgets — metricas de velocidade garantidas</span>
-          </div>
-          <div class="feature-item reveal-el">
-            <span class="fi-num">04</span>
-            <span class="fi-text" data-i18n="feat4">Acessibilidade — conformidade WCAG desde o primeiro commit</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS / WAY OF WORK -->
-    <!-- FULL-SCREEN IMAGE BREAK -->
-    <section class="img-section right-overlay" aria-labelledby="craftH2">
-      <div class="img-section-bg">
-        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=1920&q=80&auto=format" alt="" loading="lazy" />
-      </div>
-      <div class="img-content narrow right">
-        <span class="kicker reveal-el" data-i18n="kickerCraft">O Oficio</span>
-        <h2 id="craftH2" class="reveal-el" data-i18n="craftH2">Cada detalhe e<br>uma decisao.</h2>
-        <p class="reveal-el" data-i18n="craftDesc">Por tras de cada projeto entregue existe uma biblioteca de padroes interativos, testados em dispositivos e refinados em deployments enterprise reais.</p>
-      </div>
-    </section>
-
-    <!-- STATS BAND -->
-    <section class="stats-band shell" aria-label="Yang Tech em numeros">
-      <div class="stats-row">
-        <div class="stat reveal-el"><span class="stat-num" data-count="48000">0</span><span class="stat-label" data-i18n="stat1">Linhas de Codigo</span></div>
-        <div class="stat reveal-el"><span class="stat-num" data-count="108000">0</span><span class="stat-label" data-i18n="stat2">Arquivos Criados</span></div>
-        <div class="stat reveal-el"><span class="stat-num" data-count="98">0</span><span class="stat-label" data-i18n="stat3">Satisfacao do Cliente %</span></div>
-        <div class="stat reveal-el"><span class="stat-num" data-text="infinito">∞</span><span class="stat-label" data-i18n="stat4">Marketing Impactado</span></div>
-      </div>
-    </section>
-
-    <!-- CAPABILITIES -->
-    <section class="cap-section shell" id="capabilities" aria-labelledby="capHeading">
-      <div class="section-head" data-ascii-deco data-ascii-w="65" data-ascii-h="24" data-ascii-mode="noise" data-ascii-fps="2" data-ascii-pos="bleed-l">
-        <div>
-          <span class="kicker reveal-el" data-i18n="kicker4">04 / Capacidades</span>
-          <h2 id="capHeading" class="reveal-el" data-i18n="aboutH2">O que entregamos.</h2>
-        </div>
-        <p class="reveal-el" data-i18n="aboutDesc">Estudio de design motion-first. Arquitetamos sistemas de movimento que escalam com seu negocio.</p>
-      </div>
-      <div class="cap-grid">
-        <article class="cap-cell reveal-el">
-          <div class="cap-icon">01</div>
-          <h3 data-i18n="cap1Title">Sistemas de Identidade Visual</h3>
-          <p data-i18n="cap1Desc">Identidade visual completa com DNA de motion. Animacao de logotipo, sistemas tipograficos, arquitetura de cores e bibliotecas de componentes.</p>
-          <span class="cap-tag">Lobo Mayer / Tea</span>
-        </article>
-        <article class="cap-cell reveal-el">
-          <div class="cap-icon">02</div>
-          <h3 data-i18n="cap2Title">Plataformas Enterprise</h3>
-          <p data-i18n="cap2Desc">UX movida a motion para fluxos complexos. Dashboards de saude, interfaces fintech, onboarding SaaS. Performance em primeiro lugar.</p>
-          <span class="cap-tag">Sanare</span>
-        </article>
-        <article class="cap-cell reveal-el">
-          <div class="cap-icon">03</div>
-          <h3 data-i18n="cap3Title">Narrativas de Scroll</h3>
-          <p data-i18n="cap3Desc">Relatorios anuais, lancamentos de produtos, paginas narrativas. Coreografia ativada por scroll que transforma leitura passiva em exploracao ativa.</p>
-          <span class="cap-tag">Mais Sorriso / Todos</span>
-        </article>
-        <article class="cap-cell reveal-el">
-          <div class="cap-icon">04</div>
-          <h3 data-i18n="cap4Title">Experiencias de E-Commerce</h3>
-          <p data-i18n="cap4Desc">Varejo digital de luxo e lifestyle. Configuradores de produto, comercio editorial, pre-visualizacoes com hover. Otimizado para conversao.</p>
-          <span class="cap-tag">Gisele / Tea</span>
-        </article>
-        <article class="cap-cell reveal-el">
-          <div class="cap-icon">05</div>
-          <h3 data-i18n="cap5Title">Design Engineering</h3>
-          <p data-i18n="cap5Desc">Pipelines Figma-to-code, arquitetura de animacao GSAP, orcamentos de performance e tokens de motion reutilizaveis.</p>
-          <span class="cap-tag">Todos os Projetos</span>
-        </article>
-        <article class="cap-cell reveal-el">
-          <div class="cap-icon">06</div>
-          <h3 data-i18n="cap6Title">Consultoria de Motion</h3>
-          <p data-i18n="cap6Desc">Auditoria, estrategia e implementacao para times em producao. Profiling de performance, revisoes de acessibilidade e documentacao.</p>
-          <span class="cap-tag">Clientes Enterprise</span>
-        </article>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact-section" id="contact" aria-labelledby="contactHeading">
-      <div class="contact-bg">
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80&auto=format" alt="" loading="lazy" />
-      </div>
-      <div class="contact-grid" data-ascii-deco data-ascii-w="55" data-ascii-h="26" data-ascii-mode="rain" data-ascii-fps="4" data-ascii-pos="bleed-b">
-        <div class="contact-left">
-          <span class="kicker reveal-el" data-i18n="kicker5">05 / Inicie um Projeto</span>
-          <h3 id="contactHeading" class="reveal-el" data-i18n="contactH3">Seu produto merece motion que significa algo.</h3>
-          <p class="reveal-el" data-i18n="contactLeftP">Seja reconstruindo uma plataforma, lancando uma marca ou transformando uma ferramenta interna. A Yang Tech traz a arquitetura, o oficio e a experiencia em GSAP.</p>
-          <div class="contact-channels">
-            <a href="mailto:public.yangtech@gmail.com" class="contact-ch reveal-el">
-              <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-              public.yangtech@gmail.com
-              <span data-i18n="channelEmail">Email</span>
-            </a>
-            <a href="https://instagram.com/yang.techno" target="_blank" rel="noopener noreferrer" class="contact-ch reveal-el">
-              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-              @yang.techno
-              <span data-i18n="channelSocial">Instagram</span>
-            </a>
-          </div>
-        </div>
-        <div class="contact-right">
-          <div class="contact-card reveal-el">
-            <span class="contact-card-label" data-i18n="contactLabel1">O que precisamos para comecar</span>
-            <ul class="contact-card-list">
-              <li data-i18n="contactList1">Escopo do projeto, cronograma e faixa de orcamento</li>
-              <li data-i18n="contactList2">Diretrizes de marca existentes ou ativos de design</li>
-              <li data-i18n="contactList3">Restricoes tecnicas e requisitos da plataforma</li>
-              <li data-i18n="contactList4">Metricas de sucesso que voce esta otimizando</li>
-            </ul>
-          </div>
-          <div class="contact-card reveal-el">
-            <span class="contact-card-label" data-i18n="contactLabel2">Engajamento tipico</span>
-            <p class="contact-card-text" data-i18n="contactCardText">8-16 semanas do discovery ao lancamento. Arquitetura de motion na semana 1. Prototipos interativos na semana 3. Componentes prontos na semana 8.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- MODERN FOOTER -->
-  <footer class="modern-footer shell">
-    <div class="modern-footer-top">
-      <div class="mf-brand">
-        <h4>Yang Tech / Soluções Digitais</h4>
-        <p data-i18n="footerText">Sistemas de design enterprise, narrativas de scroll e experiências movidas a GSAP.</p>
-        <div class="footer-social-row" aria-label="Redes sociais">
-          <a href="https://instagram.com/yang.techno" target="_blank" rel="noopener noreferrer" aria-label="Instagram Yang Tech">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>
-          </a>
-          <a href="mailto:public.yangtech@gmail.com" aria-label="Email Yang Tech">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          </a>
-          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" aria-label="WhatsApp Yang Tech">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 3.6 17.7L2 22l4.4-1.6A11.6 11.6 0 0 0 12 21a11.8 11.8 0 0 0 8.5-17.5z M12 19a9 9 0 0 1-4.6-1.3l-.3-.2-2.6.9.9-2.5-.2-.3A9 9 0 1 1 21 11a9 9 0 0 1-9 8z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="mf-col">
-        <h5>Mapa do site</h5>
-        <ul>
-          <li><a href="#projects">Projetos</a></li>
-          <li><a href="#services">Serviços</a></li>
-          <li><a href="#capabilities">Capacidades</a></li>
-          <li><a href="#contact">Contato</a></li>
-        </ul>
-      </div>
-      <div class="mf-col">
-        <h5>Projetos recentes</h5>
-        <ul>
-          <li><a href="lobo-mayer.html">Lobo Mayer · Clínica</a></li>
-          <li><a href="sanare.html">Sanare · Oftalmologia</a></li>
-          <li><a href="gisele.html">Gisele · E-Commerce</a></li>
-          <li><a href="maissorriso.html">Mais Sorriso</a></li>
-          <li><a href="tea.html">Clínica TEA</a></li>
-          <li><a href="oral-harmony/">Oral Harmony · Odontologia</a></li>
-          <li><a href="franz-maier.html">Dr. Franz Maier · Medicina</a></li>
-        </ul>
-      </div>
-      <div class="mf-col">
-        <h5>Contato</h5>
-        <ul>
-          <li><a href="mailto:public.yangtech@gmail.com">public.yangtech@gmail.com</a></li>
-          <li><a href="https://instagram.com/yang.techno" target="_blank" rel="noopener">@yang.techno</a></li>
-          <li><span class="mf-status"><i></i>Aceitando clientes 2026</span></li>
-        </ul>
-      </div>
+    <div class="hero-cards" aria-label="Prévias de conceitos">
+      <a class="mock" href="lobo-mayer.html"><img src="lobomayer-assets/01.jpg" alt="Conceito de site da Clínica Lobo Mayer"><div class="bar">Clínica Lobo Mayer <span>Ver conceito →</span></div></a>
+      <a class="mock offset" href="maissorriso.html"><img src="maissorriso-assets/0%20(1).jpeg" alt="Conceito de site da Mais Sorriso Odontologia" loading="lazy"><div class="bar">Mais Sorriso <span>Ver conceito →</span></div></a>
+      <a class="mock" href="franz-maier.html"><img src="franzmayer-assets/FRONT-DR.jpg" alt="Conceito de site do Dr. Franz Maier" loading="lazy"><div class="bar">Dr. Franz Maier <span>Ver conceito →</span></div></a>
     </div>
-    <div class="modern-footer-bottom">
-      <span>© <span id="year">2026</span> Yang Tech · Design motion-first enterprise</span>
-      <span>São Paulo, Brasil · GMT-3</span>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+</section>
+<section id="servicos">
+  <div class="shell">
+    <span class="kicker reveal">O problema</span>
+    <h2 class="reveal">Paciente pesquisa no Google.<br>Quem aparece <em>bem</em>, agenda.</h2>
+    <p class="lead reveal">Instagram sozinho não segura quem procura “ortopedista perto de mim” às 22h. Um site rápido, bonito e com agendamento em 1 toque transforma busca em consulta — e passa a confiança que uma clínica precisa antes do primeiro contato.</p>
+    <div class="grid3">
+      <article class="card reveal"><span class="num">01</span><h3>Encontrável</h3><p>SEO local, Google Maps, dados estruturados e página leve que abre rápido no celular — onde a maioria dos pacientes pesquisa.</p></article>
+      <article class="card reveal"><span class="num">02</span><h3>Convincente</h3><p>Especialidades, equipe, convênios e estrutura apresentados com design premium e motion — a primeira impressão de uma clínica de alto padrão.</p></article>
+      <article class="card reveal"><span class="num">03</span><h3>Convertível</h3><p>WhatsApp flutuante, formulário curto e chamadas claras em cada seção. Menos fricção entre “gostei” e “agendei”.</p></article>
     </div>
-  </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- GSAP -->
-  <script defer src="vendor/gsap/gsap.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/ScrollTrigger.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/ScrollToPlugin.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/Flip.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/Draggable.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/Observer.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/SplitText.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/TextPlugin.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/MotionPathPlugin.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/DrawSVGPlugin.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/Physics2DPlugin.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/ScrollSmoother.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/InertiaPlugin.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/MorphSVGPlugin.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/ScrambleTextPlugin.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/CustomEase.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/CustomBounce.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/CustomWiggle.min.js" onerror="this.remove()"></script>
-  <script defer src="vendor/gsap/EasePack.min.js" onerror="this.remove()"></script>
-
-  <script>
-  function bootYang() {
-    const allPlugins = [ScrollTrigger, ScrollToPlugin, Flip, Draggable, Observer, SplitText, TextPlugin, MotionPathPlugin, DrawSVGPlugin, Physics2DPlugin, window.ScrollSmoother, window.InertiaPlugin, window.MorphSVGPlugin, window.ScrambleTextPlugin, window.CustomEase, window.CustomBounce, window.CustomWiggle, window.RoughEase, window.ExpoScaleEase, window.SlowMo].filter(Boolean);
-    gsap.registerPlugin(...allPlugins);
-
-    // Safety fallback
-    setTimeout(() => {
-      document.querySelectorAll('.reveal-el').forEach(el => {
-        if (getComputedStyle(el).opacity === '0') {
-          el.style.transition = 'opacity 0.5s ease';
-          el.style.opacity = '1';
-          el.style.transform = 'none';
-          el.style.visibility = 'visible';
-        }
-      });
-      const loader = document.getElementById('loader');
-      if (loader) { loader.classList.add('is-done'); loader.style.display = "none"; }
-    }, 4000);
-
-    // ─── i18n ───
-    const translations = {
-      pt: {
-        navProjects: "Projetos", navCapabilities: "Capacidades", navContact: "Contato",
-        heroEyebrow: "Solucoes Digitais Enterprise",
-        heroLine1: "Nos desenhamos", heroLine2: "Solucoes Digitais", heroLine3: "perfeitas para sua necessidade",
-        heroSub: "Precisando de Sistemas, Aplicativos ou Automacoes? Entre em contato.",
-        heroMeta1: "Linhas de Codigo", heroMeta2: "Arquivos Entregues", heroMeta3: "Retencao de Clientes",
-        scrollNote: "Role para explorar",
-        kicker1: "01 / Trabalhos Selecionados", projectsH2: "Entregues &\nmensurados.",
-        projectsDesc: "Cada projeto comeca com um problema de negocio e termina com um resultado mensuravel. Role horizontalmente para explorar.",
-        cvLabel1: "Enterprise / Marca", cvLabel2: "Saude / Plataforma", cvLabel3: "Moda / E-Commerce", cvLabel4: "Arquitetura / Portfolio", cvLabel5: "Lifestyle / Marca", cvLabel6: "Odontologia / React + GSAP", cvLabel7: "Medicina / Marca",
-        resultLabel: "Resultado:", viewCase: "Ver estudo de caso",
-        cardDesc1: "Reformulacao completa de identidade com storytelling imersivo, narrativas de scroll com GSAP e design system baseado em componentes.",
-        cardResult1: "3,2x leads qualificados em 90 dias",
-        cardDesc2: "Interface movida a motion para ambientes criticos de saude. Dashboards em tempo real, visualizacao acessivel e padroes de motion calmo.",
-        cardResult2: "40% mais rapido na conclusao de tarefas",
-        cardDesc3: "Presenca digital de nivel editorial para moda de luxo. Parallax de produto, transicoes suaves no carrinho e micro-interacoes com hover.",
-        cardResult3: "67% sessoes mais longas, 2,8x conversoes",
-        cardDesc4: "Portfolio imersivo de arquitetura com transicoes espaciais, revelacoes SVG e interacoes de cursor baseadas em fisica.",
-        cardResult4: "Awwwards SOTD, 5x consultas",
-        cardDesc5: "Sistemas de motion organico para marca artesanal. Caminhos SVG desenhados a mao, parallax suave e padroes ricos em textura.",
-        cardResult5: "89% de recall de marca",
-        cardDesc6: "Clínica de odontologia e harmonização em Poços de Caldas. React, GSAP premium com SplitText, Flip, Draggable e motion editorial.",
-        cardResult6: "Motion editorial completo, 100% React",
-        cardDesc7: "Medicina intervencionista da dor em Poços de Caldas. Site single-page com dark/light toggle, GSAP ScrollTrigger e identidade visual premium.",
-        cardResult7: "Presença digital completa, dark/light premium",
-        kickerDigital: "Solucoes Digitais", digitalH2: "Tecnologia encontra\nprecisao de design.",
-        digitalDesc: "Nao construimos apenas sites. Arquitetamos ecossistemas digitais completos onde cada pixel tem proposito, cada animacao comunica significado e cada interacao gera resultados mensuraveis.",
-        feat1: "Arquitetura de Motion — sistemas de animacao escalaveis",
-        feat2: "Design Engineering — componentes prontos para producao",
-        feat3: "Performance Budgets — metricas de velocidade garantidas",
-        feat4: "Acessibilidade — conformidade WCAG desde o primeiro commit",
-        kickerCraft: "O Oficio", craftH2: "Cada detalhe e\numa decisao.",
-        craftDesc: "Por tras de cada projeto entregue existe uma biblioteca de padroes interativos, testados em dispositivos e refinados em deployments enterprise reais.",
-        kicker4: "04 / Capacidades", aboutH2: "O que entregamos.",
-        aboutDesc: "Estudio de design motion-first. Arquitetamos sistemas de movimento que escalam com seu negocio.",
-        cap1Title: "Sistemas de Identidade Visual", cap1Desc: "Identidade visual completa com DNA de motion. Animacao de logotipo, sistemas tipograficos, arquitetura de cores e bibliotecas de componentes.",
-        cap2Title: "Plataformas Enterprise", cap2Desc: "UX movida a motion para fluxos complexos. Dashboards de saude, interfaces fintech, onboarding SaaS. Performance em primeiro lugar.",
-        cap3Title: "Narrativas de Scroll", cap3Desc: "Relatorios anuais, lancamentos de produtos, paginas narrativas. Coreografia ativada por scroll que transforma leitura passiva em exploracao ativa.",
-        cap4Title: "Experiencias de E-Commerce", cap4Desc: "Varejo digital de luxo e lifestyle. Configuradores de produto, comercio editorial, pre-visualizacoes com hover. Otimizado para conversao.",
-        cap5Title: "Design Engineering", cap5Desc: "Pipelines Figma-to-code, arquitetura de animacao GSAP, orcamentos de performance e tokens de motion reutilizaveis.",
-        cap6Title: "Consultoria de Motion", cap6Desc: "Auditoria, estrategia e implementacao para times em producao. Profiling de performance, revisoes de acessibilidade e documentacao.",
-        kicker5: "05 / Inicie um Projeto",
-        contactH3: "Seu produto merece motion que significa algo.",
-        contactLeftP: "Seja reconstruindo uma plataforma, lancando uma marca ou transformando uma ferramenta interna. A Yang Tech traz a arquitetura, o oficio e a experiencia em GSAP.",
-        channelEmail: "Email", channelSocial: "Instagram",
-        contactLabel1: "O que precisamos para comecar",
-        contactList1: "Escopo do projeto, cronograma e faixa de orcamento",
-        contactList2: "Diretrizes de marca existentes ou ativos de design",
-        contactList3: "Restricoes tecnicas e requisitos da plataforma",
-        contactList4: "Metricas de sucesso que voce esta otimizando",
-        contactLabel2: "Engajamento tipico",
-        contactCardText: "8-16 semanas do discovery ao lancamento. Arquitetura de motion na semana 1. Prototipos interativos na semana 3. Componentes prontos na semana 8.",
-        footerText: "Sistemas de design enterprise, narrativas de scroll e experiencias movidas a GSAP.",
-        toastTimeline: "Timeline reproduzida.", toastFlipList: "Layout virou lista.", toastFlipGrid: "Layout voltou para grade.",
-        toastSvg: "Caminho SVG desenhado.", toastText: "Animacao de texto reproduzida.",
-        splitStatusText: "STATUS: SISTEMAS SE SENTEM VIVOS_"
-      },
-      en: {
-        navProjects: "Projects", navCapabilities: "Capabilities", navContact: "Contact",
-        heroEyebrow: "Enterprise Digital Solutions",
-        heroLine1: "We design", heroLine2: "Digital Solutions", heroLine3: "tailored to your needs",
-        heroSub: "Need Systems, Apps or Automations? Get in touch.",
-        heroMeta1: "Lines of Code", heroMeta2: "Files Delivered", heroMeta3: "Client Retention",
-        scrollNote: "Scroll to explore",
-        kicker1: "01 / Selected Work", projectsH2: "Shipped &\nmeasured.",
-        projectsDesc: "Every project starts with a business problem and ends with a measurable outcome. Scroll horizontally to explore.",
-        cvLabel1: "Enterprise / Brand", cvLabel2: "Healthcare / Platform", cvLabel3: "Fashion / E-Commerce", cvLabel4: "Architecture / Portfolio", cvLabel5: "Lifestyle / Brand", cvLabel6: "Dentistry / React + GSAP", cvLabel7: "Medicine / Brand",
-        resultLabel: "Result:", viewCase: "View case study",
-        cardDesc1: "Complete identity overhaul with immersive storytelling, GSAP-powered scroll narratives, and component-driven design system.",
-        cardResult1: "3.2x qualified leads in 90 days",
-        cardDesc2: "Motion-driven interface for critical healthcare environments. Real-time dashboards, accessible data viz, calm-motion patterns.",
-        cardResult2: "40% faster task completion",
-        cardDesc3: "Editorial-grade digital presence for luxury fashion. Parallax product storytelling, smooth cart transitions, hover-driven micro-interactions.",
-        cardResult3: "67% longer sessions, 2.8x conversions",
-        cardDesc4: "Immersive architecture portfolio with spatial scroll transitions, SVG-driven project reveals, physics-based cursor interactions.",
-        cardResult4: "Awwwards SOTD, 5x inquiries",
-        cardDesc5: "Organic motion systems for artisanal brand. Hand-drawn SVG paths, gentle scroll-driven parallax, texture-rich interaction patterns.",
-        cardResult5: "89% brand recall score",
-        cardDesc6: "Dental clinic and facial harmonization in Poços de Caldas. React, GSAP premium with SplitText, Flip, Draggable, and editorial motion.",
-        cardResult6: "Full editorial motion, 100% React",
-        cardDesc7: "Interventional pain medicine in Poços de Caldas. Single-page site with dark/light toggle, GSAP ScrollTrigger, and premium brand identity.",
-        cardResult7: "Complete digital presence, dark/light premium",
-        kickerDigital: "Digital Solutions", digitalH2: "Technology meets\ndesign precision.",
-        digitalDesc: "We don't just build websites. We architect complete digital ecosystems where every pixel serves a purpose, every animation communicates meaning.",
-        feat1: "Motion Architecture — scalable animation systems",
-        feat2: "Design Engineering — production-ready components",
-        feat3: "Performance Budgets — guaranteed speed metrics",
-        feat4: "Accessibility — WCAG compliance from first commit",
-        kickerCraft: "The Craft", craftH2: "Every detail is\na decision.",
-        craftDesc: "Behind every shipped project is a library of interactive patterns, tested across devices and refined through real enterprise deployments.",
-        kicker4: "04 / Capabilities", aboutH2: "What we deliver.",
-        aboutDesc: "Motion-first design studio. We architect movement systems that scale with your business.",
-        cap1Title: "Brand Identity Systems", cap1Desc: "Complete visual identity with motion DNA. Logo animation, type systems, color architecture, and component libraries.",
-        cap2Title: "Enterprise Platforms", cap2Desc: "Motion-driven UX for complex workflows. Healthcare dashboards, fintech interfaces, SaaS onboarding. Performance-first.",
-        cap3Title: "Scroll Narratives", cap3Desc: "Annual reports, product launches, storytelling pages. Scroll-triggered choreography that turns passive reading into active exploration.",
-        cap4Title: "E-Commerce Experiences", cap4Desc: "Luxury and lifestyle digital retail. Product configurators, editorial commerce, hover-driven previews. Conversion-optimized.",
-        cap5Title: "Design Engineering", cap5Desc: "Figma-to-code pipelines, GSAP animation architecture, performance budgets, and reusable motion tokens.",
-        cap6Title: "Motion Consultation", cap6Desc: "Audit, strategy, and implementation for teams in production. Performance profiling, accessibility reviews, documentation.",
-        kicker5: "05 / Start a Project",
-        contactH3: "Your product deserves motion that means something.",
-        contactLeftP: "Whether rebuilding a platform, launching a brand, or transforming an internal tool. Yang Tech brings the architecture, the craft, and the GSAP expertise.",
-        channelEmail: "Email", channelSocial: "Instagram",
-        contactLabel1: "What we need to get started",
-        contactList1: "Project scope, timeline, and budget range",
-        contactList2: "Existing brand guidelines or design assets",
-        contactList3: "Technical constraints and platform requirements",
-        contactList4: "Success metrics you're optimizing for",
-        contactLabel2: "Typical engagement",
-        contactCardText: "8-16 weeks from discovery to launch. Motion architecture in week 1. Interactive prototypes by week 3. Production-ready components by week 8.",
-        footerText: "Enterprise design systems, scroll narratives, and GSAP-driven experiences.",
-        toastTimeline: "Timeline replayed.", toastFlipList: "Layout became a list.", toastFlipGrid: "Layout returned to grid.",
-        toastSvg: "SVG path drawn.", toastText: "Text animation replayed.",
-        splitStatusText: "STATUS: SYSTEMS FEEL ALIVE_"
-      }
-    };
-
-    const sectionSplits = [];
-    let currentLang = localStorage.getItem("lang") || "pt";
-    document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
-
-    function applyLang(lang) {
-      currentLang = lang;
-      localStorage.setItem("lang", lang);
-      document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-      const t = translations[lang];
-      sectionSplits.forEach(({ split }) => { try { split.revert(); } catch(e) {} });
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (t[key]) el.textContent = t[key];
-      });
-      document.querySelectorAll(".lang-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.lang === lang);
-        b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
-      });
-      document.title = lang === "pt" ? "Yang Tech / Solucoes Digitais" : "Yang Tech / Digital Solutions";
-    }
-
-    document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-    });
-    applyLang(currentLang);
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const $ = (s, p = document) => p.querySelector(s);
-    const $$ = (s, p = document) => [...p.querySelectorAll(s)];
-    const toast = (m) => { const el = $("#toast"); el.textContent = m; gsap.to(el, { y: 0, autoAlpha: 1, duration: .2 }); gsap.delayedCall(2.2, () => gsap.to(el, { y: "140%", autoAlpha: 0, duration: .35 })); };
-    const t = () => translations[currentLang];
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-    let ctx;
-    ctx = gsap.context(() => {
-
-    // ─── ASCII GLOBE ───
-    const asciiEl = $("#orbAscii");
-    const heroOrb = $("#heroOrb");
-    const glyph = " .·:-~=+itofxnd8%#@█";
-    const gLen = glyph.length;
-    let scrollBias = 0, targetScroll = 0;
-    let mx = 32, my = 32, mxLerp = 32, myLerp = 32, mIn = false;
-    const waves = [];
-    let fillLevel = 0, fillActive = false, fillTime = 0;
-    let lastTime = performance.now();
-    let asciiVisible = true;
-    let asciiFrameId = null;
-    let cachedGrid = null;
-
-    function getGrid() {
-      if (cachedGrid) return cachedGrid;
-      if (!heroOrb) { cachedGrid = { W: 90, H: 52, Rx: 44, Ry: 25 }; return cachedGrid; }
-      const vw = window.innerWidth;
-      const fSz = vw < 600 ? 5 : vw < 1024 ? 6.5 : 8;
-      const lH = fSz * 1.125;
-      const cW = fSz * 0.6;
-      const wrap = heroOrb.closest(".hero-orb-wrap");
-      if (!wrap) { cachedGrid = { W: 90, H: 52, Rx: 44, Ry: 25 }; return cachedGrid; }
-      const rect = wrap.getBoundingClientRect();
-      const side = Math.min(rect.width, rect.height) * 0.92;
-      const Rx = Math.max(20, Math.min(44, Math.floor((side / 2) / cW)));
-      const Ry = Math.max(12, Math.min(26, Math.floor((side / 2) / lH)));
-      cachedGrid = { W: Rx * 2 + 2, H: Ry * 2 + 2, Rx, Ry };
-      return cachedGrid;
-    }
-    window.addEventListener("resize", () => { cachedGrid = null; });
-
-    function addWave(px, py) {
-      waves.push({ x: px, y: py, age: 0 });
-    }
-
-    // Cap ASCII animation at 24fps — stepping is part of the ASCII aesthetic
-    const ASCII_FPS = 24;
-    const ASCII_FRAME_MS = 1000 / ASCII_FPS;
-    let asciiNextFrame = 0;
-
-    function render(now) {
-      asciiFrameId = requestAnimationFrame(render);
-      if (!asciiEl || !asciiVisible) return;
-
-      // Throttle to target FPS
-      if (now < asciiNextFrame) return;
-      asciiNextFrame = now + ASCII_FRAME_MS;
-
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      const { W, H, Rx, Ry } = getGrid();
-
-      scrollBias += (targetScroll - scrollBias) * Math.min(1, dt * 4);
-      mxLerp += (mx - mxLerp) * Math.min(1, dt * 12);
-      myLerp += (my - myLerp) * Math.min(1, dt * 12);
-
-      const t = now * 0.001;
-
-      const RxInv = 1 / Rx, RyInv = 1 / Ry;
-      const Rd = (Rx + Ry) * 0.5;
-      const a = t * 0.4 + scrollBias * 2.5;
-      const cosA = Math.cos(a), sinA = Math.sin(a);
-      const breath = Math.sin(t * 0.35) * 0.1 + 0.9;
-
-      // Pre-age and prune waves once per frame (avoids splice in inner loop)
-      for (let w = waves.length - 1; w >= 0; w--) {
-        waves[w].age += dt;
-        if (waves[w].age > 5) waves.splice(w, 1);
-      }
-      const waveCount = waves.length;
-
-      // Half-fill animation
-      if (fillActive || fillLevel > 0.005) {
-        fillTime += dt;
-        if (fillTime < 0.6) {
-          fillLevel = Math.min(0.5, (fillTime / 0.6) * 0.5);
-        } else {
-          fillLevel = Math.max(0, 0.5 - (fillTime - 0.6) * 0.14);
-        }
-        if (fillLevel <= 0) { fillLevel = 0; fillActive = false; fillTime = 0; }
-      }
-
-      const lines = new Array(H);
-      for (let j = 0; j < H; j++) {
-        const rowChars = new Array(W);
-        const jR = j - Ry;
-        const jR2 = jR * jR;
-        for (let i = 0; i < W; i++) {
-          const dx = i - Rx;
-          const d2 = dx * dx * RxInv * RxInv + jR2 * RyInv * RyInv;
-          if (d2 > 1) { rowChars[i] = " "; continue; }
-
-          const d = Math.sqrt(d2);
-          const nz = Math.sqrt(Math.max(0, 1 - d2));
-          const nx = dx * RxInv, ny = jR * RyInv;
-
-          const rx = nx * cosA + nz * sinA;
-          const rz = -nx * sinA + nz * cosA;
-
-          const lat = Math.asin(Math.max(-1, Math.min(1, ny)));
-          const lon = Math.atan2(rz, rx);
-
-          const g1 = Math.sin(lat * 9 + t * 0.55);
-          const g2 = Math.sin(lon * 7 + t * 0.35);
-          const g3 = Math.sin(d * 15 - t * 1.5);
-          const g4 = Math.sin(lon * 2.5 + lat * 4 + t * 0.7);
-          const g5 = Math.sin(lat * 5 - lon * 3.5 + t * 0.45);
-
-          let v = (
-            Math.abs(g1) * 0.24 +
-            Math.abs(g2) * 0.24 +
-            Math.abs(g3) * 0.18 +
-            Math.abs(g4) * 0.17 +
-            Math.abs(g5) * 0.17
-          ) * breath;
-
-          v *= 1 - d * d;
-
-          if (mIn) {
-            const mdxn = (i - mxLerp) * RxInv;
-            const mdyn = (j - myLerp) * RyInv;
-            const md2 = mdxn * mdxn + mdyn * mdyn;
-            if (md2 < 0.36) {
-              const md = Math.sqrt(md2);
-              const mf = 1 - md / 0.6;
-              const mf2 = mf * mf;
-              v += mf2 * 0.8 * Math.sin(md * 1.5 * Rd - t * 7);
-              v += mf2 * 0.25 * Math.sin(md * 3.5 * Rd - t * 4.5);
-              v += mf2 * 0.15;
-            }
-          }
-
-          if (fillLevel > 0.005) {
-            const ny = j / H;
-            const waterLine = 1 - fillLevel * 2;
-            if (ny > waterLine) {
-              const surfaceWave = Math.sin(i * 0.4 + t * 3.5) * 0.015;
-              if (ny > waterLine + surfaceWave) {
-                const depth = (ny - waterLine) / (1 - waterLine);
-                v = Math.min(0.999, v + depth * 0.5);
-              }
-            }
-          }
-
-          for (let w = 0; w < waveCount; w++) {
-            const wave = waves[w];
-            const wdxn = (i - wave.x) * RxInv;
-            const wdyn = (j - wave.y) * RyInv;
-            const wd = Math.sqrt(wdxn * wdxn + wdyn * wdyn);
-            v += Math.sin(wd * 15 - wave.age * 4) * Math.exp(-wave.age * 0.9) * 0.6;
-          }
-
-          v = Math.max(0, Math.min(0.999, v));
-          rowChars[i] = glyph[Math.floor(v * gLen)];
-        }
-        lines[j] = rowChars.join("");
-      }
-      asciiEl.textContent = lines.join("\n");
-    }
-
-    // IntersectionObserver — pause rendering when off-screen
-    const asciiWrap = heroOrb && heroOrb.closest(".hero-orb-wrap");
-    if (asciiWrap && "IntersectionObserver" in window) {
-      const asciiObserver = new IntersectionObserver(([entry]) => {
-        asciiVisible = entry.isIntersecting;
-      }, { threshold: 0 });
-      asciiObserver.observe(asciiWrap);
-    }
-
-    // Pause on hidden tab to save CPU
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        asciiVisible = false;
-      } else if (asciiWrap) {
-        const r = asciiWrap.getBoundingClientRect();
-        asciiVisible = r.bottom > 0 && r.top < window.innerHeight;
-      }
-    });
-
-    requestAnimationFrame(render);
-
-    // Click → water drop + half fill
-    if (heroOrb) {
-      heroOrb.addEventListener("click", e => {
-        const pre = asciiEl;
-        const r = pre.getBoundingClientRect();
-        const g = getGrid();
-        const cx = ((e.clientX - r.left) / r.width) * g.W;
-        const cy = ((e.clientY - r.top) / r.height) * g.H;
-        addWave(cx, cy);
-        addWave(cx + 3, cy + 1);
-        addWave(cx - 2, cy + 2);
-        fillActive = true;
-        fillTime = 0;
-      });
-      heroOrb.addEventListener("mousemove", e => {
-        const pre = asciiEl;
-        const r = pre.getBoundingClientRect();
-        const g = getGrid();
-        mx = ((e.clientX - r.left) / r.width) * g.W;
-        my = ((e.clientY - r.top) / r.height) * g.H;
-        mIn = true;
-      });
-      heroOrb.addEventListener("mouseleave", () => { mIn = false; });
-    }
-
-    // Scroll rotation — smooth
-    if (!reduce) {
-      ScrollTrigger.create({
-        trigger: ".hero", start: "top top", end: "bottom top",
-        onUpdate: s => { targetScroll = s.progress; }
-      });
-    }
-
-    // ─── ASCII SITE-WIDE FX ───
-    const AsciiFX = {
-      glyph: " .·:-~=+itofxnd8%#@█",
-      grids: [],
-      scanEl: null,
-
-      createGrid(el, cfg) {
-        const { w = 60, h = 22, fps = 3, speed = .25, mode = "noise", pos = "tr" } = cfg || {};
-        const pre = document.createElement("pre");
-        pre.className = `ascii-deco pos-${pos}`;
-        el.appendChild(pre);
-        const g = { el: pre, w, h, fps, speed, mode, t: Math.random() * 100, f: 0 };
-        this.grids.push(g);
-        this.renderFrame(g);
-        return g;
-      },
-
-      renderFrame(g) {
-        const { w, h, t, mode } = g;
-        const lines = [];
-        for (let j = 0; j < h; j++) {
-          const row = [];
-          for (let i = 0; i < w; i++) {
-            let v;
-            if (mode === "noise") {
-              v = (Math.sin(i * .7 + t) * Math.cos(j * .5 + t * .4) + 1) * .5;
-              v *= .3 + Math.sin(i * .15 + j * .12 + t * .8) * .35 + .35;
-            } else if (mode === "rain") {
-              const drop = Math.sin(i * 2.3 + j * .4 + t * 3) > .85 ? .9 : 0;
-              const drift = Math.sin(j * .3 + t) * .15;
-              v = drop + drift;
-            } else if (mode === "scatter") {
-              const hash = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
-              const rnd = hash - Math.floor(hash);
-              v = rnd > .92 ? .6 + Math.sin(t + i + j) * .3 : rnd > .85 ? .3 : .02;
-            } else if (mode === "wave") {
-              v = (Math.sin(i * .3 + j * .5 + t * 1.5) * Math.cos(i * .2 - j * .3 + t * .7) + 1) * .5;
-            } else if (mode === "pulse") {
-              const cx = w * .4, cy = h * .45;
-              const d = Math.sqrt((i - cx) ** 2 + (j - cy) ** 2);
-              v = (Math.sin(d * .5 - t * 2) + 1) * .5 * Math.max(0, 1 - d / (w * .45));
-            } else if (mode === "grid") {
-              const gx = i % 4 === 0 ? .2 : 0;
-              const gy = j % 3 === 0 ? .15 : 0;
-              v = gx + gy + Math.sin(i * .2 + t) * .05;
-            } else if (mode === "static") {
-              const h2 = Math.sin(i * 12.9898 + j * 78.233 + t * 5) * 43758.5453;
-              v = (h2 - Math.floor(h2)) * .4;
-            }
-            row.push(this.glyph[Math.floor(Math.max(0, Math.min(.999, v)) * (this.glyph.length - 1))]);
-          }
-          lines.push(row.join(""));
-        }
-        g.el.textContent = lines.join("\n");
-      },
-
-      initDecos() {
-        document.querySelectorAll("[data-ascii-deco]").forEach(el => {
-          const cfg = {
-            w: +el.dataset.asciiW || 60,
-            h: +el.dataset.asciiH || 22,
-            fps: +el.dataset.asciiFps || 3,
-            speed: +el.dataset.asciiSpeed || .25,
-            mode: el.dataset.asciiMode || "noise",
-            pos: el.dataset.asciiPos || "tr"
-          };
-          this.createGrid(el, cfg);
-        });
-        let resizeTimer;
-        window.addEventListener("resize", () => {
-          clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(() => {
-            for (const g of this.grids) {
-              const parent = g.el.parentElement;
-              if (!parent) continue;
-              const rect = parent.getBoundingClientRect();
-              const fs = parseFloat(getComputedStyle(g.el).fontSize) || 8;
-              const cw = fs * 0.6;
-              const lh = fs * 1.25;
-              g.w = Math.max(10, Math.floor(rect.width / cw));
-              g.h = Math.max(4, Math.floor(rect.height / lh));
-              this.renderFrame(g);
-            }
-          }, 200);
-        });
-      },
-
-      initBtnScan() {
-        this.scanEl = document.createElement("div");
-        this.scanEl.className = "hero-ascii-scan";
-        document.body.appendChild(this.scanEl);
-        document.querySelectorAll(".hero-cta, .magnet").forEach(btn => {
-          btn.addEventListener("click", () => {
-            this.scanEl.classList.remove("active");
-            void this.scanEl.offsetWidth;
-            this.scanEl.classList.add("active");
-          });
-        });
-      },
-
-      initClickRings() {
-        document.querySelectorAll(".hero-cta, .magnet, .ghost-btn").forEach(btn => {
-          btn.addEventListener("click", e => {
-            const ring = document.createElement("span");
-            ring.className = "ascii-click-ring";
-            const rect = btn.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height) * 2;
-            Object.assign(ring.style, {
-              width: size + "px",
-              height: size + "px",
-              left: (e.clientX - rect.left - size / 2) + "px",
-              top: (e.clientY - rect.top - size / 2) + "px"
-            });
-            btn.appendChild(ring);
-            gsap.fromTo(ring,
-              { opacity: .5, scale: 0 },
-              { opacity: 0, scale: 1, duration: .6, ease: "power2.out", onComplete: () => ring.remove() }
-            );
-          });
-        });
-      },
-
-      initStatBg() {
-        document.querySelectorAll(".stat").forEach(stat => {
-          const bg = document.createElement("div");
-          bg.className = "ascii-bg";
-          const lines = [];
-          for (let j = 0; j < 18; j++) {
-            const row = [];
-            for (let i = 0; i < 28; i++) {
-              const h = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453;
-              row.push(this.glyph[Math.floor((h - Math.floor(h)) * 8)]);
-            }
-            lines.push(row.join(""));
-          }
-          bg.textContent = lines.join("\n");
-          stat.appendChild(bg);
-        });
-      },
-
-      initCapIcons() {
-        const icons = [
-          ":: { }",
-          "[= >]",
-          "< / >",
-          "# 0 1",
-          "( x )",
-          "{ * }"
-        ];
-        document.querySelectorAll(".cap-cell").forEach((cell, i) => {
-          const icon = document.createElement("span");
-          icon.className = "ascii-icon";
-          icon.textContent = icons[i % icons.length];
-          cell.appendChild(icon);
-        });
-      },
-
-      tick(now) {
-        for (const g of this.grids) {
-          g.f++;
-          if (g.f % Math.round(60 / g.fps) === 0) {
-            g.t += g.speed;
-            this.renderFrame(g);
-          }
-        }
-      },
-
-      init() {
-        this.initDecos();
-        this.initBtnScan();
-        this.initClickRings();
-        this.initStatBg();
-        this.initCapIcons();
-        const tick = (now) => { this.tick(now); requestAnimationFrame(tick); };
-        requestAnimationFrame(tick);
-      }
-    };
-    if (!reduce) AsciiFX.init();
-
-    // ─── LOADING ───
-    const loaderTl = gsap.timeline({ onComplete: () => { const loader = $("#loader"); loader.classList.add("is-done"); loader.style.display = "none"; playHeroEntrance(); } });
-    loaderTl.to("#loaderFill", { width: "100%", duration: reduce ? .01 : 1.2, ease: "power2.inOut" })
-      .to("#loader", { opacity: 0, duration: .4, delay: .2 });
-
-    // ─── INITIAL STATES ───
-    // Gallery elements are owned by the gallery matchMedia block below — exclude them here.
-    const revealEls = $$(".reveal-el").filter(el => !el.closest(".gallery-wrapper"));
-    if (!reduce) {
-      gsap.set(revealEls, { y: 30, autoAlpha: 0 });
-      gsap.set(".hero-orb", { scale: .4, opacity: 0 });
-    }
-
-    // ─── HERO ENTRANCE ───
-    function playHeroEntrance() {
-      const heroIn = gsap.timeline({ defaults: { ease: "power3.out" } });
-      if (reduce) {
-        heroIn.set(".hero-title .line > span", { y: 0 });
-        gsap.set(".reveal-el", { autoAlpha: 1, y: 0 });
-        gsap.set(".hero-orb", { scale: 1, opacity: 1 });
-      } else {
-        heroIn.to(".hero-title .line > span", { y: 0, duration: 1.1, stagger: .13 })
-          .fromTo(".hero-sub", { y: 25, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7 }, "-=.5")
-          .fromTo(".hero-ctas", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6 }, "-=.4")
-          .fromTo(".hero-meta-item", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, stagger: .1 }, "-=.3")
-          .to(".hero-orb", { scale: 1, opacity: 1, duration: 1.4, ease: "power3.out" }, "-=.8")
-          .fromTo(".scroll-note", { y: 15, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5 }, "-=.3");
-      }
-    }
-
-    // ─── ORB SCROLL ANIMATION ───
-    if (!reduce) {
-      gsap.to(".hero-orb", {
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.5 },
-        scale: 1.6, ease: "none"
-      });
-    }
-
-    // ─── TOPBAR ───
-    ScrollTrigger.create({ start: "top -80", end: 99999, toggleClass: { className: "scrolled", targets: "#topbar" } });
-    ["projects", "capabilities", "contact"].forEach(id => {
-      ScrollTrigger.create({
-        trigger: "#" + id, start: "top center", end: "bottom center",
-        onToggle: self => {
-          if (self.isActive) {
-            $$(".toplinks a").forEach(a => a.classList.remove("active"));
-            const link = $(`.toplinks a[href="#${id}"]`);
-            if (link) link.classList.add("active");
-          }
-        }
-      });
-    });
-
-    // ─── HORIZONTAL GALLERY ───
-    const gallerySection = $(".gallery-wrapper");
-    const galleryPin = $("#galleryPin");
-    if (gallerySection && galleryPin && typeof ScrollTrigger !== "undefined") {
-      const galleryCards = $$(".g-card");
-      const galleryIntroEls = $$(".gallery-intro .reveal-el");
-      const CLEAR = { clearProps: "transform,opacity,visibility" };
-      const mm = gsap.matchMedia();
-
-      // Desktop: pinned horizontal scrub (cards ride in with scroll progress)
-      mm.add("(min-width: 1025px)", () => {
-        const dist = () => Math.max(0, galleryPin.scrollWidth - window.innerWidth);
-        gsap.to(galleryPin, {
-          x: () => -dist(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: gallerySection, start: "top top", end: () => "+=" + dist(),
-            pin: true, scrub: 1, invalidateOnRefresh: true,
-            onUpdate: self => { const bar = $("#galleryProgress"); if (bar) bar.style.width = (self.progress * 100) + "%"; }
-          }
-        });
-        if (!reduce) {
-          galleryCards.forEach((card, i) => {
-            gsap.fromTo(card, { x: 60, autoAlpha: 0 }, {
-              x: 0, autoAlpha: 1, duration: .3, ease: "power2.out",
-              scrollTrigger: { trigger: gallerySection, start: "top top", end: () => "+=" + (dist() * ((i + 1) / (galleryCards.length + 1))), scrub: 1 }
-            });
-          });
-          gsap.fromTo(galleryIntroEls, { y: 30, autoAlpha: 0 }, {
-            y: 0, autoAlpha: 1, duration: .7, stagger: .08, ease: "power3.out",
-            scrollTrigger: { trigger: gallerySection, start: "top 72%", toggleActions: "play none none none" }
-          });
-        } else {
-          gsap.set([...galleryCards, ...galleryIntroEls], CLEAR);
-        }
-      });
-
-      // Tablet & phone: static vertical grid — reveal on vertical scroll
-      mm.add("(max-width: 1024px)", () => {
-        gsap.set([galleryPin, ...galleryCards, ...galleryIntroEls], CLEAR);
-        if (reduce) return;
-        galleryIntroEls.forEach(el => {
-          gsap.fromTo(el, { y: 30, autoAlpha: 0 }, {
-            y: 0, autoAlpha: 1, duration: .7, ease: "power3.out", overwrite: "auto",
-            scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none none" }
-          });
-        });
-        galleryCards.forEach(card => {
-          gsap.fromTo(card, { y: 40, autoAlpha: 0 }, {
-            y: 0, autoAlpha: 1, duration: .7, ease: "power3.out", overwrite: "auto",
-            scrollTrigger: { trigger: card, start: "top 90%", toggleActions: "play none none none" }
-          });
-        });
-      });
-    }
-
-    // ─── REVEAL ELEMENTS ───
-    revealEls.forEach(el => {
-      if (el.closest(".hero")) return;
-      gsap.fromTo(el, { y: 30, autoAlpha: 0 }, {
-        scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none none" },
-        y: 0, autoAlpha: 1, duration: reduce ? .01 : .7, ease: "power3.out", overwrite: "auto"
-      });
-    });
-
-    // ─── CHARACTER-BY-CHARACTER REVEAL FOR DIGITAL H2 ───
-    const digitalH2 = $("#digitalH2");
-    if (digitalH2 && !reduce) {
-      const text = digitalH2.textContent || digitalH2.innerText;
-      digitalH2.innerHTML = "";
-      const words = text.split(/(\s+|<br\s*\/?>)/);
-      words.forEach(word => {
-        if (word === "<br>" || word === "<br/>" || word === "<br />") {
-          digitalH2.appendChild(document.createElement("br"));
-        } else if (word.trim()) {
-          const wordSpan = document.createElement("span");
-          wordSpan.style.display = "inline-block";
-          wordSpan.style.overflow = "hidden";
-          wordSpan.style.verticalAlign = "top";
-          [...word].forEach(char => {
-            const charSpan = document.createElement("span");
-            charSpan.className = "char";
-            charSpan.textContent = char;
-            charSpan.style.display = "inline-block";
-            charSpan.style.transform = "translateY(110%)";
-            charSpan.style.willChange = "transform";
-            wordSpan.appendChild(charSpan);
-          });
-          digitalH2.appendChild(wordSpan);
-        } else {
-          digitalH2.appendChild(document.createTextNode(word));
-        }
-      });
-      const chars = digitalH2.querySelectorAll(".char");
-      gsap.to(chars, {
-        scrollTrigger: { trigger: digitalH2, start: "top 85%" },
-        y: 0, duration: .5, stagger: .012, ease: "power3.out", overwrite: "auto"
-      });
-    }
-
-    // ─── IMAGE PARALLAX ───
-    if (!reduce) {
-      $$(".img-section-bg img").forEach(img => {
-        gsap.fromTo(img, { scale: 1.15, yPercent: -5 }, {
-          scrollTrigger: { trigger: img.closest(".img-section"), start: "top bottom", end: "bottom top", scrub: 1 },
-          scale: 1, yPercent: 5, ease: "none"
-        });
-      });
-    }
-
-    // ─── SITE-WIDE PLUGIN LAYER: MOTION SUPPORTS NAVIGATION AND FEEDBACK ───
-    if (!reduce) {
-      if (window.ScrambleTextPlugin) {
-        $$(".toplinks a").forEach(link => {
-          const label = link.textContent;
-          link.addEventListener("mouseenter", () => gsap.to(link, { duration:.35, scrambleText:{ text:label, chars:"01/<>[]", speed:.5 } }));
-        });
-      }
-      if (window.CustomWiggle) {
-        CustomWiggle.create("ctaSignal", { wiggles:5, type:"easeOut" });
-        $$(".hero-cta, .magnet").forEach(button => button.addEventListener("mouseenter", () => gsap.fromTo(button, { rotation:0 }, { rotation:1.4, duration:.35, ease:"ctaSignal", overwrite:true })));
-      }
-      if (window.CustomBounce) {
-        CustomBounce.create("cardArrival", { strength:.35, squash:1 });
-        ScrollTrigger.batch(".cap-cell", { start:"top 88%", once:true, onEnter: batch => gsap.fromTo(batch, { y:36, autoAlpha:0 }, { y:0, autoAlpha:1, stagger:.07, duration:.8, ease:"cardArrival" }) });
-      }
-      Observer.create({ target:document, type:"pointer", onMove:self => {
-      }});
-      $$(".contact-ch").forEach(channel => {
-        channel.addEventListener("click", () => {
-          for (let i=0;i<10;i++) {
-            const particle=document.createElement("i"); particle.className="wb-particle"; channel.appendChild(particle);
-            gsap.to(particle,{duration:.8,physics2D:{velocity:gsap.utils.random(80,180),angle:gsap.utils.random(190,350),gravity:220},autoAlpha:0,onComplete:()=>particle.remove()});
-          }
-        });
-      });
-    }
-
-    // ─── STATS COUNTER ───
-    $$(".stat").forEach((s, i) => {
-      const numEl = $(".stat-num", s);
-      if (numEl && numEl.dataset.text) { numEl.textContent = numEl.dataset.text; return; }
-      if (!numEl) return;
-      const target = parseInt(numEl.dataset.count, 10);
-      const counter = { val: 0 };
-      gsap.to(counter, {
-        scrollTrigger: { trigger: numEl, start: "top 85%" },
-        val: target, duration: reduce ? .01 : 1.8, ease: "power2.out",
-        onUpdate() { numEl.textContent = Math.round(counter.val).toLocaleString(currentLang === "pt" ? "pt-BR" : "en-US"); }
-      });
-    });
-
-    // ─── HEADING SPLITS ───
-    $$(".section-head h2, .gallery-intro h2, .img-content h2").forEach(h => {
-      try {
-        let s = SplitText.create(h, { type: "words,chars" });
-        sectionSplits.push({ el: h, split: s });
-        gsap.fromTo(s.chars, { y: 30, autoAlpha: 0 }, {
-          scrollTrigger: { trigger: h, start: "top 85%" },
-          y: 0, autoAlpha: 1, duration: .6, stagger: .015, ease: "power3.out", overwrite: "auto"
-        });
-      } catch(e) {}
-    });
-
-    // ─── CAPABILITY ICONS ───
-    if (!reduce) {
-      $$(".cap-icon").forEach(icon => {
-        gsap.fromTo(icon, { rotation: -10, scale: .8 }, {
-          scrollTrigger: { trigger: icon, start: "top 90%" },
-          rotation: 0, scale: 1, duration: .6, ease: "back.out(2)", overwrite: "auto"
-        });
-      });
-    }
-
-    // ─── CARD TILT ───
-    if (finePointer && !reduce) {
-      $$(".g-card").forEach(card => {
-        card.addEventListener("pointermove", e => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - .5;
-          const y = (e.clientY - r.top) / r.height - .5;
-          gsap.to(card, { rotationY: x * 5, rotationX: -y * 5, transformPerspective: 800, duration: .4, ease: "power2.out", overwrite: "auto" });
-        });
-        card.addEventListener("pointerleave", () => {
-          gsap.to(card, { rotationY: 0, rotationX: 0, duration: .6, ease: "elastic.out(1, .5)", overwrite: "auto" });
-        });
-      });
-    }
-
-    // ─── SMOOTH ANCHOR ───
-    $$("a[href^='#']").forEach(a => {
-      a.addEventListener("click", e => {
-        const id = a.getAttribute("href");
-        if (id && id !== "#") {
-          const target = document.querySelector(id);
-          if (target) { e.preventDefault(); gsap.to(window, { scrollTo: { y: target, offsetY: 80 }, duration: 1, ease: "power3.inOut" }); }
-        }
-      });
-    });
-
-    // ─── FOOTER REVEAL ───
-    gsap.fromTo("footer", { y: 30, autoAlpha: 0 }, {
-      scrollTrigger: { trigger: "footer", start: "top 95%" },
-      y: 0, autoAlpha: 1, duration: .8, ease: "power3.out"
-    });
-
-    }); // end gsap.context
-    window.addEventListener('beforeunload', () => { if(ctx) ctx.revert(); });
-
-    // ─── BABYLON.JS BACKGROUND ───
-    function initBabylon() {
-      const canvas = document.getElementById("babylonBg");
-      if (!canvas || typeof BABYLON === "undefined") return;
-      const engine = new BABYLON.Engine(canvas, true, { preserveDrawingBuffer: false, stencil: false, antialias: true });
-      const scene = new BABYLON.Scene(engine);
-      scene.clearColor = new BABYLON.Color4(0, 0, 0, 0);
-      scene.ambientColor = new BABYLON.Color3(.1, .1, .1);
-      scene.fogMode = BABYLON.Scene.FOGMODE_EXP2;
-      scene.fogDensity = .015;
-      scene.fogColor = new BABYLON.Color3(.02, .02, .02);
-
-      const camera = new BABYLON.ArcRotateCamera("cam", -Math.PI / 2, Math.PI / 2.4, 22, BABYLON.Vector3.Zero(), scene);
-      camera.lowerRadiusLimit = 16;
-      camera.upperRadiusLimit = 32;
-      camera.panningSensibility = 0;
-      camera.inputs.clear();
-
-      const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0, 1, 0), scene);
-      hemi.intensity = .3;
-      hemi.diffuse = new BABYLON.Color3(.45, .45, .45);
-      hemi.groundColor = new BABYLON.Color3(.02, .02, .02);
-
-      const point = new BABYLON.PointLight("point", new BABYLON.Vector3(5, 8, -3), scene);
-      point.intensity = .4;
-      point.diffuse = new BABYLON.Color3(.77, 1, .2);
-
-      const wireMat = new BABYLON.StandardMaterial("wireMat", scene);
-      wireMat.wireframe = true;
-      wireMat.emissiveColor = new BABYLON.Color3(.15, .15, .17);
-      wireMat.alpha = .2;
-
-      const accentMat = new BABYLON.StandardMaterial("accentMat", scene);
-      accentMat.wireframe = true;
-      accentMat.emissiveColor = new BABYLON.Color3(.77, 1, .2);
-      accentMat.alpha = .1;
-
-      const redMat = new BABYLON.StandardMaterial("redMat", scene);
-      redMat.wireframe = true;
-      redMat.emissiveColor = new BABYLON.Color3(.15, .15, .17);
-      redMat.alpha = .08;
-
-      const purpleMat = new BABYLON.StandardMaterial("purpleMat", scene);
-      purpleMat.wireframe = true;
-      purpleMat.emissiveColor = new BABYLON.Color3(.77, 1, .2);
-      purpleMat.alpha = .08;
-
-      const shapes = [];
-      const createShape = (type, mat, pos, scl) => {
-        let mesh;
-        if (type === "ico") mesh = BABYLON.MeshBuilder.CreateIcoSphere("s", { radius: 1, subdivisions: 1, flat: true }, scene);
-        else if (type === "torus") mesh = BABYLON.MeshBuilder.CreateTorus("s", { diameter: 2, thickness: .15, tessellation: 24 }, scene);
-        else if (type === "box") mesh = BABYLON.MeshBuilder.CreateBox("s", { size: 1.4 }, scene);
-        else if (type === "cyl") mesh = BABYLON.MeshBuilder.CreateCylinder("s", { diameter: 1.6, height: .3, tessellation: 6 }, scene);
-        else mesh = BABYLON.MeshBuilder.CreateSphere("s", { diameter: 1.2, segments: 8 }, scene);
-        mesh.material = mat;
-        mesh.position = new BABYLON.Vector3(pos[0], pos[1], pos[2]);
-        mesh.scaling = new BABYLON.Vector3(scl, scl, scl);
-        mesh.rotation = new BABYLON.Vector3(Math.random() * Math.PI, Math.random() * Math.PI, 0);
-        shapes.push(mesh);
-      };
-
-      createShape("ico", wireMat, [-5, 2, -2], 1.1);
-      createShape("torus", accentMat, [4, -1, -3], .9);
-      createShape("box", wireMat, [-3, -2.5, -1], .7);
-      createShape("ico", accentMat, [6, 3, -4], .6);
-      createShape("torus", wireMat, [-6, 0, -5], 1.3);
-      createShape("cyl", redMat, [2, -3, -2], .8);
-      createShape("box", wireMat, [-1, 3.5, -3], .5);
-      createShape("sphere", purpleMat, [5, 1.5, -5], .4);
-      createShape("ico", wireMat, [-4, -1, -4], .9);
-      createShape("torus", redMat, [0, -2, -6], .7);
-      createShape("cyl", purpleMat, [-2, 2, -5], .6);
-
-      let scrollProgress = 0, mouseX = 0, mouseY = 0;
-      ScrollTrigger.create({ trigger: document.body, start: "top top", end: "bottom bottom", onUpdate: self => { scrollProgress = self.progress; } });
-      window.addEventListener("mousemove", e => { mouseX = (e.clientX / window.innerWidth - .5) * 2; mouseY = (e.clientY / window.innerHeight - .5) * 2; });
-
-      engine.runRenderLoop(() => {
-        const t = performance.now() * .0003;
-        shapes.forEach((mesh, i) => {
-          const offset = i * .7;
-          mesh.rotation.x += .001 + (i % 3) * .0005;
-          mesh.rotation.y += .0015 + (i % 2) * .0008;
-          mesh.position.y += Math.sin(t + offset) * .003;
-          mesh.position.x += Math.cos(t * .7 + offset) * .001;
-        });
-        camera.alpha = -Math.PI / 2 + mouseX * .1;
-        camera.beta = Math.PI / 2.4 + mouseY * .06;
-        camera.radius = 22 - scrollProgress * 5;
-        scene.fogDensity = .015 + scrollProgress * .005;
-        scene.render();
-      });
-      window.addEventListener("resize", () => engine.resize());
-    }
-
-    // ─── BABYLON.JS INTERACTIVE FIELD (digital section) ───
-    function initDigitalBabylon() {
-      const canvas = document.getElementById("digitalBabylon");
-      const section = canvas ? canvas.closest(".digital-section") : null;
-      if (!canvas || !section || typeof BABYLON === "undefined") return;
-
-      const engine = new BABYLON.Engine(canvas, true, { stencil: false, antialias: true, alpha: true });
-      engine.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, 1.75));
-      const scene = new BABYLON.Scene(engine);
-      scene.clearColor = new BABYLON.Color4(0, 0, 0, 0);
-
-      const camera = new BABYLON.ArcRotateCamera("cam", -Math.PI / 2, Math.PI / 2.15, 15, BABYLON.Vector3.Zero(), scene);
-      camera.inputs.clear();
-
-      const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0, 1, 0), scene);
-      hemi.intensity = .35;
-      hemi.diffuse = new BABYLON.Color3(.4, .4, .42);
-      hemi.groundColor = new BABYLON.Color3(.02, .02, .02);
-      const point = new BABYLON.PointLight("pt", new BABYLON.Vector3(0, 6, 6), scene);
-      point.intensity = .5;
-      point.diffuse = new BABYLON.Color3(.77, 1, .2);
-
-      const ACID = new BABYLON.Color3(.77, 1, .2);
-      const GREEN = new BABYLON.Color3(.13, .77, .37);
-      const BLUE = new BABYLON.Color3(.43, .49, 1);
-      const DIM = new BABYLON.Color3(.14, .15, .17);
-
-      const field = [];
-      const types = ["ico", "torus", "box", "cyl", "sphere"];
-      const COUNT = 16;
-      for (let i = 0; i < COUNT; i++) {
-        const a = (i / COUNT) * Math.PI * 2;
-        const rx = 7 + Math.sin(i * 2.4) * 1.2;
-        const rz = 4.2 + Math.cos(i * 1.7) * 1;
-        let mesh;
-        const type = types[i % types.length];
-        if (type === "ico") mesh = BABYLON.MeshBuilder.CreateIcoSphere("f", { radius: 1, subdivisions: 1, flat: true }, scene);
-        else if (type === "torus") mesh = BABYLON.MeshBuilder.CreateTorus("f", { diameter: 2, thickness: .14, tessellation: 22 }, scene);
-        else if (type === "box") mesh = BABYLON.MeshBuilder.CreateBox("f", { size: 1.3 }, scene);
-        else if (type === "cyl") mesh = BABYLON.MeshBuilder.CreateCylinder("f", { diameter: 1.5, height: .28, tessellation: 6 }, scene);
-        else mesh = BABYLON.MeshBuilder.CreateSphere("f", { diameter: 1.1, segments: 8 }, scene);
-
-        const mat = new BABYLON.StandardMaterial("fm" + i, scene);
-        mat.wireframe = true;
-        const accent = i % 4 === 0 ? ACID : (i % 7 === 0 ? GREEN : (i % 11 === 0 ? BLUE : DIM));
-        mat.emissiveColor = accent.clone();
-        mat.alpha = accent === DIM ? .16 : .26;
-
-        mesh.material = mat;
-        mesh.position = new BABYLON.Vector3(Math.cos(a) * rx, ((i * 37) % 50) / 10 - 2.5 + Math.sin(a) * 1.4, Math.sin(a) * rz);
-        const baseScale = .55 + ((i * 13) % 40) / 60;
-        mesh.scaling = new BABYLON.Vector3(baseScale, baseScale, baseScale);
-        mesh.rotation = new BABYLON.Vector3(Math.random() * Math.PI, Math.random() * Math.PI, 0);
-        field.push({ mesh, mat, baseScale, baseAlpha: mat.alpha, baseColor: accent, glow: 0, floatSeed: i * .8 });
-      }
-
-      // pointer tracking (section-wide, so hover anywhere feeds the field)
-      let tx = -1, ty = -1;               // target normalized pointer (-1 = left)
-      let camX = .5, camY = .5;           // eased camera pointer
-      const onMove = e => {
-        const r = canvas.getBoundingClientRect();
-        tx = (e.clientX - r.left) / r.width;
-        ty = (e.clientY - r.top) / r.height;
-      };
-      const onLeave = () => { tx = -1; ty = -1; };
-      section.addEventListener("pointermove", onMove);
-      section.addEventListener("pointerleave", onLeave);
-
-      // pause when off-screen or tab hidden
-      const renderFrame = () => {
-        const t = performance.now() * .00035;
-        const w = engine.getRenderWidth(), h = engine.getRenderHeight();
-        // eased pointer for camera sway (returns to center when pointer leaves)
-        camX += ((tx < 0 ? .5 : tx) - camX) * .05;
-        camY += ((ty < 0 ? .5 : ty) - camY) * .05;
-        const targA = -Math.PI / 2 + (camX - .5) * .32;
-        const targB = Math.PI / 2.15 + (camY - .5) * .22 + Math.sin(t * .6) * .02;
-        camera.alpha += (targA - camera.alpha) * .08;
-        camera.beta += (targB - camera.beta) * .08;
-        camera.radius = 15 + Math.sin(t * .4) * .4;
-
-        const radius = Math.max(w, h) * .17;
-        const trsf = scene.getTransformMatrix();
-        const vp = camera.viewport.toGlobal(w, h);
-        const sx = tx < 0 ? -9999 : tx * w;
-        const sy = ty < 0 ? -9999 : ty * h;
-
-        field.forEach(f => {
-          const m = f.mesh;
-          m.rotation.y += .0028 + f.floatSeed * .0004;
-          m.rotation.x += .0016;
-          m.position.y += Math.sin(t + f.floatSeed) * .0035;
-
-          const proj = BABYLON.Vector3.Project(m.position, BABYLON.Matrix.Identity(), trsf, vp);
-          let inf = 0;
-          if (tx >= 0) {
-            const d = Math.hypot(proj.x - sx, proj.y - sy);
-            let n = Math.max(0, 1 - d / radius);
-            inf = n * n * (3 - 2 * n);            // smoothstep
-          }
-          f.glow += (inf - f.glow) * .12;          // eased influence
-
-          const s = f.baseScale * (1 + f.glow * .85);
-          m.scaling.set(s, s, s);
-          m.rotation.y += f.glow * .03;            // spin faster under cursor
-          f.mat.emissiveColor = BABYLON.Color3.Lerp(f.baseColor, ACID, f.glow * .85);
-          f.mat.alpha = f.baseAlpha + f.glow * .38;
-        });
-        scene.render();
-      };
-      let inView = false;
-      const syncLoop = () => {
-        if (inView && !document.hidden) engine.runRenderLoop(renderFrame);
-        else engine.stopRenderLoop();
-      };
-      new IntersectionObserver(entries => { inView = entries[0].isIntersecting; syncLoop(); }, { rootMargin: "120px" }).observe(section);
-      document.addEventListener("visibilitychange", syncLoop);
-      window.addEventListener("resize", () => engine.resize());
-    }
-
-    const isMobile = /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent) || window.innerWidth < 768;
-    if (!reduce && !isMobile) {
-      try { initBabylon(); } catch(e) { console.warn("BabylonJS:", e); }
-      try { initDigitalBabylon(); } catch(e) { console.warn("Babylon digital:", e); }
-    }
-    document.addEventListener("visibilitychange", () => {
-      if (typeof BABYLON === "undefined") return;
-      const engines = BABYLON.Engine.Instances;
-      if (engines && engines.length) { document.hidden ? engines[0].stopRenderLoop() : engines[0].runRenderLoop(); }
-    });
-
-    // ─── MOBILE MENU ───
-    const menuToggle = document.getElementById("menuToggle");
-    const mobileNav = document.getElementById("mobileNav");
-    let menuOpen = false, lastFocused = null;
-    function closeMobileMenu() {
-      menuOpen = false;
-      menuToggle.classList.remove("is-open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      mobileNav.classList.remove("is-open");
-      document.documentElement.style.overflow = "";
-      if (lastFocused) { lastFocused.focus(); lastFocused = null; }
-    }
-    function openMobileMenu() {
-      menuOpen = true;
-      lastFocused = document.activeElement;
-      menuToggle.classList.add("is-open");
-      menuToggle.setAttribute("aria-expanded", "true");
-      mobileNav.classList.add("is-open");
-      document.documentElement.style.overflow = "hidden";
-      const firstLink = mobileNav.querySelector("a");
-      if (firstLink) firstLink.focus();
-    }
-    if (menuToggle && mobileNav) {
-      menuToggle.addEventListener("click", () => menuOpen ? closeMobileMenu() : openMobileMenu());
-      mobileNav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMobileMenu));
-      document.addEventListener("keydown", e => { if (e.key === "Escape" && menuOpen) closeMobileMenu(); });
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    if (typeof gsap !== "undefined") bootYang();
-    else setTimeout(bootYang, 600);
-  });
-  </script>
+  </div>
+</section>
+<section class="cases" id="conceitos">
+  <div class="shell">
+    <span class="kicker reveal">Portfólio de propostas</span>
+    <h2 class="reveal">7 conceitos criados.<br><em>Prontos para aprovar.</em></h2>
+    <p class="lead reveal">Cada página abaixo é uma proposta completa, construída a partir da identidade pública da clínica. Nenhuma é ainda o site oficial — é exatamente assim que trabalhamos: você vê pronto, pede ajustes e só então fechamos.</p>
+    <div class="case-grid" id="caseGrid"></div>
+    <p class="note reveal"><strong>Transparência:</strong> estes são conceitos/propostas da Yang Tech, ainda não contratados pelas clínicas citadas. Nomes e imagens pertencem às respectivas marcas e aparecem aqui apenas para apresentar a proposta. Se você representa uma delas e quer este site no ar — ou quer que retiremos — fale com a gente: <a href="mailto:earth.tupa@gmail.com" style="color:var(--acid)">earth.tupa@gmail.com</a>.</p>
+  </div>
+</section>
+<section id="processo">
+  <div class="shell">
+    <span class="kicker reveal">Como funciona</span>
+    <h2 class="reveal">Do conceito ao ar<br>em <em>4 passos</em>.</h2>
+    <div class="steps">
+      <div class="step reveal"><h3>Você vê pronto</h3><p>Recebe o link do conceito da sua clínica e navega como um paciente navegaria. Sem reunião longa, sem PowerPoint.</p></div>
+      <div class="step reveal"><h3>Ajustamos juntos</h3><p>Textos, fotos reais da equipe, convênios, horários e o WhatsApp oficial da recepção entram na página.</p></div>
+      <div class="step reveal"><h3>Publicamos</h3><p>Domínio próprio, HTTPS, Google Maps e Search Console configurados. Site rápido, seguro e seu.</p></div>
+      <div class="step reveal"><h3>Você agenda</h3><p>Botões de agendamento, campanhas e novas páginas quando precisar. Suporte direto com quem construiu.</p></div>
+    </div>
+  </div>
+</section>
+<section id="pacotes" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="shell">
+    <span class="kicker reveal">Investimento</span>
+    <h2 class="reveal">Pacotes claros,<br><em>sem surpresa.</em></h2>
+    <p class="lead reveal">Valores de referência para clínicas e profissionais de saúde. O escopo final é fechado por escrito antes de começar — e o conceito você já viu de graça.</p>
+    <div class="packs">
+      <article class="pack reveal"><h3>Essencial</h3><div class="price"><small>a partir de</small> R$ 2.900</div><p class="for">Para sair do zero com presença profissional.</p>
+        <ul><li>Site de 1 página premium (como os conceitos)</li><li>WhatsApp + formulário de agendamento</li><li>Google Maps e SEO local básico</li><li>Domínio + HTTPS configurados</li><li>1 rodada de ajustes</li></ul>
+        <a class="btn ghost" href="https://wa.me/5519999148596?text=Quero%20o%20pacote%20Essencial%20da%20Yang%20Tech" target="_blank" rel="noopener">Quero o Essencial</a></article>
+      <article class="pack featured reveal"><span class="flag">Mais pedido</span><h3>Clínica Pro</h3><div class="price"><small>a partir de</small> R$ 5.900</div><p class="for">Para clínicas que querem captar paciente todo mês.</p>
+        <ul><li>Tudo do Essencial</li><li>Páginas por especialidade/profissional</li><li>Motion design e micro-interações</li><li>Blog/conteúdo para Google (3 artigos)</li><li>Analytics + Search Console</li><li>3 rodadas de ajustes</li></ul>
+        <a class="btn primary" href="https://wa.me/5519999148596?text=Quero%20o%20pacote%20Cl%C3%ADnica%20Pro%20da%20Yang%20Tech" target="_blank" rel="noopener">Quero o Clínica Pro</a></article>
+      <article class="pack reveal"><h3>Plataforma</h3><div class="price"><small>sob</small> proposta</div><p class="for">Produto digital sob medida para a sua operação.</p>
+        <ul><li>Área do paciente / agendamento online</li><li>Integrações (CRM, prontuário, pagamentos)</li><li>Automação e agentes de IA no WhatsApp</li><li>Design system + app web</li><li>Suporte contínuo</li></ul>
+        <a class="btn ghost" href="mailto:earth.tupa@gmail.com?subject=Projeto%20Plataforma%20Yang%20Tech">Descrever meu projeto</a></article>
+    </div>
+    <p class="fine reveal">Parcelamento e condições para clínicas da região: pergunte no WhatsApp. Manutenção opcional a partir de R$ 149/mês (atualizações, backup e suporte).</p>
+  </div>
+</section>
+<section id="faq">
+  <div class="shell">
+    <span class="kicker reveal">Perguntas frequentes</span>
+    <h2 class="reveal">Antes de <em>fechar</em>.</h2>
+    <div class="faq">
+      <details class="reveal"><summary>Vocês já fizeram o site da minha clínica sem eu pedir?</summary><p>Criamos um conceito a partir de informações públicas para você avaliar sem compromisso. Ele não está no ar como site oficial e só vira seu se você aprovar. Se preferir que retiremos a proposta, é só pedir pelo e-mail.</p></details>
+      <details class="reveal"><summary>Quanto tempo leva para publicar?</summary><p>Com o conceito aprovado e os materiais (fotos, textos, horários) em mãos, o Essencial entra no ar em poucos dias. O Clínica Pro, com páginas por especialidade, leva de 2 a 4 semanas.</p></details>
+      <details class="reveal"><summary>O site é meu ou fico preso a vocês?</summary><p>Seu. Domínio, arquivos e contas ficam no seu nome. A manutenção é opcional — você pode seguir com a gente ou com qualquer outro profissional.</p></details>
+      <details class="reveal"><summary>Funciona para outras áreas além de clínicas?</summary><p>Sim. A especialidade aqui é saúde porque é onde o agendamento decide, mas o mesmo método vale para escritórios, e-commerce de luxo e produtos digitais.</p></details>
+      <details class="reveal"><summary>Como começo?</summary><p>Chame no WhatsApp ou e-mail dizendo o nome da clínica. Respondemos em até 1 dia útil com o link do conceito (se já existir) ou os próximos passos.</p></details>
+    </div>
+  </div>
+</section>
+<section class="final">
+  <div class="shell">
+    <span class="kicker reveal">Próximo passo</span>
+    <h2 class="reveal">Quer ver o conceito<br>da <em>sua</em> clínica?</h2>
+    <p class="lead reveal">Mande o nome da clínica e o Instagram. Em poucos dias você recebe um link navegável — sem pagar nada para ver.</p>
+    <div class="ctas reveal">
+      <a class="btn primary" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Quero%20ver%20um%20conceito%20de%20site%20para%20minha%20cl%C3%ADnica." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn ghost" href="mailto:earth.tupa@gmail.com?subject=Conceito%20de%20site%20para%20minha%20cl%C3%ADnica">earth.tupa@gmail.com</a>
+    </div>
+    <p class="micro reveal">+55 19 99914-8596 · Instagram @tupa.levi · Poços de Caldas / São João da Boa Vista / remoto</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="shell foot">
+    <span><strong style="color:var(--paper)">YANG TECH</strong> · Sites que vendem para clínicas e marcas</span>
+    <span><a href="#conceitos">Conceitos</a> · <a href="#pacotes">Pacotes</a> · <a href="mailto:earth.tupa@gmail.com">E-mail</a> · <a href="https://instagram.com/tupa.levi" target="_blank" rel="noopener">@tupa.levi</a></span>
+    <span>© <span id="year">2026</span> Yang Tech · Conceitos são propostas, não sites oficiais das clínicas citadas.</span>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20a%20galeria%20da%20Yang%20Tech." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">WhatsApp →</a>
+<script>
+const CASES=[
+ {href:"lobo-mayer.html",img:"lobomayer-assets/01.jpg",name:"Clínica Lobo Mayer",where:"Poços de Caldas · MG",desc:"Ortopedia, otorrino, dermatologia, nutrologia e fonoaudiologia em uma página com vídeo da clínica, especialidades navegáveis e agendamento direto.",tags:["Multiespecialidades","Vídeo","Agendamento"]},
+ {href:"sanare.html",img:"https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&q=80&auto=format&fit=crop",name:"Clínica Sanare",where:"São João da Boa Vista · SP",desc:"Oftalmologia com foco em confiança: exames, cirurgias e equipe apresentados com clareza para quem decide pela visão.",tags:["Oftalmologia","Exames","Confiança"]},
+ {href:"gisele.html",img:"https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=1200&q=80&auto=format&fit=crop",name:"Dra. Gisela Ramalho Safady",where:"Ginecologia e Obstetrícia",desc:"Página pessoal premium para acompanhar a paciente em todas as fases: consultas, pré-natal e agendamento acolhedor.",tags:["Saúde da mulher","Pré-natal","Página pessoal"]},
+ {href:"maissorriso.html",img:"maissorriso-assets/0%20(2).jpeg",name:"Mais Sorriso Odontologia",where:"São João da Boa Vista · SP",desc:"Odontologia com tratamentos e chamada forte para avaliação — o sorriso como prova visual.",tags:["Odontologia","Avaliação","Prova visual"]},
+ {href:"tea.html",img:"https://images.unsplash.com/photo-1544776193-352d25ca82cd?w=1200&q=80&auto=format&fit=crop",name:"Clínica TEA · Estímulos",where:"São João da Boa Vista · SP",desc:"Desenvolvimento infantil e terapias comportamentais explicados com sensibilidade para famílias que buscam acolhimento.",tags:["TEA","Famílias","Terapias"]},
+ {href:"oral-harmony/index.html",img:"oral-harmony/public/assets/irmas-hero.png",name:"Oral Harmony",where:"Odontologia estética",desc:"Harmonização e estética do sorriso com direção de arte editorial e motion — marca premium para ticket alto.",tags:["Estética","Editorial","Motion"]},
+ {href:"franz-maier.html",img:"franzmayer-assets/dr-franz.webp",name:"Dr. Franz Maier",where:"Poços de Caldas · MG",desc:"Medicina intervencionista da dor: autoridade médica, tratamentos minimamente invasivos e contato direto.",tags:["Dor crônica","Autoridade","Contato direto"]}
+];
+document.getElementById('caseGrid').innerHTML=CASES.map(c=>`
+<article class="case reveal">
+  <a class="thumb" href="${c.href}"><img src="${c.img}" alt="Conceito de site — ${c.name}" loading="lazy"><span class="badge">Conceito · proposta</span></a>
+  <div class="body"><span class="where">${c.where}</span><h3>${c.name}</h3><p>${c.desc}</p>
+    <div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+    <div class="foot"><small>Proposta Yang Tech — ainda não é o site oficial.</small>
+    <a class="btn primary small" href="${c.href}">Abrir conceito →</a></div></div>
+</article>`).join('');
+const words=["Sites para clínicas","Agendamento no WhatsApp","SEO local","Motion design","Google Maps","Página que converte","Design premium","Poços de Caldas","São João da Boa Vista"];
+const track=words.map(w=>`<span><i>●</i> ${w}</span>`).join('');
+document.getElementById('marquee').innerHTML=track+track;
+const header=document.getElementById('header'),bar=document.getElementById('progress');
+addEventListener('scroll',()=>{const y=scrollY;header.classList.toggle('scrolled',y>40);bar.style.width=(y/Math.max(1,document.body.scrollHeight-innerHeight)*100)+'%';},{passive:true});
+const btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
+btn.addEventListener('click',()=>{const open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'☰';});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');btn.textContent='☰';}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>

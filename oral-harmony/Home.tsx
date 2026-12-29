@@ -466,7 +466,7 @@ export default function Home() {
               <figure className="clinic-photo photo-center"><img src={clinicImages.sorriso} alt="Imagem institucional da Oral Harmony" /></figure>
               <div className="portrait-note"><span>"</span> Cuidado tranquilo. Técnica segura. Resultados significativos. <small>— Oral Harmony</small></div>
               <canvas ref={canvasRef} className="easel-canvas" width="200" height="56" aria-hidden="true" />
-              <PlugLabel>SplitText + EaselPlugin</PlugLabel>
+              
             </div>
           </section>
 
@@ -508,7 +508,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="motion-legend" data-reveal><span><i className="legend-drag" /> Arraste para explorar</span><PlugLabel>Draggable + InertiaPlugin + Flip</PlugLabel></div>
+            <div className="motion-legend" data-reveal><span><i className="legend-drag" /> Arraste para explorar</span></div>
           </section>
 
           <section className="precision section-shell">
@@ -538,19 +538,19 @@ export default function Home() {
                 </div>
                 <div className="morph-card-content">
                   <span className="morph-label">Venha ser feliz na Oral Harmony</span>
-                  <PlugLabel>MorphSVG + DrawSVG</PlugLabel>
+                  
                 </div>
               </div>
               <div className="motion-stack">
                 <div className="presence-card" data-reveal>
                   <p className="presence-keyword">presença</p>
                   <span className="presence-desc">O conteúdo reage com suavidade, sem retirar a autonomia de quem navega.</span>
-                  <PlugLabel>TextPlugin + ScrambleText</PlugLabel>
+                  
                 </div>
                 <div className="weight-card" data-reveal>
                   <div className="weight-orb" />
                   <span className="weight-desc">Cuidado, atenção e profissionalismo.</span>
-                  <PlugLabel>PhysicsProps + CustomBounce</PlugLabel>
+                  
                 </div>
               </div>
             </div>
@@ -577,7 +577,7 @@ export default function Home() {
               <a href="https://www.instagram.com/oral.harmony/" target="_blank" rel="noreferrer"><Instagram size={18} /><span>@oral.harmony<br /><b>Acompanhe nosso trabalho</b></span><ArrowUpRight size={16} /></a>
               <div className="contact-hours"><Clock3 size={18} /><span>Seg–Qui: 08h–19h<br />Sex: 08h–18h</span></div>
             </div>
-            <PlugLabel>ScrollToPlugin + CSSRulePlugin</PlugLabel>
+            
           </section>
         </div>
       </main>
