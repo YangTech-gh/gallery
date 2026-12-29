@@ -2,136 +2,205 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>iFitness Academia Centro — Site Conceito</title>
-<meta name="description" content="Site conceito da iFitness Academia Centro — planos e check-in.">
-<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding-bottom:190px}img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
-body{background:#0a0a0b;color:#f4f4f0;font-family:system-ui,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:2px solid #c8f31d}
-.logo{font-size:24px;font-weight:900;font-style:italic}.logo span{color:#c8f31d}
-nav a{color:#f4f4f0;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.1em;margin-left:14px;text-transform:uppercase}
-.hero{padding:26px 20px 10px}
-.kicker{color:#c8f31d;font-weight:900;letter-spacing:.26em;font-size:11px;text-transform:uppercase}
-h1{font-size:clamp(48px,14vw,104px);line-height:.92;margin:12px 0;font-weight:900;font-style:italic;text-transform:uppercase}
-h1 em{color:#c8f31d}
-.hero p{color:#b9b9b2;line-height:1.65;max-width:540px;font-size:16px}
-.cta{display:inline-block;background:#c8f31d;color:#0a0a0b;font-weight:900;padding:16px 26px;text-decoration:none;margin:8px 8px 0 0;text-transform:uppercase;letter-spacing:.06em;transform:skewX(-8deg)}
-.cta.ghost{background:transparent;color:#fff;border:2px solid #ffffff55}
-.hero-img{height:56vw;min-height:260px;max-height:520px;width:100%;object-fit:cover;margin-top:24px;filter:grayscale(.35) contrast(1.12)}
-.marquee{overflow:hidden;background:#c8f31d;color:#0a0a0b;padding:11px 0;margin:26px 0}
-.marquee-track{display:flex;white-space:nowrap;width:max-content;font-weight:900;font-style:italic;text-transform:uppercase}
-.marquee-track span{padding-right:28px}
-section{padding:26px 20px;max-width:1100px;margin:auto}
-h2{font-size:clamp(32px,9vw,56px);margin:0 0 8px;font-weight:900;font-style:italic;text-transform:uppercase}h2 em{color:#c8f31d}
-.sub{color:#b9b9b2;line-height:1.65;max-width:620px}
-.cards{display:grid;gap:14px;margin-top:20px}
-.card{background:#141416;border:1px solid #ffffff1c;border-top:4px solid #c8f31d;padding:24px;transition:.3s}
-.card:hover{transform:translateY(-5px)}
-.card h3{margin:0 0 8px;font-size:22px;text-transform:uppercase;font-style:italic}.card p{color:#b9b9b2;line-height:1.6;margin:0;font-size:14.5px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gallery img{height:44vw;max-height:320px;width:100%;object-fit:cover;filter:grayscale(.3) contrast(1.1)}
-.system{background:#141416;border:1px solid #c8f31d55;padding:24px}
-.plans{display:grid;gap:12px;margin:16px 0}
-.plan{border:2px solid #ffffff26;background:#0a0a0b;color:#fff;padding:18px;text-align:left;width:100%}
-.plan.on{border-color:#c8f31d;background:#c8f31d14}
-.plan b{font-size:19px;text-transform:uppercase;font-style:italic}.plan small{display:block;color:#b9b9b2;margin-top:4px;line-height:1.5}
-.plan .price{float:right;color:#c8f31d;font-weight:900;font-size:17px}
-label{font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c8f31d;display:block;margin-top:16px}
-input{width:100%;padding:13px;background:#0a0a0b;color:#fff;border:1px solid #ffffff33;margin-top:6px;font-size:15px}
-.confirm{width:100%;background:#c8f31d;color:#0a0a0b;border:0;padding:17px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-top:18px}
-.occ{height:16px;background:#ffffff1a;margin-top:8px;overflow:hidden}
-.occ-bar{height:100%;width:0;background:repeating-linear-gradient(45deg,#c8f31d 0 12px,#a8d40f 12px 24px);transition:width 1s cubic-bezier(.2,.9,.3,1)}
-.result{display:none;margin-top:16px;border:1px dashed #c8f31d;padding:16px;line-height:1.6;font-size:14px}
-.code{font:900 30px ui-monospace,monospace;letter-spacing:.3em;color:#c8f31d}
-footer{padding:30px 20px;border-top:1px solid #ffffff22;color:#b9b9b2;font-size:13px;line-height:1.7}footer a{color:#c8f31d}
-@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}}
-
-#yangCard{position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#111;color:#fff;border:1px solid #ffffff2a;border-radius:18px;padding:16px 44px 16px 16px;box-shadow:0 18px 50px #0008;transition:transform .45s cubic-bezier(.2,.9,.3,1);font-family:system-ui,sans-serif}
-#yangClose{position:absolute;top:8px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:20px;cursor:pointer}
-.yc-k{font-size:10px;letter-spacing:.18em;color:#ffb020;margin:0 0 4px;font-weight:800}
-.yc-t{font-size:16px;font-weight:800;margin:0;line-height:1.25}
-.yc-s{font-size:12.5px;opacity:.75;margin:6px 0 12px;line-height:1.45}
-.yc-btns{display:flex;flex-wrap:wrap;gap:8px}
-.yc-wa{background:#22c55e;color:#062b14;font-weight:800;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:13px}
-.yc-mail{border:1px solid #ffffff44;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:13px}
-@media(min-width:760px){#yangCard{left:auto;right:20px;bottom:20px;width:360px}}
-.concept{background:#ffb020;color:#111;text-align:center;font:700 11px/1.4 system-ui;letter-spacing:.08em;padding:8px 14px;text-transform:uppercase}
-.figcap{font-size:10.5px;opacity:.65;margin-top:6px;letter-spacing:.04em}
-</style>
-</head><body>
-<div class="concept">Site conceito · demonstração Yang Tech · não é o site oficial</div>
-
-<header><div class="logo">i<span>Fitness</span></div><nav><a href="#treino">Treino</a><a href="#sistema">Planos</a><a href="#contato">Contato</a></nav></header>
-<div class="hero hero-in"><p class="kicker">Academia Centro · SJBV</p>
-<h1>Sem<br>desculpa.<br><em>Só treino.</em></h1>
-<p>A iFitness Academia Centro fica no coração da cidade para caber na sua rotina: chegou, treinou, evoluiu.</p>
-<a class="cta" href="#sistema">Ver planos</a><a class="cta ghost" href="tel:+5519983416350">Ligar (19) 98341-6350</a>
-<img class="hero-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop" alt="Academia com equipamentos — foto ilustrativa" loading="lazy">
-<p class="figcap">Foto ilustrativa — Unsplash. Não é foto do local.</p></div>
-<div class="marquee"><div class="marquee-track"><span>Musculação ⚡ Cardio ⚡ Funcional ⚡ Constância ⚡ </span><span>Musculação ⚡ Cardio ⚡ Funcional ⚡ Constância ⚡ </span></div></div>
-<section id="treino" class="reveal"><h2>Treine <em>do seu jeito</em></h2><p class="sub">Estrutura para quem está começando e para quem já treina pesado.</p>
-<div class="cards">
-<div class="card"><h3>Musculação</h3><p>Equipamentos para todos os grupamentos, com orientação para montar e ajustar seu treino.</p></div>
-<div class="card"><h3>Cardio</h3><p>Área de cardio para aquecer, condicionar e fechar o treino com fôlego.</p></div>
-<div class="card"><h3>Constância</h3><p>Check-in rápido e plano que acompanha sua frequência — o sistema mostra sua evolução.</p></div>
-</div></section>
-<section class="reveal"><div class="gallery"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1200&auto=format&fit=crop" alt="Treino em academia escura — foto ilustrativa" loading="lazy"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=1200&auto=format&fit=crop" alt="Treino com halteres — foto ilustrativa" loading="lazy"></div>
-<p class="figcap">Fotos ilustrativas — Unsplash.</p></section>
-<section id="sistema" class="reveal"><h2>Planos + <em>check-in</em></h2>
-<p class="sub">Demonstração do sistema interno: escolha um plano, faça o check-in e veja a ocupação em tempo real. Valores e ocupação fictícios, só para demonstrar.</p>
-<div class="system"><div class="sys-grid"><div>
-<label>Escolha o plano (demonstração)</label>
-<div class="plans" id="plans">
-<button class="plan on" data-n="Mensal"><span class="price">R$ —</span><b>Mensal</b><small>Flexibilidade total, mês a mês.</small></button>
-<button class="plan" data-n="Trimestral"><span class="price">R$ —</span><b>Trimestral</b><small>Compromisso com desconto.</small></button>
-<button class="plan" data-n="Anual"><span class="price">R$ —</span><b>Anual</b><small>O melhor custo para quem treina o ano todo.</small></button>
+<title>iFitness Academia Centro — Site Conceito | Yang Tech</title>
+<meta name="description" content="Site conceito da iFitness Academia Centro (SJBV): planos, check-in e aula experimental — demonstração interativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding-bottom:96px;background:#070708;color:#f4f4f0;font-family:Archivo,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#c8f31d08 1px,transparent 1px),linear-gradient(90deg,#c8f31d08 1px,transparent 1px);background-size:44px 44px}
+img{max-width:100%;display:block}button{font:inherit;cursor:pointer}a{color:inherit}
+.concept{background:#c8f31d;color:#0a0a0b;text-align:center;font-size:12px;font-weight:800;letter-spacing:.06em;padding:8px 14px;position:relative;z-index:2}
+header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#070708e0;backdrop-filter:blur(14px);border-bottom:2px solid #c8f31d}
+.logo{font-family:Anton,sans-serif;font-size:26px;transform:skewX(-6deg)}.logo span{color:#c8f31d}.logo small{display:block;font-family:Archivo;font-size:9px;letter-spacing:.34em;color:#9a9a92;font-weight:600}
+nav a{text-decoration:none;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-left:16px;color:#d8d8d0}nav a:hover{color:#c8f31d}
+@media(max-width:640px){nav a:not(.nav-cta){display:none}}
+.nav-cta{background:#c8f31d;color:#0a0a0b!important;padding:10px 16px;font-weight:800;transform:skewX(-8deg);display:inline-block}
+.hero{position:relative;padding:46px 20px 0;max-width:1120px;margin:auto}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#c8f31d30,transparent 65%);top:-160px;right:-160px;pointer-events:none}
+.kicker{color:#c8f31d;font-weight:800;letter-spacing:.3em;font-size:11px;text-transform:uppercase}
+h1{font-family:Anton,sans-serif;font-size:clamp(54px,14vw,116px);line-height:.94;margin:14px 0;text-transform:uppercase}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #c8f31d}
+h1 .fill{color:#c8f31d}
+.hero p{color:#b9b9b2;line-height:1.7;max-width:560px;font-size:16px;position:relative}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.badge{border:1px solid #c8f31d66;background:#c8f31d12;padding:8px 14px;font-size:13px;font-weight:600;transform:skewX(-8deg)}
+.badge b{color:#c8f31d}
+.cta{display:inline-block;background:#c8f31d;color:#0a0a0b;font-weight:800;padding:17px 28px;text-decoration:none;margin:14px 10px 0 0;text-transform:uppercase;letter-spacing:.06em;transform:skewX(-8deg);box-shadow:6px 6px 0 #ff2e8866;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:skewX(-8deg) translate(-2px,-2px);box-shadow:9px 9px 0 #ff2e88}
+.cta.ghost{background:transparent;color:#fff;border:2px solid #ffffff55;box-shadow:none}
+.ph{margin:0;position:relative;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.14)}
+.ph figcaption{position:absolute;left:12px;bottom:10px;background:#070708c4;color:#d8d8d0;font-size:10px;letter-spacing:.08em;padding:4px 9px}
+.hero-img{height:58vw;min-height:260px;max-height:520px;margin-top:32px;clip-path:polygon(0 0,100% 4%,100% 100%,0 96%)}
+.marquee{overflow:hidden;background:#c8f31d;color:#0a0a0b;padding:12px 0;margin:30px 0;transform:rotate(-1.2deg) scale(1.03)}
+.track{display:flex;width:max-content;white-space:nowrap;font-family:Anton,sans-serif;text-transform:uppercase;font-size:19px}
+.track span{padding-right:32px}
+section{padding:44px 20px;max-width:1120px;margin:auto;position:relative}
+h2{font-family:Anton,sans-serif;font-size:clamp(36px,9vw,62px);margin:0 0 10px;text-transform:uppercase;line-height:1}h2 em{font-style:normal;color:#c8f31d}
+.sub{color:#b9b9b2;line-height:1.7;max-width:640px}
+.cards{display:grid;gap:14px;margin-top:24px}@media(min-width:760px){.cards{grid-template-columns:1fr 1fr 1fr}}
+.card{background:#121214;border:1px solid #ffffff1c;border-top:4px solid #c8f31d;padding:26px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:#c8f31d88}
+.card .num{font-family:Anton,sans-serif;font-size:34px;color:transparent;-webkit-text-stroke:1.5px #c8f31d}
+.card h3{margin:10px 0 8px;font-size:20px;text-transform:uppercase}.card p{color:#b9b9b2;line-height:1.65;margin:0;font-size:14.5px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.gallery .ph{height:46vw;max-height:330px}.gallery .ph:first-child{grid-column:1/-1;height:52vw;max-height:400px}
+.system{background:#101012;border:1px solid #c8f31d55;padding:26px;box-shadow:10px 10px 0 #c8f31d22}
+.demo-tag{display:inline-block;background:#ff2e88;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:6px 12px;text-transform:uppercase;transform:skewX(-8deg)}
+.plans{display:grid;gap:12px;margin:18px 0}@media(min-width:760px){.plans{grid-template-columns:1fr 1fr 1fr}}
+.plan{border:2px solid #ffffff26;background:#070708;color:#fff;padding:22px;text-align:left;width:100%;transition:.25s}
+.plan:hover{border-color:#c8f31d99;transform:translateY(-4px)}
+.plan.on{border-color:#c8f31d;background:#c8f31d14;box-shadow:6px 6px 0 #c8f31d}
+.plan b{font-family:Anton,sans-serif;font-size:24px;text-transform:uppercase;display:block}
+.plan .per{color:#c8f31d;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.plan ul{margin:14px 0 0;padding-left:18px;color:#b9b9b2;line-height:1.75;font-size:14px}
+.plan .price{margin-top:14px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#ffffff0d;color:#fff;border:1px solid #ffffff38;padding:11px 17px;font-weight:700;font-size:14px;transform:skewX(-8deg);transition:.2s}
+.chip.on{background:#c8f31d;color:#0a0a0b;border-color:#c8f31d}
+label{display:block;font-weight:700;margin:16px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+input{width:100%;padding:16px 18px;border:1px solid #ffffff38;background:#070708;color:#fff;font:inherit}
+input:focus{outline:2px solid #c8f31d}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.btn{background:#c8f31d;color:#0a0a0b;border:0;font-weight:800;padding:16px 26px;text-transform:uppercase;letter-spacing:.05em;transform:skewX(-8deg);text-decoration:none;display:inline-block}
+.summary{background:#070708;border:1px dashed #c8f31d77;padding:18px;line-height:1.7;color:#d8d8d0;margin-top:16px}
+.summary b{color:#c8f31d}
+.checkin-out{display:none;gap:18px;align-items:center;margin-top:18px;background:#070708;border:1px solid #c8f31d55;padding:18px;flex-wrap:wrap}
+.checkin-out.show{display:flex}
+#qr{background:#fff;padding:8px;width:132px;height:132px}
+.sale{background:#c8f31d;color:#0a0a0b;padding:32px;transform:rotate(-.6deg)}
+.sale h2{color:#0a0a0b}.sale p{line-height:1.7;max-width:620px}
+.sale .btn{background:#0a0a0b;color:#c8f31d}
+footer{padding:30px 20px 10px;text-align:center;color:#9a9a92;font-size:13px;line-height:1.8;position:relative}
+.float-sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;gap:12px;background:#f4f4f0;color:#0a0a0b;padding:12px 14px;box-shadow:8px 8px 0 #c8f31d}
+.float-sale p{margin:0;font-size:12.5px;line-height:1.45;flex:1}.float-sale a{background:#16a34a;color:#fff;font-weight:800;text-decoration:none;padding:11px 16px;font-size:13px;white-space:nowrap;transform:skewX(-8deg)}
+.float-sale button{background:none;border:0;font-size:18px;color:#555;padding:4px}
+@media(min-width:760px){.float-sale{left:auto;right:20px;max-width:440px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="concept">SITE CONCEITO · criado pela Yang Tech para demonstração — não é o site oficial da academia</div>
+<header><div class="logo">i<span>FITNESS</span><small>ACADEMIA CENTRO · SJBV</small></div>
+<nav><a href="#treino">Treino</a><a href="#planos">Planos</a><a href="#checkin">Check-in</a><a class="nav-cta" href="tel:+5519983416350">Ligar</a></nav></header>
+<div class="hero"><div class="glow" aria-hidden="true"></div>
+<p class="kicker reveal">iFitness Academia Centro · SJBV</p>
+<h1 class="reveal">Sem<br><em>desculpa.</em><br><span class="fill">Só treino.</span></h1>
+<p class="reveal">Plano escolhido no celular, check-in em segundos e aula experimental agendada sem fila. Role e teste a demonstração do sistema.</p>
+<div class="badges reveal"><span class="badge">★ <b>5.0</b> · 51 avaliações</span><span class="badge">R. Visc. Rio Branco, 130 — SJBV</span><span class="badge">(19) 98341-6350</span></div>
+<div class="reveal"><a class="cta" href="#experimental">Aula experimental</a><a class="cta ghost" href="#planos">Ver planos</a></div>
+<figure class="ph hero-img reveal"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Área de musculação com halteres — foto ilustrativa" fetchpriority="high" decoding="async"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
 </div>
-<label>Seu nome</label><input id="fname" placeholder="Nome do aluno">
-<button class="confirm" id="checkin">Fazer check-in</button>
-<div class="result" id="fresult"></div></div>
-<div><label>Ocupação agora (demonstração)</label>
-<div class="occ"><div class="occ-bar" id="occBar"></div></div>
-<p class="sub" id="occText" style="font-size:14px;margin-top:10px"></p>
-<label>Últimos check-ins (demonstração)</label>
-<ul id="feed" style="list-style:none;padding:0;margin:10px 0;line-height:2;font-size:14px;color:#b9b9b2">
-<li>⚡ Aluno entrou · musculação</li><li>⚡ Aluna entrou · cardio</li></ul>
-</div></div></div></section>
-<section id="contato" class="reveal"><h2>No <em>centro</em></h2>
-<p class="sub">iFitness Academia Centro<br>R. Visc. Rio Branco 130 — SJBV<br><a href="tel:+5519983416350" style="color:#c8f31d;font-weight:800">(19) 98341-6350</a></p></section>
-<footer>iFitness Academia Centro · R. Visc. Rio Branco 130 — SJBV · (19) 98341-6350<br>Site conceito demonstrativo criado pela Yang Tech. Fotos ilustrativas do Unsplash; planos, ocupação e check-ins são fictícios, apenas para demonstrar o sistema.</footer>
-
-
-<aside id="yangCard" aria-label="Proposta Yang Tech">
-  <button id="yangClose" aria-label="Fechar">×</button>
-  <p class="yc-k">YANG TECH · SITE + SISTEMA</p>
-  <p class="yc-t">Quer um site e um sistema assim para o seu negócio?</p>
-  <p class="yc-s">Este é um conceito demonstrativo. A versão final usa suas fotos, preços e rotina real.</p>
-  <div class="yc-btns">
-    <a class="yc-wa" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
-    <a class="yc-mail" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
-  </div>
-</aside>
-<script>document.getElementById('yangClose').onclick=()=>{const c=document.getElementById('yangCard');c.style.transform='translateY(140%)';setTimeout(()=>c.remove(),450)};</script>
-
-<script src="../vendor/gsap/gsap.min.js"></script>
-<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<div class="marquee" aria-hidden="true"><div class="track" id="track"><span>Musculação ✕</span><span>Check-in rápido ✕</span><span>Aula experimental ✕</span><span>Planos flexíveis ✕</span><span>Centro de SJBV ✕</span></div></div>
+<section id="treino"><h2 class="reveal">Treino <em>sério,</em> estrutura completa</h2>
+<p class="sub reveal">Do primeiro dia ao treino avançado, com acompanhamento e um sistema que tira a burocracia do seu caminho.</p>
+<div class="cards">
+<article class="card reveal"><div class="num">01</div><h3>Musculação</h3><p>Equipamentos para todos os grupos musculares e ficha de treino montada para o seu objetivo.</p></article>
+<article class="card reveal"><div class="num">02</div><h3>Condicionamento</h3><p>Cardio e treinos de alta intensidade para fôlego, força e disposição no dia a dia.</p></article>
+<article class="card reveal"><div class="num">03</div><h3>Acompanhamento</h3><p>Orientação na execução e evolução registrada — você sabe exatamente onde está.</p></article>
+</div>
+<div class="gallery">
+<figure class="ph reveal"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Treino intenso em academia escura — foto ilustrativa" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
+<figure class="ph reveal"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Treino com halteres — foto ilustrativa" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
+<figure class="ph reveal"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Treino funcional com cordas — foto ilustrativa" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
+</div></section>
+<section id="planos"><div class="system reveal">
+<span class="demo-tag">Demonstração interativa</span>
+<h2 style="margin-top:14px">Escolha seu <em>plano</em></h2>
+<p class="sub">Toque num plano para montar sua matrícula. Valores sob consulta — confirme direto com a academia, sem surpresa.</p>
+<div class="plans" id="plans"></div>
+<div class="summary" id="planResumo">Nenhum plano selecionado — toque em um plano acima.</div>
+</div></section>
+<section id="checkin"><div class="system reveal">
+<span class="demo-tag">Demonstração interativa</span>
+<h2 style="margin-top:14px">Check-in <em>express</em></h2>
+<p class="sub">No sistema real, o aluno faz check-in pelo celular e entra sem fila na recepção. Teste aqui:</p>
+<label for="nomeCheckin">Seu nome</label>
+<input id="nomeCheckin" placeholder="Ex.: Rafael Costa" autocomplete="name">
+<div class="row"><button class="btn" id="btnCheckin">Fazer check-in</button></div>
+<div class="checkin-out" id="checkinOut" aria-live="polite">
+<canvas id="qr" width="116" height="116" aria-label="Código de check-in da demonstração"></canvas>
+<div><b style="color:#c8f31d;font-size:19px">Check-in registrado ✓</b>
+<p id="checkinTxt" style="color:#b9b9b2;line-height:1.65;margin:8px 0 0"></p></div></div>
+</div></section>
+<section id="experimental"><div class="system reveal">
+<span class="demo-tag">Demonstração interativa</span>
+<h2 style="margin-top:14px">Aula <em>experimental</em></h2>
+<p class="sub">Monte seu horário: modalidade, dia e hora. Depois é só enviar — cai direto no WhatsApp da academia.</p>
+<label>Modalidade</label><div class="chips" id="modChips"></div>
+<label>Dia</label><div class="chips" id="diaChips"></div>
+<label>Horário</label><div class="chips" id="horaChips"></div>
+<div class="summary" id="expResumo" aria-live="polite"></div>
+<div class="row"><button class="btn" id="btnExp">Agendar no WhatsApp</button></div>
+</div></section>
+<section><div class="sale reveal">
+<p class="kicker" style="color:#3d4a00">Yang Tech · site + sistema</p>
+<h2>Quer um site assim para a sua academia?</h2>
+<p>Este é um <b>site conceito</b> criado pela <b>Yang Tech</b>: página que vende, planos com matrícula online, check-in pelo celular e aula experimental direto no WhatsApp. Fale com a gente e peça o seu.</p>
+<a class="btn" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20iFitness%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
+</div></section>
+<footer>iFitness Academia Centro · R. Visc. Rio Branco, 130 — SJBV · <a href="tel:+5519983416350">(19) 98341-6350</a><br>
+★ 5.0 · 51 avaliações · Fotos ilustrativas do Unsplash · Site conceito Yang Tech</footer>
+<div class="float-sale" id="floatSale"><p><b>Site conceito Yang Tech.</b> Quer planos + check-in online no seu negócio?</p>
+<a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20iFitness%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp</a>
+<button id="closeSale" aria-label="Fechar aviso">✕</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-if(window.gsap){gsap.registerPlugin(ScrollTrigger);
-gsap.from('.hero-in > *',{y:36,opacity:0,duration:.9,stagger:.1,ease:'power3.out'});
-gsap.from('.hero-img',{scale:1.12,opacity:.4,duration:1.4,ease:'power2.out'});
-document.querySelectorAll('.reveal').forEach(el=>gsap.from(el,{y:34,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-const mq=document.querySelector('.marquee-track'); if(mq) gsap.to(mq,{xPercent:-50,duration:18,repeat:-1,ease:'none'});
+"use strict";
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PLANOS=[
+ {nome:"Mensal",per:"Flexibilidade total",itens:["Acesso à musculação","Ficha de treino","Check-in pelo celular"]},
+ {nome:"Trimestral",per:"Compromisso com resultado",itens:["Tudo do Mensal","Avaliação física","Reavaliação de ficha"]},
+ {nome:"Anual",per:"Para quem já decidiu",itens:["Tudo do Trimestral","Prioridade em horários de pico","Congelamento programado"]}
+];
+let planoSel=null;
+const plansEl=document.getElementById("plans"),planResumo=document.getElementById("planResumo");
+PLANOS.forEach((p,i)=>{
+ const b=document.createElement("button");b.className="plan";b.setAttribute("aria-pressed","false");
+ b.innerHTML=`<span class="per">${p.per}</span><b>${p.nome}</b><ul>${p.itens.map(x=>`<li>${x}</li>`).join("")}</ul><div class="price">Valor sob consulta →</div>`;
+ b.onclick=()=>{planoSel=i;[...plansEl.children].forEach((c,j)=>{c.classList.toggle("on",j===i);c.setAttribute("aria-pressed",j===i);});
+  planResumo.innerHTML=`Plano <b>${p.nome}</b> selecionado. No sistema real, a matrícula e o pagamento acontecem aqui mesmo — ou finalize agora pelo WhatsApp da academia: <a href="https://wa.me/5519983416350?text=${encodeURIComponent("Olá! Quero saber o valor do plano "+p.nome+" da iFitness.")}" target="_blank" rel="noopener" style="color:#c8f31d;font-weight:800">perguntar valor</a>.`;
+  if(window.gsap&&!reduced)gsap.from(b,{scale:.97,duration:.3,ease:"back.out(3)",clearProps:"transform"});};
+ plansEl.appendChild(b);
+});
+document.getElementById("btnCheckin").onclick=()=>{
+ const nome=document.getElementById("nomeCheckin").value.trim();
+ if(!nome){document.getElementById("nomeCheckin").focus();return;}
+ let h=0;for(const c of nome)h=(h*31+c.charCodeAt(0))>>>0;
+ const codigo="IF-"+String(h%100000).padStart(5,"0");
+ const agora=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+ document.getElementById("checkinTxt").innerHTML=`<b style="color:#fff">${nome}</b> · código <b style="color:#c8f31d">${codigo}</b> · hoje às ${agora}.<br>Código ilustrativo da demonstração — no sistema real ele valida na catraca/recepção.`;
+ const cv=document.getElementById("qr"),ctx=cv.getContext("2d"),n=21,s=cv.width/n;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle="#0a0a0b";
+ let seed=h||1;const rnd=()=>{seed=(seed*1103515245+12345)>>>0;return seed/4294967296;};
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(rnd()>.52)ctx.fillRect(x*s,y*s,s,s);
+ [[0,0],[n-7,0],[0,n-7]].forEach(([x,y])=>{ctx.fillStyle="#0a0a0b";ctx.fillRect(x*s,y*s,7*s,7*s);
+  ctx.fillStyle="#fff";ctx.fillRect((x+1)*s,(y+1)*s,5*s,5*s);ctx.fillStyle="#0a0a0b";ctx.fillRect((x+2)*s,(y+2)*s,3*s,3*s);});
+ const out=document.getElementById("checkinOut");out.classList.add("show");
+ if(window.gsap&&!reduced)gsap.from(out,{y:18,opacity:0,duration:.5,ease:"power3.out",clearProps:"all"});
+};
+const exp={modalidade:"Musculação",dia:"Seg",hora:"18:00"};
+function chipGroup(id,list,key){
+ const el=document.getElementById(id);
+ list.forEach(v=>{const b=document.createElement("button");b.className="chip"+(exp[key]===v?" on":"");b.textContent=v;
+  b.onclick=()=>{exp[key]=v;[...el.children].forEach(c=>c.classList.toggle("on",c.textContent===v));renderExp();};
+  el.appendChild(b);});
 }
-
-let plan='Mensal',occ=42;
-document.querySelectorAll('.plan').forEach(p=>p.onclick=()=>{document.querySelectorAll('.plan').forEach(x=>x.classList.remove('on'));p.classList.add('on');plan=p.dataset.n});
-function renderOcc(){document.getElementById('occBar').style.width=occ+'%';
-document.getElementById('occText').textContent=occ+'% da capacidade — '+(occ<50?'tranquilo para treinar.':occ<80?'movimentado, mas dá para treinar.':'cheio agora; considere outro horário.');}
-renderOcc();
-document.getElementById('checkin').onclick=()=>{const n=document.getElementById('fname').value.trim()||'Aluno(a)';
-const code=Array.from({length:6},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
-const r=document.getElementById('fresult');r.style.display='block';
-r.innerHTML=`<b>Check-in demonstrativo confirmado.</b><br>${n} · plano ${plan}<br><span class="code">${code}</span><br><span style="opacity:.7">Na versão real, este código libera a catraca.</span>`;
-occ=Math.min(100,occ+2);renderOcc();
-const li=document.createElement('li');li.textContent='⚡ '+n+' entrou · agora';document.getElementById('feed').prepend(li);
-if(window.gsap)gsap.from(r,{y:14,opacity:0,duration:.5})};
-
+function renderExp(){document.getElementById("expResumo").innerHTML=
+ `Sua aula experimental: <b>${exp.modalidade}</b> · <b>${exp.dia}</b> às <b>${exp.hora}</b> · R. Visc. Rio Branco, 130 — SJBV. Chegue 10 min antes com roupa de treino.`;}
+chipGroup("modChips",["Musculação","Condicionamento","Funcional"],"modalidade");
+chipGroup("diaChips",["Seg","Ter","Qua","Qui","Sex","Sáb"],"dia");
+chipGroup("horaChips",["07:00","09:00","12:00","17:00","18:00","19:30"],"hora");
+renderExp();
+document.getElementById("btnExp").onclick=()=>{
+ const txt=encodeURIComponent(`Olá! Quero agendar uma aula experimental de ${exp.modalidade} na ${exp.dia} às ${exp.hora}.`);
+ window.open(`https://wa.me/5519983416350?text=${txt}`,"_blank","noopener");};
+document.getElementById("closeSale").onclick=()=>document.getElementById("floatSale").remove();
+if(!reduced&&window.gsap){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.utils.toArray(".reveal").forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.85,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:{trigger:el,start:"top 88%"}}));
+ gsap.to(".glow",{scale:1.25,opacity:.7,duration:3.2,yoyo:true,repeat:-1,ease:"sine.inOut"});
+ gsap.to(".hero-img img",{scale:1.08,duration:8,yoyo:true,repeat:-1,ease:"sine.inOut"});
+ const track=document.getElementById("track");track.innerHTML+=track.innerHTML;
+ gsap.to(track,{xPercent:-50,duration:16,repeat:-1,ease:"none"});
+}
 </script></body></html>

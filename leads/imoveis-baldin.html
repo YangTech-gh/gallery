@@ -1,103 +1,614 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Imóveis Baldin — conceito Yang Tech</title><meta name="description" content="Conceito de site, catálogo e CRM para a Imóveis Baldin, SJBV.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
-<style>:root{--bg:#eef1f6;--surface:#ffffff;--ink:#14213d;--muted:#5b6a84;--line:#d7deea;--accent:#b8860b;--onaccent:#fff;--dark:#14213d;--ondark:#eef1f6;--radius:16px;--display:'Libre Franklin',sans-serif;--body:'Libre Franklin',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--body);background:var(--bg);color:var(--ink);overflow-x:hidden}
-a{color:inherit}img{display:block;max-width:100%}.wrap{width:min(1120px,100% - 32px);margin:auto}
-.concept{position:fixed;top:0;left:0;right:0;z-index:60;background:#111;color:#fff;font:600 11px/1.3 system-ui;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:8px 12px}
-.concept b{color:#ffd166}header{position:sticky;top:31px;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--line)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}.logo{font-family:var(--display);font-weight:800;font-size:20px;line-height:1}.logo small{display:block;font:600 10px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.nav nav{display:none;gap:22px;font-size:14px;font-weight:600}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;background:var(--accent);color:var(--onaccent);font-weight:800;text-decoration:none;cursor:pointer;min-height:48px;transition:.25s}.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.small{padding:9px 14px;min-height:40px;font-size:13px}
-.hero{padding:44px 0 28px;position:relative}.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--accent)}
-h1{font-family:var(--display);font-size:clamp(42px,11vw,86px);line-height:.94;margin:14px 0;letter-spacing:-.02em}h1 em{color:var(--accent);font-style:italic}
-.lead{font-size:17px;line-height:1.65;color:var(--muted);max-width:620px}.cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
-.hero-img{border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.18)}.hero-img img{width:100%;height:420px;object-fit:cover}
-.figcap{font-size:11px;color:var(--muted);margin-top:8px}.badge{position:absolute;left:14px;bottom:14px;background:rgba(10,10,10,.72);color:#fff;padding:9px 12px;border-radius:999px;font-size:12px;backdrop-filter:blur(8px)}
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:13px 0;margin:26px 0}.marquee div{display:flex;gap:28px;width:max-content;font-family:var(--display);font-size:20px;white-space:nowrap}
-section{padding:44px 0}h2{font-family:var(--display);font-size:clamp(32px,8vw,54px);line-height:1;margin:10px 0 14px}.sub{color:var(--muted);line-height:1.65;max-width:640px}
-.grid{display:grid;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);line-height:1.6;margin:0}
-.card img{height:190px;width:100%;object-fit:cover;border-radius:calc(var(--radius) - 6px);margin-bottom:16px}
-.tag{display:inline-block;padding:5px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-.system{background:var(--dark);color:var(--ondark);border-radius:28px;padding:24px 18px;position:relative;overflow:hidden}.system .sub{color:color-mix(in srgb,var(--ondark) 72%,transparent)}
-.panel{background:color-mix(in srgb,var(--ondark) 7%,transparent);border:1px solid color-mix(in srgb,var(--ondark) 16%,transparent);border-radius:20px;padding:18px;margin-top:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{border:1px solid color-mix(in srgb,var(--ondark) 28%,transparent);background:transparent;color:inherit;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700;min-height:42px}.chip.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75;display:block;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)}
-.system input,.system select{background:rgba(255,255,255,.08);color:var(--ondark);border-color:rgba(255,255,255,.2)}.system select option{color:#111}
-.row{display:grid;gap:12px}.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px dashed color-mix(in srgb,var(--ondark) 20%,transparent)}.item:last-child{border:0}.muted{opacity:.68;font-size:13px;line-height:1.5}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}.step{text-align:center;font-size:11px;font-weight:700;opacity:.55}.step i{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.2);margin-bottom:8px}.step.done{opacity:1}.step.done i{background:var(--accent)}
-.progress{height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:25%;background:var(--accent);border-radius:99px;transition:width .6s}
-.kanban{display:grid;gap:12px}.col{background:rgba(255,255,255,.06);border-radius:16px;padding:14px}.col h4{margin:0 0 10px}.lead-card{background:rgba(255,255,255,.1);border-radius:12px;padding:12px;margin-bottom:8px}.lead-card button{margin-top:8px}
-.contact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.contact a.big{font-family:var(--display);font-size:clamp(24px,6vw,38px);text-decoration:none;display:block;margin:8px 0;word-break:break-word}
-footer{padding:28px 0 130px;color:var(--muted);font-size:13px;line-height:1.7;border-top:1px solid var(--line)}
-.sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:#0b0b10;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:16px 44px 16px 16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.sale b{font-size:15px}.sale p{margin:5px 0 11px;color:#c9c9d4;font-size:13px;line-height:1.5}.sale .links{display:flex;flex-wrap:wrap;gap:8px}.sale a{background:#ffd166;color:#111;text-decoration:none;font-weight:800;padding:10px 13px;border-radius:999px;font-size:13px}.sale a.alt{background:transparent;color:#fff;border:1px solid #555}
-.sale .x{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:#222;color:#fff;font-size:18px;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);background:#111;color:#fff;padding:13px 18px;border-radius:999px;z-index:80;opacity:0;pointer-events:none;transition:.35s;font-weight:700;font-size:14px;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
-.reveal{opacity:0;transform:translateY(26px)}
-@media(min-width:760px){.nav nav{display:flex}.hero{padding-top:70px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:repeat(3,1fr)}.kanban{grid-template-columns:repeat(3,1fr)}.system{padding:40px}.sale{left:auto;width:390px;right:18px;bottom:18px}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style></head><body>
-<div class="concept">Conceito demonstrativo · <b>Yang Tech</b> · não é o site oficial</div>
-<header><div class="wrap nav"><div class="logo">Imóveis Baldin<small>Imobiliária · SJBV</small></div>
-<nav><a href="#servicos">Serviços</a><a href="#sistema">Sistema</a><a href="#contato">Contato</a></nav>
-<a class="btn small" href="https://wa.me/551936233199" target="_blank" rel="noopener">(19) 3623-3199</a></div></header>
-<main><div class="wrap hero"><div class="hero-grid"><div>
-<p class="eyebrow anim">Imóveis Baldin · SJBV</p><h1 class="anim">O próximo capítulo<br>começa com <em>um endereço.</em></h1>
-<p class="lead anim">Catálogo fácil de navegar no celular e atendimento que acompanha você da primeira visita à assinatura.</p>
-<div class="cta anim"><a class="btn" href="#servicos">Ver catálogo (exemplo)</a><a class="btn ghost" href="https://wa.me/551936233199" target="_blank" rel="noopener">Falar com a imobiliária</a></div>
-<p class="muted anim">R Getúlio Vargas 551 · SJBV</p></div>
-<div><figure class="hero-img anim" style="margin:0"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200&auto=format&fit=crop" alt="Entrega de chaves (foto ilustrativa)"><span class="badge">Foto ilustrativa · Unsplash</span></figure></div>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f1ea">
+<title>Imóveis Baldin — conceito Yang Tech</title>
+<meta name="description" content="Conceito demonstrativo de site, catálogo de imóveis, agendamento de visita e CRM para a Imóveis Baldin, SJBV.">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f4f1ea;--paper:#fbf9f4;--ink:#191c18;--muted:#62665e;--line:#d8d2c4;--line2:#b9b2a0;
+ --accent:#a85a24;--accent2:#22392c;--onaccent:#fff8ef;--dark:#1c2a21;--ondark:#f2eee3;
+ --bar:34px;--r:18px;--display:'Archivo',system-ui,sans-serif;--body:'Archivo',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 84px)}
+body{margin:0;font-family:var(--body);background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 36px);margin-inline:auto}
+.concept{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:90;background:#111310;color:#f5f1e6;font:700 10.5px/1.25 system-ui;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 12px}
+.concept b{color:#e8b26a}
+header{position:sticky;top:var(--bar);z-index:80;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0}
+.logo{text-decoration:none;line-height:.95}
+.logo strong{font-size:19px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.logo strong span{color:var(--accent)}
+.logo small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.nav nav{display:none;gap:26px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.nav nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px}
+.nav nav a:hover{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);border-radius:999px;padding:14px 22px;background:var(--ink);color:var(--onaccent);font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;min-height:52px;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{background:var(--ink);color:var(--onaccent)}
+.btn.small{padding:10px 16px;min-height:44px;font-size:13.5px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+/* HERO — architectural blueprint */
+.hero{position:relative;padding:calc(var(--bar) + 34px) 0 30px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+ background-size:72px 72px;opacity:.38;mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.hero-grid{position:relative;display:grid;gap:30px}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--accent);display:flex;align-items:center;gap:12px;margin:0}
+.eyebrow::after{content:"";height:1px;width:54px;background:var(--accent)}
+h1{font-size:clamp(46px,12.5vw,104px);line-height:.93;letter-spacing:-.035em;font-weight:900;margin:18px 0;text-transform:uppercase}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ink)}
+h1 .fill{color:var(--accent);-webkit-text-stroke:0}
+.lead{font-size:17.5px;line-height:1.65;color:var(--muted);max-width:560px;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
+.addr{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.addr b{color:var(--ink)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line2);margin-top:30px}
+.hero-stats div{padding:16px 10px 14px;border-right:1px solid var(--line)}
+.hero-stats div:last-child{border-right:0}
+.hero-stats b{font-size:30px;font-weight:900;letter-spacing:-.03em;display:block}
+.hero-stats span{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fig{margin:0;position:relative;overflow:hidden;border-radius:6px;background:#ddd}
+.fig img{width:100%;height:100%;object-fit:cover}
+.fig figcaption{position:absolute;left:12px;bottom:12px;background:rgba(15,17,14,.78);color:#fff;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:600;backdrop-filter:blur(8px);max-width:calc(100% - 24px)}
+.hero-fig{border-radius:6px 90px 6px 6px;box-shadow:24px 24px 0 color-mix(in srgb,var(--accent) 22%,transparent)}
+.hero-fig img{height:min(62vh,540px);min-height:340px}
+.hero-card{position:absolute;right:14px;top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:240px;box-shadow:0 18px 44px rgba(25,28,24,.18)}
+.hero-card b{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hero-card p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.vertical{display:none}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--ink);padding:12px 0;background:var(--paper)}
+.marquee-track{display:flex;gap:0;width:max-content;white-space:nowrap;font-weight:900;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(20px,5vw,34px)}
+.marquee-track span{padding-right:28px}
+.marquee-track .out{color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+.marquee-track .dot{color:var(--accent);-webkit-text-stroke:0}
+/* sections */
+section{padding:58px 0}
+.sec-head{display:grid;gap:14px;margin-bottom:26px}
+.sec-num{font-size:12px;font-weight:900;letter-spacing:.3em;color:var(--accent)}
+h2{font-size:clamp(34px,9vw,64px);line-height:.98;letter-spacing:-.03em;font-weight:900;margin:6px 0;text-transform:uppercase}
+h2 em{font-style:italic;text-transform:none;color:var(--accent);letter-spacing:-.02em}
+.sub{color:var(--muted);line-height:1.7;max-width:660px;margin:0;font-size:16px}
+.notice{display:flex;gap:12px;background:#fff3df;border:1px solid #e3c491;border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.6;margin-bottom:22px}
+.notice b{text-transform:uppercase;letter-spacing:.06em}
+/* filters */
+.filters{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:16px;margin-bottom:14px;position:relative}
+.filters label,.flabel{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:999px;padding:11px 17px;cursor:pointer;font-weight:700;font-size:14px;min-height:44px;transition:.2s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--onaccent);border-color:var(--ink)}
+input,select,textarea{width:100%;padding:14px 15px;border-radius:12px;border:1px solid var(--line2);font:inherit;background:#fff;color:var(--ink);min-height:52px}
+textarea{min-height:84px;resize:vertical}
+.resultline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 18px;font-size:14px;font-weight:700;color:var(--muted)}
+.resultline button{background:none;border:0;border-bottom:2px solid var(--accent);font-weight:800;cursor:pointer;padding:4px 0;color:var(--ink)}
+/* catalog */
+.grid{display:grid;gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(25,28,24,.14)}
+.card .fig{border-radius:0}
+.card .fig img{height:210px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .fig img{transform:scale(1.06)}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:0;flex:1}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.tag{display:inline-block;padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.type{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.card h3{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}
+.card h3 .ex{color:var(--muted);font-size:14px;font-weight:600}
+.feat{color:var(--muted);line-height:1.6;margin:0;font-size:15px}
+.specs{display:flex;gap:0;list-style:none;margin:18px 0;padding:13px 0;border-block:1px solid var(--line);font-size:13px;color:var(--muted)}
+.specs li{flex:1;text-align:center;border-right:1px solid var(--line);padding:0 4px}
+.specs li:last-child{border-right:0}
+.specs b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.02em}
+.price{margin:0 0 18px;font-weight:800;font-size:15px}
+.price small{font-weight:600;color:var(--muted)}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.card-actions .btn{flex:1}
+.empty{display:none;text-align:center;border:1.5px dashed var(--line2);border-radius:var(--r);padding:44px 22px;color:var(--muted)}
+.empty.show{display:block}
+.empty b{color:var(--ink);font-size:20px;display:block;margin-bottom:8px}
+/* booking + CRM dark system */
+.system{background:var(--dark);color:var(--ondark);border-radius:28px;padding:28px 20px;position:relative;overflow:hidden}
+.system::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(242,238,227,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(242,238,227,.06) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+.system>*{position:relative}
+.system .sub{color:color-mix(in srgb,var(--ondark) 72%,transparent)}
+.system h2{color:var(--ondark)}
+.panel{background:rgba(242,238,227,.06);border:1px solid rgba(242,238,227,.16);border-radius:20px;padding:20px;margin-top:18px}
+.panel h3{margin:0 0 6px;font-size:20px}
+.form-grid{display:grid;gap:14px;margin-top:16px}
+.system label{font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--ondark) 75%,transparent);display:block;margin-bottom:8px}
+.system input,.system select,.system textarea{background:rgba(255,255,255,.07);color:var(--ondark);border-color:rgba(255,255,255,.22)}
+.system select option{color:#111}
+.system .chip{border-color:rgba(242,238,227,.35);color:var(--ondark)}
+.system .chip.on{background:#e8b26a;color:#221806;border-color:#e8b26a}
+.system .btn{background:#e8b26a;border-color:#e8b26a;color:#221806}
+.system .btn:hover{background:#f2c98a}
+.system .btn.ghost{background:transparent;color:var(--ondark);border-color:rgba(242,238,227,.4)}
+.confirm{display:none;margin-top:18px;background:rgba(232,178,106,.14);border:1px solid rgba(232,178,106,.5);border-radius:16px;padding:18px;line-height:1.65;font-size:15px}
+.confirm.show{display:block}
+.confirm b.code{font-size:20px;letter-spacing:.04em}
+.confirm .btn{margin-top:14px}
+.kanban{display:grid;gap:14px;margin-top:18px}
+.col{background:rgba(242,238,227,.05);border:1px solid rgba(242,238,227,.13);border-radius:18px;padding:16px;min-height:150px}
+.col-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.col-head h4{margin:0;font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.count{background:#e8b26a;color:#221806;font-weight:900;border-radius:999px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-size:13px}
+.lead-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-bottom:10px}
+.lead-card b{display:block;font-size:15px}
+.lead-card .muted{opacity:.72;font-size:13px;line-height:1.55;display:block;margin:4px 0 10px}
+.lead-actions{display:flex;gap:7px;flex-wrap:wrap}
+.lead-actions button{border:1px solid rgba(242,238,227,.35);background:transparent;color:var(--ondark);border-radius:999px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;min-height:38px}
+.lead-actions button:hover{background:#e8b26a;color:#221806;border-color:#e8b26a}
+.col .none{opacity:.55;font-size:13.5px;line-height:1.6}
+/* process */
+.steps{display:grid;gap:0;border-top:1px solid var(--line2)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:start}
+.step .n{font-size:34px;font-weight:900;color:transparent;-webkit-text-stroke:1.6px var(--accent);line-height:1}
+.step h3{margin:2px 0 6px;font-size:19px}
+.step p{margin:0;color:var(--muted);line-height:1.65}
+.side-fig img{height:300px}
+.split{display:grid;gap:26px;align-items:center}
+/* contact */
+.contact{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px 22px;position:relative;overflow:hidden}
+.contact::after{content:"BALDIN";position:absolute;right:-8px;bottom:-26px;font-size:110px;font-weight:900;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--line);pointer-events:none}
+.contact>*{position:relative;z-index:1}
+.contact a.big{font-size:clamp(30px,8vw,52px);font-weight:900;letter-spacing:-.03em;text-decoration:none;display:block;margin:12px 0}
+footer{padding:34px 0 210px;color:var(--muted);font-size:13.5px;line-height:1.75;border-top:1px solid var(--line)}
+footer b{color:var(--ink)}
+/* sale + toast */
+.sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:95;background:#101210;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px 48px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.42)}
+.sale .k{font-size:10px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:#e8b26a}
+.sale b{display:block;font-size:17px;margin-top:5px}
+.sale p{margin:6px 0 13px;color:#c9cbc2;font-size:13.5px;line-height:1.55}
+.sale .links{display:flex;flex-wrap:wrap;gap:8px}
+.sale a{background:#e8b26a;color:#221806;text-decoration:none;font-weight:800;padding:11px 15px;border-radius:999px;font-size:13.5px}
+.sale a.alt{background:transparent;color:#fff;border:1px solid #555}
+.sale .x{position:absolute;right:9px;top:9px;width:36px;height:36px;border-radius:50%;border:0;background:#262826;color:#fff;font-size:19px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:196px;transform:translate(-50%,16px);background:#141613;color:#fff;padding:14px 20px;border-radius:999px;z-index:100;opacity:0;pointer-events:none;transition:.35s;font-weight:700;font-size:14px;max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.js:not(.rm) .reveal{opacity:0}
+@media(min-width:760px){
+ .nav nav{display:flex}
+ .hero{padding-top:calc(var(--bar) + 56px)}
+ .hero-grid{grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+ .grid.c3{grid-template-columns:repeat(3,1fr)}
+ .filters{grid-template-columns:1.2fr 1fr 1fr;align-items:start}
+ .form-grid.c2{grid-template-columns:1fr 1fr}
+ .kanban{grid-template-columns:repeat(3,1fr)}
+ .system{padding:46px}
+ .split{grid-template-columns:1fr 1fr;gap:44px}
+ .steps{grid-template-columns:repeat(4,1fr);border-top:0}
+ .step{grid-template-columns:1fr;border-bottom:0;border-top:1px solid var(--line2);padding-right:18px}
+ .sale{left:auto;width:400px;right:20px;bottom:20px}
+ footer{padding-bottom:150px}
+ .toast{bottom:190px}
+ .vertical{display:block;position:absolute;right:2px;top:46%;writing-mode:vertical-rl;font-size:10.5px;font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+}
+
+@media(max-width:560px){
+ .concept{font-size:8.5px;letter-spacing:.04em;padding-inline:6px;white-space:nowrap}
+ .logo strong{font-size:16px}
+ header .btn.small{padding:9px 12px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .js .reveal{opacity:1!important}
+ .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="concept">Conceito demonstrativo · <b>&nbsp;Yang Tech&nbsp;</b> · não é o site oficial</div>
+<header><div class="wrap nav">
+<a class="logo" href="#topo"><strong>Imóveis <span>Baldin</span></strong><small>Imobiliária · SJBV</small></a>
+<nav aria-label="Seções"><a href="#catalogo">Catálogo</a><a href="#agendar">Agendar visita</a><a href="#crm">CRM</a><a href="#contato">Contato</a></nav>
+<a class="btn small" href="https://wa.me/551936233199" target="_blank" rel="noopener">(19) 3623-3199</a>
+</div></header>
+
+<main id="topo">
+<div class="wrap hero"><span class="vertical" aria-hidden="true">Arquitetura · Endereço · Começo</span>
+<div class="hero-grid">
+<div>
+<p class="eyebrow anim">Imóveis Baldin · SJBV</p>
+<h1 class="anim">O próximo<br><em>capítulo</em><br>tem <span class="fill">endereço.</span></h1>
+<p class="lead anim">Um catálogo pensado para o celular: filtre, compare e agende a visita em poucos toques — e veja cada interesse virar um lead organizado no CRM da equipe.</p>
+<div class="cta anim"><a class="btn" href="#catalogo">Explorar catálogo (demo)</a><a class="btn ghost" href="#agendar">Agendar visita (demo)</a></div>
+<p class="addr anim"><b>R Getúlio Vargas 551</b> · SJBV · <a href="https://wa.me/551936233199" target="_blank" rel="noopener">(19) 3623-3199</a></p>
+<div class="hero-stats anim" aria-label="Resumo da demonstração">
+<div><b data-count="8">0</b><span>Imóveis de exemplo</span></div>
+<div><b data-count="3">0</b><span>Filtros no catálogo</span></div>
+<div><b data-count="3">0</b><span>Etapas no CRM</span></div>
+</div>
+</div>
+<div style="position:relative" class="anim">
+<figure class="fig hero-fig"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Fachada de casa moderna com gramado (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption></figure>
+<div class="hero-card"><b>Demonstração interativa</b><p>Toque nos filtros, agende uma visita fictícia e avance o lead no CRM. Nada é enviado.</p></div>
+</div>
 </div></div>
-<section id="servicos"><div class="wrap"><span class="eyebrow">Catálogo · demonstração</span><h2>Imóveis em destaque</h2>
-<p class="sub">Listagens abaixo são <b>exemplos ilustrativos</b> para mostrar o funcionamento do catálogo — não são imóveis reais. Filtre por tipo e toque em “Tenho interesse” para ver o lead cair no CRM.</p>
-<div class="chips" id="filter" style="margin:18px 0"><button class="chip on" data-v="all" style="color:var(--ink);border-color:var(--line)">Todos</button><button class="chip" data-v="casa" style="color:var(--ink);border-color:var(--line)">Casas</button><button class="chip" data-v="apto" style="color:var(--ink);border-color:var(--line)">Apartamentos</button></div>
-<div class="grid c3" id="catalog"><article class="card reveal listing" data-type="casa"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" alt="Imóvel (foto ilustrativa)"><span class="tag">Exemplo ilustrativo</span><h3>Casa exemplo A</h3><p>3 quartos · quintal<br><span class="figcap">Foto ilustrativa · Unsplash. Não é um imóvel real à venda.</span></p><div class="cta"><button class="btn small interest" data-name="Casa exemplo A">Tenho interesse</button></div></article><article class="card reveal listing" data-type="casa"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=800&auto=format&fit=crop" alt="Imóvel (foto ilustrativa)"><span class="tag">Exemplo ilustrativo</span><h3>Casa exemplo B</h3><p>4 quartos · garagem<br><span class="figcap">Foto ilustrativa · Unsplash. Não é um imóvel real à venda.</span></p><div class="cta"><button class="btn small interest" data-name="Casa exemplo B">Tenho interesse</button></div></article><article class="card reveal listing" data-type="apto"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=800&auto=format&fit=crop" alt="Imóvel (foto ilustrativa)"><span class="tag">Exemplo ilustrativo</span><h3>Apartamento exemplo C</h3><p>2 quartos · varanda<br><span class="figcap">Foto ilustrativa · Unsplash. Não é um imóvel real à venda.</span></p><div class="cta"><button class="btn small interest" data-name="Apartamento exemplo C">Tenho interesse</button></div></article><article class="card reveal listing" data-type="apto"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=800&auto=format&fit=crop" alt="Imóvel (foto ilustrativa)"><span class="tag">Exemplo ilustrativo</span><h3>Apartamento exemplo D</h3><p>1 quarto · mobiliado<br><span class="figcap">Foto ilustrativa · Unsplash. Não é um imóvel real à venda.</span></p><div class="cta"><button class="btn small interest" data-name="Apartamento exemplo D">Tenho interesse</button></div></article><article class="card reveal listing" data-type="casa"><img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=800&auto=format&fit=crop" alt="Imóvel (foto ilustrativa)"><span class="tag">Exemplo ilustrativo</span><h3>Casa exemplo E</h3><p>3 quartos · área gourmet<br><span class="figcap">Foto ilustrativa · Unsplash. Não é um imóvel real à venda.</span></p><div class="cta"><button class="btn small interest" data-name="Casa exemplo E">Tenho interesse</button></div></article><article class="card reveal listing" data-type="apto"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800&auto=format&fit=crop" alt="Imóvel (foto ilustrativa)"><span class="tag">Exemplo ilustrativo</span><h3>Apartamento exemplo F</h3><p>2 quartos · suíte<br><span class="figcap">Foto ilustrativa · Unsplash. Não é um imóvel real à venda.</span></p><div class="cta"><button class="btn small interest" data-name="Apartamento exemplo F">Tenho interesse</button></div></article></div></div></section>
-<section id="sistema"><div class="wrap"><div class="system reveal"><span class="eyebrow">Sistema interno · demonstração interativa</span>
-<h2>CRM de leads</h2><p class="sub">Cada interesse no catálogo vira um lead aqui. Avance o lead pelas etapas como a equipe faria. Dados de exemplo, nada é enviado.</p>
-<div class="kanban" id="kanban">
-<div class="col" data-stage="0"><h4>🆕 Novos</h4><div class="slot"></div></div>
-<div class="col" data-stage="1"><h4>💬 Em conversa</h4><div class="slot"></div></div>
-<div class="col" data-stage="2"><h4>🏠 Visita agendada</h4><div class="slot"></div></div></div>
-<p class="muted" id="crmHint" style="margin-top:14px">Nenhum lead ainda — toque em “Tenho interesse” em um imóvel acima.</p>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<span>Casas <span class="dot">✦</span></span><span class="out">Apartamentos ✦</span><span>Visitas <span class="dot">✦</span></span><span class="out">CRM ✦</span><span>Casas <span class="dot">✦</span></span><span class="out">Apartamentos ✦</span><span>Visitas <span class="dot">✦</span></span><span class="out">CRM ✦</span>
+</div></div>
+
+<section id="catalogo"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">01 — CATÁLOGO</span>
+<h2>Encontre pelo<br><em>seu jeito de morar</em></h2>
+<p class="sub">Filtre por tipo e número de quartos, busque por característica e ordene como quiser. Depois agende a visita ou jogue o interesse direto no CRM.</p></div>
+<div class="notice reveal"><span aria-hidden="true">◎</span><p style="margin:0"><b>Listagens demonstrativas.</b> Os 8 imóveis abaixo, suas características e fotos são exemplos fictícios para mostrar o funcionamento do catálogo. Não são imóveis reais e não exibem preços reais — valores, disponibilidade e imóveis de verdade: fale com a Imóveis Baldin pelo <a href="https://wa.me/551936233199" target="_blank" rel="noopener">(19) 3623-3199</a>.</p></div>
+
+<div class="filters reveal" role="group" aria-label="Filtros do catálogo demonstrativo">
+<div><label for="q">Buscar (demo)</label><input id="q" type="search" placeholder="Ex.: varanda, quintal, suíte…" autocomplete="off"></div>
+<div><span class="flabel" id="lbl-tipo">Tipo</span><div class="chips" id="f-type" role="group" aria-labelledby="lbl-tipo">
+<button type="button" class="chip on" data-v="all" aria-pressed="true">Todos</button>
+<button type="button" class="chip" data-v="casa" aria-pressed="false">Casas</button>
+<button type="button" class="chip" data-v="apto" aria-pressed="false">Apartamentos</button></div></div>
+<div><span class="flabel" id="lbl-quartos">Quartos</span><div class="chips" id="f-rooms" role="group" aria-labelledby="lbl-quartos">
+<button type="button" class="chip on" data-v="all" aria-pressed="true">Qualquer</button>
+<button type="button" class="chip" data-v="1" aria-pressed="false">1</button>
+<button type="button" class="chip" data-v="2" aria-pressed="false">2</button>
+<button type="button" class="chip" data-v="3" aria-pressed="false">3</button>
+<button type="button" class="chip" data-v="4" aria-pressed="false">4+</button></div></div>
+<div><label for="sort">Ordenar (demo)</label><select id="sort">
+<option value="destaque">Destaques</option><option value="area-desc">Maior área</option>
+<option value="area-asc">Menor área</option><option value="rooms-desc">Mais quartos</option></select></div>
+</div>
+<div class="resultline"><span id="resultCount" aria-live="polite">8 imóveis de exemplo</span><button type="button" id="resetFilters">Limpar filtros</button></div>
+
+<div class="grid c3" id="catalog"><article class="card listing reveal" data-type="casa" data-rooms="3" data-area="148" data-name="casa pátio casa quintal amplo">
+<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Fachada de casa moderna com jardim (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption></figure>
+<div class="card-body"><div class="card-top"><span class="tag">Demonstrativo A</span><span class="type">Casa</span></div>
+<h3>Casa Pátio <span class="ex">(exemplo)</span></h3><p class="feat">Quintal amplo · características fictícias para testar o catálogo.</p>
+<ul class="specs"><li><b>3</b> quartos</li><li><b>2</b> banhos</li><li><b>148 m²</b> (demo)</li></ul>
+<p class="price">Valor: consultar a imobiliária<br><small>Listagem demonstrativa — sem preço real.</small></p>
+<div class="card-actions"><button type="button" class="btn small schedule" data-name="Casa Pátio (exemplo A)">Agendar visita (demo)</button>
+<button type="button" class="btn small ghost interest" data-name="Casa Pátio (exemplo A)">+ CRM</button></div></div></article>
+<article class="card listing reveal" data-type="apto" data-rooms="2" data-area="68" data-name="apartamento varanda apartamento varanda integrada">
+<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Sala de apartamento com sofá e varanda (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption></figure>
+<div class="card-body"><div class="card-top"><span class="tag">Demonstrativo B</span><span class="type">Apartamento</span></div>
+<h3>Apartamento Varanda <span class="ex">(exemplo)</span></h3><p class="feat">Varanda integrada · características fictícias para testar o catálogo.</p>
+<ul class="specs"><li><b>2</b> quartos</li><li><b>1</b> banho</li><li><b>68 m²</b> (demo)</li></ul>
+<p class="price">Valor: consultar a imobiliária<br><small>Listagem demonstrativa — sem preço real.</small></p>
+<div class="card-actions"><button type="button" class="btn small schedule" data-name="Apartamento Varanda (exemplo B)">Agendar visita (demo)</button>
+<button type="button" class="btn small ghost interest" data-name="Apartamento Varanda (exemplo B)">+ CRM</button></div></div></article>
+<article class="card listing reveal" data-type="casa" data-rooms="4" data-area="210" data-name="casa jardim casa área externa ampla">
+<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Casa contemporânea com área externa (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption></figure>
+<div class="card-body"><div class="card-top"><span class="tag">Demonstrativo C</span><span class="type">Casa</span></div>
+<h3>Casa Jardim <span class="ex">(exemplo)</span></h3><p class="feat">Área externa ampla · características fictícias para testar o catálogo.</p>
+<ul class="specs"><li><b>4</b> quartos</li><li><b>3</b> banhos</li><li><b>210 m²</b> (demo)</li></ul>
+<p class="price">Valor: consultar a imobiliária<br><small>Listagem demonstrativa — sem preço real.</small></p>
+<div class="card-actions"><button type="button" class="btn small schedule" data-name="Casa Jardim (exemplo C)">Agendar visita (demo)</button>
+<button type="button" class="btn small ghost interest" data-name="Casa Jardim (exemplo C)">+ CRM</button></div></div></article>
+<article class="card listing reveal" data-type="apto" data-rooms="1" data-area="42" data-name="apartamento studio apartamento compacto e funcional">
+<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Studio compacto com cama e sala integradas (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption></figure>
+<div class="card-body"><div class="card-top"><span class="tag">Demonstrativo D</span><span class="type">Apartamento</span></div>
+<h3>Apartamento Studio <span class="ex">(exemplo)</span></h3><p class="feat">Compacto e funcional · características fictícias para testar o catálogo.</p>
+<ul class="specs"><li><b>1</b> quarto</li><li><b>1</b> banho</li><li><b>42 m²</b> (demo)</li></ul>
+<p class="price">Valor: consultar a imobiliária<br><small>Listagem demonstrativa — sem preço real.</small></p>
+<div class="card-actions"><button type="button" class="btn small schedule" data-name="Apartamento Studio (exemplo D)">Agendar visita (demo)</button>
+<button type="button" class="btn small ghost interest" data-name="Apartamento Studio (exemplo D)">+ CRM</button></div></div></article>
+<article class="card listing reveal" data-type="casa" data-rooms="3" data-area="165" data-name="casa horizonte casa área gourmet">
+<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Casa com varanda e jardim ao entardecer (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption></figure>
+<div class="card-body"><div class="card-top"><span class="tag">Demonstrativo E</span><span class="type">Casa</span></div>
+<h3>Casa Horizonte <span class="ex">(exemplo)</span></h3><p class="feat">Área gourmet · características fictícias para testar o catálogo.</p>
+<ul class="specs"><li><b>3</b> quartos</li><li><b>2</b> banhos</li><li><b>165 m²</b> (demo)</li></ul>
+<p class="price">Valor: consultar a imobiliária<br><small>Listagem demonstrativa — sem preço real.</small></p>
+<div class="card-actions"><button type="button" class="btn small schedule" data-name="Casa Horizonte (exemplo E)">Agendar visita (demo)</button>
+<button type="button" class="btn small ghost interest" data-name="Casa Horizonte (exemplo E)">+ CRM</button></div></div></article>
+<article class="card listing reveal" data-type="apto" data-rooms="2" data-area="84" data-name="apartamento suíte apartamento suíte principal">
+<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Interior claro de apartamento com sala de estar (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption></figure>
+<div class="card-body"><div class="card-top"><span class="tag">Demonstrativo F</span><span class="type">Apartamento</span></div>
+<h3>Apartamento Suíte <span class="ex">(exemplo)</span></h3><p class="feat">Suíte principal · características fictícias para testar o catálogo.</p>
+<ul class="specs"><li><b>2</b> quartos</li><li><b>2</b> banhos</li><li><b>84 m²</b> (demo)</li></ul>
+<p class="price">Valor: consultar a imobiliária<br><small>Listagem demonstrativa — sem preço real.</small></p>
+<div class="card-actions"><button type="button" class="btn small schedule" data-name="Apartamento Suíte (exemplo F)">Agendar visita (demo)</button>
+<button type="button" class="btn small ghost interest" data-name="Apartamento Suíte (exemplo F)">+ CRM</button></div></div></article>
+<article class="card listing reveal" data-type="casa" data-rooms="4" data-area="260" data-name="casa pedra casa garagem dupla">
+<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Casa ampla iluminada ao anoitecer (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption></figure>
+<div class="card-body"><div class="card-top"><span class="tag">Demonstrativo G</span><span class="type">Casa</span></div>
+<h3>Casa Pedra <span class="ex">(exemplo)</span></h3><p class="feat">Garagem dupla · características fictícias para testar o catálogo.</p>
+<ul class="specs"><li><b>4</b> quartos</li><li><b>4</b> banhos</li><li><b>260 m²</b> (demo)</li></ul>
+<p class="price">Valor: consultar a imobiliária<br><small>Listagem demonstrativa — sem preço real.</small></p>
+<div class="card-actions"><button type="button" class="btn small schedule" data-name="Casa Pedra (exemplo G)">Agendar visita (demo)</button>
+<button type="button" class="btn small ghost interest" data-name="Casa Pedra (exemplo G)">+ CRM</button></div></div></article>
+<article class="card listing reveal" data-type="apto" data-rooms="3" data-area="112" data-name="apartamento luz apartamento sala ampla e clara">
+<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Sala ampla com janelas grandes (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é um imóvel real</figcaption></figure>
+<div class="card-body"><div class="card-top"><span class="tag">Demonstrativo H</span><span class="type">Apartamento</span></div>
+<h3>Apartamento Luz <span class="ex">(exemplo)</span></h3><p class="feat">Sala ampla e clara · características fictícias para testar o catálogo.</p>
+<ul class="specs"><li><b>3</b> quartos</li><li><b>2</b> banhos</li><li><b>112 m²</b> (demo)</li></ul>
+<p class="price">Valor: consultar a imobiliária<br><small>Listagem demonstrativa — sem preço real.</small></p>
+<div class="card-actions"><button type="button" class="btn small schedule" data-name="Apartamento Luz (exemplo H)">Agendar visita (demo)</button>
+<button type="button" class="btn small ghost interest" data-name="Apartamento Luz (exemplo H)">+ CRM</button></div></div></article>
+</div>
+<div class="empty" id="empty"><b>Nenhum exemplo com esses filtros</b>Experimente outro tipo ou número de quartos.<br><br><button type="button" class="btn small ghost" id="emptyReset">Limpar filtros</button></div>
+</div></section>
+
+<section id="agendar" style="padding-top:10px"><div class="wrap">
+<div class="system reveal">
+<span class="sec-num" style="color:#e8b26a">02 — AGENDAR VISITA · DEMONSTRAÇÃO</span>
+<h2>Agende a visita<br>sem sair do celular</h2>
+<p class="sub">Preencha como um cliente faria. Ao confirmar, a visita fictícia entra direto na coluna “Visita agendada” do CRM abaixo — do jeito que aconteceria no sistema real.</p>
+<div class="panel">
+<form id="bookForm" novalidate>
+<div class="form-grid c2">
+<div><label for="bk-name">Seu nome (exemplo)</label><input id="bk-name" type="text" placeholder="Ex.: Maria Exemplo" autocomplete="name"></div>
+<div><label for="bk-phone">WhatsApp (exemplo)</label><input id="bk-phone" type="tel" placeholder="Ex.: (19) 90000-0000" autocomplete="tel"></div>
+<div><label for="bk-prop">Imóvel demonstrativo</label><select id="bk-prop"><option value="">Escolha um exemplo…</option><option value="Casa Pátio (exemplo A)">Casa Pátio (exemplo A)</option><option value="Apartamento Varanda (exemplo B)">Apartamento Varanda (exemplo B)</option><option value="Casa Jardim (exemplo C)">Casa Jardim (exemplo C)</option><option value="Apartamento Studio (exemplo D)">Apartamento Studio (exemplo D)</option><option value="Casa Horizonte (exemplo E)">Casa Horizonte (exemplo E)</option><option value="Apartamento Suíte (exemplo F)">Apartamento Suíte (exemplo F)</option><option value="Casa Pedra (exemplo G)">Casa Pedra (exemplo G)</option><option value="Apartamento Luz (exemplo H)">Apartamento Luz (exemplo H)</option></select></div>
+<div><label for="bk-date">Data da visita</label><input id="bk-date" type="date"></div>
+</div>
+<div style="margin-top:16px"><span class="flabel" style="color:inherit;opacity:.75" id="lbl-hora">Horário (demo)</span>
+<div class="chips" id="bk-time" role="group" aria-labelledby="lbl-hora">
+<button type="button" class="chip" data-v="09:00" aria-pressed="false">09:00</button>
+<button type="button" class="chip" data-v="10:30" aria-pressed="false">10:30</button>
+<button type="button" class="chip" data-v="14:00" aria-pressed="false">14:00</button>
+<button type="button" class="chip" data-v="16:30" aria-pressed="false">16:30</button>
+<button type="button" class="chip" data-v="18:00" aria-pressed="false">18:00</button></div></div>
+<div style="margin-top:16px"><label for="bk-note">Observação (opcional)</label><textarea id="bk-note" placeholder="Ex.: prefiro visitar no fim da tarde…"></textarea></div>
+<div class="cta" style="margin-bottom:0"><button type="submit" class="btn">Confirmar visita (simulação)</button></div>
+<p class="sub" style="font-size:13px;margin-top:12px">Simulação: nenhum dado sai desta página.</p>
+</form>
+<div class="confirm" id="confirm" aria-live="polite"></div>
+</div>
 </div></div></section>
-<section id="contato"><div class="wrap"><div class="contact reveal"><span class="eyebrow">Contato real</span>
+
+<section id="crm" style="padding-top:10px"><div class="wrap">
+<div class="system reveal">
+<span class="sec-num" style="color:#e8b26a">03 — CRM · DEMONSTRAÇÃO</span>
+<h2>Nenhum interessado<br>fica sem retorno</h2>
+<p class="sub">Painel interno de exemplo: interesses do catálogo e visitas agendadas caem aqui. Avance ou volte cada lead de etapa como a equipe faria no dia a dia.</p>
+<div class="kanban" id="kanban">
+<div class="col" data-stage="0"><div class="col-head"><h4>Novos</h4><span class="count" data-count-for="0">0</span></div><div class="slot"></div></div>
+<div class="col" data-stage="1"><div class="col-head"><h4>Em conversa</h4><span class="count" data-count-for="1">0</span></div><div class="slot"></div></div>
+<div class="col" data-stage="2"><div class="col-head"><h4>Visita agendada</h4><span class="count" data-count-for="2">0</span></div><div class="slot"></div></div>
+</div>
+<div class="cta" style="margin-bottom:0"><button type="button" class="btn ghost small" id="resetCrm">Reiniciar CRM de exemplo</button></div>
+</div></div></section>
+
+<section><div class="wrap split">
+<div class="reveal"><span class="sec-num">COMO FUNCIONA</span>
+<h2>Da tela<br>à <em>chave na mão</em></h2>
+<div class="steps" style="grid-template-columns:1fr">
+<div class="step"><span class="n">1</span><div><h3>Explore o catálogo</h3><p>Filtros rápidos no celular, fotos grandes e características claras.</p></div></div>
+<div class="step"><span class="n">2</span><div><h3>Agende a visita</h3><p>Escolha dia e horário; a equipe recebe o pedido já organizado.</p></div></div>
+<div class="step"><span class="n">3</span><div><h3>Acompanhe no CRM</h3><p>Cada interessado tem etapa, histórico e próximo passo definidos.</p></div></div>
+<div class="step"><span class="n">4</span><div><h3>Feche com a Baldin</h3><p>Atendimento humano na R Getúlio Vargas 551, SJBV.</p></div></div>
+</div></div>
+<figure class="fig side-fig reveal"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Entrega de chaves sobre contrato (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não retrata a equipe ou clientes</figcaption></figure>
+</div></section>
+
+<section id="contato" style="padding-top:10px"><div class="wrap">
+<div class="contact reveal"><span class="eyebrow">Contato real</span>
 <a class="big" href="https://wa.me/551936233199" target="_blank" rel="noopener">(19) 3623-3199</a>
-<p class="sub">Imóveis Baldin<br>R Getúlio Vargas 551, SJBV</p><div class="cta"><a class="btn" href="https://wa.me/551936233199" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=R+Getúlio+Vargas+551,+SJBV" target="_blank" rel="noopener">Como chegar</a></div></div></div></section></main>
-<footer><div class="wrap"><b>Imóveis Baldin</b><br>R Getúlio Vargas 551, SJBV · (19) 3623-3199<br>
-Site-conceito criado pela Yang Tech para demonstração. Fotos: Unsplash, apenas ilustrativas — não retratam o local, a equipe ou clientes reais. Dados do sistema são exemplos fictícios de demonstração.</div></footer>
-<aside class="sale" aria-label="Proposta Yang Tech"><button class="x" aria-label="Fechar">×</button><b>Gostou deste conceito?</b>
-<p>A Yang Tech pode transformar esta demonstração no site + sistema real do seu negócio.</p>
+<p class="sub">Imóveis Baldin<br>R Getúlio Vargas 551, SJBV</p>
+<div class="cta"><a class="btn" href="https://wa.me/551936233199" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=R+Get%C3%BAlio+Vargas+551%2C+SJBV" target="_blank" rel="noopener">Como chegar</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><b>Imóveis Baldin</b> · R Getúlio Vargas 551, SJBV · (19) 3623-3199<br>
+Site-conceito criado pela Yang Tech para demonstração. Catálogo, imóveis, características, agendamentos e CRM são exemplos fictícios, sem preços reais. Fotos: Unsplash, apenas ilustrativas — não retratam imóveis, o local, a equipe ou clientes reais.</div></footer>
+
+<aside class="sale" aria-label="Proposta Yang Tech"><button type="button" class="x" aria-label="Fechar proposta">×</button>
+<span class="k">Yang Tech · Conceito</span><b>Gostou deste conceito?</b>
+<p>Transformamos esta demonstração no site + catálogo + CRM reais da sua imobiliária.</p>
 <div class="links"><a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20imoveis-baldin%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a><a class="alt" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></div></aside>
-<div class="toast" role="status"></div>
-<script src="../vendor/gsap/gsap.min.js"></script><script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
-gsap.registerPlugin(ScrollTrigger);
-gsap.from('.hero .anim',{y:36,opacity:0,duration:1,stagger:.12,ease:'power3.out'});
-gsap.to('.marquee div',{xPercent:-50,duration:22,repeat:-1,ease:'none'});
-gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-gsap.to('.hero-img img',{yPercent:8,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}});
-document.querySelector('.sale .x').onclick=e=>{gsap.to('.sale',{y:30,opacity:0,duration:.35,onComplete:()=>e.target.closest('.sale').remove()})};
-function toast(m){const t=document.querySelector('.toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
-function chipGroup(id,cb){const g=document.getElementById(id);if(!g)return;g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;[...g.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');cb&&cb(b.dataset.v||b.textContent.trim())})}
-const sel=id=>document.querySelector('#'+id+' .chip.on')?.textContent.trim()||'—';
+(function(){
+"use strict";
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hasGsap=typeof gsap!=='undefined';
+if(hasGsap&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
+if(!hasGsap)document.documentElement.classList.add('rm');
+var toastEl=document.querySelector('.toast'),toastT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},3400);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
+/* ---------- motion ---------- */
+if(hasGsap&&!RM){
+ gsap.from('.hero .anim',{y:44,opacity:0,duration:1.05,stagger:.11,ease:'power3.out'});
+ gsap.from('.hero-fig',{clipPath:'inset(0 0 100% 0)',duration:1.2,ease:'power4.out',delay:.15});
+ gsap.to('.hero-fig img',{yPercent:7,scale:1.07,ease:'none',scrollTrigger:{trigger:'.hero-fig',start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.to('.hero-card',{y:-10,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+ var track=document.querySelector('.marquee-track');
+ gsap.to(track,{xPercent:-50,duration:26,repeat:-1,ease:'none'});
+ document.querySelectorAll('[data-count]').forEach(function(el){
+   var end=+el.dataset.count,obj={v:0};
+   gsap.to(obj,{v:end,duration:1.4,delay:.5,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(obj.v)}});
+ });
+ gsap.utils.toArray('.reveal').forEach(function(el){
+   gsap.fromTo(el,{opacity:0,y:34},{opacity:1,y:0,duration:.95,ease:'power3.out',
+     scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+ });
+ if(matchMedia('(pointer:fine)').matches){
+   document.querySelectorAll('.card').forEach(function(card){
+     card.addEventListener('pointermove',function(e){
+       var r=card.getBoundingClientRect();
+       gsap.to(card,{rotateY:((e.clientX-r.left)/r.width-.5)*5,rotateX:-((e.clientY-r.top)/r.height-.5)*5,transformPerspective:900,duration:.4});
+     });
+     card.addEventListener('pointerleave',function(){gsap.to(card,{rotateX:0,rotateY:0,duration:.5,ease:'power3.out'})});
+   });
+ }
+}else{
+ document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=el.dataset.count});
+ document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1});
+}
+/* sale card */
+var sale=document.querySelector('.sale');
+if(hasGsap&&!RM)gsap.from(sale,{y:70,opacity:0,duration:.8,delay:1.1,ease:'power3.out'});
+sale.querySelector('.x').addEventListener('click',function(){
+ if(hasGsap&&!RM)gsap.to(sale,{y:40,opacity:0,duration:.35,onComplete:function(){sale.remove()}});
+ else sale.remove();
+});
 
-chipGroup('filter',v=>{document.querySelectorAll('.listing').forEach(c=>{
- const show=v==='all'||c.dataset.type===v;c.style.display=show?'':'none';
- if(show)gsap.from(c,{y:18,opacity:0,duration:.45,ease:'power2.out'});});});
-let leadN=0;
-document.querySelectorAll('.interest').forEach(b=>b.onclick=()=>{
- leadN++;document.getElementById('crmHint').textContent=leadN+' lead(s) na simulação.';
- const card=document.createElement('div');card.className='lead-card';card.dataset.stage=0;
- card.innerHTML=`<b>Interessado ${leadN} (exemplo)</b><br><span class="muted">${b.dataset.name}</span><br><button class="btn small adv">Avançar etapa →</button>`;
- document.querySelector('.col[data-stage="0"] .slot').appendChild(card);
- gsap.from(card,{scale:.9,opacity:0,duration:.4,ease:'back.out(1.7)'});
- toast('Lead criado no CRM (simulação)');
- document.getElementById('sistema').scrollIntoView({behavior:'smooth'});
- card.querySelector('.adv').onclick=()=>{let s=+card.dataset.stage;
-  if(s>=2){toast('Lead já está em visita agendada');return}s++;card.dataset.stage=s;
-  document.querySelector(`.col[data-stage="${s}"] .slot`).appendChild(card);
-  gsap.from(card,{x:24,opacity:0,duration:.4});toast('Lead avançou de etapa (simulação)');};});
-</script></body></html>
+/* ---------- chip groups ---------- */
+function chipGroup(id,onPick){
+ var g=document.getElementById(id);if(!g)return;
+ g.addEventListener('click',function(e){
+  var b=e.target.closest('.chip');if(!b)return;
+  g.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false')});
+  b.classList.add('on');b.setAttribute('aria-pressed','true');
+  if(onPick)onPick(b.dataset.v);
+ });
+}
+function chipValue(id){var el=document.querySelector('#'+id+' .chip.on');return el?el.dataset.v:null;}
+
+/* ---------- catalog filters ---------- */
+var catalog=document.getElementById('catalog');
+var listings=Array.prototype.slice.call(catalog.querySelectorAll('.listing'));
+var state={type:'all',rooms:'all',q:'',sort:'destaque'};
+function applyFilters(animate){
+ var visible=listings.filter(function(c){
+  if(state.type!=='all'&&c.dataset.type!==state.type)return false;
+  if(state.rooms!=='all'){
+    var r=+c.dataset.rooms;
+    if(state.rooms==='4'?r<4:r!==+state.rooms)return false;
+  }
+  if(state.q&&c.dataset.name.indexOf(state.q)===-1)return false;
+  return true;
+ });
+ var sorted=visible.slice();
+ if(state.sort==='area-desc')sorted.sort(function(a,b){return b.dataset.area-a.dataset.area});
+ if(state.sort==='area-asc')sorted.sort(function(a,b){return a.dataset.area-b.dataset.area});
+ if(state.sort==='rooms-desc')sorted.sort(function(a,b){return b.dataset.rooms-a.dataset.rooms});
+ listings.forEach(function(c){c.style.display='none'});
+ sorted.forEach(function(c){c.style.display='';catalog.appendChild(c)});
+ document.getElementById('resultCount').textContent=
+   sorted.length+(sorted.length===1?' imóvel de exemplo':' imóveis de exemplo');
+ document.getElementById('empty').classList.toggle('show',sorted.length===0);
+ if(animate&&hasGsap&&!RM&&sorted.length)
+   gsap.fromTo(sorted,{y:22,opacity:0},{y:0,opacity:1,duration:.5,stagger:.06,ease:'power2.out',overwrite:true});
+}
+chipGroup('f-type',function(v){state.type=v;applyFilters(true)});
+chipGroup('f-rooms',function(v){state.rooms=v;applyFilters(true)});
+document.getElementById('q').addEventListener('input',function(e){
+ state.q=e.target.value.trim().toLowerCase();applyFilters(false);
+});
+document.getElementById('sort').addEventListener('change',function(e){state.sort=e.target.value;applyFilters(true)});
+function resetFilters(){
+ state={type:'all',rooms:'all',q:'',sort:'destaque'};
+ document.getElementById('q').value='';document.getElementById('sort').value='destaque';
+ ['f-type','f-rooms'].forEach(function(id){
+   document.querySelectorAll('#'+id+' .chip').forEach(function(c,i){
+     c.classList.toggle('on',i===0);c.setAttribute('aria-pressed',i===0?'true':'false');
+   });
+ });
+ applyFilters(true);toast('Filtros limpos — 8 exemplos de volta');
+}
+document.getElementById('resetFilters').addEventListener('click',resetFilters);
+document.getElementById('emptyReset').addEventListener('click',resetFilters);
+
+/* ---------- CRM ---------- */
+var STAGES=['Novos','Em conversa','Visita agendada'];
+var leads=[],leadSeq=0;
+function seedLeads(){
+ leads=[
+  {id:++leadSeq,name:'Interessada exemplo 1',detail:'Apartamento Varanda (exemplo B) · veio do catálogo',stage:0},
+  {id:++leadSeq,name:'Interessado exemplo 2',detail:'Casa Pátio (exemplo A) · aguardando retorno',stage:1}
+ ];
+ renderCrm();
+}
+function renderCrm(animateId){
+ [0,1,2].forEach(function(stage){
+  var slot=document.querySelector('.col[data-stage="'+stage+'"] .slot');
+  var inStage=leads.filter(function(l){return l.stage===stage});
+  document.querySelector('[data-count-for="'+stage+'"]').textContent=inStage.length;
+  slot.innerHTML=inStage.length?'':'<p class="none">Nenhum lead de exemplo aqui ainda.</p>';
+  inStage.forEach(function(lead){
+   var card=document.createElement('div');card.className='lead-card';
+   var back=stage>0?'<button type="button" data-act="back" data-id="'+lead.id+'">← Voltar</button>':'';
+   var fwd=stage<2?'<button type="button" data-act="fwd" data-id="'+lead.id+'">Avançar →</button>':'';
+   card.innerHTML='<b>'+esc(lead.name)+'</b><span class="muted">'+esc(lead.detail)+'</span>'+
+     '<div class="lead-actions">'+back+fwd+'</div>';
+   slot.appendChild(card);
+   if(animateId===lead.id&&hasGsap&&!RM)
+     gsap.from(card,{scale:.92,opacity:0,y:10,duration:.45,ease:'back.out(1.6)'});
+  });
+ });
+}
+document.getElementById('kanban').addEventListener('click',function(e){
+ var b=e.target.closest('button[data-act]');if(!b)return;
+ var lead=leads.filter(function(l){return l.id===+b.dataset.id})[0];if(!lead)return;
+ lead.stage+=b.dataset.act==='fwd'?1:-1;
+ renderCrm(lead.id);
+ toast(lead.name+' → '+STAGES[lead.stage]+' (simulação)');
+});
+document.getElementById('resetCrm').addEventListener('click',function(){seedLeads();toast('CRM de exemplo reiniciado')});
+seedLeads();
+
+function addLead(name,detail,stage,scroll){
+ var lead={id:++leadSeq,name:name,detail:detail,stage:stage};
+ leads.unshift(lead);renderCrm(lead.id);
+ if(scroll)document.getElementById('crm').scrollIntoView({behavior:RM?'auto':'smooth'});
+ return lead;
+}
+document.querySelectorAll('.interest').forEach(function(b){
+ b.addEventListener('click',function(){
+  addLead('Interessado exemplo '+(leadSeq+1),b.dataset.name+' · veio do catálogo demonstrativo',0,false);
+  toast('Interesse registrado no CRM (simulação) — role até o painel');
+ });
+});
+
+/* ---------- booking ---------- */
+chipGroup('bk-time');
+var dateInput=document.getElementById('bk-date');
+var today=new Date();today.setDate(today.getDate()+1);
+dateInput.min=today.toISOString().slice(0,10);
+document.querySelectorAll('.schedule').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.getElementById('bk-prop').value=b.dataset.name;
+  document.getElementById('agendar').scrollIntoView({behavior:RM?'auto':'smooth'});
+  toast('Imóvel de exemplo selecionado — escolha dia e horário');
+  setTimeout(function(){document.getElementById('bk-name').focus({preventScroll:true})},RM?50:700);
+ });
+});
+document.getElementById('bookForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=document.getElementById('bk-name').value.trim();
+ var phone=document.getElementById('bk-phone').value.trim();
+ var prop=document.getElementById('bk-prop').value;
+ var date=dateInput.value;
+ var time=chipValue('bk-time');
+ var note=document.getElementById('bk-note').value.trim();
+ if(!name)return toast('Informe um nome de exemplo para simular');
+ if(phone.replace(/\D/g,'').length<10)return toast('Informe um WhatsApp de exemplo com DDD');
+ if(!prop)return toast('Escolha um imóvel demonstrativo');
+ if(!date)return toast('Escolha a data da visita');
+ if(date<dateInput.min)return toast('Escolha uma data a partir de amanhã');
+ if(!time)return toast('Escolha um horário de exemplo');
+ var pretty=new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+ var code='DEMO-'+String(1000+leadSeq+1);
+ addLead(name+' (exemplo)',prop+' · visita '+pretty+' às '+time,2,false);
+ var confirm=document.getElementById('confirm');
+ var waText=encodeURIComponent('Olá! Quero agendar uma visita de verdade com a Imóveis Baldin.');
+ confirm.innerHTML='<b class="code">Visita simulada '+code+'</b><br>'+
+  esc(name)+' · '+esc(prop)+'<br>'+esc(pretty)+' às '+esc(time)+
+  (note?'<br>Obs.: '+esc(note):'')+
+  '<br><span style="opacity:.8">O lead já entrou na coluna “Visita agendada” do CRM abaixo. Isto é uma simulação — nada foi enviado.</span><br>'+
+  '<a class="btn small" href="https://wa.me/551936233199?text='+waText+'" target="_blank" rel="noopener">Agendar de verdade no WhatsApp</a>';
+ confirm.classList.add('show');
+ if(hasGsap&&!RM)gsap.from(confirm,{y:16,opacity:0,duration:.55,ease:'power3.out'});
+ toast('Visita simulada criada e lead no CRM');
+ document.getElementById('crm').scrollIntoView({behavior:RM?'auto':'smooth'});
+});
+applyFilters(false);
+})();
+</script>
+</body>
+</html>
