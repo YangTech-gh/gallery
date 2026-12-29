@@ -1,773 +1,466 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Dra. Gisela Ramalho Safady — Ginecologia e Obstetrícia | Conceito Yang Tech</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Conceito demonstrativo criado pela Yang Tech para a Dra. Gisela Ramalho Safady, ginecologia e obstetrícia em São João da Boa Vista/SP. Ainda não é o site oficial.">
-<meta property="og:title" content="Dra. Gisela Ramalho Safady — conceito de site Yang Tech">
-<meta property="og:description" content="Proposta navegável criada pela Yang Tech. Ainda não é o site oficial.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://images.unsplash.com">
+<title>Dra. Gisela Ramalho Safady — Ginecologia e Obstetrícia | Conceito Yang Tech</title>
+<meta name="description" content="Conceito demonstrativo de site para a Dra. Gisela Ramalho Safady, ginecologia e obstetrícia em São João da Boa Vista/SP, criado pela Yang Tech. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#241019; --plum:#35101f; --plum2:#4a1730; --wine:#6e1f3c; --rose:#b8546b;
-  --blush:#f2d7cf; --blush2:#e9c2b8; --ivory:#fbf6ef; --paper:#fffdf9; --champ:#b98a3e;
-  --champ-l:#e3c07f; --sage:#55654f; --muted:#5d4a52; --line:rgba(110,31,60,.16);
-  --serif:Georgia,'Playfair Display','Times New Roman',serif;
-  --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1); --r:26px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img,svg{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-::selection{background:var(--wine);color:#fff}
-:focus-visible{outline:3px solid var(--champ);outline-offset:3px;border-radius:6px}
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,52px)}
-.skip{position:fixed;left:1rem;top:-5rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:999px;font-weight:700;font-size:.8rem;transition:top .25s}
-.skip:focus{top:1rem}
-.eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.7rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--champ)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.06}
-h2{font-size:clamp(2.1rem,4.4vw,3.5rem);letter-spacing:-.01em}
-h2 em,h1 em{font-style:italic;color:var(--rose)}
-.lead{color:var(--muted);font-size:1.06rem;max-width:58ch}
-section{padding:clamp(76px,10vw,132px) 0;position:relative}
-.sec-head{max-width:760px;margin-bottom:clamp(38px,5vw,60px)}
-.sec-head h2{margin:16px 0 16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.85rem 1.7rem;border-radius:999px;font-weight:700;font-size:.94rem;border:1.5px solid transparent;transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s;will-change:transform}
-.btn-gold{background:linear-gradient(135deg,var(--champ-l),var(--champ));color:#2a1a05}
-.btn-gold:hover{transform:translateY(-2px)}
-.btn-wine{background:var(--wine);color:#fff}
-.btn-wine:hover{background:var(--plum2);transform:translateY(-2px)}
-.btn-line{background:transparent;color:inherit;border-color:currentColor}
-.btn-line:hover{transform:translateY(-2px)}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-
-/* concept banner */
-.concept{background:#12060c;color:#f6e8dc;text-align:center;padding:.62rem 1rem;font-size:.78rem;letter-spacing:.02em;position:relative;z-index:60}
-.concept b{color:var(--champ-l);letter-spacing:.14em;text-transform:uppercase;font-size:.68rem}
-.concept a{color:var(--champ-l);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-
-/* header */
-header{position:sticky;top:0;z-index:55;background:rgba(53,16,31,.92);backdrop-filter:blur(14px);color:#fbf0e6;border-bottom:1px solid rgba(227,192,127,.25)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
-.logo{display:flex;align-items:center;gap:.8rem;min-height:44px}
-.logo-mark{width:44px;height:44px;flex:none;border:1px solid var(--champ-l);border-radius:50% 50% 50% 6px;display:grid;place-items:center;font-family:var(--serif);font-style:italic;color:var(--champ-l);font-size:1.05rem}
-.logo b{font-family:var(--serif);font-weight:500;font-size:1.08rem;display:block;line-height:1.15}
-.logo small{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#e8cdbd}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-size:.88rem;font-weight:600;padding:.5rem 0;position:relative}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:2px;height:1px;width:0;background:var(--champ-l);transition:width .35s var(--ease)}
-.nav-links a:hover::after{width:100%}
-.nav-call{font-weight:800;font-size:.9rem;color:var(--champ-l);white-space:nowrap;padding:.6rem 0}
-.burger{display:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:12px;width:46px;height:46px;place-items:center}
-.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:#fff;position:relative}
-.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
-@media(max-width:920px){
-  .burger{display:grid}.nav-call{display:none}
-  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--plum);padding:.5rem clamp(20px,5vw,52px) 1.2rem;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.35s var(--ease);border-bottom:1px solid rgba(227,192,127,.3)}
-  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
-  .nav-links a{display:block;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
-}
-
-/* HERO */
-.hero{background:radial-gradient(1100px 620px at 85% -10%,#6e2445 0%,transparent 60%),radial-gradient(800px 520px at -10% 110%,#57203c 0%,transparent 55%),linear-gradient(160deg,var(--plum) 0%,#220a16 70%);color:#fdf3e9;padding:clamp(56px,8vw,104px) 0 clamp(84px,10vw,130px);overflow:hidden}
-.hero-spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,32%),rgba(227,192,127,.16),transparent 65%);transition:background .2s}
-.hero-giant{position:absolute;top:2%;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(6rem,19vw,17rem);letter-spacing:.04em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(242,215,207,.16);white-space:nowrap;pointer-events:none;user-select:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,6vw,80px);align-items:center}
-.hero .eyebrow{color:var(--champ-l)}
-.hero h1{font-size:clamp(2.9rem,6.4vw,5.4rem);margin:20px 0 22px}
-.hero h1 em{color:var(--blush2)}
-.hero .lead{color:#eed9cb}
-.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:34px}
-.chip{border:1px solid rgba(242,215,207,.35);color:#f6e3d5;border-radius:999px;padding:.45rem 1rem;font-size:.8rem;font-weight:600}
-.hero-stage{position:relative;min-height:520px;perspective:1100px}
-.arch{position:absolute;inset:0 6% 4% 10%;border-radius:999px 999px 28px 28px;background:linear-gradient(165deg,#f6ddd2 0%,#e3b3a6 38%,#a8546b 78%,#6e1f3c 100%);overflow:hidden;box-shadow:0 50px 100px -30px rgba(0,0,0,.65);transform-style:preserve-3d;transition:transform .5s var(--ease)}
-.arch::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,251,244,.55);border-radius:999px 999px 20px 20px;pointer-events:none}
-.arch-art{position:absolute;inset:0;width:100%;height:100%}
-.arch-mono{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-family:var(--serif);font-style:italic;font-size:clamp(4.5rem,8vw,7rem);color:rgba(53,16,31,.72);letter-spacing:.02em}
-.arch-cap{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:max-content;max-width:86%;text-align:center;background:rgba(36,16,25,.82);color:#fbeedd;border-radius:14px;padding:.65rem 1.1rem;font-size:.76rem;line-height:1.45}
-.arch-cap b{display:block;font-family:var(--serif);font-size:1rem;font-weight:500}
-.ring{position:absolute;border:1px solid rgba(227,192,127,.5);border-radius:50%;pointer-events:none}
-.ring-1{width:340px;height:340px;right:-40px;top:-30px}
-.ring-2{width:190px;height:190px;left:-26px;bottom:6%;border-color:rgba(242,215,207,.35)}
-.orbit{position:absolute;left:-8px;top:2%;width:128px;height:128px;animation:spin 26s linear infinite;pointer-events:none}
-.orbit text{font-size:10.5px;letter-spacing:3.2px;fill:var(--champ-l);font-weight:700;text-transform:uppercase}
-@keyframes spin{to{transform:rotate(360deg)}}
-.float-card{position:absolute;background:rgba(255,253,249,.96);color:var(--ink);border-radius:18px;padding:16px 20px;box-shadow:0 24px 50px -18px rgba(0,0,0,.5);max-width:250px}
-.float-card b{font-family:var(--serif);font-weight:500;font-size:1.05rem;display:block;color:var(--wine)}
-.float-card p{font-size:.82rem;color:var(--muted);line-height:1.5}
-.fc-1{right:-4px;bottom:12%}
-.fc-2{left:-14px;top:34%}
-.petal{position:absolute;pointer-events:none;opacity:.85}
-.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:#e8cdbd;display:flex;flex-direction:column;align-items:center;gap:8px}
-.scroll-hint::after{content:"";width:1px;height:38px;background:linear-gradient(var(--champ-l),transparent);animation:drip 2.2s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:bottom}}
-@media(max-width:960px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-stage{min-height:460px;max-width:480px;width:100%;margin:0 auto}
-  .fc-2{left:0}.fc-1{right:0}
-  .hero-giant{font-size:26vw}
-}
-@media(max-width:520px){
-  .hero-stage{min-height:420px}
-  .float-card{max-width:205px;padding:12px 15px}
-  .fc-2{top:auto;bottom:34%}
-  .orbit{width:104px;height:104px}
-}
-
-/* marquee */
-.marquee{background:var(--champ);color:#2a1a05;overflow:hidden;padding:.8rem 0;border-block:1px solid rgba(42,26,5,.25)}
-.mq-track{display:flex;width:max-content;animation:mq 34s linear infinite}
-.marquee:hover .mq-track{animation-play-state:paused}
-.mq-track span{display:inline-flex;align-items:center;gap:1.6rem;padding-right:1.6rem;font-family:var(--serif);font-style:italic;font-size:1.05rem;white-space:nowrap}
-.mq-track i{width:7px;height:7px;background:#2a1a05;border-radius:50% 0 50% 0;flex:none}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* selector */
-.selector{background:var(--paper)}
-.sel-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,5vw,64px);align-items:start}
-.phase-btns{display:grid;gap:12px}
-.phase-btn{display:flex;align-items:center;gap:1rem;text-align:left;background:var(--ivory);border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;min-height:64px;transition:.35s var(--ease);color:var(--ink)}
-.phase-btn .n{font-family:var(--serif);font-style:italic;color:var(--rose);font-size:1.15rem;flex:none;width:2ch}
-.phase-btn b{display:block;font-size:1rem}
-.phase-btn small{color:var(--muted);font-size:.84rem}
-.phase-btn:hover{border-color:var(--rose);transform:translateX(6px)}
-.phase-btn[aria-pressed="true"]{background:var(--plum);color:#fdf3e9;border-color:var(--plum);transform:translateX(6px)}
-.phase-btn[aria-pressed="true"] small{color:#e8cdbd}
-.phase-btn[aria-pressed="true"] .n{color:var(--champ-l)}
-.sel-panel{background:linear-gradient(160deg,var(--plum2),var(--plum));color:#fdf3e9;border-radius:var(--r);padding:clamp(28px,4vw,44px);position:relative;overflow:hidden;min-height:380px}
-.sel-panel::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border:1px solid rgba(227,192,127,.4);border-radius:50%}
-.sel-panel .tag{font-size:.68rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--champ-l)}
-.sel-panel h3{font-size:clamp(1.7rem,3vw,2.3rem);margin:12px 0 12px;position:relative;z-index:1}
-.sel-panel p{color:#eed9cb;position:relative;z-index:1}
-.sel-list{list-style:none;margin:22px 0;display:grid;gap:10px;position:relative;z-index:1}
-.sel-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem}
-.sel-list li::before{content:"";flex:none;width:8px;height:8px;margin-top:.55em;background:var(--champ-l);border-radius:50% 0 50% 0}
-.sel-note{font-size:.8rem;color:#d9bda9;border-top:1px solid rgba(255,255,255,.18);padding-top:16px;position:relative;z-index:1}
-@media(max-width:900px){.sel-grid{grid-template-columns:1fr}.phase-btn:hover,.phase-btn[aria-pressed="true"]{transform:none}}
-
-/* services explorer */
-.services{background:linear-gradient(180deg,var(--ivory),#f6e9df)}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.tab{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:.72rem 1.25rem;min-height:48px;font-weight:700;font-size:.9rem;transition:.3s var(--ease)}
-.tab:hover{border-color:var(--rose);transform:translateY(-2px)}
-.tab[aria-selected="true"]{background:var(--wine);border-color:var(--wine);color:#fff;box-shadow:0 14px 30px -14px rgba(110,31,60,.7)}
-.explorer{display:grid;grid-template-columns:1.05fr .95fr;background:var(--paper);border:1px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(53,16,31,.45)}
-.exp-art{position:relative;min-height:420px;overflow:hidden}
-.exp-art svg{position:absolute;inset:0;width:100%;height:100%}
-.exp-num{position:absolute;left:26px;bottom:18px;font-family:var(--serif);font-style:italic;font-size:4.6rem;color:rgba(255,251,244,.92);line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.35)}
-.exp-cap{position:absolute;right:20px;top:18px;background:rgba(36,16,25,.8);color:#fbeedd;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px}
-.exp-body{padding:clamp(28px,4vw,48px)}
-.exp-body h3{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:14px}
-.exp-body>p{color:var(--muted)}
-.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0}
-.exp-cols h4{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);margin-bottom:10px}
-.exp-cols ul{list-style:none;display:grid;gap:8px;font-size:.92rem;color:var(--muted)}
-.exp-cols li{padding-left:1.1rem;position:relative}
-.exp-cols li::before{content:"—";position:absolute;left:0;color:var(--champ)}
-.exp-progress{height:4px;background:var(--blush);border-radius:99px;overflow:hidden;margin-bottom:22px}
-.exp-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--champ));border-radius:99px;transition:width .6s var(--ease)}
-.exp-nav{display:flex;gap:10px;align-items:center}
-.arrow-btn{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:1.15rem;color:var(--wine);transition:.3s}
-.arrow-btn:hover{background:var(--wine);color:#fff}
-.exp-count{margin-left:auto;font-family:var(--serif);font-style:italic;color:var(--muted)}
-.fade-swap{animation:swap .55s var(--ease)}
-@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:900px){.explorer{grid-template-columns:1fr}.exp-art{min-height:280px}.exp-cols{grid-template-columns:1fr}}
-
+:root{--ivory:#faf6ef;--ivory2:#f1e8da;--wine:#4a1730;--wine2:#6e1f3c;--rose:#b8546b;--brass:#a87f3d;--ink:#2b1a20;--muted:#6f5a60;--line:#ddd0bd;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:150px}
+::selection{background:var(--wine);color:var(--ivory)}:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.04;margin:0}
+h2{font-size:clamp(2.5rem,7.5vw,4.8rem)}h2 em,h1 em{font-style:italic;color:var(--rose);font-weight:500}
+.lede{font-size:clamp(1.05rem,2.4vw,1.22rem);color:var(--muted);max-width:58ch}
+section{padding:clamp(76px,11vw,144px) 0}
+.rule{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.rule::before,.rule::after{content:"";height:1px;background:var(--brass);flex:1;opacity:.6}
+.rule span{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);white-space:nowrap}
+.center{text-align:center}.center .lede{margin-inline:auto}
+.concept{background:var(--wine);color:#f3e7dc;font-size:13.5px;padding:10px 0}
+.concept .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.concept b{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#e6c98f}
+.concept a{font-weight:800;text-underline-offset:3px}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;padding:13px 0}
+.mono{width:46px;height:46px;flex:none;border:1.5px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--wine)}
+.brand{text-decoration:none;line-height:1.15;margin-right:auto}
+.brand strong{font-family:var(--serif);font-size:1.4rem;font-weight:600;display:block}
+.brand span{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+nav.main{display:none;gap:26px}nav.main a{text-decoration:none;font-weight:700;font-size:14px}
+nav.main a:hover{color:var(--rose)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:13px 26px;border:1.5px solid var(--wine);border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;background:transparent;transition:background .25s,color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--wine);color:var(--ivory)}.btn.solid:hover{background:var(--wine2)}
+.btn.light{border-color:#e6c98f;color:#f6ecdd}.btn.light:hover{background:#e6c98f;color:var(--wine)}
+/* hero */
+.hero{padding:clamp(48px,7vw,88px) 0 0;text-align:center}
+.hero .name{font-size:clamp(3.4rem,14vw,9rem);letter-spacing:.14em;line-height:.95;color:var(--wine);margin:14px 0 6px}
+.hero h1{font-size:clamp(2.2rem,6.5vw,4.2rem);max-width:20ch;margin:26px auto 20px}
+.hero .lede{margin:0 auto}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 44px}
+.hero-grid{display:grid;gap:36px;align-items:end;text-align:left}
+.arch{border-radius:999px 999px 6px 6px;overflow:hidden;border:1px solid var(--line)}
+.arch img{width:100%;aspect-ratio:4/4.6;object-fit:cover}
+figure{margin:0}figcaption{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:12px;text-align:center}
+.info-rail{border-top:1px solid var(--brass);border-bottom:1px solid var(--brass)}
+.info-rail div{display:flex;justify-content:space-between;gap:20px;padding:17px 2px;border-bottom:1px solid var(--line)}
+.info-rail div:last-child{border-bottom:0}
+.info-rail span{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);padding-top:4px}
+.info-rail b{font-family:var(--serif);font-size:1.35rem;font-weight:600;text-align:right}
+.hero-note{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--wine2);margin:6px 0 0}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(52px,7vw,84px);overflow:hidden;padding:15px 0}
+.strip-track{display:flex;width:max-content;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--wine2)}
+.strip-track span{padding-right:16px}.strip-track b{color:var(--brass);font-style:normal;padding-right:16px}
+/* phases */
+.phase-grid{display:grid;gap:36px}
+.phase-list{display:grid}
+.phase-btn{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:22px 4px;display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:baseline;min-height:44px}
+.phase-btn:last-child{border-bottom:1px solid var(--line)}
+.phase-btn .n{font-family:var(--serif);font-style:italic;font-size:1.7rem;color:var(--brass);line-height:1}
+.phase-btn b{font-family:var(--serif);font-size:clamp(1.5rem,5vw,2rem);font-weight:600;display:block;line-height:1.1}
+.phase-btn small{color:var(--muted);font-size:14px}
+.phase-btn .arr{color:var(--rose);font-size:1.2rem;opacity:0;transition:opacity .3s,transform .3s}
+.phase-btn[aria-pressed="true"] b{color:var(--rose);font-style:italic}
+.phase-btn[aria-pressed="true"] .arr{opacity:1;transform:translateX(4px)}
+.phase-panel{background:var(--wine);color:#f3e7dc;border-radius:6px;padding:clamp(28px,5vw,48px)}
+.phase-panel .kicker{color:#e6c98f}
+.phase-panel h3{font-size:clamp(2rem,5.5vw,3rem);margin:12px 0 14px}
+.phase-panel p{color:#dcc9bd;margin:0 0 20px}
+.phase-panel ul{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid #6b3a4f}
+.phase-panel li{padding:13px 0 13px 28px;border-bottom:1px solid #6b3a4f;position:relative}
+.phase-panel li::before{content:"·";position:absolute;left:6px;color:#e6c98f;font-size:1.6rem;line-height:1}
+.phase-note{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#e6c98f!important;margin:0!important}
+.phase-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+/* specialties */
+.spec-sec{background:var(--ivory2)}
+.spec-grid{display:grid;gap:36px}
+.spec-list{border-top:1px solid var(--brass)}
+.spec-btn{width:100%;display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:baseline;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:19px 4px;min-height:44px}
+.spec-btn .n{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--brass)}
+.spec-btn b{font-family:var(--serif);font-size:clamp(1.35rem,4.5vw,1.8rem);font-weight:600;line-height:1.1}
+.spec-btn .arr{transition:transform .3s;color:var(--rose)}
+.spec-btn[aria-selected="true"] b{color:var(--rose);font-style:italic}
+.spec-btn[aria-selected="true"] .arr{transform:rotate(45deg)}
+.spec-panel{background:var(--ivory);border:1px solid var(--line);border-radius:6px;padding:clamp(26px,5vw,46px)}
+.spec-panel .big-n{font-family:var(--serif);font-style:italic;font-size:4.2rem;line-height:.9;color:var(--line)}
+.spec-panel h3{font-size:clamp(2rem,5.5vw,2.9rem);margin:8px 0 14px}
+.spec-panel>p{color:var(--muted);margin:0 0 28px}
+.spec-cols{display:grid;gap:28px}
+.spec-cols h4{margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.spec-cols ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.spec-cols li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.spec-nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:14px}
+.arrow{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--wine);background:none;font-size:1.15rem}
+.arrow:hover{background:var(--wine);color:var(--ivory)}
+.spec-count{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--muted)}
 /* about */
-.about{background:var(--plum);color:#fdf3e9;overflow:hidden}
-.about .eyebrow{color:var(--champ-l)}
-.about h2 em{color:var(--blush2)}
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,76px);align-items:center}
-.mono-card{position:relative;border:1px solid rgba(227,192,127,.45);border-radius:999px 999px 28px 28px;padding:clamp(40px,6vw,64px) 32px;text-align:center;background:radial-gradient(420px 300px at 50% 0%,rgba(184,84,107,.35),transparent 70%);transition:transform .5s var(--ease);transform-style:preserve-3d}
-.mono-card .big{font-family:var(--serif);font-style:italic;font-size:clamp(4rem,9vw,6.5rem);color:var(--blush);line-height:1}
-.mono-card b{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem;margin:18px 0 6px}
-.mono-card p{color:#e8cdbd;font-size:.92rem}
-.mono-card .rule{width:56px;height:1px;background:var(--champ-l);margin:20px auto}
-.about p{color:#eed9cb;margin-bottom:18px;max-width:60ch}
-.cred-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.cred{border:1px solid rgba(242,215,207,.4);border-radius:999px;padding:.55rem 1.1rem;font-size:.85rem;font-weight:600;color:#f6e3d5}
-.about-note{margin-top:26px;font-size:.82rem;color:#cfae9c;border-left:2px solid var(--champ);padding-left:16px}
-@media(max-width:900px){.about-grid{grid-template-columns:1fr}.mono-card{max-width:440px;margin:0 auto;width:100%}}
-
-/* timeline / process */
-.process{background:var(--paper)}
-.tl{position:relative;margin-top:10px}
-.tl-line{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--blush)}
-.tl-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--champ));width:12.5%;transition:width .7s var(--ease);border-radius:99px}
-.tl-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
-.tl-step{background:none;border:none;text-align:left;padding:0;color:var(--ink)}
-.tl-dot{width:56px;height:56px;border-radius:50%;border:2px solid var(--blush2);background:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--wine);transition:.4s var(--ease);margin-bottom:18px}
-.tl-step:hover .tl-dot{transform:scale(1.1);border-color:var(--rose)}
-.tl-step[aria-pressed="true"] .tl-dot{background:var(--wine);border-color:var(--wine);color:#fff;transform:scale(1.12);box-shadow:0 16px 32px -14px rgba(110,31,60,.8)}
-.tl-step b{display:block;font-family:var(--serif);font-weight:500;font-size:1.22rem;margin-bottom:6px}
-.tl-step span{color:var(--muted);font-size:.9rem}
-.tl-panel{margin-top:38px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,4vw,42px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,44px);align-items:center}
-.tl-panel .big-n{font-family:var(--serif);font-style:italic;font-size:clamp(3rem,6vw,4.6rem);color:var(--blush2);line-height:1}
-.tl-panel h3{font-size:1.6rem;margin-bottom:8px}
-.tl-panel p{color:var(--muted);max-width:62ch}
-@media(max-width:820px){
-  .tl-line{display:none}
-  .tl-steps{grid-template-columns:1fr 1fr}
-  .tl-panel{grid-template-columns:1fr}
-}
-
-/* gallery */
-.gallery{background:linear-gradient(180deg,#f6e9df,var(--ivory));overflow:hidden}
-.gal-viewport{overflow:hidden;border-radius:32px}
-.gal-track{display:flex;transition:transform .75s var(--ease);touch-action:pan-y;cursor:grab}
-.gal-track:active{cursor:grabbing}
-.slide{flex:0 0 100%;position:relative;min-height:480px;display:flex;align-items:flex-end;padding:clamp(26px,5vw,52px)}
-.slide svg.bg{position:absolute;inset:0;width:100%;height:100%}
-.slide-card{position:relative;background:rgba(255,253,249,.95);border-radius:22px;padding:26px 30px;max-width:480px;box-shadow:0 30px 60px -30px rgba(36,16,25,.55)}
-.slide-card .tag{font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--wine)}
-.slide-card h3{font-size:1.7rem;margin:8px 0}
-.slide-card p{color:var(--muted);font-size:.95rem}
-.gal-controls{display:flex;align-items:center;gap:14px;margin-top:24px}
-.dots{display:flex;gap:8px;margin-left:auto}
-.dot{width:12px;height:12px;border-radius:99px;border:none;background:var(--blush2);transition:.4s var(--ease);padding:0}
-.dot[aria-current="true"]{width:38px;background:var(--wine)}
-@media(max-width:640px){.slide{min-height:420px}.slide-card{padding:20px 22px}}
-
-/* info / convenios */
-.info{background:var(--paper)}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.info-card{border:1.5px solid var(--line);border-radius:var(--r);padding:32px 28px;background:var(--ivory);transition:.4s var(--ease)}
-.info-card:hover{transform:translateY(-6px);border-color:var(--rose);box-shadow:0 30px 50px -34px rgba(53,16,31,.5)}
-.info-card .ic{width:52px;height:52px;border-radius:50% 50% 50% 8px;background:var(--wine);color:#fff;display:grid;place-items:center;margin-bottom:20px}
-.info-card h3{font-size:1.35rem;margin-bottom:10px}
-.info-card p{color:var(--muted);font-size:.95rem}
-.info-card a{font-weight:800;color:var(--wine);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:900px){.info-grid{grid-template-columns:1fr}}
-
-/* FAQ */
-.faq{background:var(--ivory)}
-.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,64px);align-items:start}
+.about-grid{display:grid;gap:44px;align-items:start}
+.monogram{border:1px solid var(--brass);border-radius:999px 999px 6px 6px;padding:56px 28px 40px;text-align:center;background:var(--ivory2)}
+.monogram .grs{font-family:var(--serif);font-size:clamp(4rem,12vw,6.5rem);line-height:1;color:var(--wine);letter-spacing:.06em}
+.monogram .who{font-family:var(--serif);font-style:italic;font-size:1.45rem;color:var(--wine2);margin-top:14px}
+.monogram p{font-size:13.5px;color:var(--muted);margin:14px auto 0;max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}
+.chips span{border:1px solid var(--brass);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--wine2)}
+.fine{font-size:13.5px;color:var(--muted);border-left:2px solid var(--brass);padding-left:16px}
+/* steps */
+.steps{display:grid;border-top:1px solid var(--brass)}
+.step{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:24px 4px;display:grid;grid-template-columns:58px 1fr;gap:16px;min-height:44px}
+.step .n{font-family:var(--serif);font-style:italic;font-size:2.2rem;color:var(--line);line-height:1}
+.step h3{font-size:1.8rem}.step .s{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.step p{display:none;margin:12px 0 0;color:var(--muted);max-width:62ch}
+.step[aria-pressed="true"] .n{color:var(--rose)}
+.step[aria-pressed="true"] h3{font-style:italic;color:var(--rose)}
+.step[aria-pressed="true"] p{display:block}
+.progress{height:2px;background:var(--line);margin:28px 0 12px}.progress i{display:block;height:100%;background:var(--rose);width:25%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.prog-row{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* before / wellness */
+.before-grid{display:grid;gap:0;border-top:1px solid var(--brass)}
+.before{padding:30px 0;border-bottom:1px solid var(--line)}
+.before .n{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--brass)}
+.before h3{font-size:1.9rem;margin:6px 0 10px}.before p{margin:0;color:var(--muted)}
+.before a{font-weight:800;text-underline-offset:3px}
+.well{display:grid;gap:36px;align-items:center;margin-top:clamp(52px,8vw,88px)}
+.well img{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:6px}
+.well h3{font-size:clamp(2rem,5.5vw,3rem);margin:12px 0 14px}
+.well p{color:var(--muted)}
+/* faq */
+.faq{border-top:1px solid var(--brass)}
 .faq-item{border-bottom:1px solid var(--line)}
-.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1.2rem;background:none;border:none;text-align:left;padding:24px 4px;min-height:56px;font-family:var(--serif);font-size:1.22rem;color:var(--ink)}
-.faq-q .plus{flex:none;width:36px;height:36px;border:1.5px solid var(--wine);border-radius:50%;display:grid;place-items:center;color:var(--wine);font-family:var(--sans);font-size:1.15rem;transition:.4s var(--ease)}
-.faq-item.open .plus{background:var(--wine);color:#fff;transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .55s var(--ease)}
-.faq-a p{color:var(--muted);padding:0 4px 26px;max-width:62ch}
-@media(max-width:900px){.faq-grid{grid-template-columns:1fr}}
-
-/* CTA / contact */
-.cta{background:radial-gradient(900px 520px at 110% -20%,#6e2445,transparent 60%),linear-gradient(155deg,var(--plum2),#1e0813);color:#fdf3e9;overflow:hidden}
-.cta .eyebrow{color:var(--champ-l)}
-.cta h2 em{color:var(--blush2)}
-.cta-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,72px);align-items:center}
-.cta .lead{color:#eed9cb;margin:18px 0 32px}
-.contact-card{background:rgba(255,253,249,.97);color:var(--ink);border-radius:28px;padding:clamp(28px,4vw,42px);box-shadow:0 44px 80px -40px rgba(0,0,0,.7)}
-.c-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.c-row:last-of-type{border-bottom:none}
-.c-ic{flex:none;width:46px;height:46px;border-radius:50% 50% 50% 8px;background:var(--blush);color:var(--wine);display:grid;place-items:center}
-.c-row small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--wine)}
-.c-row b{font-weight:600}
-.c-row a:hover{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
-.contact-card .btn{width:100%;margin-top:20px}
-@media(max-width:900px){.cta-grid{grid-template-columns:1fr}}
-
-footer{background:#160710;color:#cfae9c;padding:52px 0 120px;font-size:.88rem}
-.foot{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
-.foot b{font-family:var(--serif);font-weight:500;color:#fdf3e9;font-size:1.15rem;display:block;margin-bottom:6px}
-.foot nav{padding:0}
-.foot ul{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
-.foot a:hover{color:var(--champ-l)}
-.foot-base{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.78rem}
-
-/* Yang Tech sale card */
-.yt-sale{position:fixed;right:18px;bottom:18px;z-index:120;width:min(348px,calc(100vw - 24px));background:rgba(18,6,12,.96);color:#fdf3e9;border:1px solid rgba(227,192,127,.65);border-radius:22px;padding:20px 22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.75);backdrop-filter:blur(12px)}
-.yt-sale .tag{font-size:.62rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--champ-l)}
-.yt-sale h3{font-size:1.28rem;margin:8px 0 8px}
-.yt-sale p{font-size:.86rem;color:#e8cdbd;line-height:1.55}
-.yt-sale .row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.yt-sale a{display:inline-flex;align-items:center;min-height:46px;padding:.65rem 1.15rem;border-radius:999px;font-weight:800;font-size:.84rem;transition:.3s}
-.yt-sale a.main{background:linear-gradient(135deg,var(--champ-l),var(--champ));color:#2a1a05}
-.yt-sale a.main:hover{transform:translateY(-2px)}
-.yt-sale a.alt{border:1px solid rgba(255,255,255,.4);color:#fff}
-.yt-sale .contacts{margin-top:14px;font-size:.82rem;color:#e8cdbd;display:grid;gap:3px}
-.yt-sale .contacts a{min-height:0;padding:0;font-weight:700;color:var(--champ-l)}
-.yt-x{position:absolute;top:8px;right:10px;width:38px;height:38px;border:none;background:none;color:#e8cdbd;font-size:1.25rem;line-height:1}
-.yt-sale.hidden{display:none}
-@media(max-width:640px){.yt-sale{right:12px;left:12px;bottom:12px;width:auto;padding:16px 18px}.yt-sale p{display:none}footer{padding-bottom:210px}}
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .reveal{opacity:1;transform:none}
-  .mq-track,.orbit,.scroll-hint::after{animation:none!important}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:24px 4px;display:flex;justify-content:space-between;gap:20px;align-items:baseline;min-height:44px}
+.faq-q span:first-child{font-family:var(--serif);font-size:clamp(1.4rem,4.5vw,1.9rem);font-weight:600}
+.faq-q .plus{font-size:1.5rem;color:var(--rose);transition:transform .35s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.faq-a>div{overflow:hidden}.faq-a p{margin:0;padding:0 4px 26px;color:var(--muted);max-width:68ch}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+/* contact */
+.contact{background:var(--wine);color:#f3e7dc;text-align:center}
+.contact h2{color:#faf6ef}.contact h2 em{color:#e6c98f}
+.contact .lede{color:#dcc9bd;margin-inline:auto}
+.contact-grid{display:grid;gap:0;margin:52px auto 0;max-width:860px;border-top:1px solid #6b3a4f;text-align:left}
+.contact-grid div{display:grid;gap:4px;padding:22px 4px;border-bottom:1px solid #6b3a4f}
+.contact-grid span{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#e6c98f}
+.contact-grid b{font-family:var(--serif);font-size:clamp(1.4rem,4.5vw,1.9rem);font-weight:600}
+.contact-grid a{text-underline-offset:4px}
+.contact-fig{max-width:720px;margin:56px auto 0}
+.contact-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.contact-fig figcaption{color:#c9b3a4}
+footer{padding:44px 0 30px;font-size:14px;color:var(--muted)}
+.foot{display:grid;gap:24px}.foot strong{font-family:var(--serif);font-size:1.45rem;color:var(--ink)}
+.foot a{text-underline-offset:3px}
+.sale{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;background:var(--wine);color:#f6ecdd;border:1px solid #6b3a4f;border-radius:8px;padding:18px 20px;box-shadow:0 24px 60px rgba(40,10,24,.45)}
+.sale .kicker{color:#e6c98f}.sale h3{font-size:1.6rem;margin:6px 34px 6px 0}
+.sale p{margin:0 0 14px;font-size:13.5px;color:#dcc9bd;line-height:1.55}
+.sale .row{display:flex;flex-wrap:wrap;gap:8px}
+.sale a{display:inline-flex;align-items:center;min-height:46px;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
+.sale a.main{background:#e6c98f;color:var(--wine)}.sale a.alt{border:1px solid #8a5a6d;color:#f6ecdd}
+.sale .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#dcc9bd;font-size:20px}
+.reveal{opacity:0;transform:translateY(28px)}
+.no-anim .reveal{opacity:1;transform:none}
+@media(min-width:880px){
+ nav.main{display:flex}
+ .hero-grid{grid-template-columns:.85fr 1.15fr}
+ .phase-grid{grid-template-columns:1fr 1fr;align-items:start}
+ .phase-panel{position:sticky;top:96px}
+ .spec-grid{grid-template-columns:.9fr 1.1fr;align-items:start}
+ .spec-panel{position:sticky;top:96px}
+ .spec-cols{grid-template-columns:1fr 1fr}
+ .about-grid{grid-template-columns:.8fr 1.2fr}
+ .steps{grid-template-columns:repeat(4,1fr);border-top:0}
+ .step{grid-template-columns:1fr;border-bottom:0;border-top:2px solid var(--line);padding:26px 20px 10px 0}
+ .step[aria-pressed="true"]{border-top-color:var(--rose)}
+ .before-grid{grid-template-columns:repeat(3,1fr);column-gap:48px}
+ .before:nth-child(2){transform:translateY(36px)}
+ .well{grid-template-columns:1.1fr .9fr}
+ .contact-grid div{grid-template-columns:200px 1fr;align-items:baseline}
+ .foot{grid-template-columns:1.5fr 1fr 1fr}
+ .sale{left:auto;right:22px;bottom:22px;width:400px}
+ body{padding-bottom:0}
 }
-
-/* stock editorial (labelled illustrative) */
-.gi-tag{display:inline-block;background:rgba(36,16,25,.9);color:#fbeedd;border:1px solid rgba(227,192,127,.7);border-radius:99px;padding:6px 12px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.gi-strip{position:relative;border-radius:32px;overflow:hidden;margin:clamp(44px,7vw,84px) auto 0;box-shadow:0 40px 80px -50px rgba(53,16,31,.55)}
-.gi-strip img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:76% 50%;transition:transform 1.2s var(--ease)}
-.gi-strip:hover img{transform:scale(1.04)}
-.gi-strip figcaption{position:absolute;left:clamp(18px,4vw,44px);bottom:clamp(18px,4vw,36px);background:rgba(255,253,249,.96);border-radius:20px;padding:20px 24px;max-width:min(440px,calc(100% - 36px));box-shadow:0 24px 50px -24px rgba(36,16,25,.55)}
-.gi-strip figcaption b{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.15;display:block;color:var(--wine);margin-bottom:8px}
-.gi-strip figcaption p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
-.gi-about-photo{position:relative;border-radius:28px;overflow:hidden;margin-top:22px;border:1px solid rgba(227,192,127,.45)}
-.gi-about-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 62%;transition:transform 1.2s var(--ease)}
-.gi-about-photo:hover img{transform:scale(1.05)}
-.gi-about-photo .gi-tag{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px)}
-.gi-banner{display:grid;grid-template-columns:6fr 5fr;border-radius:32px;overflow:hidden;background:var(--plum);color:#fdf3e9;margin-top:clamp(8px,2vw,20px)}
-.gi-banner figure{position:relative;min-height:320px}
-.gi-banner figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.gi-banner:hover figure img{transform:scale(1.05)}
-.gi-banner figure .gi-tag{position:absolute;left:16px;bottom:16px}
-.gi-banner .gi-banner-copy{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
-.gi-banner h3{font-size:clamp(1.7rem,3vw,2.4rem)}
-.gi-banner p{color:#eed9cb;font-size:.96rem}
-.slide img.bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-@media(max-width:820px){.gi-strip img{aspect-ratio:4/3;object-position:72% 50%}.gi-banner{grid-template-columns:1fr}.gi-banner figure{min-height:240px}}
-@media(max-width:520px){.gi-strip figcaption{padding:14px 16px;left:12px;bottom:12px}.gi-strip figcaption b{font-size:1.22rem}.gi-strip figcaption p{font-size:.82rem;margin-bottom:8px}.float-card{max-width:188px}.fc-2{bottom:44%}.fc-1{bottom:1%}.arch-cap{bottom:13%;font-size:.7rem}}
-
-/* ===== mobile + performance pass (360/390 audit) ===== */
-html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
-img{height:auto}
-h1,h2,h3,p,li{overflow-wrap:break-word}
-.nav-links a{display:inline-flex;align-items:center;min-height:44px}
-.foot ul a,.foot-base a{display:inline-flex;align-items:center;min-height:44px}
-.yt-sale .contacts a{display:inline-flex;align-items:center;min-height:44px}
-.process,.gallery,.info,.faq,.cta{content-visibility:auto;contain-intrinsic-size:auto 900px}
-@media(max-width:820px){
- header,.yt-sale{backdrop-filter:none}
- .hero-spot{display:none}
- .mq-track{animation-duration:46s}
- .orbit{animation-duration:44s}
-}
-@media(max-width:640px){
- .concept{padding:.55rem .8rem}
- .concept a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
- nav{gap:.6rem}
- .logo{gap:.6rem}.logo b{font-size:1rem}.logo small{letter-spacing:.13em}
- .eyebrow{letter-spacing:.17em;line-height:1.8}
- .hero h1{font-size:clamp(2.45rem,11vw,3.4rem)}
- h2{font-size:clamp(1.95rem,9vw,2.6rem)}
- .hero-actions .btn{flex:1 1 100%}
- .hero-stage{min-height:520px}
- .arch{inset:0 4% 18% 8%}
- .arch-cap{bottom:6%}
- .fc-2{left:0;top:30%;bottom:auto;max-width:196px}
- .fc-1{right:0;bottom:0;max-width:196px}
- .float-card{padding:12px 15px}
- .ring-1{width:250px;height:250px;right:-70px}
- .scroll-hint{display:none}
- section{padding:68px 0}
- .sel-panel,.exp-body{padding:26px 20px}
- .exp-nav{flex-wrap:wrap}
- .tl-steps{grid-template-columns:1fr 1fr;gap:22px 14px}
- .slide{min-height:440px;padding:20px}
- .slide-card{padding:20px;max-width:100%}
- .dots{gap:2px}
- .dot{width:44px;height:44px;background:transparent;position:relative;flex:none}
- .dot::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:99px;background:var(--blush2);transform:translate(-50%,-50%);transition:.4s var(--ease)}
- .dot[aria-current="true"]{width:44px;background:transparent}
- .dot[aria-current="true"]::after{width:38px;background:var(--wine)}
- .gal-controls{flex-wrap:wrap}
- .info-card{padding:26px 22px}
- .info-card a,.c-row a{display:inline-flex;align-items:center;min-height:44px}
- .contact-card{padding:26px 20px}
- .c-row{gap:12px}
- .yt-sale{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-height:calc(100svh - 24px);overflow:auto}
- .yt-x{top:2px;right:4px;width:44px;height:44px}
- .yt-sale .tag{padding-right:40px;display:block}
- footer{padding-bottom:calc(332px + env(safe-area-inset-bottom))}
-}
-@media(prefers-reduced-motion:reduce){
- .mq-track,.orbit,.scroll-hint::after{animation:none!important}
- .reveal{opacity:1!important;transform:none!important}
-}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
-<div class="concept" role="note">
-  <b>Conceito demonstrativo</b> · Proposta criada pela Yang Tech — ainda <strong>não é o site oficial</strong> da Dra. Gisela. Textos e artes ilustrativas, a validar com ela. <a href="#yangtech">Quero este site</a>
-</div>
-
-<header>
-  <div class="wrap">
-    <nav aria-label="Navegação principal">
-      <a class="logo" href="#top" aria-label="Dra. Gisela Ramalho Safady — início">
-        <span class="logo-mark" aria-hidden="true">G</span>
-        <span><b>Dra. Gisela Safady</b><small>Ginecologia · Obstetrícia</small></span>
-      </a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#fases">Fases da vida</a></li>
-        <li><a href="#servicos">Especialidades</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#jornada">A consulta</a></li>
-        <li><a href="#faq">Dúvidas</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-      <a class="nav-call" href="tel:+551936331881">(19) 3633-1881</a>
-      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
-    </nav>
-  </div>
-</header>
-
+<a href="#conteudo" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'">Pular para o conteúdo</a>
+<div class="concept"><div class="wrap"><span><b>Conceito demonstrativo</b> · proposta criada pela Yang Tech — ainda <strong>não é o site oficial</strong> da Dra. Gisela. Textos e artes ilustrativas, a validar com ela.</span><a href="#venda">Quero este site →</a></div></div>
+<header><div class="wrap hd">
+<span class="mono" aria-hidden="true">G</span>
+<a class="brand" href="#topo"><strong>Dra. Gisela Safady</strong><span>Ginecologia · Obstetrícia</span></a>
+<nav class="main" aria-label="Principal"><a href="#fases">Fases da vida</a><a href="#especialidades">Especialidades</a><a href="#sobre">Sobre</a><a href="#consulta">A consulta</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+<a class="btn solid" href="tel:+551936331881" style="min-height:44px;padding:10px 18px">(19) 3633-1881</a>
+</div></header>
 <main id="conteudo">
-<!-- HERO -->
-<section class="hero" id="top" style="padding-top:clamp(56px,8vw,104px)">
-  <div class="hero-spot" aria-hidden="true"></div>
-  <div class="hero-giant" data-parallax="14" aria-hidden="true">GISELA</div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Ginecologia &amp; Obstetrícia · São João da Boa Vista/SP</span>
-      <h1>Cuidado com a saúde da mulher, <em>em cada fase</em> da vida.</h1>
-      <p class="lead">Atendimento próximo e atencioso, da primeira consulta ao acompanhamento de pré-natal — com tempo para ouvir, explicar cada passo e decidir junto com você.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold magnetic" href="#contato">Agendar consulta</a>
-        <a class="btn btn-line magnetic" href="#servicos">Explorar especialidades</a>
-      </div>
-      <div class="hero-meta" aria-label="Informações do atendimento">
-        <span class="chip">Centro · São João da Boa Vista</span>
-        <span class="chip">Unimed Leste Paulista*</span>
-        <span class="chip">Particular</span>
-        <span class="chip">Seg a sex, com hora marcada</span>
-      </div>
-    </div>
-    <div class="hero-stage" id="hero-stage">
-      <div class="ring ring-1" data-parallax="26" aria-hidden="true"></div>
-      <div class="ring ring-2" data-parallax="-18" aria-hidden="true"></div>
-      <svg class="orbit" viewBox="0 0 128 128" aria-hidden="true">
-        <defs><path id="circ" d="M64,64 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
-        <text><textPath href="#circ">Ginecologia • Obstetrícia • Cuidado •</textPath></text>
-      </svg>
-      <div class="arch" id="arch" role="img" aria-label="Arte ilustrativa em tons de rosé e vinho com o monograma G. Não é uma fotografia da Dra. Gisela nem do consultório.">
-        <svg class="arch-art" viewBox="0 0 500 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f8e3d7"/><stop offset=".45" stop-color="#e0a894"/><stop offset="1" stop-color="#7c2747"/>
-            </linearGradient>
-          </defs>
-          <rect width="500" height="640" fill="url(#ag)"/>
-          <circle cx="390" cy="130" r="120" fill="rgba(255,251,244,.35)"/>
-          <circle cx="90" cy="500" r="150" fill="rgba(53,16,31,.22)"/>
-          <path d="M60 640 C120 430 200 380 250 250 C300 380 380 430 440 640 Z" fill="rgba(53,16,31,.28)"/>
-          <path d="M250 90 C300 170 300 240 250 320 C200 240 200 170 250 90Z" fill="rgba(255,251,244,.5)"/>
-          <path d="M150 150 C215 195 235 260 215 340 C150 300 130 225 150 150Z" fill="rgba(255,251,244,.32)"/>
-          <path d="M350 150 C285 195 265 260 285 340 C350 300 370 225 350 150Z" fill="rgba(255,251,244,.32)"/>
-        </svg>
-        <span class="arch-mono" aria-hidden="true">G</span>
-        <div class="arch-cap"><b>Dra. Gisela Ramalho Safady</b>Arte ilustrativa — foto real a inserir na versão oficial</div>
-      </div>
-      <div class="float-card fc-2" data-parallax="-22">
-        <b>Escuta primeiro</b>
-        <p>Consulta como conversa: suas dúvidas guiam o atendimento.</p>
-      </div>
-      <div class="float-card fc-1" data-parallax="18">
-        <b>Pré-natal acompanhado</b>
-        <p>Do início da gestação ao parto, passo a passo com você.</p>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-hint" aria-hidden="true">Role</div>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="mq-track" id="mq-track">
-    <span>Consultas ginecológicas <i></i> Pré-natal <i></i> Planejamento familiar <i></i> Prevenção <i></i> Climatério e menopausa <i></i> Saúde da adolescente <i></i></span>
-  </div>
+<div class="wrap hero" id="topo">
+<p class="kicker">Ginecologia &amp; Obstetrícia · São João da Boa Vista/SP</p>
+<div class="name hero-name" aria-hidden="true">GISELA</div>
+<h1 class="hero-title">Cuidado com a saúde da mulher, em <em>cada fase</em> da vida.</h1>
+<p class="lede">Atendimento próximo e atencioso, da primeira consulta ao acompanhamento de pré-natal — com tempo para ouvir, explicar cada passo e decidir junto com você.</p>
+<div class="hero-cta"><a class="btn solid" href="tel:+551936331881">Agendar consulta</a><a class="btn" href="#especialidades">Explorar especialidades</a></div>
+<div class="hero-grid">
+<figure>
+<div class="arch"><img src="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=1000&q=82" alt="Imagem ilustrativa de banco — não é a Dra. Gisela nem paciente" width="1000" height="1150" fetchpriority="high"></div>
+<figcaption>Imagem ilustrativa · Unsplash — não é a Dra. nem paciente</figcaption>
+</figure>
+<div>
+<p class="hero-note">Escuta primeiro — a consulta como conversa: suas dúvidas guiam o atendimento. E, na gestação, pré-natal acompanhado do início ao parto, passo a passo com você.</p>
+<div class="info-rail" style="margin-top:30px">
+<div><span>Consultório</span><b>Centro · São João da Boa Vista</b></div>
+<div><span>Convênio</span><b>Unimed Leste Paulista*</b></div>
+<div><span>Também</span><b>Atendimento particular</b></div>
+<div><span>Horários</span><b>Seg a sex, com hora marcada</b></div>
 </div>
+<p class="fine" style="margin-top:22px">* Informações reunidas para esta proposta e sujeitas à confirmação da Dra. Gisela antes da publicação oficial — inclusive convênios, horários e credenciais (CRM/RQE).</p>
+</div>
+</div>
+</div>
+<div class="strip" aria-hidden="true"><div class="strip-track" id="stripTrack"></div></div>
 
-<div class="wrap"><figure class="gi-strip reveal"><img src="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=1600&h=686&q=80" srcset="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=480&h=206&q=75 480w, https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=640&h=274&q=75 640w, https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=900&h=386&q=80 900w, https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=1600&h=686&q=80 1600w" sizes="(max-width:900px) 92vw, 1140px" width="1600" height="686" alt="Imagem ilustrativa de mãe segurando o bebê ao colo — não são a Dra. Gisela nem uma paciente dela" loading="lazy" decoding="async"><figcaption><b>Cada fase, um cuidado.</b><p>Da primeira consulta ao pós-parto, o acompanhamento muda com você.</p><span class="gi-tag">Imagem ilustrativa · Unsplash — não é a Dra. nem paciente</span></figcaption></figure></div>
+<section id="fases"><div class="wrap">
+<div class="rule reveal"><span>Fases da vida</span></div>
+<div class="center reveal"><h2>Cada fase, <em>um cuidado.</em></h2>
+<p class="lede" style="margin-top:18px">Da primeira consulta ao pós-parto, o acompanhamento muda com você. Toque numa fase e veja quais cuidados costumam fazer sentido nela — é um guia de orientação, não substitui a avaliação em consulta.</p></div>
+<div class="phase-grid" style="margin-top:clamp(40px,6vw,64px)">
+<div>
+<div class="phase-list" id="phaseList"></div>
+<figure class="phase-fig reveal" style="margin-top:36px">
+<img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1000&q=82" alt="Imagem ilustrativa de banco — não é paciente" width="1000" height="750" loading="lazy" decoding="async">
+<figcaption>Imagem ilustrativa · Unsplash — não é paciente</figcaption>
+</figure>
+</div>
+<article class="phase-panel" id="phasePanel" aria-live="polite"></article>
+</div>
+</div></section>
 
-<!-- SELECTOR -->
-<section class="selector" id="fases">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Comece por aqui</span>
-      <h2>Em qual fase <em>você está?</em></h2>
-      <p class="lead">Toque numa fase e veja quais cuidados costumam fazer sentido nela. É um guia de orientação — não substitui a avaliação em consulta.</p>
-    </div>
-    <div class="sel-grid">
-      <div class="phase-btns reveal" role="group" aria-label="Selecione uma fase da vida">
-        <button class="phase-btn" data-phase="0" aria-pressed="true"><span class="n">01</span><span><b>Adolescência</b><small>Primeira consulta, ciclo e orientações</small></span></button>
-        <button class="phase-btn" data-phase="1" aria-pressed="false"><span class="n">02</span><span><b>Vida adulta</b><small>Rotina, prevenção e planejamento</small></span></button>
-        <button class="phase-btn" data-phase="2" aria-pressed="false"><span class="n">03</span><span><b>Gestação</b><small>Pré-natal do início ao parto</small></span></button>
-        <button class="phase-btn" data-phase="3" aria-pressed="false"><span class="n">04</span><span><b>Climatério e menopausa</b><small>Mudanças hormonais e qualidade de vida</small></span></button>
-      </div>
-      <article class="sel-panel reveal" id="sel-panel" aria-live="polite"></article>
-    </div>
-  </div>
-</section>
+<section class="spec-sec" id="especialidades"><div class="wrap">
+<div class="rule reveal"><span>Especialidades</span></div>
+<div class="center reveal"><h2>Explore o <em>atendimento</em></h2>
+<p class="lede" style="margin-top:18px">Seis frentes de cuidado em saúde da mulher. Navegue pela lista ou pelas setas — cada especialidade mostra quando procurar e como se preparar.</p></div>
+<div class="spec-grid" style="margin-top:clamp(40px,6vw,64px)">
+<div class="spec-list" id="specList" role="tablist" aria-label="Especialidades"></div>
+<article class="spec-panel" id="specPanel" aria-live="polite"></article>
+</div>
+</div></section>
 
-<!-- SERVICES EXPLORER -->
-<section class="services" id="servicos">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Especialidades</span>
-      <h2>Explore o <em>atendimento</em></h2>
-      <p class="lead">Seis frentes de cuidado em saúde da mulher. Navegue pelas abas, use as setas ou deslize — cada especialidade mostra quando procurar e como se preparar.</p>
-    </div>
-    <div class="tabs reveal" role="tablist" aria-label="Especialidades" id="tabs"></div>
-    <div class="explorer reveal" id="explorer">
-      <div class="exp-art" id="exp-art" role="img" aria-label="Arte abstrata ilustrativa da especialidade selecionada"></div>
-      <div class="exp-body" role="tabpanel" id="exp-panel" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
+<section id="sobre"><div class="wrap">
+<div class="rule reveal"><span>Sobre a médica</span></div>
+<div class="about-grid">
+<div class="monogram reveal">
+<div class="grs" aria-hidden="true">GRS</div>
+<div class="who">Dra. Gisela Ramalho Safady</div>
+<p>Ginecologia e Obstetrícia · São João da Boa Vista — SP</p>
+<p>Monograma ilustrativo deste conceito. Foto e credenciais oficiais entram na versão aprovada por ela.</p>
+</div>
+<div class="reveal">
+<h2>Uma trajetória dedicada à <em>saúde da mulher</em> na cidade</h2>
+<p class="lede" style="margin-top:24px">A Dra. Gisela Ramalho Safady atende em consultório próprio no Centro de São João da Boa Vista, acompanhando pacientes em consultas de rotina, pré-natal e acompanhamento ginecológico completo.</p>
+<p style="color:var(--muted)">O atendimento é pensado para ser próximo: tempo para ouvir, explicar exames e tratamentos em linguagem clara e construir, junto com cada paciente, o melhor caminho para a sua fase de vida.</p>
+<div class="chips"><span>Ginecologia</span><span>Obstetrícia</span><span>Pré-natal</span><span>Unimed Leste Paulista*</span><span>Atendimento particular</span></div>
+<p class="fine">* Informações reunidas para esta proposta e sujeitas à confirmação da Dra. Gisela antes da publicação oficial — inclusive convênios, horários e credenciais (CRM/RQE). Nenhum número de registro é exibido neste conceito.</p>
+</div>
+</div>
+</div></section>
 
-<!-- ABOUT -->
-<section class="about" id="sobre">
-  <div class="wrap about-grid">
-    <div class="reveal"><div class="mono-card" id="mono-card">
-      <span class="big" aria-hidden="true">GRS</span>
-      <b>Dra. Gisela Ramalho Safady</b>
-      <p>Ginecologia e Obstetrícia<br>São João da Boa Vista — SP</p>
-      <div class="rule" aria-hidden="true"></div>
-      <p style="font-size:.8rem">Monograma ilustrativo deste conceito.<br>Foto e credenciais oficiais entram na versão aprovada por ela.</p>
-    </div>
-    <figure class="gi-about-photo"><img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1000&h=625&q=80" srcset="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=480&h=300&q=75 480w, https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=700&h=438&q=80 700w, https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1000&h=625&q=80 1000w" sizes="(max-width:900px) 92vw, 500px" width="1000" height="625" alt="Imagem ilustrativa dos pés de um recém-nascido enrolado em manta — não é um paciente da Dra. Gisela" loading="lazy" decoding="async"><span class="gi-tag">Imagem ilustrativa · Unsplash — não é paciente</span></figure></div>
-    <div class="reveal">
-      <span class="eyebrow">Sobre a médica</span>
-      <h2 style="margin:16px 0 22px">Uma trajetória dedicada à <em>saúde da mulher</em> na cidade</h2>
-      <p>A Dra. Gisela Ramalho Safady atende em consultório próprio no Centro de São João da Boa Vista, acompanhando pacientes em consultas de rotina, pré-natal e acompanhamento ginecológico completo.</p>
-      <p>O atendimento é pensado para ser próximo: tempo para ouvir, explicar exames e tratamentos em linguagem clara e construir, junto com cada paciente, o melhor caminho para a sua fase de vida.</p>
-      <div class="cred-row" aria-label="Áreas de atuação">
-        <span class="cred">Ginecologia</span>
-        <span class="cred">Obstetrícia</span>
-        <span class="cred">Pré-natal</span>
-        <span class="cred">Unimed Leste Paulista*</span>
-        <span class="cred">Atendimento particular</span>
-      </div>
-      <p class="about-note">* Informações reunidas para esta proposta e sujeitas à confirmação da Dra. Gisela antes da publicação oficial — inclusive convênios, horários e credenciais (CRM/RQE).</p>
-    </div>
-  </div>
-</section>
+<section id="consulta" style="padding-top:0"><div class="wrap">
+<div class="rule reveal"><span>A jornada da consulta</span></div>
+<div class="center reveal"><h2>Do agendamento <em>ao retorno</em></h2>
+<p class="lede" style="margin-top:18px">Quatro passos simples. Toque em cada etapa para ver o que esperar.</p></div>
+<div class="steps" id="timeline" style="margin-top:clamp(40px,6vw,60px)"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="prog-row"><span id="progressLabel">Etapa 1 de 4</span><button class="btn" id="nextStep" style="min-height:44px;padding:10px 18px">Próxima etapa →</button></div>
 
-<!-- PROCESS TIMELINE -->
-<section class="process" id="jornada">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">A jornada da consulta</span>
-      <h2>Do agendamento <em>ao retorno</em></h2>
-      <p class="lead">Quatro passos simples. Toque em cada etapa para ver o que esperar.</p>
-    </div>
-    <div class="tl reveal">
-      <div class="tl-line" aria-hidden="true"><div class="tl-fill" id="tl-fill"></div></div>
-      <div class="tl-steps" id="tl-steps" role="group" aria-label="Etapas da consulta"></div>
-      <div class="tl-panel" id="tl-panel" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section class="gallery" id="galeria">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Atmosfera do conceito</span>
-      <h2>Uma identidade <em>editorial e acolhedora</em></h2>
-      <p class="lead">Painéis de arte e uma foto de banco de imagens, todos <strong>ilustrativos — nenhum é foto do consultório, da Dra. Gisela ou de pacientes</strong>. Arraste, use as setas ou os pontos para navegar.</p>
-    </div>
-    <div class="gal-viewport reveal">
-      <div class="gal-track" id="gal-track"></div>
-    </div>
-    <div class="gal-controls">
-      <button class="arrow-btn" id="gal-prev" aria-label="Painel anterior">←</button>
-      <button class="arrow-btn" id="gal-next" aria-label="Próximo painel">→</button>
-      <span class="exp-count" id="gal-count" aria-live="polite"></span>
-      <div class="dots" id="gal-dots" role="group" aria-label="Ir para o painel"></div>
-    </div>
-  </div>
-</section>
-
-<!-- INFO -->
-<section class="info" id="convenios">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Convênios e informações</span>
-      <h2>Antes de <em>agendar</em></h2>
-    </div>
-    <div class="info-grid">
-      <article class="info-card reveal">
-        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h3>Convênio e particular</h3>
-        <p>Atendimento pela <strong>Unimed Leste Paulista</strong>* e particular. Não encontrou seu plano? Ligue para <a href="tel:+551936331881">(19) 3633-1881</a> e confirme a cobertura vigente.</p>
-      </article>
-      <article class="info-card reveal">
-        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Horários</h3>
-        <p>Segunda a sexta, <strong>mediante agendamento prévio</strong> por telefone. Em caso de urgência, procure o pronto-atendimento ou hospital de referência mais próximo.</p>
-      </article>
-      <article class="info-card reveal">
-        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
-        <h3>Primeira consulta</h3>
-        <p>Leve documento com foto, carteirinha do convênio (se houver) e exames anteriores relacionados à saúde ginecológica, se tiver.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0;padding-bottom:0" aria-labelledby="bemestar-h"><div class="wrap"><div class="gi-banner reveal">
-<figure><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&h=900&q=80" srcset="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=480&h=360&q=75 480w, https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&h=600&q=80 800w, https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&h=900&q=80 1200w" sizes="(max-width:820px) 92vw, 620px" width="1200" height="900" alt="Imagem ilustrativa de alimentos frescos variados vistos de cima" loading="lazy" decoding="async"><span class="gi-tag">Imagem ilustrativa · Unsplash</span></figure>
-<div class="gi-banner-copy"><span class="eyebrow" style="color:var(--champ-l)">Bem-estar</span><h3 id="bemestar-h">O cuidado continua fora da consulta</h3>
+<div style="margin-top:clamp(64px,9vw,104px)">
+<div class="rule reveal"><span>Convênios e informações</span></div>
+<h2 class="reveal">Antes de <em>agendar</em></h2>
+<div class="before-grid" style="margin-top:40px">
+<article class="before reveal"><span class="n">i.</span><h3>Convênio e particular</h3><p>Atendimento pela <strong>Unimed Leste Paulista</strong>* e particular. Não encontrou seu plano? Ligue para <a href="tel:+551936331881">(19) 3633-1881</a> e confirme a cobertura vigente.</p></article>
+<article class="before reveal"><span class="n">ii.</span><h3>Horários</h3><p>Segunda a sexta, <strong>mediante agendamento prévio</strong> por telefone. Em caso de urgência, procure o pronto-atendimento ou hospital de referência mais próximo.</p></article>
+<article class="before reveal"><span class="n">iii.</span><h3>Primeira consulta</h3><p>Leve documento com foto, carteirinha do convênio (se houver) e exames anteriores relacionados à saúde ginecológica, se tiver.</p></article>
+</div>
+<div class="well">
+<figure class="reveal">
+<img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=82" alt="Alimentos frescos (imagem ilustrativa de banco)" width="1200" height="930" loading="lazy" decoding="async">
+<figcaption>Imagem ilustrativa · Unsplash</figcaption>
+</figure>
+<div class="reveal">
+<p class="kicker">Bem-estar</p>
+<h3>O cuidado continua fora da consulta</h3>
 <p>Sono, movimento e alimentação fazem parte da conversa em cada fase — sempre como orientação geral, ajustada ao seu caso em consulta. Esta foto é apenas ilustrativa e não é uma recomendação nutricional.</p>
-<a class="btn btn-gold" href="#contato">Conversar sobre a sua fase</a></div>
-</div></div></section>
+<a class="btn" href="#fases" style="margin-top:14px">Conversar sobre a sua fase</a>
+</div>
+</div>
+</div>
+</div></section>
 
-<!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="wrap faq-grid">
-    <div class="reveal">
-      <span class="eyebrow">Dúvidas frequentes</span>
-      <h2 style="margin:16px 0 16px">Perguntas comuns <em>antes da consulta</em></h2>
-      <p class="lead">Não achou a sua dúvida? Ligue para o consultório: <a href="tel:+551936331881" style="font-weight:800;color:var(--wine)">(19) 3633-1881</a>.</p>
-    </div>
-    <div class="reveal" id="faq-list"></div>
-  </div>
-</section>
+<section id="duvidas" style="padding-top:0"><div class="wrap">
+<div class="rule reveal"><span>Dúvidas frequentes</span></div>
+<div class="center reveal"><h2>Perguntas comuns <em>antes da consulta</em></h2>
+<p class="lede" style="margin-top:18px">Não achou a sua dúvida? Ligue para o consultório: <a href="tel:+551936331881" style="font-weight:800">(19) 3633-1881</a>.</p></div>
+<div class="faq" id="faqList" style="margin-top:clamp(36px,5vw,56px)"></div>
+</div></section>
 
-<!-- CTA -->
-<section class="cta" id="contato">
-  <div class="wrap cta-grid">
-    <div class="reveal">
-      <span class="eyebrow">Contato</span>
-      <h2 style="margin-top:16px">Agende sua consulta no <em>Centro</em> de São João da Boa Vista</h2>
-      <p class="lead">Ligue para o consultório ou passe no endereço abaixo, de segunda a sexta, com hora marcada.</p>
-      <div class="hero-actions" style="margin-top:0">
-        <a class="btn btn-gold magnetic" href="tel:+551936331881">Ligar agora — (19) 3633-1881</a>
-        <a class="btn btn-line magnetic" href="https://maps.app.goo.gl/JSByHWN2wgbmCxDc8" target="_blank" rel="noopener">Ver no mapa</a>
-      </div>
-    </div>
-    <div class="contact-card reveal">
-      <div class="c-row">
-        <span class="c-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-        <div><small>Endereço</small><b>R. Benedito Araújo, 476 — Centro<br>São João da Boa Vista/SP · 13870-090</b></div>
-      </div>
-      <div class="c-row">
-        <span class="c-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-        <div><small>Telefone</small><b><a href="tel:+551936331881">(19) 3633-1881</a></b></div>
-      </div>
-      <div class="c-row">
-        <span class="c-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <div><small>Atendimento</small><b>Segunda a sexta, com hora marcada</b></div>
-      </div>
-      <a class="btn btn-wine" href="tel:+551936331881">Agendar pelo telefone</a>
-    </div>
-  </div>
-</section>
+<section class="contact" id="contato"><div class="wrap">
+<div class="rule reveal"><span>Contato</span></div>
+<h2 class="reveal">Agende sua consulta no <em>Centro</em><br>de São João da Boa Vista</h2>
+<p class="lede" style="margin-top:20px">Ligue para o consultório ou passe no endereço abaixo, de segunda a sexta, com hora marcada.</p>
+<div class="hero-cta"><a class="btn light" href="tel:+551936331881">Ligar agora — (19) 3633-1881</a>
+<a class="btn light" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Benedito+Ara%C3%BAjo%2C+476+-+Centro%2C+S%C3%A3o+Jo%C3%A3o+da+Boa+Vista%2FSP" target="_blank" rel="noopener">Ver no mapa</a></div>
+<div class="contact-grid">
+<div><span>Endereço</span><b>R. Benedito Araújo, 476 — Centro<br>São João da Boa Vista/SP · 13870-090</b></div>
+<div><span>Telefone</span><b><a href="tel:+551936331881">(19) 3633-1881</a></b></div>
+<div><span>Atendimento</span><b>Segunda a sexta, com hora marcada</b></div>
+</div>
+<figure class="contact-fig reveal">
+<img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1200&q=82" alt="Imagem ilustrativa de bebê de óculos de sol sobre boia colorida — não é um paciente da Dra. Gisela" width="1200" height="675" loading="lazy" decoding="async">
+<figcaption>Leveza também é cuidado · foto ilustrativa · Unsplash — não é paciente</figcaption>
+</figure>
+</div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <b>Dra. Gisela Ramalho Safady</b>
-        Ginecologia e Obstetrícia · R. Benedito Araújo, 476, Centro, São João da Boa Vista/SP
-      </div>
-      <nav aria-label="Rodapé">
-        <ul>
-          <li><a href="#servicos">Especialidades</a></li>
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#faq">Dúvidas</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 Dra. Gisela Ramalho Safady — conceito demonstrativo, sem valor de site oficial.</span>
-      <span>* Convênios, horários e credenciais a confirmar antes da publicação.</span>
-    </div>
-  </div>
-</footer>
-
-<!-- Yang Tech sale card -->
-<aside class="yt-sale" id="yangtech" aria-label="Proposta da Yang Tech">
-  <button class="yt-x" id="yt-close" aria-label="Fechar cartão da Yang Tech">×</button>
-  <span class="tag">Yang Tech · Conceito à venda</span>
-  <h3>Gostou deste site, Dra. Gisela?</h3>
-  <p>Esta é uma proposta navegável criada pela Yang Tech — ainda não é o seu site oficial. Aprovando, ajustamos textos, fotos e credenciais e publicamos a versão final.</p>
-  <div class="row">
-    <a class="main" href="https://wa.me/5519999148596?text=Quero%20este%20site%20—%20conceito%20Dra.%20Gisela%20Safady" target="_blank" rel="noopener">Quero este site</a>
-    <a class="alt" href="mailto:earth.tupa@gmail.com?subject=Quero%20este%20site%20—%20Dra.%20Gisela%20Safady">E-mail</a>
-  </div>
-  <div class="contacts">
-    <span>WhatsApp: <a href="https://wa.me/5519999148596?text=Quero%20este%20site%20—%20conceito%20Dra.%20Gisela%20Safady" target="_blank" rel="noopener">+55 19 99914-8596</a></span>
-    <span>E-mail: <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></span>
-  </div>
+<footer><div class="wrap foot">
+<div><strong>Dra. Gisela Ramalho Safady</strong><p>Ginecologia e Obstetrícia · R. Benedito Araújo, 476, Centro, São João da Boa Vista/SP</p></div>
+<div><p class="kicker">Navegar</p><p><a href="#especialidades">Especialidades</a><br><a href="#sobre">Sobre</a><br><a href="#duvidas">Dúvidas</a><br><a href="#contato">Contato</a></p></div>
+<div><p>© 2026 Dra. Gisela Ramalho Safady — conceito demonstrativo, sem valor de site oficial.</p><p>* Convênios, horários e credenciais a confirmar antes da publicação.</p></div>
+</div></footer>
+<aside class="sale" id="venda" aria-label="Conceito à venda">
+<button class="x" id="saleClose" aria-label="Fechar">×</button>
+<span class="kicker">Yang Tech · conceito à venda</span>
+<h3>Gostou deste site, Dra. Gisela?</h3>
+<p>Esta é uma proposta navegável criada pela Yang Tech — ainda não é o seu site oficial. Aprovando, ajustamos textos, fotos e credenciais e publicamos a versão final.</p>
+<div class="row">
+<a class="main" href="https://wa.me/5519999148596?text=Quero%20este%20site%20—%20conceito%20Dra.%20Gisela%20Safady" target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
+<a class="alt" href="mailto:earth.tupa@gmail.com?subject=Quero%20este%20site%20—%20Dra.%20Gisela%20Safady">earth.tupa@gmail.com</a>
+</div>
 </aside>
-
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
 (function(){
 "use strict";
-var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- data ---------- */
+var words=["Consultas ginecológicas","Pré-natal","Planejamento familiar","Prevenção","Climatério e menopausa","Saúde da adolescente"];
+var seq=words.map(function(w){return "<span>"+w+"</span><b>·</b>"}).join("");
+$("#stripTrack").innerHTML=seq+seq;
+
+/* phases */
 var PHASES=[
- {tag:"Fase 01 · Adolescência",title:"A primeira consulta, sem medo",
+ {tag:"Fase 01 · Adolescência",name:"Adolescência",sub:"Primeira consulta, ciclo e orientações",title:"A primeira consulta, sem medo",
   text:"A primeira consulta ginecológica é, acima de tudo, uma conversa: entender o ciclo, tirar dúvidas e criar confiança para cuidar da saúde desde cedo.",
   items:["Orientações sobre ciclo menstrual e higiene íntima","Esclarecimento de dúvidas com acolhimento e privacidade","Avaliação da necessidade de exames, caso a caso"],
   note:"Acompanhante pode participar se a paciente desejar — o ritmo é dela."},
- {tag:"Fase 02 · Vida adulta",title:"Rotina, prevenção e escolhas",
+ {tag:"Fase 02 · Vida adulta",name:"Vida adulta",sub:"Rotina, prevenção e planejamento",title:"Rotina, prevenção e escolhas",
   text:"Na vida adulta, o acompanhamento regular ajuda a prevenir, detectar cedo e planejar: da contracepção ao desejo de engravidar.",
   items:["Consultas e exames preventivos de rotina","Planejamento familiar e métodos contraceptivos","Acompanhamento da saúde mamária e ginecológica"],
   note:"A periodicidade dos exames é definida em consulta, conforme seu histórico."},
- {tag:"Fase 03 · Gestação",title:"Pré-natal, passo a passo",
+ {tag:"Fase 03 · Gestação",name:"Gestação",sub:"Pré-natal do início ao parto",title:"Pré-natal, passo a passo",
   text:"Assim que a gravidez é confirmada, começa um acompanhamento contínuo, com consultas que se tornam mais frequentes ao longo dos trimestres.",
   items:["Consultas periódicas durante toda a gestação","Solicitação e interpretação de exames de cada trimestre","Orientações para o parto e o pós-parto"],
   note:"Em urgências, procure o pronto-atendimento ou hospital de referência."},
- {tag:"Fase 04 · Climatério e menopausa",title:"Uma nova fase, com qualidade de vida",
+ {tag:"Fase 04 · Climatério e menopausa",name:"Climatério e menopausa",sub:"Mudanças hormonais e qualidade de vida",title:"Uma nova fase, com qualidade de vida",
   text:"As mudanças hormonais trazem sintomas e novas necessidades de cuidado. O acompanhamento ajuda a atravessar essa fase com informação e suporte.",
   items:["Avaliação dos sintomas e das mudanças do ciclo","Prevenção e acompanhamento de rotina mantidos","Plano de cuidado individualizado, revisado com você"],
   note:"Tratamentos são definidos apenas após avaliação individual em consulta."}
 ];
+var phaseList=$("#phaseList"),phasePanel=$("#phasePanel");
+phaseList.innerHTML=PHASES.map(function(p,i){
+ return '<button class="phase-btn" data-i="'+i+'" aria-pressed="'+(i===0)+'"><span class="n">0'+(i+1)+'</span><span><b>'+p.name+'</b><small>'+p.sub+'</small></span><span class="arr" aria-hidden="true">→</span></button>';
+}).join("");
+function showPhase(i){
+ var p=PHASES[i];
+ $$(".phase-btn",phaseList).forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});
+ phasePanel.innerHTML='<span class="kicker">'+p.tag+'</span><h3>'+p.title+'</h3><p>'+p.text+'</p>'
+ +'<ul>'+p.items.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul>'
+ +'<p class="phase-note">'+p.note+'</p>';
+ if(window.gsap&&!reduced){gsap.fromTo($$(".phase-panel > *"),{y:18,opacity:0},{y:0,opacity:1,duration:.55,stagger:.06,ease:"power3.out"});}
+}
+phaseList.addEventListener("click",function(e){var b=e.target.closest(".phase-btn");if(b)showPhase(+b.dataset.i)});
+showPhase(0);
 
+/* specialties */
 var SERVICES=[
- {name:"Consultas ginecológicas",hue:["#f6ddd2","#b8546b","#4a1730"],
+ {name:"Consultas ginecológicas",
   desc:"Exames de rotina, prevenção e orientação em todas as fases da vida reprodutiva, com tempo para ouvir suas queixas e dúvidas.",
   when:["Rotina anual ou conforme orientação","Alterações do ciclo ou desconfortos","Dúvidas sobre saúde íntima"],
   prep:["Anote a data da última menstruação","Leve exames anteriores, se tiver","Liste medicamentos em uso"]},
- {name:"Acompanhamento de pré-natal",hue:["#f9e8d8","#d98a7e","#6e1f3c"],
+ {name:"Acompanhamento de pré-natal",
   desc:"Suporte contínuo do início da gestação ao parto, com consultas periódicas, exames de cada trimestre e orientações claras para você e o bebê.",
   when:["Gravidez confirmada ou suspeita","Planejamento de uma gestação","Dúvidas em qualquer trimestre"],
   prep:["Leve o teste/exame que confirmou a gravidez","Carteirinha do convênio, se houver","Anote suas dúvidas para a consulta"]},
- {name:"Planejamento familiar",hue:["#eef0e2","#8a9a7b","#3d4a38"],
+ {name:"Planejamento familiar",
   desc:"Orientação sobre métodos contraceptivos e planejamento reprodutivo, respeitando seu momento de vida, sua saúde e suas escolhas.",
   when:["Escolher ou trocar de método","Planejar quando engravidar","Dúvidas sobre fertilidade"],
   prep:["Pense nas suas preferências e rotina","Informe condições de saúde relevantes","Parceiro(a) pode participar, se quiser"]},
- {name:"Prevenção do câncer ginecológico",hue:["#f3e2ee","#a86a9e","#4a2344"],
+ {name:"Prevenção do câncer ginecológico",
   desc:"Exames preventivos como o Papanicolau e acompanhamento da saúde mamária, com explicação de cada resultado e dos próximos passos.",
   when:["Preventivo de rotina em dia","Resultado anterior para revisar","Alterações percebidas nas mamas"],
   prep:["Evite relação e cremes vaginais antes do exame, conforme orientação","Leve resultados anteriores","Anote histórico familiar relevante"]},
- {name:"Climatério e menopausa",hue:["#fbeed3","#d9a45b","#6e4a1f"],
+ {name:"Climatério e menopausa",
   desc:"Acompanhamento das mudanças hormonais com foco em qualidade de vida: sintomas, sono, humor e prevenção continuam no centro do cuidado.",
   when:["Ondas de calor ou alterações do sono","Mudanças no ciclo menstrual","Dúvidas sobre essa transição"],
   prep:["Anote sintomas e frequência","Leve exames recentes, se tiver","Liste tratamentos já tentados"]},
- {name:"Saúde da adolescente",hue:["#e2ecf6","#7d9bbd","#2c445e"],
+ {name:"Saúde da adolescente",
   desc:"Primeira consulta ginecológica com acolhimento e orientação adequada à idade — conversa primeiro, exame só se necessário e com consentimento.",
   when:["Primeira menstruação ou dúvidas sobre o ciclo","Cólicas ou irregularidades","Orientações de saúde íntima"],
   prep:["Pode vir acompanhada, se preferir","Anote dúvidas sem vergonha","Leve carteira de vacinação, se tiver"]}
 ];
+var specList=$("#specList"),specPanel=$("#specPanel"),cur=0;
+specList.innerHTML=SERVICES.map(function(s,i){
+ return '<button class="spec-btn" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'"><span class="n">0'+(i+1)+'</span><b>'+s.name+'</b><span class="arr" aria-hidden="true">+</span></button>';
+}).join("");
+function showService(i){
+ cur=(i+SERVICES.length)%SERVICES.length;
+ var s=SERVICES[cur];
+ $$(".spec-btn",specList).forEach(function(b,j){b.setAttribute("aria-selected",j===cur)});
+ specPanel.innerHTML='<div class="big-n" aria-hidden="true">0'+(cur+1)+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p>'
+ +'<div class="spec-cols"><div><h4>Quando procurar</h4><ul>'+s.when.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul></div>'
+ +'<div><h4>Como se preparar</h4><ul>'+s.prep.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul></div></div>'
+ +'<div class="spec-nav"><button class="arrow" id="specPrev" aria-label="Especialidade anterior">←</button>'
+ +'<span class="spec-count">'+(cur+1)+' / '+SERVICES.length+'</span>'
+ +'<button class="arrow" id="specNext" aria-label="Próxima especialidade">→</button></div>';
+ $("#specPrev").addEventListener("click",function(){showService(cur-1)});
+ $("#specNext").addEventListener("click",function(){showService(cur+1)});
+ if(window.gsap&&!reduced){gsap.fromTo($$(".spec-panel > *"),{y:18,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:"power3.out"});}
+}
+specList.addEventListener("click",function(e){var b=e.target.closest(".spec-btn");if(b)showService(+b.dataset.i)});
+specList.addEventListener("keydown",function(e){
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+  e.preventDefault();
+  var n=(cur+(e.key==="ArrowDown"?1:-1)+SERVICES.length)%SERVICES.length;
+  showService(n);$$(".spec-btn",specList)[n].focus();
+ }
+});
+showService(0);
 
+/* steps */
 var STEPS=[
  {t:"Agende",s:"Ligue para o consultório",d:"Ligue para (19) 3633-1881, de segunda a sexta, e escolha o melhor horário. Informe se é primeira consulta, retorno ou pré-natal — isso ajuda a reservar o tempo certo para você."},
  {t:"Prepare-se",s:"Documentos e exames",d:"Separe documento com foto, carteirinha do convênio (se houver) e exames anteriores. Anotar sintomas, datas do ciclo e dúvidas faz a consulta render muito mais."},
  {t:"A consulta",s:"Escuta e avaliação",d:"A consulta começa com conversa: histórico, queixas e objetivos. Exames são realizados apenas quando indicados, sempre explicados antes e com o seu consentimento."},
  {t:"Retorno",s:"Resultados e plano",d:"Com os resultados em mãos, vocês revisam tudo juntas e definem os próximos passos — tratamento, acompanhamento ou apenas a próxima rotina. Nenhuma dúvida fica sem resposta."}
 ];
+var current=0;
+$("#timeline").innerHTML=STEPS.map(function(s,i){
+ return '<button class="step" data-i="'+i+'" aria-pressed="'+(i===0)+'"><span class="n">'+(i+1)+'</span><span><span class="s">'+s.s+'</span><h3>'+s.t+'</h3><p>'+s.d+'</p></span></button>';
+}).join("");
+function showStep(i){
+ current=(i+STEPS.length)%STEPS.length;
+ $$(".step").forEach(function(el,j){el.setAttribute("aria-pressed",j===current)});
+ $("#progressBar").style.width=((current+1)/STEPS.length*100)+"%";
+ $("#progressLabel").textContent="Etapa "+(current+1)+" de "+STEPS.length;
+}
+$("#timeline").addEventListener("click",function(e){var b=e.target.closest(".step");if(b)showStep(+b.dataset.i)});
+$("#nextStep").addEventListener("click",function(){showStep(current+1)});
+showStep(0);
 
-var SLIDES=[
- {tag:"Painel ilustrativo 01",title:"Rosé & vinho",text:"A paleta do conceito: tons de rosé e vinho profundo com dourado champanhe — feminina, editorial e premium, sem cair no óbvio.",c:["#f6ddd2","#c96f7d","#35101f"]},
- {tag:"Painel ilustrativo 02",title:"O arco",text:"O arco é a forma-assinatura da identidade: acolhimento e passagem entre fases da vida, repetido no hero, nos cartões e nos detalhes.",c:["#f9e8d8","#d98a7e","#6e1f3c"]},
- {tag:"Painel ilustrativo 03",title:"Pétalas em linha",text:"Ilustrações de linha fina inspiradas em pétalas convivem com fotos de banco identificadas — na versão oficial, entram fotos reais do consultório.",c:["#eef0e2","#8a9a7b","#2c4136"]},
- {tag:"Painel ilustrativo 04",title:"Tipografia editorial",text:"Serifada clássica para títulos e sans limpa para o texto: leitura confortável, hierarquia clara e ar de revista de luxo.",c:["#fbeed3","#d9a45b","#4a2c10"]},
- {tag:"Foto ilustrativa · Unsplash",title:"Leveza também é cuidado",text:"Imagem de banco de imagens, identificada como ilustrativa — não é uma paciente da Dra. Gisela. Na versão oficial, fotos reais aprovadas por ela ocupam este espaço.",img:"https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&h=579&q=75",alt:"Imagem ilustrativa de bebê de óculos de sol sobre boia colorida — não é um paciente da Dra. Gisela"}
-];
-
+/* faq */
 var FAQS=[
  ["Preciso de encaminhamento para consultar?","Não. Você pode agendar diretamente pelo telefone do consultório, (19) 3633-1881, seja para consulta particular ou pelo convênio Unimed Leste Paulista*."],
  ["Como funciona o acompanhamento de pré-natal?","O acompanhamento começa assim que a gravidez é confirmada, com consultas periódicas que se tornam mais frequentes ao longo da gestação, incluindo solicitação de exames e orientações para cada trimestre."],
@@ -775,227 +468,33 @@ var FAQS=[
  ["O consultório atende urgências?","O atendimento é feito por agendamento prévio. Em caso de urgência, procure o pronto-atendimento ou hospital de referência mais próximo."],
  ["Este já é o site oficial da Dra. Gisela?","Ainda não. Esta página é um conceito demonstrativo criado pela Yang Tech para aprovação. Textos, artes e informações serão validados com a Dra. Gisela antes de qualquer publicação oficial."]
 ];
-
-/* ---------- helpers ---------- */
-function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
-function artSVG(c,seed){
-  return '<svg class="bg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-   +'<defs><linearGradient id="g'+seed+'" x1="0" y1="0" x2="1" y2="1">'
-   +'<stop offset="0" stop-color="'+c[0]+'"/><stop offset=".55" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient></defs>'
-   +'<rect width="1200" height="560" fill="url(#g'+seed+')"/>'
-   +'<circle cx="980" cy="90" r="210" fill="rgba(255,251,244,.28)"/>'
-   +'<circle cx="140" cy="500" r="240" fill="rgba(36,16,25,.20)"/>'
-   +'<path d="M760 560 C800 330 880 260 950 130 C1020 260 1100 330 1140 560 Z" fill="rgba(255,251,244,.30)"/>'
-   +'<path d="M950 60 C1010 150 1010 240 950 330 C890 240 890 150 950 60Z" fill="rgba(255,251,244,.45)"/>'
-   +'<path d="M120 560 C260 380 420 340 620 380" fill="none" stroke="rgba(255,251,244,.55)" stroke-width="2"/>'
-   +'<path d="M80 560 C240 330 430 290 660 340" fill="none" stroke="rgba(255,251,244,.3)" stroke-width="2"/>'
-   +'</svg>';
-}
-
-/* ---------- menu ---------- */
-var burger=document.getElementById("burger"), navLinks=document.getElementById("nav-links");
-burger.addEventListener("click",function(){
-  var open=navLinks.classList.toggle("open");
-  burger.setAttribute("aria-expanded",open);
-  burger.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
-});
-navLinks.addEventListener("click",function(e){
-  if(e.target.tagName==="A"){navLinks.classList.remove("open");burger.setAttribute("aria-expanded","false");}
+$("#faqList").innerHTML=FAQS.map(function(f,i){
+ return '<div class="faq-item'+(i===0?" open":"")+'"><button class="faq-q" aria-expanded="'+(i===0)+'"><span>'+f[0]+'</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><div><p>'+f[1]+'</p></div></div></div>';
+}).join("");
+$("#faqList").addEventListener("click",function(e){
+ var q=e.target.closest(".faq-q");if(!q)return;
+ var item=q.parentElement,was=item.classList.contains("open");
+ $$(".faq-item").forEach(function(it){it.classList.remove("open");$(".faq-q",it).setAttribute("aria-expanded","false")});
+ if(!was){item.classList.add("open");q.setAttribute("aria-expanded","true");}
 });
 
-/* ---------- marquee duplicate ---------- */
-var mq=document.getElementById("mq-track");
-mq.innerHTML+=mq.innerHTML;
+$("#saleClose").addEventListener("click",function(){$("#venda").hidden=true;document.body.style.paddingBottom="0";});
 
-/* ---------- phase selector ---------- */
-var selPanel=document.getElementById("sel-panel");
-function renderPhase(i){
-  var p=PHASES[i];
-  selPanel.innerHTML='<span class="tag">'+p.tag+'</span><h3>'+p.title+'</h3><p>'+p.text+'</p>'
-    +'<ul class="sel-list">'+p.items.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'
-    +'<p class="sel-note">'+p.note+'</p>';
-  if(!reduced){selPanel.classList.remove("fade-swap");void selPanel.offsetWidth;selPanel.classList.add("fade-swap");}
-  document.querySelectorAll(".phase-btn").forEach(function(b,j){
-    b.setAttribute("aria-pressed", j===i ? "true":"false");
-  });
-}
-document.querySelectorAll(".phase-btn").forEach(function(b){
-  b.addEventListener("click",function(){renderPhase(+b.dataset.phase);});
-});
-renderPhase(0);
-
-/* ---------- services explorer ---------- */
-var tabsEl=document.getElementById("tabs"), expArt=document.getElementById("exp-art"), expPanel=document.getElementById("exp-panel");
-var cur=0;
-SERVICES.forEach(function(s,i){
-  var t=el('<button class="tab" role="tab" id="tab-'+i+'" aria-selected="'+(i===0)+'">'+s.name+'</button>');
-  t.addEventListener("click",function(){renderService(i);});
-  tabsEl.appendChild(t);
-});
-tabsEl.addEventListener("keydown",function(e){
-  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
-    e.preventDefault();
-    var n=(cur+(e.key==="ArrowRight"?1:-1)+SERVICES.length)%SERVICES.length;
-    renderService(n);document.getElementById("tab-"+n).focus();
-  }
-});
-function renderService(i){
-  cur=i;var s=SERVICES[i];
-  tabsEl.querySelectorAll(".tab").forEach(function(t,j){t.setAttribute("aria-selected",j===i?"true":"false");});
-  expArt.innerHTML=artSVG(s.hue,"s"+i)
-    +'<span class="exp-cap">Arte ilustrativa</span><span class="exp-num">0'+(i+1)+'</span>';
-  expPanel.innerHTML='<div class="exp-progress" aria-hidden="true"><i style="width:'+((i+1)/SERVICES.length*100)+'%"></i></div>'
-    +'<h3>'+s.name+'</h3><p>'+s.desc+'</p>'
-    +'<div class="exp-cols"><div><h4>Quando procurar</h4><ul>'+s.when.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'
-    +'<div><h4>Como se preparar</h4><ul>'+s.prep.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div></div>'
-    +'<div class="exp-nav"><button class="arrow-btn" id="exp-prev" aria-label="Especialidade anterior">←</button>'
-    +'<button class="arrow-btn" id="exp-next" aria-label="Próxima especialidade">→</button>'
-    +'<a class="btn btn-wine" href="#contato" style="margin-left:6px">Agendar</a>'
-    +'<span class="exp-count">'+(i+1)+' / '+SERVICES.length+'</span></div>';
-  if(!reduced){
-    [expArt,expPanel].forEach(function(n){n.classList.remove("fade-swap");void n.offsetWidth;n.classList.add("fade-swap");});
-  }
-  document.getElementById("exp-prev").addEventListener("click",function(){renderService((cur-1+SERVICES.length)%SERVICES.length);});
-  document.getElementById("exp-next").addEventListener("click",function(){renderService((cur+1)%SERVICES.length);});
-}
-renderService(0);
-
-/* ---------- timeline ---------- */
-var tlSteps=document.getElementById("tl-steps"), tlPanel=document.getElementById("tl-panel"), tlFill=document.getElementById("tl-fill");
-STEPS.forEach(function(s,i){
-  var b=el('<button class="tl-step" aria-pressed="'+(i===0)+'"><span class="tl-dot">'+(i+1)+'</span><b>'+s.t+'</b><span>'+s.s+'</span></button>');
-  b.addEventListener("click",function(){renderStep(i);});
-  tlSteps.appendChild(b);
-});
-function renderStep(i){
-  var s=STEPS[i];
-  tlSteps.querySelectorAll(".tl-step").forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false");});
-  tlFill.style.width=((i+0.5)/STEPS.length*100)+"%";
-  tlPanel.innerHTML='<span class="big-n" aria-hidden="true">0'+(i+1)+'</span><div><h3>'+s.t+' — '+s.s+'</h3><p>'+s.d+'</p></div>'
-    +(i<STEPS.length-1
-      ? '<button class="btn btn-wine" id="tl-next">Próxima etapa →</button>'
-      : '<a class="btn btn-wine" href="tel:+551936331881">Agendar agora</a>');
-  if(!reduced){tlPanel.classList.remove("fade-swap");void tlPanel.offsetWidth;tlPanel.classList.add("fade-swap");}
-  var nx=document.getElementById("tl-next");
-  if(nx)nx.addEventListener("click",function(){renderStep(i+1);});
-}
-renderStep(0);
-
-/* ---------- gallery ---------- */
-var track=document.getElementById("gal-track"), dotsEl=document.getElementById("gal-dots"), galCount=document.getElementById("gal-count");
-SLIDES.forEach(function(s,i){
-  track.appendChild(el('<article class="slide">'+(s.img?'<img class="bg-photo" src="'+s.img+'" srcset="'+s.img.replace("w=900&h=579","w=640&h=411")+' 640w, '+s.img+' 900w, '+s.img.replace("w=900&h=579&q=75","w=1400&h=900&q=80")+' 1400w" sizes="(max-width:820px) 92vw,1140px" width="1400" height="900" alt="'+s.alt+'" loading="lazy" decoding="async">':artSVG(s.c,"gal"+i))
-    +'<div class="slide-card"><span class="tag">'+s.tag+' · não é foto do consultório</span><h3>'+s.title+'</h3><p>'+s.text+'</p></div></article>'));
-  var d=el('<button class="dot" aria-label="Ir para o painel '+(i+1)+'" aria-current="'+(i===0)+'"></button>');
-  d.addEventListener("click",function(){goSlide(i);});
-  dotsEl.appendChild(d);
-});
-var slide=0;
-function goSlide(i){
-  slide=(i+SLIDES.length)%SLIDES.length;
-  track.style.transform="translateX(-"+(slide*100)+"%)";
-  dotsEl.querySelectorAll(".dot").forEach(function(d,j){d.setAttribute("aria-current",j===slide?"true":"false");});
-  galCount.textContent=(slide+1)+" / "+SLIDES.length;
-}
-document.getElementById("gal-prev").addEventListener("click",function(){goSlide(slide-1);});
-document.getElementById("gal-next").addEventListener("click",function(){goSlide(slide+1);});
-var dragX=null;
-track.addEventListener("pointerdown",function(e){dragX=e.clientX;});
-track.addEventListener("pointerup",function(e){
-  if(dragX===null)return;
-  var dx=e.clientX-dragX;
-  if(Math.abs(dx)>48)goSlide(slide+(dx<0?1:-1));
-  dragX=null;
-});
-goSlide(0);
-
-/* ---------- FAQ ---------- */
-var faqList=document.getElementById("faq-list");
-FAQS.forEach(function(f,i){
-  var item=el('<div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="faq-a-'+i+'"><span>'+f[0]+'</span><span class="plus" aria-hidden="true">+</span></button>'
-    +'<div class="faq-a" id="faq-a-'+i+'" role="region"><p>'+f[1]+'</p></div></div>');
-  var btn=item.querySelector(".faq-q"), body=item.querySelector(".faq-a");
-  btn.addEventListener("click",function(){
-    var open=item.classList.contains("open");
-    faqList.querySelectorAll(".faq-item.open").forEach(function(o){
-      o.classList.remove("open");
-      o.querySelector(".faq-q").setAttribute("aria-expanded","false");
-      o.querySelector(".faq-a").style.maxHeight="0px";
-    });
-    if(!open){
-      item.classList.add("open");
-      btn.setAttribute("aria-expanded","true");
-      body.style.maxHeight=body.scrollHeight+"px";
-    }
-  });
-  faqList.appendChild(item);
-});
-faqList.querySelector(".faq-q").click();
-
-/* ---------- reveal on scroll ---------- */
-if("IntersectionObserver" in window && !reduced){
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
-    });
-  },{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(function(n){io.observe(n);});
+/* GSAP motion */
+if(window.gsap&&window.ScrollTrigger&&!reduced){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from(".hero-name",{y:60,opacity:0,letterSpacing:".3em",duration:1.15,ease:"power3.out"});
+ gsap.from(".hero-title",{y:40,opacity:0,duration:1,delay:.25,ease:"power3.out"});
+ gsap.from(".arch",{clipPath:"inset(100% 0 0 0)",duration:1.2,delay:.35,ease:"power3.inOut"});
+ gsap.to(".arch img",{yPercent:7,scale:1.12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ gsap.to("#stripTrack",{xPercent:-50,duration:30,ease:"none",repeat:-1});
+ $$(".reveal").forEach(function(el){
+  gsap.to(el,{opacity:1,y:0,duration:.95,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});
+ });
+ gsap.from(".sale",{y:90,opacity:0,duration:.8,delay:1.1,ease:"power3.out"});
 }else{
-  document.querySelectorAll(".reveal").forEach(function(n){n.classList.add("in");});
+ document.body.classList.add("no-anim");
 }
-
-/* ---------- hero parallax + tilt + magnetic ---------- */
-if(finePointer && !reduced){
-  var hero=document.querySelector(".hero"), stage=document.getElementById("hero-stage"),
-      arch=document.getElementById("arch"), layers=document.querySelectorAll("[data-parallax]");
-  hero.addEventListener("pointermove",function(e){
-    var r=hero.getBoundingClientRect();
-    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    hero.style.setProperty("--mx",((x+.5)*100)+"%");
-    hero.style.setProperty("--my",((y+.5)*100)+"%");
-    layers.forEach(function(l){
-      var d=+l.dataset.parallax;
-      var base=l.classList.contains("hero-giant")?"translateX(-50%) ":"";
-      l.style.transform=base+"translate("+(x*d)+"px,"+(y*d)+"px)";
-    });
-    arch.style.transform="rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg)";
-  });
-  hero.addEventListener("pointerleave",function(){
-    layers.forEach(function(l){l.style.transform=l.classList.contains("hero-giant")?"translateX(-50%)":"";});
-    arch.style.transform="";
-  });
-  var mono=document.getElementById("mono-card");
-  mono.addEventListener("pointermove",function(e){
-    var r=mono.getBoundingClientRect();
-    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    mono.style.transform="perspective(900px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg)";
-  });
-  mono.addEventListener("pointerleave",function(){mono.style.transform="";});
-  document.querySelectorAll(".magnetic").forEach(function(b){
-    b.addEventListener("pointermove",function(e){
-      var r=b.getBoundingClientRect();
-      b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.28)+"px)";
-    });
-    b.addEventListener("pointerleave",function(){b.style.transform="";});
-  });
-  /* gentle scroll parallax on giant word */
-  var ticking=false;
-  window.addEventListener("scroll",function(){
-    if(ticking)return;ticking=true;
-    requestAnimationFrame(function(){
-      var g=document.querySelector(".hero-giant");
-      if(window.scrollY<window.innerHeight){
-        g.style.marginTop=(window.scrollY*.22)+"px";
-      }
-      ticking=false;
-    });
-  },{passive:true});
-}
-
-/* ---------- sale card ---------- */
-document.getElementById("yt-close").addEventListener("click",function(){
-  document.getElementById("yangtech").classList.add("hidden");
-});
 })();
 </script>
 </body>

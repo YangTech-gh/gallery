@@ -9,478 +9,529 @@
 <meta property="og:title" content="Clínica Sanare — conceito de site Yang Tech">
 <meta property="og:description" content="Proposta navegável criada pela Yang Tech. Ainda não é o site oficial.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#101410">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --ink:#07181d;--ink2:#0b242c;--ink3:#12333d;--paper:#f6f1e7;--paper2:#efe7d8;
- --amber:#e9a95c;--amber2:#f4cd96;--amber-d:#9a5d18;--mut:#c9c2b2;--mut-d:#57503f;
- --line:rgba(246,241,231,.16);--line-d:rgba(7,24,29,.16);
- --serif:Georgia,'Iowan Old Style','Times New Roman',serif;
- --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
- --ease:cubic-bezier(.22,1,.36,1);--r:22px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{font-family:var(--sans);background:var(--ink);color:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:96px}
-::selection{background:var(--amber);color:var(--ink)}
-a{color:inherit}button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
-.skip{position:fixed;top:-80px;left:16px;z-index:300;background:var(--amber);color:var(--ink);padding:12px 18px;border-radius:999px;font-weight:700;transition:top .3s}
-.skip:focus{top:14px}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--amber2));z-index:290}
-/* concept bar */
-.concept{background:#000;color:#fff;text-align:center;padding:11px 18px;font-size:.82rem;line-height:1.5;position:relative;z-index:60}
-.concept b{color:var(--amber2);letter-spacing:.04em}
-.concept a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
-/* nav */
-nav{position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(18px,4vw,56px);background:rgba(7,24,29,.82);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
-.brand{font-family:var(--serif);font-size:1.35rem;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
-.brand em{color:var(--amber);font-style:italic}
-.brand small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);margin-top:2px}
-.nav-links{display:flex;gap:28px;font-size:.85rem}
-.nav-links a{text-decoration:none;opacity:.82;padding:8px 2px;position:relative}
-.nav-links a:hover,.nav-links a.on{opacity:1;color:var(--amber2)}
-.nav-cta{border:1px solid var(--amber);color:var(--amber2);padding:11px 20px;border-radius:999px;text-decoration:none;font-size:.82rem;font-weight:700;white-space:nowrap;transition:.3s}
-.nav-cta:hover{background:var(--amber);color:var(--ink)}
-.burger{display:none;background:none;border:1px solid var(--line);border-radius:50%;width:46px;height:46px;color:var(--paper);font-size:20px}
-@media(max-width:820px){
- .burger{display:block}.nav-cta{display:none}
- .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:14px;right:14px;flex-direction:column;gap:2px;background:rgba(7,24,29,.97);border:1px solid var(--line);border-radius:18px;padding:12px}
- .nav-links.open{display:flex}.nav-links a{padding:14px 12px;border-bottom:1px solid var(--line)}
- .nav-links a:last-child{border:0}
-}
-section{padding:clamp(72px,10vw,132px) clamp(18px,5vw,72px);position:relative}
-.wrap{max-width:1240px;margin:0 auto;position:relative}
-.kicker{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--amber2);margin-bottom:22px;font-weight:700}
-.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
-h2{font-size:clamp(2.1rem,4.8vw,3.9rem);max-width:17ch}
-h2 i,h1 i{color:var(--amber);font-style:italic}
-.lead{color:var(--mut);font-size:clamp(1rem,1.5vw,1.14rem);line-height:1.75;max-width:56ch;margin-top:20px}
-.light{background:var(--paper);color:var(--ink)}
-.light .kicker{color:var(--amber-d)}.light .kicker::before{background:var(--amber-d)}
-.light h2 i{color:var(--amber-d)}.light .lead{color:var(--mut-d)}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-/* HERO layered parallax */
-#hero{min-height:calc(100svh - 40px);display:flex;align-items:center;overflow:hidden;padding-top:56px;padding-bottom:72px;
- background:radial-gradient(90% 70% at 82% 18%,#1b4a55 0%,transparent 55%),radial-gradient(60% 50% at 8% 90%,#14333d 0%,transparent 60%),var(--ink)}
-#heroCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
-.orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
-.orb.a{width:520px;height:520px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(233,169,92,.28),transparent 65%)}
-.orb.b{width:340px;height:340px;left:-90px;bottom:-110px;background:radial-gradient(circle,rgba(84,160,170,.32),transparent 65%)}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,72px);align-items:center;width:100%}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber2);margin-bottom:28px;background:rgba(246,241,231,.04)}
-.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);animation:pulse 2.2s infinite}
-@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
-h1{font-size:clamp(2.7rem,6.4vw,5.6rem);max-width:13ch}
-.hero-sub{color:var(--mut);font-size:clamp(1rem,1.6vw,1.18rem);line-height:1.75;max-width:48ch;margin:26px 0 34px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem;transition:transform .35s var(--ease),background .3s;border:1px solid transparent;min-height:52px}
-.btn:hover{transform:translateY(-3px)}
-.btn.solid{background:var(--amber);color:var(--ink)}.btn.solid:hover{background:var(--amber2)}
-.btn.ghost{border-color:var(--line);color:var(--paper)}.btn.ghost:hover{border-color:var(--amber)}
-.hero-note{margin-top:22px;font-size:.8rem;color:var(--mut)}
-/* iris card + focus lab */
-.iris-card{position:relative;border:1px solid var(--line);border-radius:28px;padding:26px;background:linear-gradient(160deg,rgba(246,241,231,.09),rgba(7,24,29,.35));backdrop-filter:blur(10px);box-shadow:0 40px 90px rgba(0,0,0,.4);will-change:transform}
-.iris-card figcaption{font-size:.72rem;color:var(--mut);margin-top:14px;line-height:1.6}
-.iris-stage{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#17404b,#07181d 72%);aspect-ratio:1/.92;display:grid;place-items:center}
-.iris-svg{width:min(88%,430px);height:auto;transition:filter .15s linear}
-.focus-readout{position:absolute;left:16px;top:14px;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber2)}
-.focus-lab{margin-top:20px}
-.focus-lab label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);margin-bottom:10px}
-.focus-lab output{color:var(--amber2);font-weight:700}
-input[type=range]{width:100%;accent-color:var(--amber);height:32px;cursor:pointer}
-.focus-scale{display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-@media(max-width:920px){.hero-grid{grid-template-columns:1fr}.iris-card{max-width:560px}}
-/* marquee strip */
-.strip{border-block:1px solid var(--line);padding:20px 0;overflow:hidden;background:var(--ink2)}
-.strip-track{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite}
-.strip span{font-family:var(--serif);font-style:italic;font-size:1.15rem;padding:0 26px;white-space:nowrap;color:var(--mut)}
-.strip b{color:var(--amber);font-style:normal}
-@keyframes slide{to{transform:translateX(-50%)}}
-/* explorer tabs */
-.explorer{margin-top:52px;display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
-.tablist{display:flex;flex-direction:column;gap:10px}
-.tab{text-align:left;background:transparent;border:1px solid var(--line-d);border-radius:18px;padding:20px 22px;color:var(--ink);display:flex;gap:16px;align-items:baseline;transition:.3s;min-height:64px}
-.tab .n{font-family:var(--serif);font-style:italic;color:var(--amber-d)}
-.tab strong{font-family:var(--serif);font-weight:400;font-size:1.18rem;line-height:1.25}
-.tab:hover{border-color:var(--amber-d);transform:translateX(4px)}
-.tab[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.tab[aria-selected=true] .n{color:var(--amber)}
-.panel{border:1px solid var(--line-d);border-radius:26px;padding:clamp(26px,4vw,46px);background:#fffdf8;min-height:460px;position:relative;overflow:hidden}
-.panel::after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(154,93,24,.25);border-radius:50%;right:-150px;top:-150px;pointer-events:none}
-.panel .tag{display:inline-block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--amber-d);border:1px solid rgba(154,93,24,.4);padding:7px 12px;border-radius:999px;margin-bottom:18px}
-.panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.12;max-width:18ch}
-.panel p{color:var(--mut-d);line-height:1.75;margin-top:16px;max-width:58ch}
-.panel-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;position:relative;z-index:1}
-.panel-cols h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;color:var(--amber-d)}
-.panel-cols ul{list-style:none;display:grid;gap:10px;color:var(--mut-d);font-size:.94rem;line-height:1.55}
-.panel-cols li{padding-left:20px;position:relative}
-.panel-cols li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
-.panel .ask{margin-top:28px;background:var(--paper2);border-radius:16px;padding:18px 20px;font-size:.94rem;line-height:1.65;position:relative;z-index:1}
-@media(max-width:860px){.explorer{grid-template-columns:1fr}.tablist{flex-direction:row;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.tab{flex:0 0 78%;scroll-snap-align:start}.panel-cols{grid-template-columns:1fr}}
+--paper:#fafaf6;--paper2:#f0efe7;--ink:#101410;--ink2:#1a1f1a;--mut:#5d625a;
+--accent:#d9481c;--line:rgba(16,20,16,.18);--line-l:rgba(250,250,246,.22);
+--sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+--pad:clamp(20px,5vw,72px);--max:1360px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:fixed;top:-70px;left:16px;z-index:400;background:var(--ink);color:var(--paper);padding:12px 18px;font-weight:600;transition:top .25s}
+.skip:focus{top:12px}
+.wrap{width:min(var(--max),100%);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase}
+.kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:14px}
+.kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+.dark .kicker::after{background:var(--line-l)}
+h1,h2,h3{font-weight:600;line-height:1.0;letter-spacing:-.03em}
+h2{font-size:clamp(2.6rem,7vw,5.4rem);text-transform:uppercase}
+h2 .thin{font-weight:400;color:var(--mut)}
+.dark h2 .thin{color:#9aa294}
+h2 .acc{color:var(--accent)}
+.lead{font-size:clamp(1rem,1.5vw,1.13rem);color:var(--mut);max-width:56ch;line-height:1.75}
+.dark .lead{color:#c9cdc2}
+section{padding:clamp(72px,11vw,150px) 0;position:relative}
+.dark{background:var(--ink);color:var(--paper)}
+.sec-head{display:grid;gap:22px;margin-bottom:clamp(40px,6vw,72px)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:16px 28px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid var(--ink);transition:background .3s,color .3s,border-color .3s}
+.btn .arw{color:var(--accent);transition:transform .3s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}.btn:hover .arw{color:#fff;transform:translate(3px,-3px)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn.light:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.outline-l{background:transparent;border-color:var(--line-l);color:var(--paper)}
+.btn.outline-l:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.figcap{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-top:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dark .figcap{color:#9aa294}
+.stock-tag{color:var(--accent);font-weight:500;white-space:nowrap}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:300}
+.concept{background:var(--ink);color:#e8eae2;font-size:.8rem;padding:10px var(--pad);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;position:relative;z-index:120}
+.concept b{color:var(--accent);font-family:var(--mono);letter-spacing:.24em;text-transform:uppercase;font-size:.64rem;margin-right:10px}
+.concept a{font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+header{position:sticky;top:0;z-index:110;background:rgba(250,250,246,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--pad);max-width:var(--max);margin-inline:auto}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand strong{font-size:1.55rem;font-weight:700;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.brand strong i{font-style:normal;color:var(--accent)}
+.brand small{font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+nav.desk{display:none;gap:32px}
+nav.desk a{text-decoration:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .25s}
+nav.desk a:hover{border-color:var(--accent)}
+.hcta{display:none}
+.burger{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);font-family:var(--mono);font-size:1.1rem}
+.mnav{position:fixed;inset:0;z-index:105;background:var(--ink);color:var(--paper);padding:120px var(--pad) 48px;display:flex;flex-direction:column;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility .55s}
+.mnav.open{clip-path:inset(0 0 0 0);visibility:visible}
+.mnav a{font-size:clamp(2.1rem,9vw,3.2rem);font-weight:600;letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line-l);display:flex;justify-content:space-between;align-items:baseline}
+.mnav a small{font-family:var(--mono);font-size:.66rem;letter-spacing:.3em;color:var(--accent)}
+.mnav .mfoot{margin-top:auto;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:#9aa294;line-height:2}
+@media(min-width:1020px){nav.desk{display:flex}.hcta{display:inline-flex;min-height:48px;padding:12px 24px}.burger{display:none}}
+/* hero */
+.hero{padding:clamp(40px,6vw,84px) 0 0;overflow:hidden}
+.hero-grid{display:grid;gap:clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(3rem,11vw,7.4rem);text-transform:uppercase;margin:26px 0 28px}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block}
+.hero h1 .thin{font-weight:400;color:var(--mut)}
+.hero h1 .acc{color:var(--accent)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero-note{margin-top:18px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--mut);line-height:1.9;max-width:52ch}
+/* focus lab */
+.lab{border:1px solid var(--ink);background:#fff}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.lab-head .mono{color:var(--mut)}
+.lab-head output{font-family:var(--mono);font-size:1rem;color:var(--accent);font-weight:500}
+.lab-stage{position:relative;overflow:hidden;background:var(--paper2)}
+.lab-stage img{width:100%;height:clamp(300px,52vw,470px);object-fit:cover;will-change:filter}
+.lab-chart{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.55);will-change:filter}
+.lab-chart .r1{font-size:clamp(4.4rem,14vw,7.5rem);font-weight:700;line-height:.95;letter-spacing:.1em}
+.lab-chart .r2{font-size:clamp(2rem,6vw,3.2rem);font-weight:600;letter-spacing:.5em;line-height:1.25}
+.lab-chart .r3{font-size:clamp(1.15rem,3.4vw,1.8rem);font-weight:500;letter-spacing:.6em;line-height:1.4}
+.lab-chart .r4{font-family:var(--mono);font-size:.72rem;letter-spacing:.7em;margin-top:10px}
+.lab-foot{padding:20px;border-top:1px solid var(--line)}
+.lab-foot label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.lab-foot label b{color:var(--ink);font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--accent);border:4px solid var(--paper);box-shadow:0 0 0 1px var(--ink);margin-top:-14px}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid var(--paper);box-shadow:0 0 0 1px var(--ink)}
+.lab-read{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.lab-read b{color:var(--accent);font-weight:500}
+.lab-cap{font-size:.8rem;color:var(--mut);line-height:1.7;margin-top:14px}
+.hero-word{font-size:clamp(4.6rem,17.5vw,17rem);font-weight:700;letter-spacing:-.02em;line-height:.82;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(16,20,16,.32);white-space:nowrap;margin-top:clamp(44px,7vw,84px);margin-bottom:-.16em;user-select:none}
+.hero-word i{font-style:normal;-webkit-text-stroke:1.5px var(--accent)}
+@media(min-width:1020px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:start}.hero-copy{padding-top:24px}}
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--ink);color:var(--paper);overflow:hidden}
+.strip-track{display:flex;width:max-content;animation:tick 36s linear infinite}
+.strip-track span{font-family:var(--mono);font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;padding:18px 0 18px 36px;white-space:nowrap}
+.strip-track b{color:var(--accent);font-weight:500;margin-left:36px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip-track{animation:none}}
+/* wide photo */
+.wide-photo img{width:100%;height:clamp(300px,48vw,560px);object-fit:cover}
+.wide-photo figcaption{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:16px;align-items:baseline}
+.wide-photo .say{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:600;letter-spacing:-.02em;text-transform:uppercase}
+.wide-photo .say i{font-style:normal;color:var(--accent)}
+/* explorer */
+.explorer{display:grid;gap:28px}
+.tablist{display:flex;gap:0;overflow-x:auto;border:1px solid var(--line);scrollbar-width:none}
+.tablist::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;text-align:left;padding:20px 22px;border-right:1px solid var(--line);min-height:96px;display:grid;gap:8px;align-content:start;transition:background .3s,color .3s}
+.tab:last-child{border-right:0}
+.tab .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;color:var(--accent)}
+.tab strong{font-size:1.02rem;font-weight:600;line-height:1.25;letter-spacing:-.01em;max-width:16ch}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab:hover:not([aria-selected="true"]){background:var(--paper2)}
+.panel{background:var(--ink);color:var(--paper);padding:clamp(30px,5vw,60px);position:relative;overflow:hidden}
+.panel .bignum{position:absolute;right:-.05em;top:-.32em;font-size:clamp(9rem,26vw,17rem);font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(250,250,246,.2);pointer-events:none;user-select:none}
+.panel .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.panel h3{font-size:clamp(2rem,5.4vw,3.6rem);text-transform:uppercase;max-width:14ch;margin:18px 0 20px;position:relative}
+.panel>p{color:#c9cdc2;line-height:1.8;max-width:58ch;position:relative}
+.panel-cols{display:grid;gap:32px;margin-top:40px;position:relative}
+.panel-cols h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:#9aa294;margin-bottom:16px;font-weight:500}
+.panel-cols ul{list-style:none;border-top:1px solid var(--line-l)}
+.panel-cols li{padding:13px 0;border-bottom:1px solid var(--line-l);display:flex;gap:14px;align-items:baseline;line-height:1.55}
+.panel-cols li::before{content:"—";color:var(--accent);flex:0 0 auto}
+.panel .ask{margin-top:38px;border-left:3px solid var(--accent);padding-left:22px;font-size:1.08rem;line-height:1.7;max-width:56ch;position:relative}
+.panel .ask b{font-family:var(--mono);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px;font-weight:500}
+@media(min-width:900px){.panel-cols{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){
+.explorer{grid-template-columns:340px 1fr;gap:0;align-items:stretch}
+.tablist{flex-direction:column;overflow:visible;border-right:0}
+.tab{border-right:0;border-bottom:1px solid var(--line);flex:1}
+.tab:last-child{border-bottom:0}}
 /* selector */
-.selector{margin-top:48px;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);background:linear-gradient(155deg,var(--ink3),var(--ink2))}
-.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.chip{border:1px solid var(--line);background:rgba(246,241,231,.04);color:var(--paper);border-radius:999px;padding:14px 20px;font-size:.92rem;transition:.3s;min-height:50px}
-.chip:hover{border-color:var(--amber)}
-.chip[aria-pressed=true]{background:var(--amber);color:var(--ink);border-color:var(--amber);font-weight:700}
-.selector-out{margin-top:28px;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
-.selector-out .big{font-family:var(--serif);font-style:italic;font-size:2.6rem;color:var(--amber);line-height:1}
-.selector-out h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin-bottom:8px}
-.selector-out p{color:var(--mut);line-height:1.7;max-width:62ch}
-.disclaimer{font-size:.8rem;color:var(--mut);margin-top:18px;line-height:1.6}
-@media(max-width:620px){.selector-out{grid-template-columns:1fr}}
-
-/* stock editorial (labelled illustrative) */
-.sa-tag{display:inline-block;background:rgba(7,24,29,.9);color:var(--amber2);border:1px solid rgba(233,169,92,.65);border-radius:99px;padding:6px 12px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.sa-strip{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);margin-top:clamp(44px,7vw,80px)}
-.sa-strip img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 58%;display:block;transition:transform 1.2s var(--ease)}
-.sa-strip:hover img{transform:scale(1.04)}
-.sa-strip figcaption{position:absolute;inset:auto 0 0 0;padding:70px clamp(20px,4vw,44px) 24px;background:linear-gradient(0deg,rgba(7,24,29,.94),transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.sa-strip figcaption b{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.12;max-width:20ch}
-.sa-about-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(26px,4vw,56px);align-items:stretch;margin-top:52px}
-.sa-about-split figure{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:340px}
-.sa-about-split figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%;display:block;transition:transform 1.2s var(--ease)}
-.sa-about-split figure:hover img{transform:scale(1.05)}
-.sa-about-split figure .sa-tag{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px)}
-.sa-about-split .principles{grid-template-columns:1fr;margin-top:0}
-.sa-split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(26px,4vw,56px);align-items:center;margin-top:48px;background:#fffdf8;border:1px solid var(--line-d);border-radius:26px;overflow:hidden}
-.sa-split figure{position:relative;align-self:stretch;min-height:300px}
-.sa-split figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
-.sa-split:hover figure img{transform:scale(1.05)}
-.sa-split figure .sa-tag{position:absolute;left:14px;bottom:14px}
-.sa-split .sa-split-copy{padding:clamp(26px,4vw,44px) clamp(26px,4vw,44px) clamp(26px,4vw,44px) 0}
-.sa-split h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;margin-bottom:12px}
-.sa-split p{color:var(--mut-d);line-height:1.75;max-width:52ch}
-.sa-contact-photo{position:relative;border-radius:18px;overflow:hidden;margin-bottom:18px}
-.sa-contact-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 42%;display:block;transition:transform 1.2s var(--ease)}
-.sa-contact-photo:hover img{transform:scale(1.05)}
-.sa-contact-photo .sa-tag{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px)}
-@media(max-width:860px){.sa-about-split,.sa-split{grid-template-columns:1fr}.sa-about-split figure{min-height:280px}.sa-split figure{min-height:240px}.sa-split .sa-split-copy{padding:0 24px 28px}.sa-strip img{aspect-ratio:4/3}}
-</style>
-<style>/* mobile+performance */
-html,body{overflow-x:clip}img,video{max-width:100%}img{height:auto}
-a,button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media(prefers-reduced-motion:reduce){.marquee-track,.strip-track{animation:none!important}}
-section:not(#hero),footer,.sa-strip{content-visibility:auto;contain-intrinsic-size:auto 900px}
-@media(hover:none){.btn:hover,.tab:hover,.principle:hover,.sa-strip:hover img,.sa-about-split figure:hover img,.sa-split:hover figure img,.sa-contact-photo:hover img{transform:none}}
-@media(max-width:640px){
-section{padding:64px 18px}#hero{min-height:auto;padding-top:40px;padding-bottom:56px}
-h1{font-size:clamp(2.35rem,11vw,3.1rem);overflow-wrap:break-word}h2{font-size:clamp(1.95rem,9vw,2.6rem)}
-nav{padding:12px 16px;backdrop-filter:blur(8px)}.brand{display:flex;flex-direction:column;justify-content:center;min-height:44px}
-.burger{width:48px;height:48px}.nav-links a{display:flex;align-items:center;min-height:48px}
-.concept a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
-.eyebrow{letter-spacing:.14em;font-size:.66rem;padding:8px 12px}
-.orb.a{width:300px;height:300px}.orb.b{width:220px;height:220px}.orb,.iris-card{will-change:auto}
-#heroCanvas{opacity:.35}.iris-card{padding:18px;backdrop-filter:blur(8px)}
-input[type=range]{height:44px}.strip span{font-size:1rem;padding:0 18px}.strip-track{animation-duration:38s}
-.tab{flex:0 0 86%;min-height:56px}.panel{padding:22px;min-height:0}.selector{padding:22px}.chip{min-height:48px}
-.sa-strip figcaption{padding:56px 18px 18px}.sa-strip figcaption b{font-size:1.35rem}
-.sa-split .sa-split-copy{padding:0 20px 24px}.principle{padding:24px 20px}
-.tl-track{grid-template-columns:repeat(2,minmax(0,1fr))}
-.gal-stage{min-height:0}.gal-copy{padding:24px 20px}
-.dot{width:28px;height:44px;background:transparent;position:relative}
-.dot::after{content:"";position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);border-radius:99px;background:rgba(246,241,231,.25)}
-.dot.on{width:40px;background:transparent}.dot.on::after{background:var(--amber)}
-.faq-q{min-height:60px;padding:18px}.row .val{font-size:1.1rem;overflow-wrap:anywhere}.addr-card{padding:20px}
-.sale{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none;max-height:58svh;overflow:auto;padding:16px 18px;backdrop-filter:blur(8px)}
-.sale .x{width:44px;height:44px;top:4px;right:4px}.sale a{min-height:48px}
-body{padding-bottom:240px}footer a{display:inline-flex;align-items:center;min-height:44px}
-}
-@media(max-width:430px){
-.hero-actions{flex-direction:column}.hero-actions .btn{width:100%;justify-content:center}
-.chips .chip{flex:1 1 auto}.selector-out .big{font-size:2rem}
-.tl-track{grid-template-columns:minmax(0,1fr)}.sale .acts a{flex:1 1 100%;justify-content:center}
-}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line-l);color:#c9cdc2;padding:15px 22px;min-height:54px;font-weight:500;font-size:.98rem;transition:.3s;text-align:left}
+.chip:hover{border-color:var(--paper);color:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sel-out{margin-top:44px;display:grid;gap:24px;border-top:1px solid var(--line-l);padding-top:44px}
+.sel-out .big{font-size:clamp(3rem,9vw,5.5rem);font-weight:700;color:var(--accent);line-height:.9}
+.sel-out h3{font-size:clamp(1.9rem,5vw,3.2rem);text-transform:uppercase;margin-bottom:16px}
+.sel-out p{color:#c9cdc2;line-height:1.8;max-width:58ch}
+.sel-out .btn{margin-top:26px}
+.warn{margin-top:40px;border:1px solid rgba(217,72,28,.6);padding:20px 24px;color:#f0d9cf;line-height:1.75;font-size:.95rem;max-width:820px}
+.warn b{color:var(--accent);font-family:var(--mono);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;display:block;margin-bottom:8px;font-weight:500}
+@media(min-width:900px){.sel-out{grid-template-columns:140px 1fr}}
+/* principles */
+.principles{display:grid;gap:0;border-top:1px solid var(--line)}
+.principle{display:grid;gap:14px;padding:clamp(30px,5vw,52px) 0;border-bottom:1px solid var(--line)}
+.principle .n{font-family:var(--mono);font-size:.72rem;letter-spacing:.26em;color:var(--accent)}
+.principle h3{font-size:clamp(1.8rem,4.6vw,3rem);text-transform:uppercase}
+.principle p{color:var(--mut);line-height:1.8;max-width:52ch}
+@media(min-width:1020px){
+.principle{grid-template-columns:120px 1fr 1fr;gap:48px;align-items:baseline}
+.principle:nth-child(2){padding-left:12%}
+.principle:nth-child(3){padding-left:24%}}
+.about-grid{display:grid;gap:clamp(40px,6vw,80px);margin-bottom:clamp(48px,7vw,88px)}
+.about-grid figure img{width:100%;height:clamp(340px,52vw,560px);object-fit:cover}
+@media(min-width:1020px){.about-grid{grid-template-columns:1.05fr .95fr;align-items:end}}
+/* process */
+.process{display:grid;gap:clamp(40px,6vw,80px)}
+.process .sticky{align-self:start}
+.steps{position:relative;padding-left:36px}
+.steps::before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:1px;background:var(--line)}
+.steps .prog{position:absolute;left:8px;top:12px;width:1px;height:0;background:var(--accent)}
+.pstep{position:relative;padding:0 0 clamp(40px,6vw,60px)}
+.pstep:last-child{padding-bottom:0}
+.pstep::before{content:"";position:absolute;left:-36px;top:10px;width:17px;height:17px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.pstep .n{font-family:var(--mono);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.pstep h3{font-size:clamp(1.9rem,5vw,3rem);text-transform:uppercase;margin:10px 0 12px}
+.pstep p{color:var(--mut);line-height:1.8;max-width:56ch}
+.pstep ul{list-style:none;margin-top:18px;display:grid;gap:8px}
+.pstep li{font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;line-height:1.7}
+.pstep li b{color:var(--accent);font-weight:500}
+@media(min-width:1020px){.process{grid-template-columns:.85fr 1.15fr}.process .sticky{position:sticky;top:120px}}
+.bring{display:grid;gap:clamp(32px,5vw,64px);align-items:center;margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-top:clamp(40px,6vw,64px)}
+.bring figure img{width:100%;height:clamp(280px,44vw,440px);object-fit:cover}
+.bring h3{font-size:clamp(1.9rem,5vw,3.2rem);text-transform:uppercase;margin-bottom:18px}
+.bring p{color:var(--mut);line-height:1.8;max-width:54ch}
+@media(min-width:900px){.bring{grid-template-columns:.95fr 1.05fr}}
+/* gallery */
+.gal{display:grid;gap:28px}
+.gal-stage{position:relative;background:var(--ink);min-height:440px}
+.gal-slide{position:absolute;inset:0;display:grid;opacity:0;pointer-events:none;transition:opacity .6s}
+.gal-slide.on{opacity:1;pointer-events:auto;position:relative}
+.gal-art{display:grid;place-items:center;padding:clamp(28px,5vw,56px)}
+.gal-art svg{width:min(440px,88%);height:auto}
+.gal-copy{padding:0 clamp(28px,5vw,56px) clamp(32px,5vw,52px);color:var(--paper)}
+.gal-copy .n{font-family:var(--mono);font-size:.7rem;letter-spacing:.26em;color:var(--accent)}
+.gal-copy h3{font-size:clamp(1.8rem,4.6vw,2.8rem);text-transform:uppercase;margin:14px 0 14px}
+.gal-copy p{color:#c9cdc2;line-height:1.8;max-width:52ch}
+.gal-copy small{display:block;margin-top:18px;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;line-height:1.9;color:#9aa294;text-transform:uppercase}
+.gal-ctl{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.gal-ctl .arrow{width:56px;height:56px;border:1px solid var(--line);font-size:1.3rem;transition:.3s}
+.gal-ctl .arrow:hover{background:var(--ink);color:var(--paper)}
+.dots{display:flex;gap:8px}
+.dot{width:44px;height:44px;display:grid;place-items:center}
+.dot i{display:block;width:26px;height:3px;background:var(--line);transition:.3s}
+.dot.on i{background:var(--accent)}
+.gal-count{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-left:auto}
+@media(min-width:1020px){
+.gal-slide{grid-template-columns:1.05fr .95fr;align-items:center}
+.gal-copy{padding:clamp(32px,5vw,56px) clamp(32px,5vw,56px) clamp(32px,5vw,56px) 0}}
+/* checklist + faq */
+.split{display:grid;gap:clamp(40px,6vw,80px);align-items:start}
+.check{border:1px solid var(--ink);background:#fff;padding:clamp(26px,4vw,44px)}
+.check h3{font-size:1.7rem;text-transform:uppercase;margin-bottom:10px}
+.check>p{color:var(--mut);line-height:1.7;font-size:.95rem}
+.meter{height:6px;background:var(--paper2);margin:26px 0 10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s cubic-bezier(.2,.9,.25,1)}
+.meter-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:20px}
+.check label{display:flex;gap:16px;align-items:center;padding:17px 4px;border-top:1px solid var(--line);cursor:pointer;line-height:1.5;min-height:56px;transition:color .3s}
+.check input{width:24px;height:24px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer}
+.check label.done{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--accent)}
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-btn{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:24px;text-align:left;padding:26px 4px;min-height:72px}
+.faq-btn b{font-size:clamp(1.15rem,3.2vw,1.5rem);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.faq-btn .pm{font-size:1.7rem;color:var(--accent);transition:transform .4s;line-height:1;font-weight:400}
+.faq-item.open .pm{transform:rotate(45deg)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.7,0,.2,1)}
+.faq-body p{padding:0 4px 30px;color:var(--mut);line-height:1.82;max-width:66ch}
+@media(min-width:1020px){.split{grid-template-columns:.92fr 1.08fr}}
+/* contact */
+.phone-big{font-size:clamp(2.7rem,10.5vw,8.2rem);font-weight:700;letter-spacing:-.04em;line-height:.95;text-decoration:none;display:inline-block}
+.phone-big:hover{color:var(--accent)}
+.phone-big i{font-style:normal;color:var(--accent)}
+.contact-grid{display:grid;gap:clamp(40px,6vw,80px);margin-top:clamp(44px,6vw,72px)}
+.c-rows{border-top:1px solid var(--line-l)}
+.c-rows div{display:grid;grid-template-columns:132px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line-l);align-items:baseline}
+.c-rows dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.c-rows dd{font-size:1.18rem;font-weight:500;line-height:1.55}
+.c-rows small{display:block;font-size:.86rem;color:#9aa294;margin-top:4px;font-weight:400}
+.c-rows a{text-decoration:none;border-bottom:1px solid var(--line-l)}
+.c-rows a:hover{color:var(--accent);border-color:var(--accent)}
+.map-card{border:1px solid var(--line-l);padding:clamp(24px,4vw,40px)}
+.map-card svg{width:100%;height:auto;display:block}
+.map-card p{color:#9aa294;line-height:1.75;font-size:.9rem;margin-top:20px}
+.map-card .btn{margin-top:24px}
+.contact .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+@media(min-width:1020px){.contact-grid{grid-template-columns:1.05fr .95fr;align-items:start}}
+/* sale */
+.sale-sec{background:var(--ink);color:var(--paper);border-top:1px solid var(--line-l)}
+.sale-grid{display:grid;gap:40px}
+.sale-acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.sale-card{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;background:#fff;color:var(--ink);border:1px solid var(--ink);border-top:4px solid var(--accent);padding:22px 24px;box-shadow:0 32px 70px rgba(16,20,16,.35);transform:translateY(150%);transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+.sale-card.show{transform:none}
+.sale-card .tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.sale-card strong{display:block;font-size:1.4rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:10px 0 8px;text-transform:uppercase}
+.sale-card p{font-size:.9rem;color:var(--mut);line-height:1.65;margin-bottom:18px}
+.sale-card .acts{display:flex;flex-wrap:wrap;gap:10px}
+.sale-card .acts a{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;text-decoration:none;font-weight:600;font-size:.88rem}
+.sale-card .acts .main{background:var(--accent);color:#fff}
+.sale-card .acts .alt{border:1px solid var(--line);color:var(--ink)}
+.sale-card .x{position:absolute;top:6px;right:6px;width:44px;height:44px;font-size:1.3rem;color:var(--mut)}
+@media(min-width:720px){.sale-card{right:auto;width:410px;left:24px;bottom:24px}}
+@media(min-width:1020px){.sale-grid{grid-template-columns:1.1fr .9fr;align-items:end}}
+footer{background:var(--ink);color:#9aa294;border-top:1px solid var(--line-l);padding:52px 0 130px;font-size:.88rem;line-height:1.85}
+.foot{display:grid;gap:32px}
+.foot .fbrand{font-size:1.7rem;font-weight:700;letter-spacing:-.03em;text-transform:uppercase;color:var(--paper)}
+.foot .fbrand i{font-style:normal;color:var(--accent)}
+.foot a{color:#e8eae2;text-decoration:none}.foot a:hover{color:var(--accent)}
+.foot .legal{border-top:1px solid var(--line-l);padding-top:22px;font-size:.8rem}
+@media(min-width:900px){.foot{grid-template-columns:1.3fr 1fr 1fr}.foot .legal{grid-column:1/-1}}
+.rv{opacity:0}
+.no-gsap .rv,.reduced .rv{opacity:1}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#inicio">Pular para o conteúdo</a>
 <div id="progress" aria-hidden="true"></div>
-<div class="concept"><b>CONCEITO DE SITE · YANG TECH</b> — proposta navegável, ainda <b>não é o site oficial</b> da Clínica Sanare. Informações a confirmar com a clínica. <a href="#yangtech">Quero um site assim →</a></div>
-<nav aria-label="Navegação principal">
- <a class="brand" href="#inicio">San<em>are</em><small>Oftalmologia</small></a>
- <div class="nav-links" id="navLinks">
-  <a href="#cuidados">Cuidados</a><a href="#seletor">Seletor</a><a href="#sobre">A clínica</a>
-  <a href="#processo">Processo</a><a href="#galeria">Galeria</a><a href="#faq">Dúvidas</a>
+<div class="concept"><span><b>Conceito Yang Tech</b>Proposta navegável — ainda <strong>não é o site oficial</strong> da Clínica Sanare. Informações a confirmar com a clínica.</span><a href="#yangtech">Quero um site assim →</a></div>
+<header>
+ <div class="hbar">
+  <a class="brand" href="#inicio" aria-label="Clínica Sanare — início"><strong>San<i>a</i>re</strong><small>Oftalmologia</small></a>
+  <nav class="desk" aria-label="Navegação principal">
+   <a href="#cuidados">Cuidados</a><a href="#seletor">Seletor</a><a href="#sobre">A clínica</a><a href="#processo">Processo</a><a href="#galeria">Galeria</a><a href="#faq">Dúvidas</a>
+  </nav>
+  <a class="btn hcta" href="tel:+551936337007">Ligar · (19) 3633-7007</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu">☰</button>
  </div>
- <a class="nav-cta" href="tel:+551936337007">Ligar · (19) 3633-7007</a>
- <button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">☰</button>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+ <a href="#cuidados">Cuidados <small>01</small></a>
+ <a href="#seletor">Seletor <small>02</small></a>
+ <a href="#sobre">A clínica <small>03</small></a>
+ <a href="#processo">Processo <small>04</small></a>
+ <a href="#galeria">Galeria <small>05</small></a>
+ <a href="#faq">Dúvidas <small>06</small></a>
+ <a href="#contato">Contato <small>07</small></a>
+ <p class="mfoot">SÃO JOÃO DA BOA VISTA · SP<br>(19) 3633-7007</p>
 </nav>
 <main id="inicio">
 <!-- HERO -->
-<section id="hero" aria-labelledby="h1">
- <canvas id="heroCanvas" aria-hidden="true"></canvas>
- <div class="orb a" data-depth="18" aria-hidden="true"></div><div class="orb b" data-depth="-26" aria-hidden="true"></div>
+<section class="hero" aria-labelledby="hero-h">
  <div class="wrap hero-grid">
-  <div data-depth="6">
-   <span class="eyebrow">Oftalmologia · São João da Boa Vista, SP</span>
-   <h1 id="h1">A clareza começa com um <i>olhar</i> bem cuidado.</h1>
-   <p class="hero-sub">Diagnóstico com calma, explicação em linguagem clara e acompanhamento contínuo — uma proposta de experiência digital para a Clínica Sanare, desenhada para você entender cada etapa antes de sentar na cadeira.</p>
-   <div class="hero-actions">
-    <a class="btn solid" href="tel:+551936337007">Agendar pelo telefone ↗</a>
+  <div class="hero-copy">
+   <p class="kicker rv">Oftalmologia · São João da Boa Vista, SP</p>
+   <h1 id="hero-h">
+    <span class="ln"><span>A clareza</span></span>
+    <span class="ln"><span class="thin">começa com um</span></span>
+    <span class="ln"><span><span class="acc">olhar</span> bem</span></span>
+    <span class="ln"><span>cuidado.</span></span>
+   </h1>
+   <p class="lead rv">Diagnóstico com calma, explicação em linguagem clara e acompanhamento contínuo — uma proposta de experiência digital para a Clínica Sanare, desenhada para você entender cada etapa antes de sentar na cadeira.</p>
+   <div class="acts rv">
+    <a class="btn" href="tel:+551936337007">Agendar pelo telefone <span class="arw">↗</span></a>
     <a class="btn ghost" href="#cuidados">Explorar os cuidados</a>
    </div>
-   <p class="hero-note">Telefone exibido como ligação (tel:) — nenhum WhatsApp da clínica é afirmado neste conceito.</p>
+   <p class="hero-note rv">TELEFONE EXIBIDO COMO LIGAÇÃO (TEL:) — NENHUM WHATSAPP DA CLÍNICA É AFIRMADO NESTE CONCEITO.</p>
   </div>
-  <figure class="iris-card" id="irisCard">
-   <div class="iris-stage">
-    <span class="focus-readout" id="focusReadout">Foco · ajuste você</span>
-    <svg class="iris-svg" id="irisSvg" viewBox="0 0 400 400" role="img" aria-label="Ilustração editorial de uma íris, desenhada em código">
-     <defs>
-      <radialGradient id="ig" cx="50%" cy="45%"><stop offset="0%" stop-color="#f4cd96"/><stop offset="38%" stop-color="#c47b2e"/><stop offset="72%" stop-color="#5d3a17"/><stop offset="100%" stop-color="#241305"/></radialGradient>
-      <radialGradient id="pg" cx="42%" cy="38%"><stop offset="0%" stop-color="#2b2b2b"/><stop offset="100%" stop-color="#000"/></radialGradient>
-     </defs>
-     <g id="irisRays" stroke="#e9a95c" stroke-opacity=".5"></g>
-     <circle cx="200" cy="200" r="168" fill="none" stroke="#f6f1e7" stroke-opacity=".25"/>
-     <circle cx="200" cy="200" r="146" fill="url(#ig)"/>
-     <circle cx="200" cy="200" r="146" fill="none" stroke="#f4cd96" stroke-opacity=".6"/>
-     <circle id="pupil" cx="200" cy="200" r="58" fill="url(#pg)"/>
-     <circle cx="176" cy="168" r="17" fill="#fff" opacity=".85"/>
-     <circle cx="232" cy="238" r="7" fill="#fff" opacity=".35"/>
-    </svg>
+  <div class="lab rv" aria-label="Laboratório de foco interativo">
+   <div class="lab-head"><span class="mono">Foco · ajuste você</span><output id="focusOut" for="focusRange">50%</output></div>
+   <div class="lab-stage">
+    <img id="labImg" src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1100&h=760&q=80" alt="Paisagem vista através de lentes — imagem ilustrativa" width="1100" height="760">
+    <div class="lab-chart" id="labChart" aria-hidden="true">
+     <div><div class="r1">E</div><div class="r2">F P</div><div class="r3">T O Z</div><div class="r4">L P E D · P E C F D</div></div>
+    </div>
    </div>
-   <div class="focus-lab">
-    <label for="focusRange"><span>Laboratório de foco — arraste para enxergar</span><output id="focusOut" for="focusRange">50%</output></label>
-    <input type="range" id="focusRange" min="0" max="100" value="50" aria-describedby="focusHint">
-    <div class="focus-scale"><span>Embaçado</span><span>Nítido</span></div>
+   <div class="lab-foot">
+    <label for="focusRange"><b>Laboratório de foco</b><span>Arraste para enxergar</span></label>
+    <input type="range" id="focusRange" min="0" max="100" value="50" step="1" aria-describedby="focusReadout">
+    <p class="lab-read" id="focusReadout">Foco · <b>nítido</b></p>
+    <p class="lab-cap">Metáfora visual do exame de refração sobre foto ilustrativa (Unsplash) — não representa um olho real nem um resultado clínico. <span class="stock-tag">Imagem ilustrativa · não é a clínica</span></p>
    </div>
-   <figcaption id="focusHint">Ilustração editorial desenhada em código (sem foto, sem imagem de IA). É uma metáfora visual do exame de refração — não representa um olho real nem um resultado clínico.</figcaption>
+  </div>
+ </div>
+ <div class="wrap"><div class="hero-word" id="heroWord" aria-hidden="true">San<i>a</i>re</div></div>
+</section>
+<div class="strip" aria-hidden="true"><div class="strip-track" id="stripTrack"></div></div>
+
+<!-- PAISAGEM -->
+<section aria-label="Ver bem é viver a paisagem" style="padding-bottom:0">
+ <div class="wrap">
+  <figure class="wide-photo rv">
+   <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1600&h=760&q=80" alt="Óculos de sol diante do mar — imagem ilustrativa, não é um produto da Clínica Sanare" width="1600" height="760" loading="lazy">
+   <figcaption>
+    <span class="say">Ver bem é viver <i>a paisagem.</i></span>
+    <span class="stock-tag mono">Imagem ilustrativa · Unsplash — não é a clínica</span>
+   </figcaption>
   </figure>
  </div>
 </section>
-<div class="strip" aria-hidden="true"><div class="strip-track" id="stripTrack"></div></div>
-<style>
-/* about principles */
-.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
-.principle{border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;background:linear-gradient(165deg,rgba(246,241,231,.06),transparent);transition:.4s var(--ease)}
-.principle:hover{transform:translateY(-6px);border-color:rgba(233,169,92,.55)}
-.principle .n{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:1.3rem}
-.principle h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin:16px 0 10px;line-height:1.2}
-.principle p{color:var(--mut);line-height:1.7;font-size:.95rem}
-@media(max-width:860px){.principles{grid-template-columns:1fr}}
-/* process timeline */
-.timeline{margin-top:56px}
-.tl-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.tl-track::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:1px;background:var(--line-d)}
-.tl-fill{position:absolute;left:4%;top:27px;height:2px;background:var(--amber-d);width:0;transition:width .8s var(--ease)}
-.tl-step{background:none;border:0;text-align:left;color:var(--ink);padding:0 4px;position:relative;z-index:1}
-.tl-dot{width:54px;height:54px;border-radius:50%;border:1px solid var(--line-d);background:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.1rem;transition:.35s;margin-bottom:18px}
-.tl-step:hover .tl-dot{border-color:var(--amber-d);transform:scale(1.08)}
-.tl-step[aria-selected=true] .tl-dot{background:var(--ink);color:var(--amber2);border-color:var(--ink);transform:scale(1.12)}
-.tl-step strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.22rem;line-height:1.25}
-.tl-step span{color:var(--mut-d);font-size:.88rem;line-height:1.55;display:block;margin-top:7px}
-.tl-panel{margin-top:34px;border:1px solid var(--line-d);border-radius:26px;background:#fffdf8;padding:clamp(26px,4vw,42px);display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.tl-panel h3{font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1.15}
-.tl-panel p{color:var(--mut-d);line-height:1.75;margin-top:12px}
-.tl-panel ul{list-style:none;display:grid;gap:12px;align-content:start}
-.tl-panel li{padding:14px 16px;border:1px solid var(--line-d);border-radius:14px;font-size:.93rem;line-height:1.55;color:var(--mut-d);background:var(--paper)}
-.tl-panel li b{color:var(--ink)}
-@media(max-width:860px){.tl-track{grid-template-columns:1fr 1fr;gap:28px 14px}.tl-track::before,.tl-fill{display:none}.tl-panel{grid-template-columns:1fr}}
-/* gallery */
-.gal{margin-top:50px}
-.gal-stage{position:relative;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:linear-gradient(160deg,var(--ink3),var(--ink2));min-height:480px}
-.gal-slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:0;opacity:0;pointer-events:none;transform:translateX(36px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.gal-slide.on{opacity:1;pointer-events:auto;transform:none;position:relative}
-.gal-art{display:grid;place-items:center;padding:36px;background:radial-gradient(circle at 50% 45%,rgba(233,169,92,.16),transparent 62%)}
-.gal-art svg{width:min(100%,380px);height:auto}
-.gal-copy{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
-.gal-copy .n{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:1.2rem}
-.gal-copy h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.12;margin:14px 0}
-.gal-copy p{color:var(--mut);line-height:1.75;max-width:46ch}
-.gal-copy small{color:var(--mut);margin-top:18px;font-size:.78rem;line-height:1.6}
-.gal-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;flex-wrap:wrap}
-.gal-btns{display:flex;gap:10px}
-.gal-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--paper);font-size:19px;transition:.3s}
-.gal-btn:hover{background:var(--amber);color:var(--ink);border-color:var(--amber)}
-.dots{display:flex;gap:9px}
-.dot{width:34px;height:6px;border-radius:99px;border:0;background:rgba(246,241,231,.25);transition:.35s;padding:0}
-.dot.on{background:var(--amber);width:52px}
-.gal-count{font-size:.82rem;color:var(--mut);letter-spacing:.14em}
-@media(max-width:820px){.gal-slide{grid-template-columns:1fr}.gal-art{padding:28px 28px 0}.gal-art svg{width:min(72%,300px)}}
-/* checklist + faq + cta */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px);margin-top:50px;align-items:start}
-@media(max-width:900px){.split{grid-template-columns:1fr}}
-.check{border:1px solid var(--line-d);border-radius:26px;background:#fffdf8;padding:clamp(24px,3.5vw,38px)}
-.check h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin-bottom:8px}
-.check>p{color:var(--mut-d);line-height:1.65;font-size:.94rem}
-.meter{height:9px;border-radius:99px;background:var(--paper2);overflow:hidden;margin:22px 0 8px}
-.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber-d),var(--amber));border-radius:99px;transition:width .6s var(--ease)}
-.meter-label{font-size:.8rem;color:var(--mut-d);margin-bottom:18px}
-.check label{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border:1px solid var(--line-d);border-radius:15px;margin-top:10px;cursor:pointer;line-height:1.55;font-size:.94rem;color:var(--mut-d);transition:.3s;min-height:52px}
-.check label:hover{border-color:var(--amber-d)}
-.check input{width:21px;height:21px;accent-color:var(--amber-d);flex:0 0 auto;margin-top:1px}
-.check label.done{background:var(--paper2);color:var(--ink)}
-.faq{display:grid;gap:12px}
-.faq-item{border:1px solid var(--line-d);border-radius:18px;background:#fffdf8;overflow:hidden}
-.faq-q{width:100%;background:none;border:0;text-align:left;padding:21px 24px;display:flex;justify-content:space-between;gap:18px;align-items:center;color:var(--ink);min-height:64px}
-.faq-q strong{font-family:var(--serif);font-weight:400;font-size:1.13rem;line-height:1.35}
-.faq-q .plus{flex:0 0 auto;width:36px;height:36px;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center;font-size:19px;transition:.4s var(--ease)}
-.faq-item.open .plus{transform:rotate(45deg);background:var(--ink);color:var(--amber2)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .55s var(--ease)}
-.faq-a p{padding:0 24px 24px;color:var(--mut-d);line-height:1.75;font-size:.95rem}
-/* contact */
-.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,64px);margin-top:48px;align-items:start}
-@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
-.rows{display:grid}
-.row{border-bottom:1px solid var(--line);padding:24px 0}
-.row:first-child{padding-top:6px}
-.row .lab{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--amber2);font-weight:800;margin-bottom:9px}
-.row .val{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.45}
-.row a.val{text-decoration:none}.row a.val:hover{color:var(--amber2)}
-.addr-card{border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,40px);background:linear-gradient(160deg,rgba(246,241,231,.08),transparent)}
-.addr-card svg{width:100%;height:auto;border-radius:18px;background:#0b242c}
-.addr-card p{color:var(--mut);line-height:1.7;font-size:.92rem;margin-top:18px}
-.addr-card .btn{margin-top:22px}
-footer{border-top:1px solid var(--line);padding:34px clamp(18px,5vw,72px) 44px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:.82rem;line-height:1.7;background:var(--ink2)}
-footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font-size:1.05rem}
-/* Yang Tech sale card */
-.sale{position:fixed;left:18px;bottom:18px;z-index:250;max-width:min(372px,calc(100vw - 36px));background:rgba(5,12,14,.94);backdrop-filter:blur(16px);border:1px solid rgba(233,169,92,.6);border-radius:22px;padding:20px 22px;color:var(--paper);box-shadow:0 28px 64px rgba(0,0,0,.55)}
-.sale .tag{font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--amber2);font-weight:800}
-.sale strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.22rem;line-height:1.3;margin:9px 0 7px}
-.sale p{font-size:.86rem;line-height:1.6;color:var(--mut);margin-bottom:15px}
-.sale .acts{display:flex;flex-wrap:wrap;gap:9px}
-.sale a{display:inline-flex;align-items:center;min-height:46px;padding:11px 17px;border-radius:999px;text-decoration:none;font-weight:800;font-size:.8rem}
-.sale a.main{background:var(--amber);color:var(--ink)}
-.sale a.alt{border:1px solid var(--line);color:var(--paper)}
-.sale .x{position:absolute;top:9px;right:9px;width:38px;height:38px;border:0;background:none;color:var(--mut);font-size:19px;border-radius:50%}
-.sale.hide{display:none}
-@media(max-width:560px){.sale{left:12px;right:12px;bottom:12px;max-width:none;padding:17px 19px}body{padding-bottom:190px}}
-</style>
 
-<div class="wrap" style="padding:0 clamp(18px,5vw,72px);max-width:1384px;margin:0 auto"><figure class="sa-strip reveal"><img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1600&h=686&q=80" srcset="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=640&h=274&q=80 640w, https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&h=386&q=80 900w, https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1600&h=686&q=80 1600w" sizes="(max-width:900px) 92vw, 1200px" alt="Imagem ilustrativa de óculos de sol diante do mar — não é um produto da Clínica Sanare" width="1600" height="686" loading="lazy" decoding="async"><figcaption><b>Ver bem é viver a paisagem.</b><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figcaption></figure></div>
-
-<!-- SERVICES EXPLORER -->
-<section id="cuidados" class="light" aria-labelledby="cuidados-h">
+<!-- CUIDADOS -->
+<section id="cuidados" aria-labelledby="cuidados-h">
  <div class="wrap">
-  <div class="kicker reveal">Cuidados · explorador</div>
-  <h2 id="cuidados-h" class="reveal">Escolha um cuidado, <i>entenda a visita.</i></h2>
-  <p class="lead reveal">Toque em cada área para ver o que costuma acontecer, o que levar e uma boa pergunta para fazer na consulta. Conteúdo de conceito — serviços, exames e convênios devem ser confirmados com a clínica.</p>
-  <div class="explorer reveal">
+  <div class="sec-head">
+   <p class="kicker rv">Cuidados · explorador — 01</p>
+   <h2 id="cuidados-h" class="rv">Escolha um cuidado,<br><span class="thin">entenda</span> a visita<span class="acc">.</span></h2>
+   <p class="lead rv">Toque em cada área para ver o que costuma acontecer, o que levar e uma boa pergunta para fazer na consulta. Conteúdo de conceito — serviços, exames e convênios devem ser confirmados com a clínica.</p>
+  </div>
+  <div class="explorer rv">
    <div class="tablist" role="tablist" aria-label="Áreas de cuidado" id="tablist"></div>
    <article class="panel" role="tabpanel" id="panel" tabindex="0" aria-live="polite"></article>
   </div>
  </div>
 </section>
 
-<!-- SELECTOR -->
-<section id="seletor" aria-labelledby="seletor-h">
+<!-- SELETOR -->
+<section id="seletor" class="dark" aria-labelledby="seletor-h">
  <div class="wrap">
-  <div class="kicker reveal">Seletor de conversa</div>
-  <h2 id="seletor-h" class="reveal">O que você tem <i>percebido?</i></h2>
-  <p class="lead reveal">Selecione o que mais se aproxima da sua experiência. O seletor sugere por onde começar a conversa na consulta — ele não diagnostica nada.</p>
-  <div class="selector reveal">
-   <div class="chips" id="chips" role="group" aria-label="O que você percebe na visão"></div>
-   <div class="selector-out" id="selectorOut" aria-live="polite"></div>
-   <p class="disclaimer">⚠ Dor ocular intensa, perda súbita de visão, flashes de luz novos ou trauma no olho pedem avaliação urgente — procure atendimento de urgência, não espere por um site-conceito.</p>
+  <div class="sec-head">
+   <p class="kicker rv">Seletor de conversa — 02</p>
+   <h2 id="seletor-h" class="rv">O que você tem<br><span class="thin">percebido</span><span class="acc">?</span></h2>
+   <p class="lead rv">Selecione o que mais se aproxima da sua experiência. O seletor sugere por onde começar a conversa na consulta — ele não diagnostica nada.</p>
+  </div>
+  <div class="chips rv" id="chips" role="group" aria-label="O que você percebe na visão"></div>
+  <div class="sel-out rv" id="selectorOut" aria-live="polite"></div>
+  <p class="warn rv"><b>Atenção</b>Dor ocular intensa, perda súbita de visão, flashes de luz novos ou trauma no olho pedem avaliação urgente — procure atendimento de urgência, não espere por um site-conceito.</p>
+ </div>
+</section>
+
+<!-- A CLÍNICA -->
+<section id="sobre" aria-labelledby="sobre-h">
+ <div class="wrap">
+  <div class="about-grid">
+   <div>
+    <p class="kicker rv">A clínica — 03</p>
+    <h2 id="sobre-h" class="rv" style="margin:22px 0 24px">Escuta antes<br>da técnica<span class="acc">.</span><br><span class="thin">Clareza depois dela.</span></h2>
+    <p class="lead rv">Nesta proposta, a Sanare se apresenta sem números inventados e sem depoimentos fabricados: apenas princípios de atendimento que a clínica pode validar, ajustar ou substituir pelos seus dados reais.</p>
+   </div>
+   <figure class="rv">
+    <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=1000&h=1200&q=80" alt="Exame oftalmológico em equipamento — imagem ilustrativa" width="1000" height="1200" loading="lazy">
+    <figcaption class="figcap"><span>Exame, com calma</span><span class="stock-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figcaption>
+   </figure>
+  </div>
+  <div class="principles">
+   <div class="principle rv"><span class="n">/ 01</span><h3>Consulta completa</h3><p>Da refração ao fundo de olho, a avaliação é apresentada como um todo — não como exames soltos sem explicação.</p></div>
+   <div class="principle rv"><span class="n">/ 02</span><h3>Linguagem clara</h3><p>Cada achado traduzido para a sua rotina: dirigir, ler, trabalhar na tela, cuidar dos filhos.</p></div>
+   <div class="principle rv"><span class="n">/ 03</span><h3>Acompanhamento</h3><p>O retorno faz parte do plano desde a primeira visita, para crianças, adultos e idosos.</p></div>
   </div>
  </div>
 </section>
 
-<!-- ABOUT -->
-<section id="sobre" aria-labelledby="sobre-h" style="padding-top:0">
+<!-- PROCESSO -->
+<section id="processo" aria-labelledby="processo-h" style="padding-top:0">
  <div class="wrap">
-  <div class="kicker reveal">A clínica</div>
-  <h2 id="sobre-h" class="reveal">Escuta antes da técnica. <i>Clareza depois dela.</i></h2>
-  <p class="lead reveal">Nesta proposta, a Sanare se apresenta sem números inventados e sem depoimentos fabricados: apenas princípios de atendimento que a clínica pode validar, ajustar ou substituir pelos seus dados reais.</p>
-  <div class="sa-about-split">
-   <figure class="reveal"><img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&h=1200&q=80" srcset="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=650&h=867&q=80 650w, https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&h=1200&q=80 900w" sizes="(max-width:860px) 92vw, 480px" alt="Imagem ilustrativa de óculos de grau sobre mesa de madeira ao entardecer — não é um produto da Clínica Sanare" width="900" height="1200" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figure>
-   <div class="principles">
-   <article class="principle reveal"><span class="n">01</span><h3>Consulta completa</h3><p>Da refração ao fundo de olho, a avaliação é apresentada como um todo — não como exames soltos sem explicação.</p></article>
-   <article class="principle reveal"><span class="n">02</span><h3>Linguagem clara</h3><p>Cada achado traduzido para a sua rotina: dirigir, ler, trabalhar na tela, cuidar dos filhos.</p></article>
-   <article class="principle reveal"><span class="n">03</span><h3>Acompanhamento</h3><p>O retorno faz parte do plano desde a primeira visita, para crianças, adultos e idosos.</p></article>
+  <div class="process">
+   <div class="sticky">
+    <p class="kicker rv">Processo — 04</p>
+    <h2 id="processo-h" class="rv" style="margin:22px 0 24px">Da ligação<br>ao retorno,<br><span class="thin">em quatro tempos</span><span class="acc">.</span></h2>
+    <p class="lead rv">Percorra a linha do tempo: cada etapa mostra o que preparar e o que esperar.</p>
+   </div>
+   <div class="steps" id="steps"><span class="prog" id="stepsProg" aria-hidden="true"></span></div>
+  </div>
+  <div class="bring">
+   <figure class="rv">
+    <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&h=800&q=80" alt="Close de um olho durante avaliação — imagem ilustrativa" width="1000" height="800" loading="lazy">
+    <figcaption class="figcap"><span>O olhar, de perto</span><span class="stock-tag">Imagem ilustrativa · Unsplash</span></figcaption>
+   </figure>
+   <div class="rv">
+    <p class="kicker">Antes de sair de casa</p>
+    <h3 style="margin-top:20px">Traga os óculos<br>que você usa hoje</h3>
+    <p>Eles contam metade da história: grau atual, adaptação e o que já não funciona. Junto com receitas e exames anteriores, ajudam a consulta a começar do ponto certo — sem repetir o que já foi medido.</p>
    </div>
   </div>
  </div>
 </section>
 
-<!-- PROCESS TIMELINE -->
-<section id="processo" class="light" aria-labelledby="processo-h">
+<!-- GALERIA -->
+<section id="galeria" aria-labelledby="gal-h" style="padding-top:0">
  <div class="wrap">
-  <div class="kicker reveal">Processo</div>
-  <h2 id="processo-h" class="reveal">Da ligação ao retorno, <i>em quatro tempos.</i></h2>
-  <p class="lead reveal">Percorra a linha do tempo: cada etapa mostra o que preparar e o que esperar.</p>
-  <div class="sa-split reveal">
-   <figure><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&h=800&q=80" srcset="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=700&h=560&q=80 700w, https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&h=800&q=80 1000w" sizes="(max-width:860px) 92vw, 520px" alt="Imagem ilustrativa de óculos de grau sobre um livro — não é um produto da Clínica Sanare" width="1000" height="800" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash</span></figure>
-   <div class="sa-split-copy"><h3>Traga os óculos que você usa hoje</h3><p>Eles contam metade da história: grau atual, adaptação e o que já não funciona. Junto com receitas e exames anteriores, ajudam a consulta a começar do ponto certo — sem repetir o que já foi medido.</p></div>
+  <div class="sec-head">
+   <p class="kicker rv">Galeria ilustrativa — 05</p>
+   <h2 id="gal-h" class="rv">Instrumentos do olhar,<br><span class="thin">desenhados</span><span class="acc">.</span></h2>
+   <p class="lead rv">Nesta galeria, ilustrações editoriais desenhadas em código. As fotos de banco usadas em outras seções são identificadas como ilustrativas — nenhuma finge ser a clínica, a equipe ou um paciente.</p>
   </div>
-  <div class="timeline reveal">
-   <div class="tl-track" role="tablist" aria-label="Etapas do atendimento" id="tlTrack"><span class="tl-fill" id="tlFill"></span></div>
-   <div class="tl-panel" id="tlPanel" aria-live="polite"></div>
-  </div>
- </div>
-</section>
-
-<!-- GALLERY -->
-<section id="galeria" aria-labelledby="galeria-h">
- <div class="wrap">
-  <div class="kicker reveal">Galeria ilustrativa</div>
-  <h2 id="galeria-h" class="reveal">Instrumentos do olhar, <i>desenhados.</i></h2>
-  <p class="lead reveal">Nesta galeria, ilustrações editoriais em código. As fotos de banco usadas em outras seções são identificadas como ilustrativas — nenhuma finge ser a clínica, a equipe ou um paciente.</p>
-  <div class="gal reveal" id="gal">
+  <div class="gal rv">
    <div class="gal-stage" id="galStage"></div>
-   <div class="gal-controls">
+   <div class="gal-ctl">
+    <button class="arrow" id="galPrev" aria-label="Ilustração anterior">←</button>
+    <button class="arrow" id="galNext" aria-label="Próxima ilustração">→</button>
+    <div class="dots" id="galDots"></div>
     <span class="gal-count" id="galCount" aria-live="polite"></span>
-    <div class="dots" id="galDots" role="group" aria-label="Ir para ilustração"></div>
-    <div class="gal-btns">
-     <button class="gal-btn" id="galPrev" aria-label="Ilustração anterior">←</button>
-     <button class="gal-btn" id="galNext" aria-label="Próxima ilustração">→</button>
-    </div>
    </div>
   </div>
  </div>
 </section>
 
-<!-- FAQ + CHECKLIST -->
-<section id="faq" class="light" aria-labelledby="faq-h">
+<!-- PREPARO + FAQ -->
+<section id="faq" aria-labelledby="faq-h" style="padding-top:0">
  <div class="wrap">
-  <div class="kicker reveal">Antes da visita</div>
-  <h2 id="faq-h" class="reveal">Prepare-se, <i>sem ansiedade.</i></h2>
+  <div class="sec-head">
+   <p class="kicker rv">Antes da visita — 06</p>
+   <h2 id="faq-h" class="rv">Prepare-se,<br><span class="thin">sem ansiedade</span><span class="acc">.</span></h2>
+  </div>
   <div class="split">
-   <div class="check reveal">
+   <div class="check rv">
     <h3>Checklist da consulta</h3>
     <p>Marque o que já está separado. A barra mostra o seu preparo — nada é enviado a lugar nenhum.</p>
     <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
     <p class="meter-label" id="meterLabel" aria-live="polite">0 de 5 itens prontos</p>
     <div id="checklist"></div>
    </div>
-   <div class="faq reveal" id="faqList"></div>
+   <div class="faq rv" id="faqList" aria-label="Dúvidas frequentes"></div>
   </div>
  </div>
 </section>
 
-<!-- CONTACT / CTA -->
-<section id="contato" aria-labelledby="contato-h">
+<!-- CONTATO -->
+<section id="contato" class="dark contact" aria-labelledby="contato-h">
  <div class="wrap">
-  <div class="kicker reveal">Contato</div>
-  <h2 id="contato-h" class="reveal">Vamos cuidar da sua <i>visão.</i></h2>
+  <p class="kicker rv">Contato — 07</p>
+  <h2 id="contato-h" class="rv" style="margin:22px 0 36px">Vamos cuidar<br><span class="thin">da sua</span> visão<span class="acc">.</span></h2>
+  <p class="rv"><a class="phone-big" href="tel:+551936337007">(19) 3633<i>-</i>7007</a></p>
+  <div class="acts rv">
+   <a class="btn light" href="tel:+551936337007">Ligar para agendar <span class="arw">↗</span></a>
+   <a class="btn outline-l" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Dr.+Oscar+Piraj%C3%A1+Martins%2C+48%2C+S%C3%A3o+Jo%C3%A3o+da+Boa+Vista+-+SP" target="_blank" rel="noopener">Ver rota no mapa <span class="arw">↗</span></a>
+  </div>
   <div class="contact-grid">
-   <div class="reveal">
-    <div class="rows">
-     <div class="row"><div class="lab">Endereço (a confirmar)</div><div class="val">Av. Dr. Oscar Pirajá Martins, 48 — Jardim Santo André<br>São João da Boa Vista, SP</div></div>
-     <div class="row"><div class="lab">Telefone</div><a class="val" href="tel:+551936337007">(19) 3633-7007</a></div>
-     <div class="row"><div class="lab">Horário</div><div class="val">Segunda a sexta, mediante agendamento<br><small style="font-size:.85rem;color:var(--mut)">Horários exatos a confirmar com a clínica.</small></div></div>
-    </div>
-    <div class="hero-actions" style="margin-top:30px">
-     <a class="btn solid" href="tel:+551936337007">Ligar para agendar ↗</a>
-     <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Dr.+Oscar+Piraj%C3%A1+Martins%2C+48%2C+S%C3%A3o+Jo%C3%A3o+da+Boa+Vista+-+SP" target="_blank" rel="noopener noreferrer">Ver rota no mapa ↗</a>
-    </div>
-   </div>
-   <div class="addr-card reveal">
-    <figure class="sa-contact-photo"><img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1000&h=563&q=80" srcset="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=700&h=394&q=80 700w, https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1000&h=563&q=80 1000w" sizes="(max-width:900px) 92vw, 520px" alt="Imagem ilustrativa de óculos de sol em close — não é um produto da Clínica Sanare" width="1000" height="563" loading="lazy" decoding="async"><span class="sa-tag">Imagem ilustrativa · Unsplash — não é a clínica</span></figure>
-    <svg viewBox="0 0 520 300" role="img" aria-label="Mapa esquemático ilustrativo, sem escala, indicando o bairro Jardim Santo André">
-     <rect width="520" height="300" fill="#0b242c"/>
-     <g stroke="#2a5563" stroke-width="14" stroke-linecap="round"><path d="M-10 210 H530"/><path d="M120 -10 V310"/><path d="M330 -10 C310 110 370 200 350 310"/><path d="M-10 80 C150 60 330 110 530 70"/></g>
-     <g stroke="#f6f1e7" stroke-opacity=".35" stroke-dasharray="10 12"><path d="M-10 210 H530"/><path d="M120 -10 V310"/></g>
-     <circle cx="330" cy="150" r="46" fill="none" stroke="#e9a95c" stroke-opacity=".5"/><circle cx="330" cy="150" r="72" fill="none" stroke="#e9a95c" stroke-opacity=".22"/>
-     <path d="M330 104c-22 0-38 16-38 36 0 27 38 58 38 58s38-31 38-58c0-20-16-36-38-36z" fill="#e9a95c"/><circle cx="330" cy="141" r="14" fill="#07181d"/>
-     <text x="330" y="238" text-anchor="middle" fill="#f6f1e7" font-family="Georgia,serif" font-size="21" font-style="italic">Jardim Santo André</text>
-     <text x="330" y="264" text-anchor="middle" fill="#c9c2b2" font-size="12" letter-spacing="3">ESQUEMA ILUSTRATIVO · SEM ESCALA</text>
+   <dl class="c-rows rv">
+    <div><dt>Endereço</dt><dd>Av. Dr. Oscar Pirajá Martins, 48 — Jardim Santo André<small>São João da Boa Vista, SP · a confirmar com a clínica</small></dd></div>
+    <div><dt>Telefone</dt><dd><a href="tel:+551936337007">(19) 3633-7007</a><small>Ligação — nenhum WhatsApp da clínica é afirmado neste conceito</small></dd></div>
+    <div><dt>Horário</dt><dd>Segunda a sexta, mediante agendamento<small>Horários exatos a confirmar com a clínica</small></dd></div>
+   </dl>
+   <div class="map-card rv">
+    <svg viewBox="0 0 520 320" role="img" aria-label="Mapa esquemático ilustrativo do Jardim Santo André, sem escala">
+     <rect width="520" height="320" fill="#161c16"/>
+     <g stroke="rgba(250,250,246,.16)" stroke-width="10">
+      <path d="M-10 90 H530"/><path d="M-10 210 H530"/><path d="M110 -10 V330"/><path d="M300 -10 V330"/><path d="M430 -10 V330"/>
+     </g>
+     <path d="M-10 270 C140 240 300 290 530 240" stroke="rgba(250,250,246,.28)" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+     <g font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2" fill="#9aa294">
+      <text x="24" y="76">AV. DR. OSCAR PIRAJÁ MARTINS</text>
+      <text x="24" y="196">JARDIM SANTO ANDRÉ</text>
+      <text x="330" y="306">ESQUEMA · SEM ESCALA</text>
+     </g>
+     <circle cx="300" cy="90" r="34" fill="none" stroke="#d9481c" stroke-width="1.5" stroke-dasharray="4 6"/>
+     <circle cx="300" cy="90" r="9" fill="#d9481c"/>
+     <text x="300" y="52" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="17" font-weight="600" fill="#fafaf6">Clínica Sanare · nº 48</text>
     </svg>
-    <p>Mapa esquemático desenhado em código — não é uma foto do local nem substitui a rota. Use o botão ao lado para abrir o endereço no seu aplicativo de mapas.</p>
+    <p>Mapa esquemático desenhado em código — não é uma foto do local nem substitui a rota. Use o botão para abrir o endereço no seu aplicativo de mapas.</p>
+    <a class="btn outline-l" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Dr.+Oscar+Piraj%C3%A1+Martins%2C+48%2C+S%C3%A3o+Jo%C3%A3o+da+Boa+Vista+-+SP" target="_blank" rel="noopener">Abrir no mapa <span class="arw">↗</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- YANG TECH -->
+<section id="yangtech" class="sale-sec" aria-labelledby="yt-h">
+ <div class="wrap sale-grid">
+  <div class="rv">
+   <p class="kicker">Yang Tech · conceito à venda</p>
+   <h2 id="yt-h" style="margin-top:22px">Quer este site<br><span class="thin">para a sua</span> clínica<span class="acc">?</span></h2>
+  </div>
+  <div class="rv">
+   <p class="lead">Este conceito foi criado pela Yang Tech para mostrar como a Clínica Sanare pode se apresentar online. Ainda não é o site oficial — textos, serviços, fotos reais, contatos e agendamento são ajustados e confirmados com a clínica antes de publicar.</p>
+   <div class="sale-acts">
+    <a class="btn light" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20do%20site%20da%20Cl%C3%ADnica%20Sanare%20e%20quero%20este%20site." target="_blank" rel="noopener">WhatsApp Yang Tech · +55 19 99914-8596 <span class="arw">→</span></a>
+    <a class="btn outline-l" href="mailto:earth.tupa@gmail.com?subject=Conceito%20Cl%C3%ADnica%20Sanare">earth.tupa@gmail.com</a>
    </div>
   </div>
  </div>
@@ -488,290 +539,334 @@ footer .fmark{font-family:var(--serif);font-style:italic;color:var(--paper);font
 </main>
 
 <footer>
- <div><span class="fmark">Clínica Sanare</span><br>Conceito de site Yang Tech — não é o site oficial.<br>Sem depoimentos ou estatísticas inventadas; fotos de banco identificadas como ilustrativas.</div>
- <div>São João da Boa Vista, SP<br><a href="tel:+551936337007">(19) 3633-7007</a></div>
- <div id="yangtech">Quer este site para a sua clínica?<br><a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20do%20site%20da%20Cl%C3%ADnica%20Sanare%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer">WhatsApp Yang Tech · +55 19 99914-8596</a><br><a href="mailto:earth.tupa@gmail.com?subject=Conceito%20Cl%C3%ADnica%20Sanare">earth.tupa@gmail.com</a></div>
+ <div class="wrap foot">
+  <div>
+   <p class="fbrand">San<i>a</i>re</p>
+   <p style="margin-top:12px">Conceito de site criado pela Yang Tech — não é o site oficial.<br>Sem depoimentos ou estatísticas inventadas; fotos de banco identificadas como ilustrativas.</p>
+  </div>
+  <div>
+   <p>São João da Boa Vista, SP<br><a href="tel:+551936337007">(19) 3633-7007</a></p>
+  </div>
+  <div>
+   <p>Quer este site para a sua clínica?<br><a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20do%20site%20da%20Cl%C3%ADnica%20Sanare%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp Yang Tech · +55 19 99914-8596</a><br><a href="mailto:earth.tupa@gmail.com?subject=Conceito%20Cl%C3%ADnica%20Sanare">earth.tupa@gmail.com</a></p>
+  </div>
+  <p class="legal">Endereço, telefone, serviços e horários exibidos neste conceito devem ser confirmados com a Clínica Sanare antes de qualquer publicação oficial.</p>
+ </div>
 </footer>
 
-<aside class="sale" id="saleCard" aria-label="Proposta Yang Tech">
- <button class="x" id="saleClose" aria-label="Fechar proposta Yang Tech">×</button>
+<aside class="sale-card" id="saleCard" aria-label="Conceito Yang Tech à venda">
+ <button class="x" id="saleClose" aria-label="Fechar aviso">×</button>
  <span class="tag">Conceito · Yang Tech</span>
  <strong>Gostou deste site para a Sanare?</strong>
  <p>Ele ainda não é o site oficial. Fale com a Yang Tech para publicar, ajustar textos, fotos reais e contatos.</p>
  <div class="acts">
-  <a class="main" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20do%20site%20da%20Cl%C3%ADnica%20Sanare%20e%20quero%20este%20site." target="_blank" rel="noopener noreferrer">WhatsApp +55 19 99914-8596</a>
+  <a class="main" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20do%20site%20da%20Cl%C3%ADnica%20Sanare%20e%20quero%20este%20site." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
   <a class="alt" href="mailto:earth.tupa@gmail.com?subject=Conceito%20Cl%C3%ADnica%20Sanare">earth.tupa@gmail.com</a>
  </div>
 </aside>
 
-<script defer src="vendor/gsap/gsap.min.js" onerror="this.remove()"></script>
-<script defer src="vendor/gsap/ScrollTrigger.min.js" onerror="this.remove()"></script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded',function(){
 (function(){
 "use strict";
-var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var hasGsap=typeof window.gsap!=="undefined";
+if(reduced)document.documentElement.classList.add("reduced");
+if(!hasGsap)document.documentElement.classList.add("no-gsap");
+if(hasGsap&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 
-/* strip */
-var words=['Consulta completa','Refração','Fundo de olho','Lentes & óculos','Catarata','Glaucoma','Saúde ocular infantil','Retorno acompanhado'];
-var half=words.map(function(w){return '<span>'+w+' <b>✦</b></span>'}).join('');
-$('#stripTrack').innerHTML=half+half;
-
-/* nav */
-var burger=$('#burger'),links=$('#navLinks');
-burger.addEventListener('click',function(){var o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'×':'☰';});
-$$('a',links).forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='☰';});});
-
-/* progress + active nav */
-var secs=$$('main section[id]');
-addEventListener('scroll',function(){
- var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
- $('#progress').style.width=(p*100)+'%';
- var cur='';secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.id;});
- $$('a',links).forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur);});
+/* menu + progress */
+var burger=$("#burger"),mnav=$("#mnav");
+function setMenu(open){
+ mnav.classList.toggle("open",open);
+ burger.setAttribute("aria-expanded",open?"true":"false");
+ burger.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
+ burger.textContent=open?"×":"☰";
+ document.body.style.overflow=open?"hidden":"";
+}
+burger.addEventListener("click",function(){setMenu(!mnav.classList.contains("open"))});
+$$("a",mnav).forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&mnav.classList.contains("open"))setMenu(false);
+});
+window.addEventListener("scroll",function(){
+ var h=document.documentElement;
+ var p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);
+ $("#progress").style.width=(p*100)+"%";
 },{passive:true});
 
-/* reveal */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
-$$('.reveal').forEach(function(el){io.observe(el);});
-
-/* iris rays */
-var rays='',i,a,x1,y1,x2,y2;
-for(i=0;i<72;i++){a=i/72*Math.PI*2;x1=200+Math.cos(a)*62;y1=200+Math.sin(a)*62;x2=200+Math.cos(a)*(132+(i%3)*6);y2=200+Math.sin(a)*(132+(i%3)*6);
- rays+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"/>';}
-$('#irisRays').innerHTML=rays;
+/* strip */
+var words=["Consulta completa","Refração","Fundo de olho","Lentes & óculos","Catarata","Glaucoma","Saúde ocular infantil","Retorno acompanhado"];
+var half=words.map(function(w){return "<span>"+w+"<b>+</b></span>"}).join("");
+$("#stripTrack").innerHTML=half+half;
 
 /* focus lab: 50 = sharpest */
-var range=$('#focusRange'),svg=$('#irisSvg'),out=$('#focusOut'),read=$('#focusReadout'),pupil=$('#pupil');
+var range=$("#focusRange"),labImg=$("#labImg"),labChart=$("#labChart"),
+    out=$("#focusOut"),read=$("#focusReadout");
 function setFocus(){
- var v=+range.value,d=Math.abs(v-50)/50,blur=(d*9).toFixed(2);
- svg.style.filter='blur('+blur+'px) saturate('+(1-d*.35).toFixed(2)+')';
- pupil.setAttribute('r',(58-d*10).toFixed(1));
- out.textContent=v+'%';
- read.textContent=d<.08?'Foco · nítido ✓':(v<50?'Foco · perto embaça':'Foco · longe embaça');
+ var v=+range.value,d=Math.abs(v-50)/50,blur=(d*11).toFixed(2);
+ var f="blur("+blur+"px) saturate("+(1-d*.3).toFixed(2)+")";
+ labImg.style.filter=f;labChart.style.filter=f;
+ labImg.style.transform="scale("+(1+d*.05).toFixed(3)+")";
+ out.textContent=v+"%";
+ read.innerHTML=d<.08?"Foco · <b>nítido</b>":(v<50?"Foco · <b>perto embaça</b>":"Foco · <b>longe embaça</b>");
 }
-range.addEventListener('input',setFocus);setFocus();
+range.addEventListener("input",setFocus);setFocus();
 
-/* hero canvas particles + parallax */
-var cv=$('#heroCanvas'),ctx=cv.getContext('2d'),pts=[],mx=.5,my=.5;
-function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
- pts=Array.from({length:innerWidth<640?28:Math.min(90,cv.width/14)},function(){return{x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,s:Math.random()*.35+.08,o:Math.random()*.6+.15};});}
-size();addEventListener('resize',size);
-var cvOn=true;new IntersectionObserver(function(es){cvOn=es[0].isIntersecting;}).observe(cv);
-(function loop(){
- if(cvOn&&!document.hidden){ctx.clearRect(0,0,cv.width,cv.height);
- pts.forEach(function(p){p.y-=p.s;if(p.y<-4){p.y=cv.height+4;p.x=Math.random()*cv.width;}
-  ctx.beginPath();ctx.arc(p.x+(mx-.5)*22*p.r,p.y+(my-.5)*22*p.r,p.r,0,7);
-  ctx.fillStyle='rgba(244,205,150,'+p.o+')';ctx.fill();});}
- if(!reduced)requestAnimationFrame(loop);
-})();
-var hero=$('#hero');
-hero.addEventListener('pointermove',function(e){
- if(!matchMedia('(pointer:fine)').matches||innerWidth<821)return;
- var r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;
- if(reduced)return;
- $$('[data-depth]',hero).forEach(function(el){var d=+el.dataset.depth;
-  el.style.transform='translate('+((mx-.5)*d).toFixed(1)+'px,'+((my-.5)*d).toFixed(1)+'px)';});
- var card=$('#irisCard');
- card.style.transform='perspective(1100px) rotateY('+((mx-.5)*7).toFixed(2)+'deg) rotateX('+((.5-my)*7).toFixed(2)+'deg)';
-});
-hero.addEventListener('pointerleave',function(){$('#irisCard').style.transform='';});
-
-/* ---- DATA ---- */
+/* ---- cuidados ---- */
 var SERVICES=[
- {tag:'Avaliação geral',t:'Consulta oftalmológica completa',d:'O ponto de partida: história visual, acuidade, refração, pressão ocular e exame do fundo de olho, com explicação do que foi encontrado e do que merece acompanhamento.',
-  exp:['Conversa sobre sintomas, rotina e histórico','Medidas de grau e pressão ocular','Exame das estruturas do olho, com ou sem dilatação'],bring:['Óculos ou lentes atuais','Receitas anteriores, se tiver','Lista de medicamentos em uso'],
-  ask:'“O que mudou desde o meu último exame — e o que devo observar até o retorno?”'},
- {tag:'Grau & conforto',t:'Lentes de contato e óculos',d:'Prescrição pensada para o seu dia: tela, direção, leitura e esporte pedem soluções diferentes. A adaptação é acompanhada, não apenas entregue.',
-  exp:['Refração cuidadosa, olho a olho','Conversa sobre hábitos e tempo de tela','Orientação de adaptação e cuidados'],bring:['Óculos atuais','Caixinha e estojo das lentes, se usa','Sua queixa principal anotada'],
-  ask:'“Para a minha rotina, o que funciona melhor: óculos, lentes — ou os dois?”'},
- {tag:'Acompanhamento',t:'Catarata & glaucoma',d:'Condições que pedem constância: diagnóstico, acompanhamento clínico e conversa honesta sobre tempos, opções e sinais de alerta. Sem promessas neste conceito — decisões são clínicas e individuais.',
-  exp:['Avaliação do cristalino e do nervo óptico','Pressão ocular e exames complementares quando indicados','Plano de acompanhamento com retornos definidos'],bring:['Exames anteriores','Colírios em uso (ou os frascos)','Acompanhante, se houver dilatação'],
-  ask:'“Qual é o plano de acompanhamento — e quais sinais devem me fazer voltar antes?”'},
- {tag:'Infância',t:'Saúde ocular infantil',d:'Exame adaptado ao tempo da criança, com abordagem tranquila e orientação para a família sobre escola, telas e sinais que merecem atenção.',
-  exp:['Avaliação adequada à idade','Conversa com responsáveis sobre rotina e escola','Orientação clara sobre próximos passos'],bring:['Caderneta de saúde da criança','Óculos atuais, se já usa','Dúvidas anotadas da família'],
-  ask:'“O que devo observar em casa e na escola até a próxima avaliação?”'},
- {tag:'Exames',t:'Exames de imagem e complementares',d:'Retinografia, tonometria e outros exames complementares ajudam a documentar e comparar a saúde ocular ao longo do tempo — quando indicados para o seu caso.',
-  exp:['Exame explicado antes de começar','Registro para comparação futura','Resultado interpretado em consulta'],bring:['Pedido ou indicação, se tiver','Exames de imagem anteriores','Óculos escuros, caso dilate a pupila'],
-  ask:'“O que este exame mostra que o exame clínico sozinho não mostraria?”'}
+{tag:"Avaliação geral",t:"Consulta oftalmológica completa",
+ d:"O ponto de partida: história visual, acuidade, refração, pressão ocular e exame do fundo de olho, com explicação do que foi encontrado e do que merece acompanhamento.",
+ exp:["Conversa sobre sintomas, rotina e histórico","Medidas de grau e pressão ocular","Exame das estruturas do olho, com ou sem dilatação"],
+ bring:["Óculos ou lentes atuais","Receitas anteriores, se tiver","Lista de medicamentos em uso"],
+ ask:"“O que mudou desde o meu último exame — e o que devo observar até o retorno?”"},
+{tag:"Grau & conforto",t:"Lentes de contato e óculos",
+ d:"Prescrição pensada para o seu dia: tela, direção, leitura e esporte pedem soluções diferentes. A adaptação é acompanhada, não apenas entregue.",
+ exp:["Refração cuidadosa, olho a olho","Conversa sobre hábitos e tempo de tela","Orientação de adaptação e cuidados"],
+ bring:["Óculos atuais","Caixinha e estojo das lentes, se usa","Sua queixa principal anotada"],
+ ask:"“Para a minha rotina, o que funciona melhor: óculos, lentes — ou os dois?”"},
+{tag:"Acompanhamento",t:"Catarata & glaucoma",
+ d:"Condições que pedem constância: diagnóstico, acompanhamento clínico e conversa honesta sobre tempos, opções e sinais de alerta. Sem promessas neste conceito — decisões são clínicas e individuais.",
+ exp:["Avaliação do cristalino e do nervo óptico","Pressão ocular e exames complementares quando indicados","Plano de acompanhamento com retornos definidos"],
+ bring:["Exames anteriores","Colírios em uso (ou os frascos)","Acompanhante, se houver dilatação"],
+ ask:"“Qual é o plano de acompanhamento — e quais sinais devem me fazer voltar antes?”"},
+{tag:"Infância",t:"Saúde ocular infantil",
+ d:"Exame adaptado ao tempo da criança, com abordagem tranquila e orientação para a família sobre escola, telas e sinais que merecem atenção.",
+ exp:["Avaliação adequada à idade","Conversa com responsáveis sobre rotina e escola","Orientação clara sobre próximos passos"],
+ bring:["Caderneta de saúde da criança","Óculos atuais, se já usa","Dúvidas anotadas da família"],
+ ask:"“O que devo observar em casa e na escola até a próxima avaliação?”"},
+{tag:"Exames",t:"Exames de imagem e complementares",
+ d:"Retinografia, tonometria e outros exames complementares ajudam a documentar e comparar a saúde ocular ao longo do tempo — quando indicados para o seu caso.",
+ exp:["Exame explicado antes de começar","Registro para comparação futura","Resultado interpretado em consulta"],
+ bring:["Pedido ou indicação, se tiver","Exames de imagem anteriores","Óculos escuros, caso dilate a pupila"],
+ ask:"“O que este exame mostra que o exame clínico sozinho não mostraria?”"}
 ];
-var tablist=$('#tablist'),panel=$('#panel');
+var tablist=$("#tablist"),panel=$("#panel");
 SERVICES.forEach(function(s,i){
- var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');
- b.setAttribute('aria-selected',i===0?'true':'false');b.id='tab-'+i;b.setAttribute('aria-controls','panel');
- b.innerHTML='<span class="n">0'+(i+1)+'</span><strong>'+s.t+'</strong>';
- b.addEventListener('click',function(){selectService(i,true);});
- b.addEventListener('keydown',function(e){
-  if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();selectService((i+1)%SERVICES.length,true);}
-  if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();selectService((i-1+SERVICES.length)%SERVICES.length,true);}});
+ var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");
+ b.setAttribute("aria-selected",i===0?"true":"false");b.id="tab-"+i;b.setAttribute("aria-controls","panel");
+ b.innerHTML='<span class="n">0'+(i+1)+" — "+s.tag+"</span><strong>"+s.t+"</strong>";
+ b.addEventListener("click",function(){selectService(i)});
+ b.addEventListener("keydown",function(e){
+  if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();selectService((i+1)%SERVICES.length,true)}
+  if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();selectService((i-1+SERVICES.length)%SERVICES.length,true)}
+ });
  tablist.appendChild(b);
 });
 function selectService(i,focus){
- $$('.tab',tablist).forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');});
+ $$(".tab",tablist).forEach(function(t,j){t.setAttribute("aria-selected",j===i?"true":"false")});
  var s=SERVICES[i];
- panel.innerHTML='<span class="tag">'+s.tag+'</span><h3>'+s.t+'</h3><p>'+s.d+'</p>'+
-  '<div class="panel-cols"><div><h4>O que costuma acontecer</h4><ul>'+s.exp.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'+
-  '<div><h4>Leve com você</h4><ul>'+s.bring.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>'+
-  '<p class="ask"><b>Uma boa pergunta:</b> '+s.ask+'</p>';
- if(window.gsap&&!reduced)gsap.from(panel.children,{y:18,opacity:0,duration:.6,stagger:.06,ease:'power3.out',clearProps:'all'});
- if(focus&&document.activeElement&&document.activeElement.classList.contains('tab'))$('#tab-'+i).focus();
+ panel.setAttribute("aria-labelledby","tab-"+i);
+ panel.innerHTML='<span class="bignum" aria-hidden="true">0'+(i+1)+'</span>'
+  +'<span class="tag">'+s.tag+"</span><h3>"+s.t+"</h3><p>"+s.d+"</p>"
+  +'<div class="panel-cols"><div><h4>O que costuma acontecer</h4><ul>'
+  +s.exp.map(function(x){return "<li>"+x+"</li>"}).join("")
+  +'</ul></div><div><h4>Leve com você</h4><ul>'
+  +s.bring.map(function(x){return "<li>"+x+"</li>"}).join("")
+  +'</ul></div></div><p class="ask"><b>Uma boa pergunta</b>'+s.ask+"</p>";
+ if(hasGsap&&!reduced)gsap.from(panel.children,{y:24,opacity:0,duration:.6,stagger:.06,ease:"power3.out",clearProps:"all"});
+ if(focus)$("#tab-"+i).focus();
 }
-selectService(0,false);
+selectService(0);
 
-/* selector */
+/* ---- seletor ---- */
 var CONCERNS=[
- {c:'Longe embaça (placas, TV)',h:'Comece pela refração',p:'Dificuldade para longe costuma abrir a conversa sobre grau e correção. Na consulta, conte quando percebeu e se piora à noite ou ao dirigir.',s:1},
- {c:'Perto cansa (celular, leitura)',h:'Converse sobre visão de perto',p:'Cansaço para perto merece avaliação do grau e da rotina de telas. Anote a distância em que lê com conforto e há quanto tempo isso mudou.',s:0},
- {c:'Olho seco / ardência',h:'Leve a queixa completa',p:'Ardência, areia nos olhos e vermelhidão têm várias causas possíveis. Conte sobre telas, ar-condicionado, lentes e colírios que já usa — sem automedicar.',s:0},
- {c:'Histórico familiar de glaucoma',h:'Peça avaliação do nervo óptico',p:'Histórico na família é informação valiosa: leve quem teve, em que idade, e peça para conversar sobre pressão ocular e acompanhamento.',s:2},
- {c:'Criança aperta os olhos',h:'Avaliação infantil sem pressa',p:'Apertar os olhos, aproximar-se da TV ou perder o lugar na leitura são sinais para contar na consulta infantil, junto com o desempenho na escola.',s:3},
- {c:'Só quero revisar tudo',h:'Consulta completa, do início',p:'Revisão periódica é o melhor uso da consulta completa: medidas, fundo de olho e um plano de retorno combinado com você.',s:0}
+{c:"Longe embaça (placas, TV)",h:"Comece pela refração",s:1,
+ p:"Dificuldade para longe costuma abrir a conversa sobre grau e correção. Na consulta, conte quando percebeu e se piora à noite ou ao dirigir."},
+{c:"Perto cansa (celular, leitura)",h:"Converse sobre visão de perto",s:0,
+ p:"Cansaço para perto merece avaliação do grau e da rotina de telas. Anote a distância em que lê com conforto e há quanto tempo isso mudou."},
+{c:"Olho seco / ardência",h:"Leve a queixa completa",s:0,
+ p:"Ardência, areia nos olhos e vermelhidão têm várias causas possíveis. Conte sobre telas, ar-condicionado, lentes e colírios que já usa — sem automedicar."},
+{c:"Histórico familiar de glaucoma",h:"Peça avaliação do nervo óptico",s:2,
+ p:"Histórico na família é informação valiosa: leve quem teve, em que idade, e peça para conversar sobre pressão ocular e acompanhamento."},
+{c:"Criança aperta os olhos",h:"Avaliação infantil sem pressa",s:3,
+ p:"Apertar os olhos, aproximar-se da TV ou perder o lugar na leitura são sinais para contar na consulta infantil, junto com o desempenho na escola."},
+{c:"Só quero revisar tudo",h:"Consulta completa, do início",s:0,
+ p:"Revisão periódica é o melhor uso da consulta completa: medidas, fundo de olho e um plano de retorno combinado com você."}
 ];
-var chips=$('#chips'),sOut=$('#selectorOut');
+var chips=$("#chips"),sOut=$("#selectorOut");
 function showConcern(i){
- $$('.chip',chips).forEach(function(c,j){c.setAttribute('aria-pressed',j===i?'true':'false');});
+ $$(".chip",chips).forEach(function(c,j){c.setAttribute("aria-pressed",j===i?"true":"false")});
  var k=CONCERNS[i];
- sOut.innerHTML='<span class="big">→</span><div><h3>'+k.h+'</h3><p>'+k.p+'</p>'+
-  '<p style="margin-top:16px"><a class="btn solid" href="#cuidados" data-goto="'+k.s+'">Ver no explorador de cuidados</a></p></div>';
- var go=$('[data-goto]',sOut);
- go.addEventListener('click',function(){selectService(+go.dataset.goto,false);});
- if(window.gsap&&!reduced)gsap.from(sOut.children,{y:16,opacity:0,duration:.55,stagger:.08,ease:'power3.out',clearProps:'all'});
+ sOut.innerHTML='<span class="big" aria-hidden="true">→</span><div><h3>'+k.h+"</h3><p>"+k.p+"</p>"
+  +'<a class="btn light" href="#cuidados" data-goto="'+k.s+'">Ver no explorador de cuidados <span class="arw">↑</span></a></div>';
+ var go=$("[data-goto]",sOut);
+ go.addEventListener("click",function(){selectService(+go.getAttribute("data-goto"))});
+ if(hasGsap&&!reduced)gsap.from(sOut.children,{y:22,opacity:0,duration:.55,stagger:.08,ease:"power3.out",clearProps:"all"});
 }
 CONCERNS.forEach(function(k,i){
- var b=document.createElement('button');b.className='chip';b.textContent=k.c;
- b.setAttribute('aria-pressed',i===0?'true':'false');
- b.addEventListener('click',function(){showConcern(i);});chips.appendChild(b);
+ var b=document.createElement("button");b.className="chip";b.textContent=k.c;
+ b.setAttribute("aria-pressed",i===0?"true":"false");
+ b.addEventListener("click",function(){showConcern(i)});
+ chips.appendChild(b);
 });
 showConcern(0);
 
-/* timeline */
+/* ---- processo ---- */
 var STEPS=[
- {t:'Agende',s:'Por telefone, no seu tempo.',h:'Agendamento sem fricção',p:'Ligue, conte o motivo da visita e combine o melhor horário. Se usa lentes ou colírios, avise já na ligação — a equipe orienta o preparo.',
-  items:['<b>Telefone:</b> (19) 3633-7007 (ligação)','<b>Conte:</b> sintoma principal e desde quando','<b>Pergunte:</b> haverá dilatação da pupila?']},
- {t:'Prepare-se',s:'Documentos, óculos, exames.',h:'Chegue com o histórico na mão',p:'Óculos atuais, receitas e exames anteriores encurtam o caminho entre a queixa e a conduta. O checklist abaixo ajuda a não esquecer nada.',
-  items:['<b>Leve:</b> óculos / lentes e receitas antigas','<b>Leve:</b> lista de medicamentos e colírios','<b>Se dilatar:</b> óculos escuros e, se possível, acompanhante']},
- {t:'Examine',s:'Medidas e explicação juntas.',h:'Exame explicado em tempo real',p:'Cada medida vem com o porquê. Você entende o que está sendo avaliado antes de ouvir a conclusão — e pode perguntar no meio do caminho.',
-  items:['<b>Refração:</b> o grau, olho a olho','<b>Pressão ocular</b> e estruturas do olho','<b>Fundo de olho:</b> retina e nervo óptico']},
- {t:'Retorne',s:'Plano combinado, não esquecido.',h:'O retorno já nasce agendado',p:'Você sai sabendo o plano: o que observar, quando voltar e quais sinais pedem contato antes do prazo. Acompanhamento é rotina, não exceção.',
-  items:['<b>Plano:</b> conduta e prazos por escrito','<b>Sinais de alerta</b> explicados com clareza','<b>Retorno:</b> data combinada antes de sair']}
+{t:"Agende",h:"Agendamento sem fricção",
+ p:"Ligue, conte o motivo da visita e combine o melhor horário. Se usa lentes ou colírios, avise já na ligação — a equipe orienta o preparo.",
+ items:["<b>TELEFONE</b> (19) 3633-7007 (ligação)","<b>CONTE</b> sintoma principal e desde quando","<b>PERGUNTE</b> haverá dilatação da pupila?"]},
+{t:"Prepare-se",h:"Chegue com o histórico na mão",
+ p:"Óculos atuais, receitas e exames anteriores encurtam o caminho entre a queixa e a conduta. O checklist abaixo ajuda a não esquecer nada.",
+ items:["<b>LEVE</b> óculos / lentes e receitas antigas","<b>LEVE</b> lista de medicamentos e colírios","<b>SE DILATAR</b> óculos escuros e, se possível, acompanhante"]},
+{t:"Examine",h:"Exame explicado em tempo real",
+ p:"Cada medida vem com o porquê. Você entende o que está sendo avaliado antes de ouvir a conclusão — e pode perguntar no meio do caminho.",
+ items:["<b>REFRAÇÃO</b> o grau, olho a olho","<b>PRESSÃO OCULAR</b> e estruturas do olho","<b>FUNDO DE OLHO</b> retina e nervo óptico"]},
+{t:"Retorne",h:"O retorno já nasce agendado",
+ p:"Você sai sabendo o plano: o que observar, quando voltar e quais sinais pedem contato antes do prazo. Acompanhamento é rotina, não exceção.",
+ items:["<b>PLANO</b> conduta e prazos por escrito","<b>SINAIS DE ALERTA</b> explicados com clareza","<b>RETORNO</b> data combinada antes de sair"]}
 ];
-var tlTrack=$('#tlTrack'),tlPanel=$('#tlPanel'),tlFill=$('#tlFill');
+var stepsEl=$("#steps");
 STEPS.forEach(function(st,i){
- var b=document.createElement('button');b.className='tl-step';b.setAttribute('role','tab');
- b.setAttribute('aria-selected',i===0?'true':'false');
- b.innerHTML='<span class="tl-dot">0'+(i+1)+'</span><strong>'+st.t+'</strong><span>'+st.s+'</span>';
- b.addEventListener('click',function(){selectStep(i);});tlTrack.appendChild(b);
+ var d=document.createElement("div");d.className="pstep rv";
+ d.innerHTML='<span class="n">Tempo 0'+(i+1)+" — "+st.t+"</span><h3>"+st.h+"</h3><p>"+st.p+"</p>"
+  +"<ul>"+st.items.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
+ stepsEl.appendChild(d);
 });
-function selectStep(i){
- $$('.tl-step',tlTrack).forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');});
- tlFill.style.width=(i/(STEPS.length-1)*92)+'%';
- var st=STEPS[i];
- tlPanel.innerHTML='<div><h3>'+st.h+'</h3><p>'+st.p+'</p></div><ul>'+st.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
- if(window.gsap&&!reduced)gsap.from(tlPanel.children,{y:16,opacity:0,duration:.55,stagger:.08,ease:'power3.out',clearProps:'all'});
-}
-selectStep(0);
 
-/* gallery — code-drawn editorial illustrations only */
+/* ---- galeria desenhada ---- */
 function art(kind){
- var gold='#e9a95c',cream='#f6f1e7',teal='#54a0aa';
- if(kind==='lens')return '<svg viewBox="0 0 380 320" role="img" aria-label="Ilustração de lentes e refração"><circle cx="130" cy="150" r="92" fill="none" stroke="'+cream+'" stroke-width="3"/><circle cx="262" cy="150" r="92" fill="none" stroke="'+cream+'" stroke-width="3"/><path d="M222 138q14-12 28 0M38 138l-24-14M354 138l24-14" stroke="'+cream+'" stroke-width="3" fill="none"/><g stroke="'+gold+'" stroke-width="2.5"><path d="M60 60 L130 150 L196 240"/><path d="M196 60 L262 150 L330 240"/></g><circle cx="130" cy="150" r="7" fill="'+gold+'"/><circle cx="262" cy="150" r="7" fill="'+gold+'"/><text x="196" y="292" text-anchor="middle" fill="'+cream+'" font-size="12" letter-spacing="4">REFRAÇÃO</text></svg>';
- if(kind==='chart')return '<svg viewBox="0 0 380 320" role="img" aria-label="Ilustração de tabela de acuidade visual"><rect x="95" y="24" width="190" height="252" rx="14" fill="'+cream+'"/><g fill="#07181d" font-family="Georgia,serif" text-anchor="middle"><text x="190" y="92" font-size="54">E</text><text x="190" y="140" font-size="36">F P</text><text x="190" y="178" font-size="27">T O Z</text><text x="190" y="208" font-size="20">L P E D</text><text x="190" y="232" font-size="15">P E C F D</text><text x="190" y="252" font-size="11">E D F C Z P</text></g><circle cx="190" cy="150" r="138" fill="none" stroke="'+gold+'" stroke-dasharray="4 9"/></svg>';
- if(kind==='retina')return '<svg viewBox="0 0 380 320" role="img" aria-label="Ilustração esquemática de fundo de olho"><circle cx="190" cy="155" r="122" fill="#3d1d10"/><circle cx="190" cy="155" r="122" fill="none" stroke="'+gold+'"/><g stroke="#d96f4e" stroke-width="5" fill="none" stroke-linecap="round"><path d="M238 140C190 110 140 96 92 104"/><path d="M238 168C196 196 150 214 104 210"/><path d="M244 128C262 92 292 70 322 62"/><path d="M244 182C266 216 294 236 320 244"/></g><circle cx="248" cy="155" r="27" fill="#f4cd96"/><circle cx="150" cy="155" r="11" fill="#7a2d16"/><text x="190" y="306" text-anchor="middle" fill="'+cream+'" font-size="12" letter-spacing="4">FUNDO DE OLHO · ESQUEMA</text></svg>';
- return '<svg viewBox="0 0 380 320" role="img" aria-label="Ilustração de tonometria e pressão ocular"><path d="M70 210a130 96 0 0 1 240 0" fill="none" stroke="'+cream+'" stroke-width="3"/><path d="M70 210a130 96 0 0 0 240 0" fill="none" stroke="'+cream+'" stroke-width="3"/><circle cx="190" cy="210" r="52" fill="none" stroke="'+teal+'" stroke-width="3"/><circle cx="190" cy="210" r="20" fill="'+gold+'"/><path d="M190 66v72M172 84l18-18 18 18" stroke="'+gold+'" stroke-width="3" fill="none"/><text x="190" y="306" text-anchor="middle" fill="'+cream+'" font-size="12" letter-spacing="4">PRESSÃO OCULAR</text></svg>';
+ var acc="#d9481c",paper="#fafaf6",mut="#9aa294";
+ if(kind==="lens")return '<svg viewBox="0 0 380 320" role="img" aria-label="Ilustração de lentes e refração"><circle cx="130" cy="150" r="92" fill="none" stroke="'+paper+'" stroke-width="3"/><circle cx="262" cy="150" r="92" fill="none" stroke="'+paper+'" stroke-width="3"/><path d="M222 138q14-12 28 0M38 138l-24-14M354 138l24-14" stroke="'+paper+'" stroke-width="3" fill="none"/><g stroke="'+acc+'" stroke-width="2.5"><path d="M60 60 L130 150 L196 240"/><path d="M196 60 L262 150 L330 240"/></g><circle cx="130" cy="150" r="7" fill="'+acc+'"/><circle cx="262" cy="150" r="7" fill="'+acc+'"/><text x="196" y="296" text-anchor="middle" fill="'+mut+'" font-family="IBM Plex Mono,monospace" font-size="12" letter-spacing="5">REFRAÇÃO</text></svg>';
+ if(kind==="chart")return '<svg viewBox="0 0 380 320" role="img" aria-label="Ilustração de tabela de acuidade visual"><rect x="100" y="20" width="180" height="260" fill="'+paper+'"/><g fill="#101410" font-family="Space Grotesk,sans-serif" font-weight="600" text-anchor="middle"><text x="190" y="92" font-size="56">E</text><text x="190" y="142" font-size="36">F P</text><text x="190" y="180" font-size="27">T O Z</text><text x="190" y="210" font-size="20">L P E D</text><text x="190" y="234" font-size="15">P E C F D</text><text x="190" y="254" font-size="11">E D F C Z P</text></g><circle cx="190" cy="150" r="140" fill="none" stroke="'+acc+'" stroke-dasharray="4 9"/></svg>';
+ if(kind==="retina")return '<svg viewBox="0 0 380 320" role="img" aria-label="Ilustração esquemática de fundo de olho"><circle cx="190" cy="152" r="120" fill="#2a140c"/><circle cx="190" cy="152" r="120" fill="none" stroke="'+acc+'"/><g stroke="#c2542f" stroke-width="5" fill="none" stroke-linecap="round"><path d="M238 138C190 108 140 94 94 102"/><path d="M238 166C196 194 150 212 106 208"/><path d="M244 126C262 92 290 70 318 62"/><path d="M244 180C266 212 292 232 316 240"/></g><circle cx="248" cy="152" r="26" fill="#e8c9a0"/><circle cx="150" cy="152" r="11" fill="#5c2410"/><text x="190" y="304" text-anchor="middle" fill="'+mut+'" font-family="IBM Plex Mono,monospace" font-size="12" letter-spacing="4">FUNDO DE OLHO · ESQUEMA</text></svg>';
+ return '<svg viewBox="0 0 380 320" role="img" aria-label="Ilustração de tonometria e pressão ocular"><path d="M70 208a130 96 0 0 1 240 0" fill="none" stroke="'+paper+'" stroke-width="3"/><path d="M70 208a130 96 0 0 0 240 0" fill="none" stroke="'+paper+'" stroke-width="3"/><circle cx="190" cy="208" r="52" fill="none" stroke="'+mut+'" stroke-width="3"/><circle cx="190" cy="208" r="20" fill="'+acc+'"/><path d="M190 62v74M172 80l18-18 18 18" stroke="'+acc+'" stroke-width="3" fill="none"/><text x="190" y="304" text-anchor="middle" fill="'+mut+'" font-family="IBM Plex Mono,monospace" font-size="12" letter-spacing="4">PRESSÃO OCULAR</text></svg>';
 }
 var SLIDES=[
- {k:'lens',t:'O grau, medido com calma',p:'A refração é um diálogo: “melhor assim ou assim?” — até a lente certa para a sua rotina aparecer. Sem pressa, olho a olho.'},
- {k:'chart',t:'Acuidade, linha a linha',p:'A tabela clássica continua sendo a primeira conversa com a sua visão: o que você lê, a que distância, com qual correção.'},
- {k:'retina',t:'O fundo de olho conta história',p:'Retina e nervo óptico revelam muito além do grau. O esquema ao lado é ilustrativo — o exame real é feito e interpretado em consulta.'},
- {k:'pressure',t:'Pressão ocular sob vigilância',p:'Medir a pressão é parte do rastreio e do acompanhamento de condições como o glaucoma, sempre junto da avaliação completa.'}
+{k:"lens",t:"O grau, medido com calma",p:"A refração é um diálogo: “melhor assim ou assim?” — até a lente certa para a sua rotina aparecer. Sem pressa, olho a olho."},
+{k:"chart",t:"Acuidade, linha a linha",p:"A tabela clássica continua sendo a primeira conversa com a sua visão: o que você lê, a que distância, com qual correção."},
+{k:"retina",t:"O fundo de olho conta história",p:"Retina e nervo óptico revelam muito além do grau. O esquema ao lado é ilustrativo — o exame real é feito e interpretado em consulta."},
+{k:"pressure",t:"Pressão ocular sob vigilância",p:"Medir a pressão é parte do rastreio e do acompanhamento de condições como o glaucoma, sempre junto da avaliação completa."}
 ];
-var stage=$('#galStage'),dots=$('#galDots'),count=$('#galCount'),cur=0,timer=null;
+var stage=$("#galStage"),dots=$("#galDots"),count=$("#galCount"),cur=0,timer=null;
 SLIDES.forEach(function(s,i){
- var d=document.createElement('article');d.className='gal-slide'+(i===0?' on':'');
- d.innerHTML='<div class="gal-art">'+art(s.k)+'</div><div class="gal-copy"><span class="n">0'+(i+1)+' / 0'+SLIDES.length+'</span><h3>'+s.t+'</h3><p>'+s.p+'</p><small>Ilustração editorial desenhada em código — não é foto da clínica, de paciente ou de exame real.</small></div>';
+ var d=document.createElement("article");d.className="gal-slide"+(i===0?" on":"");
+ d.innerHTML='<div class="gal-art">'+art(s.k)+'</div><div class="gal-copy"><span class="n">0'+(i+1)+" / 0"+SLIDES.length
+  +"</span><h3>"+s.t+"</h3><p>"+s.p+"</p><small>Ilustração editorial desenhada em código — não é foto da clínica, de paciente ou de exame real.</small></div>";
  stage.appendChild(d);
- var dot=document.createElement('button');dot.className='dot'+(i===0?' on':'');
- dot.setAttribute('aria-label','Ir para ilustração '+(i+1)+': '+s.t);
- dot.addEventListener('click',function(){go(i);restart();});dots.appendChild(dot);
+ var dot=document.createElement("button");dot.className="dot"+(i===0?" on":"");
+ dot.setAttribute("aria-label","Ir para ilustração "+(i+1)+": "+s.t);
+ dot.innerHTML="<i></i>";
+ dot.addEventListener("click",function(){go(i);restart()});
+ dots.appendChild(dot);
 });
 function go(i){
  cur=(i+SLIDES.length)%SLIDES.length;
- $$('.gal-slide',stage).forEach(function(s,j){s.classList.toggle('on',j===cur);});
- $$('.dot',dots).forEach(function(s,j){s.classList.toggle('on',j===cur);});
- count.textContent='Ilustração '+(cur+1)+' de '+SLIDES.length;
+ $$(".gal-slide",stage).forEach(function(s,j){s.classList.toggle("on",j===cur)});
+ $$(".dot",dots).forEach(function(s,j){s.classList.toggle("on",j===cur)});
+ count.textContent="Ilustração "+(cur+1)+" de "+SLIDES.length;
+ var on=$(".gal-slide.on",stage);
+ if(hasGsap&&!reduced&&on)gsap.from(on.children,{y:26,opacity:0,duration:.65,stagger:.1,ease:"power3.out",clearProps:"all"});
 }
-function restart(){clearInterval(timer);if(!reduced)timer=setInterval(function(){if(!document.hidden)go(cur+1);},innerWidth<640?9000:6500);}
-$('#galPrev').addEventListener('click',function(){go(cur-1);restart();});
-$('#galNext').addEventListener('click',function(){go(cur+1);restart();});
-var tx=null;
-stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
-stage.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;
- if(Math.abs(dx)>48){go(cur+(dx<0?1:-1));restart();}tx=null;},{passive:true});
-$('#gal').addEventListener('mouseenter',function(){clearInterval(timer);});
-$('#gal').addEventListener('mouseleave',restart);
+function restart(){
+ if(timer)clearInterval(timer);
+ if(reduced)return;
+ timer=setInterval(function(){
+  var r=stage.getBoundingClientRect();
+  if(r.bottom>0&&r.top<window.innerHeight&&!document.hidden)go(cur+1);
+ },6000);
+}
+$("#galPrev").addEventListener("click",function(){go(cur-1);restart()});
+$("#galNext").addEventListener("click",function(){go(cur+1);restart()});
 go(0);restart();
 
-/* checklist */
-var ITEMS=['Óculos ou lentes que uso hoje','Receitas e exames anteriores','Lista de medicamentos e colírios','Óculos escuros (se dilatar a pupila)','Minhas dúvidas anotadas'];
-var list=$('#checklist');
+/* ---- checklist ---- */
+var ITEMS=["Óculos ou lentes que uso hoje","Receitas e exames anteriores","Lista de medicamentos e colírios","Óculos escuros (se dilatar a pupila)","Minhas dúvidas anotadas"];
+var list=$("#checklist");
 ITEMS.forEach(function(t,i){
- var l=document.createElement('label');
- l.innerHTML='<input type="checkbox" id="chk-'+i+'"><span>'+t+'</span>';
- l.querySelector('input').addEventListener('change',updateCheck);
+ var l=document.createElement("label");
+ l.innerHTML='<input type="checkbox" id="chk-'+i+'"><span>'+t+"</span>";
+ l.querySelector("input").addEventListener("change",updateCheck);
  list.appendChild(l);
 });
 function updateCheck(){
- var boxes=$$('input',list),done=boxes.filter(function(b){return b.checked;}).length;
- boxes.forEach(function(b){b.closest('label').classList.toggle('done',b.checked);});
- $('#meterFill').style.width=(done/boxes.length*100)+'%';
- $('#meterLabel').textContent=done===boxes.length?'Tudo pronto ✓ — boa consulta!':done+' de '+boxes.length+' itens prontos';
+ var boxes=$$("input",list),done=boxes.filter(function(b){return b.checked}).length;
+ boxes.forEach(function(b){b.closest("label").classList.toggle("done",b.checked)});
+ $("#meterFill").style.width=(done/boxes.length*100)+"%";
+ $("#meterLabel").textContent=done===boxes.length?"Tudo pronto — boa consulta!":done+" de "+boxes.length+" itens prontos";
+ if(done===boxes.length&&hasGsap&&!reduced)
+  gsap.fromTo(".check",{scale:.995},{scale:1,duration:.5,ease:"elastic.out(1,.5)",clearProps:"transform"});
 }
 
-/* FAQ */
+/* ---- FAQ ---- */
 var FAQ=[
- ['Preciso dilatar a pupila em toda consulta?','Nem sempre. A dilatação depende do motivo da visita e do que precisa ser examinado. Ao agendar pelo telefone, pergunte se o seu caso pede dilatação — assim você se programa com óculos escuros e acompanhante, se necessário.'],
- ['Posso ir de lente de contato no dia?','Em geral, leve o estojo e esteja preparado para retirar as lentes durante o exame. Confirme a orientação ao agendar, pois ela pode variar conforme o tipo de lente e o exame previsto.'],
- ['A clínica atende convênios?','Neste conceito, nenhum convênio é afirmado. Convênios, valores e formas de pagamento devem ser confirmados diretamente com a clínica pelo telefone (19) 3633-7007.'],
- ['Com que frequência devo revisar a visão?','Depende da idade, do grau, do histórico familiar e de condições em acompanhamento. A frequência ideal é combinada em consulta — este site-conceito não substitui essa orientação.'],
- ['Este é o site oficial da Clínica Sanare?','Não. Esta é uma proposta navegável criada pela Yang Tech, ainda não aprovada/publicada pela clínica. Endereço, telefone, serviços e horários devem ser confirmados com a Sanare.']
+["Preciso dilatar a pupila em toda consulta?","Nem sempre. A dilatação depende do motivo da visita e do que precisa ser examinado. Ao agendar pelo telefone, pergunte se o seu caso pede dilatação — assim você se programa com óculos escuros e acompanhante, se necessário."],
+["Posso ir de lente de contato no dia?","Em geral, leve o estojo e esteja preparado para retirar as lentes durante o exame. Confirme a orientação ao agendar, pois ela pode variar conforme o tipo de lente e o exame previsto."],
+["A clínica atende convênios?","Neste conceito, nenhum convênio é afirmado. Convênios, valores e formas de pagamento devem ser confirmados diretamente com a clínica pelo telefone (19) 3633-7007."],
+["Com que frequência devo revisar a visão?","Depende da idade, do grau, do histórico familiar e de condições em acompanhamento. A frequência ideal é combinada em consulta — este site-conceito não substitui essa orientação."],
+["Este é o site oficial da Clínica Sanare?","Não. Esta é uma proposta navegável criada pela Yang Tech, ainda não aprovada/publicada pela clínica. Endereço, telefone, serviços e horários devem ser confirmados com a Sanare."]
 ];
-var faqList=$('#faqList');
-FAQ.forEach(function(f,i){
- var item=document.createElement('div');item.className='faq-item'+(i===0?' open':'');
- item.innerHTML='<button class="faq-q" aria-expanded="'+(i===0)+'"><strong>'+f[0]+'</strong><span class="plus" aria-hidden="true">+</span></button>'+
-  '<div class="faq-a"><p>'+f[1]+'</p></div>';
- var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
- if(i===0)requestAnimationFrame(function(){a.style.maxHeight=a.scrollHeight+'px';});
- q.addEventListener('click',function(){
-  var open=item.classList.contains('open');
-  $$('.faq-item',faqList).forEach(function(it){it.classList.remove('open');
-   it.querySelector('.faq-q').setAttribute('aria-expanded','false');
-   it.querySelector('.faq-a').style.maxHeight='0px';});
-  if(!open){item.classList.add('open');q.setAttribute('aria-expanded','true');a.style.maxHeight=a.scrollHeight+'px';}
+var faqEl=$("#faqList");
+FAQ.forEach(function(pair,i){
+ var item=document.createElement("div");item.className="faq-item";
+ var btn=document.createElement("button");btn.className="faq-btn";
+ btn.setAttribute("aria-expanded","false");
+ btn.innerHTML="<b>"+pair[0]+'</b><span class="pm" aria-hidden="true">+</span>';
+ var body=document.createElement("div");body.className="faq-body";
+ body.innerHTML="<p>"+pair[1]+"</p>";
+ btn.addEventListener("click",function(){
+  var open=item.classList.contains("open");
+  $$(".faq-item",faqEl).forEach(function(it){
+   it.classList.remove("open");$(".faq-body",it).style.maxHeight="0px";
+   $(".faq-btn",it).setAttribute("aria-expanded","false");
+  });
+  if(!open){item.classList.add("open");body.style.maxHeight=body.scrollHeight+"px";
+   btn.setAttribute("aria-expanded","true");}
  });
- faqList.appendChild(item);
+ item.appendChild(btn);item.appendChild(body);faqEl.appendChild(item);
+ if(i===0)btn.click();
 });
 
-/* sale card */
-$('#saleClose').addEventListener('click',function(){
- $('#saleCard').classList.add('hide');document.body.style.paddingBottom='24px';
-});
+function refitFaq(){
+ $$(".faq-item.open .faq-body").forEach(function(b){b.style.maxHeight=b.scrollHeight+"px"});
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refitFaq);
+window.addEventListener("resize",refitFaq);
 
-/* GSAP premium motion (local vendor, optional) */
-if(window.gsap&&window.ScrollTrigger&&!reduced){
- gsap.registerPlugin(ScrollTrigger);
- gsap.from('#hero h1, #hero .hero-sub, #hero .hero-actions, #hero .hero-note',
-  {y:44,opacity:0,duration:1.1,stagger:.12,ease:'power3.out',clearProps:'transform,opacity'});
- gsap.from('#irisCard',{y:60,opacity:0,duration:1.2,delay:.25,ease:'power3.out',clearProps:'opacity'});
- $$('.principle').forEach(function(el,i){
-  gsap.from(el,{y:46,opacity:0,duration:.9,delay:i*.08,ease:'power3.out',
-   scrollTrigger:{trigger:el,start:'top 88%'},clearProps:'transform,opacity'});});
- if(innerWidth>820){gsap.to('.orb.a',{y:120,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.to('.orb.b',{y:-90,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1}});}
+/* ---- sale card ---- */
+var sale=$("#saleCard"),saleShown=false;
+$("#saleClose").addEventListener("click",function(){sale.classList.remove("show");saleShown=true});
+window.addEventListener("scroll",function(){
+ if(saleShown)return;
+ if(window.scrollY>window.innerHeight*0.9){sale.classList.add("show");saleShown=true}
+},{passive:true});
+
+/* ---- GSAP ---- */
+if(hasGsap&&!reduced){
+ var tl=gsap.timeline({defaults:{ease:"power3.out"}});
+ tl.from(".hero h1 .ln>span",{yPercent:112,duration:1,stagger:.1},.1)
+   .from(".lab",{y:56,opacity:0,duration:1},.35)
+   .from("#heroWord",{yPercent:46,opacity:0,duration:1.1},.55);
+ /* intro focus sweep: blur -> sharp, then hand control to the visitor */
+ var sweep={v:8};
+ gsap.to(sweep,{v:50,duration:1.8,delay:.7,ease:"power2.inOut",
+  onUpdate:function(){range.value=Math.round(sweep.v);setFocus()}});
+ if(window.ScrollTrigger){
+  $$(".rv").forEach(function(el){
+   gsap.fromTo(el,{opacity:0,y:36},{opacity:1,y:0,duration:.95,ease:"power3.out",
+    scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+  });
+  gsap.to("#heroWord",{xPercent:-6,ease:"none",
+   scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to("#stepsProg",{height:"calc(100% - 24px)",ease:"none",
+   scrollTrigger:{trigger:"#steps",start:"top 78%",end:"bottom 45%",scrub:.4}});
+  $$(".principle").forEach(function(el,i){
+   gsap.from(el,{opacity:0,x:-40,duration:.85,delay:i*.06,ease:"power3.out",
+    scrollTrigger:{trigger:el,start:"top 92%",once:true}});
+  });
+  gsap.from(".phone-big",{opacity:0,y:44,duration:1,ease:"power3.out",
+   scrollTrigger:{trigger:".phone-big",start:"top 88%",once:true}});
+ }else{
+  $$(".rv").forEach(function(el){el.style.opacity=1});
+ }
+}else{
+ $$(".rv").forEach(function(el){el.style.opacity=1});
 }
 })();
-});
 </script>
 </body>
 </html>

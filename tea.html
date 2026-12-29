@@ -1,494 +1,427 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clínica TEA · Estímulos Comportamental — conceito Yang Tech</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Conceito navegável de site para a Clínica TEA, criado pela Yang Tech. Ainda não é o site oficial; conteúdo e contato a confirmar com a clínica.">
-<meta property="og:title" content="Clínica TEA — conceito de site Yang Tech">
-<meta property="og:description" content="Proposta navegável criada pela Yang Tech. Ainda não é o site oficial.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=800&q=82" imagesrcset="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=480&q=82 480w, https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=800&q=82 800w, https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1200&q=82 1200w" imagesizes="(max-width:960px) 92vw, 560px" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<title>Clínica TEA · Estímulos Comportamental — conceito Yang Tech</title>
+<meta name="description" content="Conceito navegável de site para clínica de desenvolvimento infantil no espectro autista, criado pela Yang Tech. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FFF7E8;--paper:#FFFDF7;--ink:#25122E;--ink2:#57435F;--plum:#3B1D4E;--coral:#C22E1B;--amber:#F2A007;--teal:#0E7C7B;--sky:#2F6FDE;--pink:#C2185B;--mint:#CDEEDB;--lilac:#E7D9F5;--sun:#FFE3A3;--line:2px solid var(--ink);--shadow:8px 8px 0 var(--ink);--ease:cubic-bezier(.22,1,.36,1)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:118px}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body.calm{--cream:#F4F1EA;--paper:#FCFBF8;--coral:#8A4B3A;--amber:#9A7B2D;--teal:#3F6B6A;--sky:#4A5F8A;--pink:#7D4A5E;--mint:#DDE5DC;--lilac:#E3DEE8;--sun:#E9E2CE}
-body.calm *{animation-duration:.01ms!important;transition-duration:.01ms!important}
-::selection{background:var(--amber);color:var(--ink)}:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
-img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:.98;margin:0;letter-spacing:-.02em}
+:root{--paper:#f3eee3;--paper2:#ece3d0;--ink:#1d2a26;--ink2:#43534c;--rust:#b5502a;--sage:#6d7f5e;--line:#c9bda3;--card:#fbf8f0;--serif:"Newsreader",Georgia,serif;--sans:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:150px}
+::selection{background:var(--rust);color:#fff}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem}
-.eyebrow::before{content:"";width:34px;height:3px;background:currentColor;border-radius:99px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:14px 24px;border:var(--line);border-radius:999px;font-weight:900;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease);background:var(--paper);color:var(--ink)}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
-.btn.primary{background:var(--ink);color:var(--cream)}.btn.coral{background:var(--coral);color:#fff}.btn.sun{background:var(--sun);color:var(--ink)}
-.chip{display:inline-flex;padding:7px 13px;border:var(--line);border-radius:999px;background:var(--paper);font-weight:800;font-size:.82rem}
-.concept{background:var(--ink);color:var(--cream);text-align:center;padding:10px 16px;font-size:.86rem;font-weight:700;position:relative;z-index:80}
-.concept b{color:var(--sun)}.concept a{color:#fff;text-underline-offset:3px}
-header{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--cream) 92%,transparent);backdrop-filter:blur(14px);border-bottom:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Fraunces,serif;font-weight:900;font-size:1.25rem;line-height:1}
-.logo-mark{width:46px;height:46px;flex:none;border:var(--line);border-radius:16px;background:conic-gradient(from 20deg,var(--coral) 0 25%,var(--amber) 0 50%,var(--teal) 0 75%,var(--sky) 0);box-shadow:4px 4px 0 var(--ink)}
-.logo small{display:block;font-family:"Nunito Sans";font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
-.navlinks{display:flex;gap:4px;align-items:center}.navlinks a{text-decoration:none;font-weight:800;padding:10px 13px;border-radius:999px}.navlinks a:hover{background:var(--sun)}
-.nav-cta{display:flex;gap:9px;align-items:center}.icon-btn{min-height:46px;padding:10px 15px;border:var(--line);border-radius:999px;background:var(--paper);font-weight:900;color:var(--ink)}
-.icon-btn[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
-@media(max-width:900px){.navlinks{display:none}}@media(max-width:560px){.nav .btn{display:none}.logo{font-size:1.05rem}}
-.hero{position:relative;padding:clamp(44px,7vw,92px) 0 0;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:2}
-.hero h1{font-size:clamp(3.1rem,8.2vw,7.4rem);font-weight:900}
-.hero h1 em{font-style:italic;color:var(--coral)}.hero h1 .hl{background:linear-gradient(transparent 58%,var(--sun) 58%);padding:0 .08em}
-.hero-lead{font-size:clamp(1.05rem,1.6vw,1.28rem);color:var(--ink2);max-width:56ch;margin:26px 0}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px}.hero-note{margin-top:16px;font-size:.88rem;color:var(--ink2);font-weight:700}
-.focus-picker{margin-top:34px}.focus-picker p{font-weight:900;margin:0 0 10px}
-.focus-row{display:flex;flex-wrap:wrap;gap:8px}.focus-btn{border:var(--line);background:var(--paper);border-radius:999px;padding:10px 16px;font-weight:900;min-height:46px;transition:.25s var(--ease);color:var(--ink)}
-.focus-btn:hover{transform:translateY(-2px)}.focus-btn[aria-pressed="true"]{background:var(--ink);color:var(--cream);box-shadow:4px 4px 0 var(--amber)}
-#focusWord{color:var(--coral);transition:color .3s}
-.hero-visual{position:relative;min-height:560px}
-.orbit{position:absolute;inset:4% -4% auto auto;width:520px;height:520px;border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:50%;animation:spin 46s linear infinite}
-.orbit i{position:absolute;width:22px;height:22px;border:var(--line);border-radius:50%}
-.orbit i:nth-child(1){top:8%;left:16%;background:var(--coral)}.orbit i:nth-child(2){top:42%;right:-8px;background:var(--amber)}.orbit i:nth-child(3){bottom:6%;left:28%;background:var(--teal)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.blob{position:absolute;border:var(--line);will-change:transform}
-.blob.a{width:150px;height:150px;left:-24px;top:26px;background:var(--mint);border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
-.blob.b{width:96px;height:96px;right:6px;bottom:96px;background:var(--lilac);border-radius:42% 58% 44% 56%/56% 44% 58% 42%}
-.photo-card{position:absolute;border:var(--line);border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow);will-change:transform;margin:0}
-.photo-card img{width:100%;height:100%;object-fit:cover}
-.photo-card.main{inset:42px 54px 86px 64px;transform:rotate(2deg)}
-.photo-card.small{width:46%;height:210px;left:0;bottom:24px;transform:rotate(-4deg);z-index:3}
-.photo-card figcaption{position:absolute;left:12px;bottom:12px;background:var(--paper);border:var(--line);border-radius:999px;padding:6px 12px;font-size:.72rem;font-weight:900}
-.sticker{position:absolute;z-index:4;border:var(--line);border-radius:18px;padding:12px 16px;font-weight:900;box-shadow:5px 5px 0 var(--ink);will-change:transform}
-.sticker.s1{right:0;top:8px;background:var(--sun);transform:rotate(4deg)}
-.sticker.s2{right:18px;bottom:8px;background:var(--paper);transform:rotate(-2deg);max-width:230px;font-size:.88rem}
-.sticker.s2 span{display:block;color:var(--ink2);font-weight:700}
-.marquee{margin-top:clamp(40px,6vw,72px);border-block:var(--line);background:var(--plum);color:var(--cream);overflow:hidden;padding:14px 0;transform:rotate(-.6deg) scale(1.02)}
-.marquee-track{display:flex;width:max-content;animation:marq 30s linear infinite;font-family:Fraunces,serif;font-size:1.25rem;font-weight:700;white-space:nowrap}
-.marquee-track span{padding:0 18px}.marquee-track b{color:var(--amber)}@keyframes marq{to{transform:translateX(-50%)}}
-@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.hero-visual{min-height:500px;max-width:620px}}
-@media(max-width:560px){.hero-visual{min-height:430px}.photo-card.main{inset:34px 8px 96px 26px}.photo-card.small{height:170px}.sticker.s2{display:none}.orbit{width:380px;height:380px}}
-section{padding:clamp(68px,9vw,124px) 0}
-.sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end;margin-bottom:44px}
-.sec-head h2{font-size:clamp(2.4rem,5.4vw,4.6rem);font-weight:900;margin-top:14px}
-.sec-head h2 em{color:var(--teal);font-style:italic}.sec-head p{color:var(--ink2);font-size:1.05rem;margin:0}
-@media(max-width:820px){.sec-head{grid-template-columns:1fr}}
-.explorer{background:var(--plum);color:var(--cream);border-block:var(--line);position:relative;overflow:hidden}
-.explorer::before{content:"TEA";position:absolute;right:-.1em;top:-.28em;font-family:Fraunces,serif;font-weight:900;font-size:clamp(10rem,28vw,26rem);color:transparent;-webkit-text-stroke:2px rgba(255,247,232,.13);pointer-events:none}
-.explorer .sec-head p{color:#D9CBE4}.explorer .sec-head h2 em{color:var(--amber)}
-.explore-grid{display:grid;grid-template-columns:340px 1fr;gap:26px;position:relative}
-.program-list{display:grid;gap:10px;align-content:start}
-.program-btn{text-align:left;border:2px solid rgba(255,247,232,.45);background:transparent;color:var(--cream);border-radius:20px;padding:17px 19px;display:flex;justify-content:space-between;gap:14px;align-items:center;transition:.25s var(--ease);min-height:64px}
-.program-btn small{display:block;color:#D9CBE4;font-weight:700}.program-btn .num{font-family:Fraunces,serif;font-size:1.3rem;color:var(--amber)}
-.program-btn:hover{transform:translateX(5px);border-color:var(--cream)}
-.program-btn[aria-selected="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream);box-shadow:6px 6px 0 var(--coral)}
-.program-btn[aria-selected="true"] small{color:var(--ink2)}
-.program-panel{background:var(--paper);color:var(--ink);border:var(--line);border-radius:34px;overflow:hidden;box-shadow:10px 10px 0 var(--amber);display:grid;grid-template-columns:1fr 1fr;min-height:560px}
-.panel-media{position:relative;min-height:340px;margin:0}.panel-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.panel-media figcaption{position:absolute;left:16px;bottom:16px;background:var(--paper);border:var(--line);border-radius:999px;padding:7px 13px;font-size:.74rem;font-weight:900;z-index:2}
-.panel-body{padding:clamp(26px,4vw,46px);display:flex;flex-direction:column;gap:18px}
-.panel-body h3{font-size:clamp(2rem,3.4vw,3.1rem);font-weight:900}.panel-body>p{color:var(--ink2);margin:0}
-.panel-tags{display:flex;flex-wrap:wrap;gap:8px}.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.checklist li{display:flex;gap:11px;font-weight:700}.checklist li::before{content:"✓";flex:none;width:26px;height:26px;display:grid;place-items:center;border:var(--line);border-radius:50%;background:var(--mint);font-weight:900}
-.panel-meta{margin-top:auto;border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.9rem}
-.panel-meta b{display:block}.panel-meta span{color:var(--ink2)}
-@media(max-width:960px){.explore-grid{grid-template-columns:1fr}.program-list{grid-template-columns:repeat(2,1fr)}.program-panel{grid-template-columns:1fr}.panel-media{min-height:300px}}
-@media(max-width:560px){.program-list{grid-template-columns:1fr}}
-.selector-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,5vw,64px);align-items:start}
-.selector-card{background:var(--paper);border:var(--line);border-radius:34px;box-shadow:var(--shadow);padding:clamp(24px,4vw,42px)}
-.q{margin-bottom:26px}.q h3{font-family:"Nunito Sans";font-size:1.02rem;font-weight:900;margin-bottom:12px}
-.q-opts{display:flex;flex-wrap:wrap;gap:8px}.q-opt{border:var(--line);background:var(--cream);border-radius:999px;padding:11px 16px;font-weight:800;min-height:48px;transition:.2s;color:var(--ink)}
-.q-opt:hover{transform:translateY(-2px)}.q-opt[aria-pressed="true"]{background:var(--teal);color:#fff;box-shadow:4px 4px 0 var(--ink)}
-.result{position:sticky;top:128px;background:var(--sun);border:var(--line);border-radius:34px;padding:clamp(26px,4vw,44px);box-shadow:var(--shadow);overflow:hidden;color:var(--ink)}
-.result::after{content:"";position:absolute;width:190px;height:190px;border:var(--line);background:var(--pink);border-radius:58% 42% 55% 45%;right:-80px;top:-80px}
-.result>*{position:relative;z-index:1}.result h3{font-size:clamp(2rem,3.6vw,3.2rem);font-weight:900;margin:12px 0}
-.result p{color:#4A3520;max-width:48ch}.result-steps{display:grid;gap:10px;margin:22px 0;padding:0;list-style:none}
-.result-steps li{background:var(--paper);border:var(--line);border-radius:16px;padding:13px 16px;font-weight:800}
-.disclaimer{font-size:.84rem;font-weight:700;color:var(--ink2)}
-@media(max-width:900px){.selector-grid{grid-template-columns:1fr}.result{position:static}}
-.about{background:var(--mint);border-block:var(--line)}
-.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.principle{background:var(--paper);border:var(--line);border-radius:28px;padding:26px;transition:.3s var(--ease)}
-.principle:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:var(--shadow)}
-.principle .ico{width:58px;height:58px;border:var(--line);border-radius:20px;display:grid;place-items:center;font-size:1.55rem;margin-bottom:18px}
-.principle:nth-child(1) .ico{background:var(--sun)}.principle:nth-child(2) .ico{background:var(--lilac)}.principle:nth-child(3) .ico{background:#FFD6CC}.principle:nth-child(4) .ico{background:#CFE4FF}
-.principle h3{font-size:1.55rem;margin-bottom:9px}.principle p{color:var(--ink2);margin:0}
-.about-split{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
-.about-photo{border:var(--line);border-radius:34px;overflow:hidden;position:relative;min-height:380px;box-shadow:var(--shadow);margin:0}
-.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.about-photo figcaption{position:absolute;left:16px;bottom:16px;background:var(--paper);border:var(--line);border-radius:999px;padding:7px 13px;font-size:.74rem;font-weight:900}
-.about-copy{background:var(--ink);color:var(--cream);border:var(--line);border-radius:34px;padding:clamp(28px,4vw,48px)}
-.about-copy h3{font-size:clamp(2rem,3.6vw,3.2rem)}.about-copy h3 em{color:var(--amber)}
-.about-copy p,.about-copy ul{color:#E4D8EC}
-@media(max-width:960px){.principles{grid-template-columns:repeat(2,1fr)}.about-split{grid-template-columns:1fr}}
-@media(max-width:560px){.principles{grid-template-columns:1fr}}
-.timeline-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.progress{flex:1;min-width:200px;height:16px;border:var(--line);border-radius:999px;background:var(--paper);overflow:hidden}
-.progress i{display:block;height:100%;width:20%;background:repeating-linear-gradient(45deg,var(--coral) 0 14px,var(--amber) 14px 28px,var(--teal) 28px 42px);transition:width .6s var(--ease)}
-.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.step{text-align:left;background:var(--paper);border:var(--line);border-radius:26px;padding:22px;min-height:250px;display:flex;flex-direction:column;gap:10px;transition:.3s var(--ease);color:var(--ink)}
-.step .n{font-family:Fraunces,serif;font-size:2.6rem;font-weight:900;line-height:1}
-.step h3{font-size:1.35rem}.step p{color:var(--ink2);margin:0;font-size:.94rem}.step:hover{transform:translateY(-6px)}
-.step[aria-pressed="true"]{background:var(--ink);color:var(--cream);box-shadow:7px 7px 0 var(--amber);transform:translateY(-8px)}
-.step[aria-pressed="true"] p{color:#D9CBE4}
-.step-detail{margin-top:20px;border:var(--line);border-radius:26px;background:var(--lilac);padding:24px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.step-detail strong{font-family:Fraunces,serif;font-size:1.6rem}.step-detail p{margin:0;color:var(--ink2);flex:1;min-width:240px}
-@media(max-width:960px){.timeline{grid-template-columns:repeat(2,1fr)}.step{min-height:0}}
-@media(max-width:560px){.timeline{grid-template-columns:1fr}}
-.gallery-sec{background:var(--paper);border-block:var(--line)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.filter-btn{border:var(--line);background:var(--cream);border-radius:999px;padding:11px 18px;font-weight:900;min-height:48px;color:var(--ink)}
-.filter-btn[aria-pressed="true"]{background:var(--coral);color:#fff;box-shadow:4px 4px 0 var(--ink)}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;grid-auto-flow:dense}
-.g-item{border:var(--line);border-radius:26px;overflow:hidden;background:var(--cream);padding:0;text-align:left;position:relative;min-height:260px;color:var(--ink)}
-.g-item:nth-child(1){grid-column:span 2;grid-row:span 2;min-height:420px}
-.g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.g-item:hover img{transform:scale(1.06)}
-.g-item span{position:absolute;left:14px;bottom:14px;right:14px;background:var(--paper);border:var(--line);border-radius:16px;padding:10px 14px;font-weight:900;z-index:2}
-.g-item span small{display:block;color:var(--ink2);font-weight:700}.g-item[hidden]{display:none}
-@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.gallery{grid-template-columns:1fr}.g-item:nth-child(1){grid-column:auto;min-height:300px}}
-dialog{border:var(--line);border-radius:30px;padding:0;max-width:min(920px,94vw);background:var(--paper);color:var(--ink);box-shadow:12px 12px 0 var(--ink)}
-dialog::backdrop{background:rgba(37,18,46,.72);backdrop-filter:blur(6px)}
-.dialog-body{padding:18px}.dialog-body img{width:100%;max-height:68vh;object-fit:cover;border-radius:20px;border:var(--line)}
-.dialog-row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-top:16px;flex-wrap:wrap}
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:start}
-.faq-item{border:var(--line);border-radius:22px;background:var(--paper);margin-bottom:12px;overflow:hidden}
-.faq-q{width:100%;display:flex;justify-content:space-between;gap:18px;align-items:center;text-align:left;background:none;border:0;padding:20px 22px;font-weight:900;font-size:1.02rem;min-height:64px;color:var(--ink)}
-.faq-q .plus{flex:none;width:34px;height:34px;border:var(--line);border-radius:50%;display:grid;place-items:center;background:var(--sun);transition:transform .3s}
-.faq-item.open .plus{transform:rotate(45deg);background:var(--coral);color:#fff}
-.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
-.faq-item.open .faq-a{grid-template-rows:1fr}.faq-a>div{overflow:hidden}.faq-a p{padding:0 22px 22px;color:var(--ink2);margin:0}
-@media(max-width:900px){.faq-grid{grid-template-columns:1fr}}
-.cta{background:#C22E1B;color:#fff;border-block:var(--line);position:relative;overflow:hidden}
-.cta::before,.cta::after{content:"";position:absolute;border:var(--line);border-radius:50%;background:var(--amber)}
-.cta::before{width:280px;height:280px;right:-110px;top:-110px}.cta::after{width:170px;height:170px;left:-70px;bottom:-80px;background:var(--teal)}
-.cta-inner{position:relative;z-index:1;text-align:center;max-width:860px;margin:auto}
-.cta h2{font-size:clamp(2.7rem,6.4vw,5.6rem);font-weight:900}.cta p{font-size:1.12rem;max-width:62ch;margin:22px auto 30px}
-.cta .btn{box-shadow:6px 6px 0 var(--ink)}
-footer{background:var(--ink);color:var(--cream);padding:56px 0 170px}
-.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}.foot h3{font-size:1.7rem;margin-bottom:12px}
-.foot p,.foot a{color:#D9CBE4}.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}.foot a{text-underline-offset:3px}
-.foot-note{border-top:1px solid rgba(255,247,232,.25);margin-top:38px;padding-top:20px;font-size:.86rem;color:#CBB8D8}
-@media(max-width:820px){.foot{grid-template-columns:1fr}}
-.sale{position:fixed;left:18px;bottom:18px;z-index:90;width:min(378px,calc(100vw - 36px));background:var(--ink);color:var(--cream);border:2px solid var(--amber);border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(37,18,46,.45)}
-.sale .tag{display:inline-block;background:var(--amber);color:var(--ink);font-weight:900;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:5px 10px;margin-bottom:11px}
-.sale strong{display:block;font-family:Fraunces,serif;font-size:1.42rem;line-height:1.12}
-.sale p{color:#D9CBE4;font-size:.92rem;margin:9px 0 16px}
-.sale .row{display:flex;flex-wrap:wrap;gap:8px}.sale a{display:inline-flex;align-items:center;min-height:46px;padding:11px 16px;border-radius:999px;font-weight:900;text-decoration:none;font-size:.88rem}
-.sale a.main{background:#25D366;color:#062B16}.sale a.alt{border:1px solid rgba(255,247,232,.45);color:#fff}
-.sale .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,247,232,.4);background:transparent;color:#fff;font-size:1.05rem}
-.sale[hidden]{display:none}
-@media(max-width:560px){.sale{left:12px;right:12px;bottom:12px;width:auto;max-height:52svh;overflow:auto}}
+.kicker{font:500 11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(2.3rem,7vw,4.6rem)}h2 em,h1 em{font-style:italic;color:var(--rust);font-weight:400}
+.lede{font-size:clamp(1.05rem,2.4vw,1.25rem);color:var(--ink2);max-width:56ch}
+section{padding:clamp(72px,11vw,140px) 0}
+.sec-head{display:grid;gap:18px;margin-bottom:clamp(36px,6vw,64px)}
+.sec-head .row{display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px}
+.sec-num{font:500 12px var(--mono);letter-spacing:.14em}
+.concept{background:var(--ink);color:#efe9da;font-size:13.5px;padding:10px 0}
+.concept .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.concept b{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#e8b48f}
+.concept a{font-weight:700;text-underline-offset:3px}
+header{position:sticky;top:0;z-index:50;background:rgba(243,238,227,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding:14px 0}
+.brand{text-decoration:none;line-height:1.1;margin-right:auto}
+.brand strong{font-family:var(--serif);font-size:1.45rem;font-weight:600;display:block}
+.brand span{font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+nav.main{display:none;gap:26px}nav.main a{text-decoration:none;font-weight:600;font-size:14.5px}
+nav.main a:hover{color:var(--rust)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;background:transparent;transition:background .25s,color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:var(--paper)}.btn.solid:hover{background:var(--rust);border-color:var(--rust)}
+.btn.rust{background:var(--rust);border-color:var(--rust);color:#fff}
+.calm-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;min-height:44px}
+.calm-btn[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+.hero{padding:clamp(44px,7vw,84px) 0 0}
+.hero-grid{display:grid;gap:44px}
+.hero h1{font-size:clamp(3rem,11.5vw,7.2rem);margin:18px 0 24px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 40px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--line);padding-top:16px;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+figure{margin:0}figcaption{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:10px}
+.hero-fig img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:4px}
+.focus{border-top:2px solid var(--ink);margin-top:clamp(48px,7vw,80px);padding:26px 0 8px}
+.focus p.q{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:0 0 14px}
+.focus-row{display:flex;flex-wrap:wrap;gap:8px}
+.focus-btn{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.focus-btn[aria-pressed="true"]{background:var(--rust);border-color:var(--rust);color:#fff}
+.focus-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;padding:26px 0 34px}
+.focus-word{font-family:var(--serif);font-style:italic;font-size:clamp(2.6rem,8vw,4.8rem);line-height:1;color:var(--rust)}
+.focus-say{max-width:44ch;color:var(--ink2);margin:0}
+.strip{background:var(--ink);color:var(--paper);overflow:hidden;padding:16px 0;transform:rotate(-.6deg) scale(1.02)}
+.strip-track{display:flex;width:max-content;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:1.35rem}
+.strip-track span{padding-right:14px}.strip-track b{color:#e8b48f;font-style:normal;padding-right:14px}
+.prog-grid{display:grid;gap:36px}
+.prog-list{border-top:2px solid var(--ink)}
+.prog-btn{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:baseline;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 4px;min-height:44px}
+.prog-btn .n{font:500 12px var(--mono);color:var(--rust)}
+.prog-btn b{font-family:var(--serif);font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:600;display:block;line-height:1.1}
+.prog-btn small{color:var(--ink2);font-size:14px}
+.prog-btn .arr{font-size:1.3rem;transition:transform .3s}
+.prog-btn[aria-selected="true"] b{color:var(--rust);font-style:italic}
+.prog-btn[aria-selected="true"] .arr{transform:rotate(45deg)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.panel img{width:100%;aspect-ratio:16/9.5;object-fit:cover}
+.panel-body{padding:clamp(24px,5vw,44px)}
+.panel-body h3{font-size:clamp(1.8rem,5vw,2.6rem);margin:10px 0 14px}
+.panel-body p{color:var(--ink2);margin:0 0 20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tags span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.checks{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid var(--line)}
+.checks li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative}
+.checks li::before{content:"—";position:absolute;left:0;color:var(--rust);font-weight:700}
+.panel-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel-meta span{display:block;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.panel-meta b{font-family:var(--serif);font-size:1.15rem}
+.quiz-sec{background:var(--paper2)}
+.quiz-grid{display:grid;gap:40px}
+.q{border-top:2px solid var(--ink);padding:24px 0}
+.q h3{font-size:1.55rem;margin-bottom:16px}
+.q-opts{display:flex;flex-wrap:wrap;gap:8px}
+.q-opt{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:11px 18px;font-weight:600;min-height:48px}
+.q-opt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.result{background:var(--ink);color:#f0ead9;border-radius:6px;padding:clamp(26px,5vw,44px);align-self:start}
+.result .kicker{color:#e8b48f}
+.result h3{font-size:clamp(1.9rem,5vw,2.7rem);margin:12px 0}
+.result p{color:#cfc8b4}
+.result ol{padding-left:22px;margin:20px 0 28px}.result li{margin-bottom:10px}
+.note{font-size:13.5px;color:var(--ink2)}
+.prin-grid{display:grid;border-top:2px solid var(--ink)}
+.prin{padding:30px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.prin .n{font:500 12px var(--mono);color:var(--rust)}
+.prin h3{font-size:1.9rem}.prin p{margin:0;color:var(--ink2);max-width:52ch}
+.prin-fig{margin-top:44px}.prin-fig img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:4px}
+.transp{background:var(--ink);color:#efe9da}
+.transp h2 em{color:#e8b48f}.transp .lede{color:#cfc8b4}
+.transp ul{list-style:none;margin:36px 0;padding:0;border-top:1px solid #46554d}
+.transp li{padding:18px 0;border-bottom:1px solid #46554d;font-family:var(--serif);font-size:clamp(1.25rem,4vw,1.7rem);display:grid;grid-template-columns:52px 1fr;gap:14px}
+.transp li span{font:500 12px var(--mono);color:#e8b48f;padding-top:8px}
+.steps{display:grid;border-top:2px solid var(--ink)}
+.step{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:22px 4px;display:grid;grid-template-columns:52px 1fr;gap:16px;min-height:44px}
+.step .n{font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--line);line-height:1}
+.step h3{font-size:1.6rem;margin-bottom:6px}.step p{margin:0;color:var(--ink2);max-width:58ch}
+.step .recv{display:none;margin-top:12px;font-weight:700;color:var(--rust)}
+.step[aria-pressed="true"] .n{color:var(--rust)}
+.step[aria-pressed="true"] h3{font-style:italic;color:var(--rust)}
+.step[aria-pressed="true"] .recv{display:block}
+.progress{height:3px;background:var(--line);margin:28px 0 12px}.progress i{display:block;height:100%;background:var(--rust);width:20%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.prog-row{display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.faq{border-top:2px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:24px 4px;display:flex;justify-content:space-between;gap:20px;align-items:baseline;min-height:44px}
+.faq-q span:first-child{font-family:var(--serif);font-size:clamp(1.3rem,4.5vw,1.8rem);font-weight:600}
+.faq-q .plus{font-size:1.6rem;color:var(--rust);transition:transform .35s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.faq-a>div{overflow:hidden}.faq-a p{margin:0;padding:0 4px 26px;color:var(--ink2);max-width:68ch}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.contact h2{font-size:clamp(2.6rem,9vw,5.6rem)}
+.contact .mail{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,5vw,2.2rem);word-break:break-all}
+footer{border-top:2px solid var(--ink);padding:44px 0 30px;font-size:14px;color:var(--ink2)}
+.foot{display:grid;gap:28px}.foot strong{font-family:var(--serif);font-size:1.4rem;color:var(--ink)}
+.foot a{text-underline-offset:3px}
+.sale{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;background:var(--ink);color:#f3eee3;border-radius:8px;padding:18px 20px;box-shadow:0 24px 60px rgba(20,30,25,.4)}
+.sale .kicker{color:#e8b48f}.sale h3{font-size:1.45rem;margin:6px 34px 6px 0}
+.sale p{margin:0 0 14px;font-size:13.5px;color:#cfc8b4;line-height:1.55}
+.sale .row{display:flex;flex-wrap:wrap;gap:8px}
+.sale a{display:inline-flex;align-items:center;min-height:46px;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
+.sale a.main{background:var(--rust);color:#fff}.sale a.alt{border:1px solid #6b7a70;color:#f3eee3}
+.sale .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#cfc8b4;font-size:20px}
+body.calm img{filter:saturate(.55)}
 .reveal{opacity:0;transform:translateY(28px)}
-.no-anim .reveal,.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s var(--ease)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-</style>
-<style>/* mobile+performance */
-html,body{overflow-x:clip}img,video{max-width:100%}img{height:auto}
-a,button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media(prefers-reduced-motion:reduce){.marquee-track,.strip-track{animation:none!important}}
-#programas,#sobre,#processo,#galeria,#faq,#contato,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
-@media(hover:none){.btn:hover,.focus-btn:hover,.program-btn:hover,.principle:hover,.step:hover,.g-item:hover img,.q-opt:hover{transform:none}}
-@media(max-width:640px){
-.wrap{width:calc(100% - 32px)}section{padding:64px 0}
-.hero h1{font-size:clamp(2.6rem,12.5vw,3.6rem);overflow-wrap:break-word}
-.sec-head h2{font-size:clamp(2.1rem,10vw,2.8rem)}.cta h2{font-size:clamp(2.3rem,11vw,3.2rem)}
-header{backdrop-filter:blur(8px)}.logo{min-height:48px}.icon-btn{min-height:48px}
-.concept a{display:inline-flex;align-items:center;min-height:44px}
-.btn{min-height:52px}.focus-btn,.filter-btn,.q-opt{min-height:48px}
-.foot a{display:inline-flex;align-items:center;min-height:44px}
-.hero-visual{min-height:410px}.photo-card.main{inset:30px 4px 92px 18px}
-.photo-card.small{width:48%;height:160px}.sticker.s1{padding:10px 12px;font-size:.9rem}
-.orbit{width:320px;height:320px;animation:none}.blob.a{width:110px;height:110px}.blob.b{width:72px;height:72px}
-.blob,.photo-card,.sticker{will-change:auto}
-.marquee{transform:none}.marquee-track{font-size:1.05rem;animation-duration:38s}
-.program-btn{min-height:60px;padding:15px 16px}.program-panel{box-shadow:6px 6px 0 var(--amber)}
-.panel-body{padding:22px}.selector-card,.result{padding:22px;box-shadow:6px 6px 0 var(--ink)}
-.principle{padding:20px}.about-photo{min-height:300px}.step{padding:18px}
-.g-item{min-height:240px}dialog{max-width:calc(100vw - 24px)}dialog::backdrop{backdrop-filter:blur(3px)}
-.dialog-body{padding:12px}.dialog-body img{max-height:60svh}
-.cta::before{width:180px;height:180px}.cta::after{width:110px;height:110px}
-.sale{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-height:56svh;overflow:auto;padding:18px}
-.sale .x{width:44px;height:44px}.sale a{min-height:48px}
+.no-anim .reveal{opacity:1;transform:none}
+@media(min-width:860px){
+ nav.main{display:flex}
+ .hero-grid{grid-template-columns:1.25fr .75fr;align-items:end}
+ .hero-fig{transform:translateY(36px)}
+ .prog-grid{grid-template-columns:.9fr 1.1fr;align-items:start}
+ .panel{position:sticky;top:96px}
+ .quiz-grid{grid-template-columns:1.1fr .9fr}
+ .result{position:sticky;top:96px}
+ .prin-grid{grid-template-columns:1fr 1fr;column-gap:64px}
+ .prin:nth-child(2){transform:translateY(44px)}.prin:nth-child(4){transform:translateY(44px)}
+ .steps{grid-template-columns:repeat(5,1fr);border-top:0}
+ .step{grid-template-columns:1fr;border-bottom:0;border-top:2px solid var(--line);padding:24px 18px 10px 0}
+ .step[aria-pressed="true"]{border-top-color:var(--rust)}
+ .foot{grid-template-columns:1.4fr 1fr 1fr}
+ .sale{left:auto;right:22px;bottom:22px;width:400px}
+ body{padding-bottom:0}
+ .sec-head{grid-template-columns:1fr .6fr;align-items:end}
 }
-@media(max-width:430px){
-.hero-actions .btn{flex:1 1 100%}.focus-btn{flex:1 1 auto}
-.nav{gap:10px}.logo{font-size:1rem}.icon-btn{padding:10px 12px}
-.progress{min-width:140px}.step-detail{padding:18px}.sale .row a{flex:1 1 100%;justify-content:center}
-}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="concept">✦ <b>Conceito Yang Tech</b> — proposta navegável, ainda <b>não é o site oficial</b> da clínica e não houve contato com ela. Conteúdo, imagens e contato a confirmar. <a href="#venda">Quero um site assim →</a></div>
-<header><div class="wrap nav">
- <a class="logo" href="#inicio" aria-label="Clínica TEA — início"><span class="logo-mark" aria-hidden="true"></span><span>Clínica TEA<small>Estímulos Comportamental</small></span></a>
- <nav class="navlinks" aria-label="Navegação principal"><a href="#programas">Programas</a><a href="#comecar">Por onde começar</a><a href="#sobre">Sobre</a><a href="#processo">Processo</a><a href="#galeria">Galeria</a><a href="#faq">FAQ</a></nav>
- <div class="nav-cta"><button class="icon-btn" id="calmToggle" aria-pressed="false" title="Reduz cores e movimento">◐ Modo calmo</button><a class="btn primary" href="#contato">Conversar</a></div>
+<div class="concept"><div class="wrap"><span><b>Conceito Yang Tech</b> · proposta navegável — ainda <strong>não é o site oficial</strong> da clínica e não houve contato com ela. Conteúdo, imagens e contato a confirmar.</span><a href="#venda">Quero um site assim →</a></div></div>
+<header><div class="wrap hd">
+<a class="brand" href="#topo"><strong>Clínica TEA</strong><span>Estímulos Comportamental</span></a>
+<nav class="main" aria-label="Principal"><a href="#programas">Programas</a><a href="#comecar">Por onde começar</a><a href="#principios">Sobre</a><a href="#jornada">Processo</a><a href="#faq">FAQ</a></nav>
+<button class="calm-btn" id="calmToggle" aria-pressed="false">Modo calmo</button>
+<a class="btn solid" href="#contato" style="min-height:44px;padding:10px 18px">Conversar</a>
 </div></header>
-<main id="inicio">
-<div class="hero"><div class="wrap hero-grid">
- <div>
-  <span class="eyebrow" style="color:var(--coral)">São João da Boa Vista · SP — a confirmar</span>
-  <h1>Cada criança tem um <em>ritmo.</em><br>O cuidado aprende <span class="hl" id="focusWord">a escutar.</span></h1>
-  <p class="hero-lead">Um conceito de site para uma clínica de desenvolvimento infantil no espectro autista: acolhedor para as famílias, claro sobre o processo e sem promessas milagrosas. Explore os programas, monte um primeiro passo e veja como a jornada poderia ser apresentada.</p>
-  <div class="hero-actions"><a class="btn coral" href="#programas">Explorar programas ↓</a><a class="btn" href="#comecar">Por onde começar?</a></div>
-  <p class="hero-note">Imagens de banco, apenas ilustrativas — não são fotos da clínica nem de pacientes.</p>
-  <div class="focus-picker" aria-label="Escolha um foco para ver a página mudar">
-   <p>Hoje, o que sua família mais procura?</p>
-   <div class="focus-row" id="focusRow">
-    <button class="focus-btn" data-word="a escutar." data-color="#C22E1B" aria-pressed="true">Escuta</button>
-    <button class="focus-btn" data-word="a comunicar." data-color="#0E7C7B" aria-pressed="false">Comunicação</button>
-    <button class="focus-btn" data-word="a brincar." data-color="#C2185B" aria-pressed="false">Brincar</button>
-    <button class="focus-btn" data-word="a conviver." data-color="#2F6FDE" aria-pressed="false">Conviver</button>
-    <button class="focus-btn" data-word="a florescer." data-color="#9A6500" aria-pressed="false">Autonomia</button>
-   </div>
-  </div>
- </div>
- <div class="hero-visual" id="heroVisual">
-  <div class="orbit" data-depth="8" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="blob a" data-depth="22" aria-hidden="true"></div><div class="blob b" data-depth="30" aria-hidden="true"></div>
-  <figure class="photo-card main" data-depth="12"><img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1200&q=82" srcset="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=480&q=82 480w, https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=800&q=82 800w, https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1200&q=82 1200w" sizes="(max-width:960px) 92vw, 560px" width="1200" height="900" loading="eager" decoding="async" fetchpriority="high" alt="Criança rindo sentada em um banco ao ar livre (imagem ilustrativa de banco)"><figcaption>Imagem ilustrativa</figcaption></figure>
-  <figure class="photo-card small" data-depth="26"><img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=800&q=82" srcset="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=480&q=82 480w, https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=800&q=82 800w" sizes="(max-width:960px) 46vw, 280px" width="800" height="600" alt="Materiais de artesanato coloridos sobre uma mesa (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption>Criar também é comunicar</figcaption></figure>
-  <div class="sticker s1" data-depth="34">sem pressa,<br>com presença ✦</div>
-  <div class="sticker s2" data-depth="18">Família dentro do processo<span>metas combinadas, revisadas e explicadas em linguagem simples</span></div>
- </div>
-</div><div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div></div>
-
-<section class="explorer" id="programas"><div class="wrap">
- <div class="sec-head reveal"><div><span class="eyebrow" style="color:var(--amber)">Explorador de programas</span><h2>Escolha um caminho, <em>veja por dentro.</em></h2></div>
- <p>Seis frentes apresentadas como proposta de conteúdo — a clínica valida nomes, métodos, idades e formatos antes de qualquer publicação. Toque em cada programa para explorar.</p></div>
- <div class="explore-grid"><div class="program-list" role="tablist" aria-label="Programas" id="programList"></div><article class="program-panel" id="programPanel" aria-live="polite"></article></div>
+<main id="topo">
+<div class="wrap hero">
+<div class="hero-grid">
+<div>
+<p class="kicker">São João da Boa Vista · SP — a confirmar</p>
+<h1 class="hero-title">Cada criança tem um <em>ritmo.</em><br>O cuidado aprende a <em>escutar.</em></h1>
+<p class="lede">Um conceito de site para uma clínica de desenvolvimento infantil no espectro autista: acolhedor para as famílias, claro sobre o processo e sem promessas milagrosas. Explore os programas, monte um primeiro passo e veja como a jornada poderia ser apresentada.</p>
+<div class="hero-cta"><a class="btn rust" href="#programas">Explorar programas ↓</a><a class="btn" href="#comecar">Por onde começar?</a></div>
+<div class="hero-meta"><span>Escuta antes do plano</span><span>Metas visíveis</span><span>Família dentro do processo</span></div>
+</div>
+<figure class="hero-fig">
+<img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1200&q=82" alt="Crianças brincando juntas (imagem ilustrativa de banco)" width="1200" height="1020" fetchpriority="high">
+<figcaption>Imagem de banco, apenas ilustrativa — não é foto da clínica nem de pacientes</figcaption>
+</figure>
+</div>
+<div class="focus reveal">
+<p class="q">Hoje, o que sua família mais procura?</p>
+<div class="focus-row" id="focusRow">
+<button class="focus-btn" aria-pressed="true" data-word="escuta" data-say="Ser ouvido antes de qualquer plano: a história da família e o jeito da criança vêm primeiro.">Escuta</button>
+<button class="focus-btn" aria-pressed="false" data-word="comunicação" data-say="Gestos, figuras, tecnologia assistiva e fala — todas as formas de dizer contam, sem esperar a fala para começar.">Comunicação</button>
+<button class="focus-btn" aria-pressed="false" data-word="brincar" data-say="Aprendizagem mediada por interesses reais: o que a criança ama vira ponte, não distração.">Brincar</button>
+<button class="focus-btn" aria-pressed="false" data-word="conviver" data-say="Situações sociais em contextos seguros, respeitando o tempo e o estilo de cada criança.">Conviver</button>
+<button class="focus-btn" aria-pressed="false" data-word="autonomia" data-say="Vestir, comer, pedir, escolher: autonomia em passos pequenos, celebrados, na rotina real.">Autonomia</button>
+</div>
+<div class="focus-out"><span class="focus-word" id="focusWord">escuta</span><p class="focus-say" id="focusSay">Ser ouvido antes de qualquer plano: a história da família e o jeito da criança vêm primeiro.</p></div>
+</div>
+</div>
+<div class="strip" aria-hidden="true"><div class="strip-track" id="stripTrack"></div></div>
+<section id="programas"><div class="wrap">
+<div class="sec-head reveal"><div><div class="row"><span class="kicker">Explorador de programas</span><span class="sec-num">01 / 06</span></div>
+<h2 style="margin-top:22px">Escolha um caminho,<br>veja <em>por dentro.</em></h2></div>
+<p class="lede">Seis frentes apresentadas como proposta de conteúdo — a clínica valida nomes, métodos, idades e formatos antes de qualquer publicação. Toque em cada programa para explorar.</p></div>
+<div class="prog-grid"><div class="prog-list" id="programList" role="tablist" aria-label="Programas"></div>
+<article class="panel" id="programPanel" aria-live="polite"></article></div>
 </div></section>
-
-<section id="comecar"><div class="wrap">
- <div class="sec-head reveal"><div><span class="eyebrow" style="color:var(--teal)">Seletor de primeiro passo</span><h2>Não sabe por onde <em>começar?</em></h2></div>
- <p>Responda três perguntas rápidas e receba uma sugestão de conversa inicial. Isto <strong>não é diagnóstico</strong> nem triagem clínica — é só um mapa para a primeira conversa.</p></div>
- <div class="selector-grid">
-  <div class="selector-card reveal" id="quiz"></div>
-  <aside class="result reveal" aria-live="polite"><span class="eyebrow">Sua sugestão</span>
-   <h3 id="resultTitle">Conte um pouco da sua família</h3>
-   <p id="resultText">Ao responder ao lado, montamos aqui um roteiro gentil de primeiro passo — sem rótulos e sem pressa.</p>
-   <ul class="result-steps" id="resultSteps"></ul>
-   <a class="btn primary" href="#contato">Levar isso para a conversa →</a>
-   <p class="disclaimer" style="margin-top:16px">Em caso de urgência ou risco, procure atendimento de emergência. Decisões terapêuticas cabem à família com profissionais habilitados.</p>
-  </aside>
- </div>
+<section class="quiz-sec" id="comecar"><div class="wrap">
+<div class="sec-head reveal"><div><div class="row"><span class="kicker">Seletor de primeiro passo</span><span class="sec-num">02 / 06</span></div>
+<h2 style="margin-top:22px">Não sabe por onde<br><em>começar?</em></h2></div>
+<p class="lede">Responda três perguntas rápidas e receba uma sugestão de conversa inicial. Isto <strong>não é diagnóstico</strong> nem triagem clínica — é só um mapa para a primeira conversa.</p></div>
+<div class="quiz-grid"><div id="quiz"></div>
+<aside class="result" aria-live="polite"><span class="kicker">Sua sugestão</span>
+<h3 id="resultTitle">Conte um pouco da sua família</h3>
+<p id="resultText">Ao responder ao lado, montamos aqui um roteiro gentil de primeiro passo — sem rótulos e sem pressa.</p>
+<ol id="resultSteps"></ol>
+<a class="btn rust" href="#contato">Levar isso para a conversa →</a>
+<p class="note" style="color:#a89f88;margin-top:18px">Suas respostas ficam só nesta página — nada é enviado ou salvo. Em caso de urgência ou risco, procure atendimento de emergência. Decisões terapêuticas cabem à família com profissionais habilitados.</p>
+</aside></div>
 </div></section>
-
-<section class="about" id="sobre"><div class="wrap">
- <div class="sec-head reveal"><div><span class="eyebrow" style="color:var(--pink)">Sobre o conceito</span><h2>Um espaço pensado <em>para respirar.</em></h2></div>
- <p>Quatro princípios que este conceito coloca no centro da página — para a clínica confirmar, ajustar ou trocar pelos seus de verdade.</p></div>
- <div class="principles">
-  <article class="principle reveal"><div class="ico" aria-hidden="true">◎</div><h3>Escuta antes do plano</h3><p>A história da família e o jeito da criança vêm antes de qualquer meta. Nada de pacote pronto.</p></article>
-  <article class="principle reveal"><div class="ico" aria-hidden="true">✿</div><h3>Brincar é trabalho sério</h3><p>Aprendizagem mediada por interesses reais: o que a criança ama vira ponte, não distração.</p></article>
-  <article class="principle reveal"><div class="ico" aria-hidden="true">☼</div><h3>Metas visíveis</h3><p>Objetivos escritos em linguagem simples, com revisões combinadas — a família sabe o que esperar.</p></article>
-  <article class="principle reveal"><div class="ico" aria-hidden="true">♡</div><h3>Rede, não ilha</h3><p>Escola e outros profissionais entram na conversa quando a família autoriza. Cuidado compartilhado.</p></article>
- </div>
- <div class="about-split">
-  <figure class="about-photo reveal"><img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1200&q=82" srcset="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=480&q=82 480w, https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=82 800w, https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1200&q=82 1200w" sizes="(max-width:960px) 92vw, 600px" width="1200" height="900" alt="Crianças brincando em um gramado entre árvores (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
-  <div class="about-copy reveal"><span class="eyebrow" style="color:var(--amber)">Transparência deste conceito</span>
-   <h3>O que ainda <em>não sabemos</em> — e não inventamos.</h3>
-   <p>Este material foi criado pela Yang Tech como proposta visual. Não houve contato com a clínica, por isso não exibimos:</p>
-   <ul><li>equipe, formações ou registros profissionais;</li><li>depoimentos, números de pacientes ou resultados;</li><li>endereço, horários, convênios ou valores;</li><li>fotos reais do espaço — só imagens ilustrativas de banco.</li></ul>
-   <p>Tudo isso entra apenas com informação confirmada pela própria clínica.</p></div>
- </div>
+<section id="principios"><div class="wrap">
+<div class="sec-head reveal"><div><div class="row"><span class="kicker">Sobre o conceito</span><span class="sec-num">03 / 06</span></div>
+<h2 style="margin-top:22px">Um espaço pensado<br>para <em>respirar.</em></h2></div>
+<p class="lede">Quatro princípios que este conceito coloca no centro da página — para a clínica confirmar, ajustar ou trocar pelos seus de verdade.</p></div>
+<div class="prin-grid">
+<article class="prin reveal"><span class="n">I.</span><h3>Escuta antes do plano</h3><p>A história da família e o jeito da criança vêm antes de qualquer meta. Nada de pacote pronto.</p></article>
+<article class="prin reveal"><span class="n">II.</span><h3>Brincar é trabalho sério</h3><p>Aprendizagem mediada por interesses reais: o que a criança ama vira ponte, não distração.</p></article>
+<article class="prin reveal"><span class="n">III.</span><h3>Metas visíveis</h3><p>Objetivos escritos em linguagem simples, com revisões combinadas — a família sabe o que esperar.</p></article>
+<article class="prin reveal"><span class="n">IV.</span><h3>Rede, não ilha</h3><p>Escola e outros profissionais entram na conversa quando a família autoriza. Cuidado compartilhado.</p></article>
+</div>
+<figure class="prin-fig reveal">
+<img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1600&q=82" alt="Criança em ambiente natural (imagem ilustrativa de banco)" width="1600" height="800" loading="lazy" decoding="async">
+<figcaption>Criar também é comunicar — sem pressa, com presença · imagem ilustrativa de banco</figcaption>
+</figure>
 </div></section>
-
-<section id="processo"><div class="wrap">
- <div class="sec-head reveal"><div><span class="eyebrow" style="color:var(--coral)">A jornada</span><h2>Cinco passos, <em>sem labirinto.</em></h2></div>
- <p>Toque em cada etapa para ver o que acontece, o que a família recebe e o que fica combinado. Prazos reais são definidos pela clínica.</p></div>
- <div class="timeline-tools reveal"><div class="progress" aria-hidden="true"><i id="progressBar"></i></div><span class="chip" id="progressLabel">Etapa 1 de 5</span><button class="btn sun" id="nextStep" style="min-height:48px;padding:10px 20px">Próxima etapa →</button></div>
- <div class="timeline" id="timeline"></div>
- <div class="step-detail reveal" aria-live="polite"><strong id="detailTitle"></strong><p id="detailText"></p><span class="chip" id="detailChip"></span></div>
+<section class="transp"><div class="wrap">
+<p class="kicker" style="color:#e8b48f">Transparência deste conceito</p>
+<h2 style="margin-top:18px">O que ainda <em>não sabemos</em><br>— e não inventamos.</h2>
+<p class="lede" style="margin-top:20px">Este material foi criado pela Yang Tech como proposta visual. Não houve contato com a clínica, por isso não exibimos:</p>
+<ul>
+<li><span>01</span>equipe, formações ou registros profissionais;</li>
+<li><span>02</span>depoimentos, números de pacientes ou resultados;</li>
+<li><span>03</span>endereço, horários, convênios ou valores;</li>
+<li><span>04</span>fotos reais do espaço — só imagens ilustrativas de banco.</li>
+</ul>
+<p class="lede">Tudo isso entra apenas com informação confirmada pela própria clínica.</p>
 </div></section>
-
-<section class="gallery-sec" id="galeria"><div class="wrap">
- <div class="sec-head reveal"><div><span class="eyebrow" style="color:var(--sky)">Galeria do conceito</span><h2>Clima do espaço, <em>em imagens.</em></h2></div>
- <p>Filtre por tema e amplie. São fotos de banco, ilustrativas: servem para mostrar o clima visual proposto, não o espaço real da clínica.</p></div>
- <div class="filters" id="filters" role="group" aria-label="Filtrar galeria"></div>
- <div class="gallery" id="gallery"></div>
+<section id="jornada"><div class="wrap">
+<div class="sec-head reveal"><div><div class="row"><span class="kicker">A jornada</span><span class="sec-num">04 / 06</span></div>
+<h2 style="margin-top:22px">Cinco passos,<br>sem <em>labirinto.</em></h2></div>
+<p class="lede">Toque em cada etapa para ver o que acontece e o que fica combinado. Prazos reais são definidos pela clínica.</p></div>
+<div class="steps" id="timeline"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="prog-row"><span id="progressLabel">Etapa 1 de 5</span><button class="btn" id="nextStep" style="min-height:44px;padding:10px 18px">Próxima etapa →</button></div>
 </div></section>
-
-<section id="faq"><div class="wrap faq-grid">
- <div class="reveal"><span class="eyebrow" style="color:var(--pink)">Perguntas frequentes</span>
-  <h2 style="font-size:clamp(2.4rem,5vw,4.2rem);font-weight:900;margin:14px 0 18px">O que as famílias <em style="color:var(--teal)">costumam perguntar</em></h2>
-  <p style="color:var(--ink2)">Respostas-modelo deste conceito, escritas para serem validadas pela clínica. Nenhuma substitui avaliação individual.</p>
-  <a class="btn" href="#contato" style="margin-top:14px">Fazer outra pergunta</a></div>
- <div id="faqList"></div>
+<section id="faq" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div><div class="row"><span class="kicker">Perguntas frequentes</span><span class="sec-num">05 / 06</span></div>
+<h2 style="margin-top:22px">O que as famílias<br><em>costumam perguntar</em></h2></div>
+<p class="lede">Respostas-modelo deste conceito, escritas para serem validadas pela clínica. Nenhuma substitui avaliação individual.</p></div>
+<div class="faq" id="faqList"></div>
 </div></section>
-
-<section class="cta" id="contato"><div class="wrap cta-inner reveal">
- <span class="eyebrow" style="color:var(--sun)">Primeiro passo</span>
- <h2>Vamos conversar sobre o seu filho, sem pressa?</h2>
- <p>Neste conceito, o contato de referência encontrado é <strong>contato@clinicatea.com.br</strong> — ainda <strong>não verificado</strong> e sem contato prévio da Yang Tech com a clínica. Confirme o canal oficial antes de enviar dados pessoais ou de saúde.</p>
- <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-  <a class="btn sun" href="mailto:contato@clinicatea.com.br?subject=Primeiro%20contato%20—%20Cl%C3%ADnica%20TEA">Escrever para o e-mail de referência</a>
-  <a class="btn" href="#programas">Rever os programas</a>
- </div>
+<section class="contact" id="contato" style="padding-top:0"><div class="wrap">
+<div style="display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:14px"><span class="kicker">Primeiro passo</span><span class="sec-num">06 / 06</span></div>
+<h2 style="margin:26px 0 22px">Vamos conversar sobre o seu filho, <em>sem pressa?</em></h2>
+<p class="lede">Neste conceito, o contato de referência encontrado é <a class="mail" href="mailto:contato@clinicatea.com.br">contato@clinicatea.com.br</a> — ainda <strong>não verificado</strong> e sem contato prévio da Yang Tech com a clínica. Confirme o canal oficial antes de enviar dados pessoais ou de saúde.</p>
+<div class="hero-cta"><a class="btn solid" href="mailto:contato@clinicatea.com.br?subject=Primeiro%20contato%20—%20Clínica%20TEA">Escrever para o e-mail de referência</a><a class="btn" href="#programas">Rever os programas</a></div>
+<figure class="reveal" style="max-width:640px">
+<img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1200&q=82" alt="Mãos e materiais de atividade (imagem ilustrativa de banco)" width="1200" height="800" loading="lazy" decoding="async" style="width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px">
+<figcaption>Imagem ilustrativa de banco — não é a clínica</figcaption>
+</figure>
 </div></section>
 </main>
-<footer><div class="wrap">
- <div class="foot">
-  <div><h3>Clínica TEA</h3><p>Estímulos Comportamental — conceito de site em São João da Boa Vista/SP (a confirmar). Desenvolvimento infantil com escuta, brincar e metas visíveis.</p></div>
-  <div><h3>Navegar</h3><ul><li><a href="#programas">Programas</a></li><li><a href="#comecar">Por onde começar</a></li><li><a href="#processo">Processo</a></li><li><a href="#faq">Perguntas frequentes</a></li></ul></div>
-  <div><h3>Contato de referência</h3><ul><li><a href="mailto:contato@clinicatea.com.br">contato@clinicatea.com.br</a> (não verificado)</li><li>Endereço e horários: a confirmar</li><li>Imagens: banco, ilustrativas</li></ul></div>
- </div>
- <p class="foot-note">Conceito criado pela Yang Tech para apresentação. Não é o site oficial da Clínica TEA, não houve contato com a clínica e nenhum dado aqui foi confirmado por ela. Página com noindex.</p>
-</div></footer>
-
-<aside class="sale" id="venda" aria-label="Proposta Yang Tech">
- <button class="x" id="saleClose" aria-label="Fechar proposta">✕</button>
- <span class="tag">Yang Tech · conceito à venda</span>
- <strong>Gostou? Este site pode ser da sua clínica.</strong>
- <p>Conceito navegável criado pela Yang Tech, sem contato prévio com a clínica. Adaptamos com sua marca, equipe, fotos e contatos reais — e colocamos no ar.</p>
- <div class="row">
-  <a class="main" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20da%20Cl%C3%ADnica%20TEA%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
-  <a class="alt" href="mailto:earth.tupa@gmail.com?subject=Site%20—%20conceito%20Cl%C3%ADnica%20TEA">earth.tupa@gmail.com</a>
- </div>
+<footer><div class="wrap foot">
+<div><strong>Clínica TEA</strong><p>Estímulos Comportamental — conceito de site em São João da Boa Vista/SP (a confirmar). Desenvolvimento infantil com escuta, brincar e metas visíveis.</p></div>
+<div><p class="kicker">Navegar</p><p><a href="#programas">Programas</a><br><a href="#comecar">Por onde começar</a><br><a href="#jornada">Processo</a><br><a href="#faq">Perguntas frequentes</a></p></div>
+<div><p class="kicker">Contato de referência</p><p><a href="mailto:contato@clinicatea.com.br">contato@clinicatea.com.br</a> (não verificado)<br>Endereço e horários: a confirmar<br>Imagens: banco, ilustrativas</p></div>
+</div>
+<div class="wrap" style="margin-top:30px;border-top:1px solid var(--line);padding-top:18px">Conceito criado pela Yang Tech para apresentação. Não é o site oficial da Clínica TEA, não houve contato com a clínica e nenhum dado aqui foi confirmado por ela. Página com noindex.</div>
+</footer>
+<aside class="sale" id="venda" aria-label="Conceito à venda">
+<button class="x" id="saleClose" aria-label="Fechar">×</button>
+<span class="kicker">Yang Tech · conceito à venda</span>
+<h3>Gostou? Este site pode ser da sua clínica.</h3>
+<p>Conceito navegável criado pela Yang Tech, sem contato prévio com a clínica. Adaptamos com sua marca, equipe, fotos e contatos reais — e colocamos no ar.</p>
+<div class="row">
+<a class="main" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20da%20Cl%C3%ADnica%20TEA%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
+<a class="alt" href="mailto:earth.tupa@gmail.com?subject=Site%20—%20conceito%20Clínica%20TEA">earth.tupa@gmail.com</a>
+</div>
 </aside>
-
-<dialog id="lightbox" aria-label="Imagem ampliada"><div class="dialog-body">
- <img id="lightboxImg" src="" alt="" decoding="async">
- <div class="dialog-row"><div><strong id="lightboxTitle"></strong><div style="color:var(--ink2);font-size:.9rem">Imagem de banco, ilustrativa — não é a clínica.</div></div>
- <button class="btn primary" id="lightboxClose">Fechar ✕</button></div>
-</div></dialog>
-
-<script defer src="vendor/gsap/gsap.min.js"></script>
-<script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded',function(){
 (function(){
 "use strict";
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const words=["escuta","brincar","comunicação","autonomia","família","escola","rotina","afeto"];
-const seq=words.map(w=>`<span>${w} <b>✦</b></span>`).join("");
-$("#marqueeTrack").innerHTML=seq+seq;
-const calm=$("#calmToggle");
-calm.addEventListener("click",()=>{const on=document.body.classList.toggle("calm");calm.setAttribute("aria-pressed",on);calm.textContent=on?"◐ Modo calmo: ligado":"◐ Modo calmo";});
-$$("#focusRow .focus-btn").forEach(b=>b.addEventListener("click",()=>{
- $$("#focusRow .focus-btn").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
- const w=$("#focusWord");w.textContent=b.dataset.word;w.style.color=b.dataset.color;
- if(window.gsap&&!reduced)gsap.fromTo(w,{y:14,opacity:0,rotate:-2},{y:0,opacity:1,rotate:0,duration:.55,ease:"back.out(2)"});
-}));
-const visual=$("#heroVisual");
-if(visual&&!reduced&&matchMedia("(pointer:fine)").matches&&innerWidth>820){
- visual.addEventListener("pointermove",e=>{const r=visual.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  $$("#heroVisual [data-depth]").forEach(el=>{const d=+el.dataset.depth;el.style.translate=`${-x*d}px ${-y*d}px`;});});
- visual.addEventListener("pointerleave",()=>$$("#heroVisual [data-depth]").forEach(el=>el.style.translate=""));
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var words=["escuta","brincar","comunicação","autonomia","família","escola","rotina","afeto"];
+var seq=words.map(function(w){return "<span>"+w+"</span><b>·</b>"}).join("");
+$("#stripTrack").innerHTML=seq+seq+seq+seq;
+$("#calmToggle").addEventListener("click",function(){
+ var calm=document.body.classList.toggle("calm");
+ this.setAttribute("aria-pressed",calm);
+ this.textContent=calm?"Modo calmo: ligado":"Modo calmo";
+ if(window.gsap){gsap.globalTimeline.timeScale(calm?0.35:1);}
+});
+$$("#focusRow .focus-btn").forEach(function(b){
+ b.addEventListener("click",function(){
+  $$("#focusRow .focus-btn").forEach(function(x){x.setAttribute("aria-pressed","false")});
+  b.setAttribute("aria-pressed","true");
+  var w=$("#focusWord"),s=$("#focusSay");
+  w.textContent=b.dataset.word;s.textContent=b.dataset.say;
+  if(window.gsap&&!reduced){gsap.fromTo([w,s],{y:16,opacity:0},{y:0,opacity:1,duration:.55,stagger:.07,ease:"power3.out"});}
+ });
+});
+var U=function(id){return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1000&q=82"};
+var programs=[
+ {name:"Avaliação inicial",sub:"conhecer antes de propor",img:U("photo-1576091160550-2173dba999ef"),alt:"Profissional com tablet (imagem ilustrativa)",title:"Primeiro, conhecer a criança de verdade.",text:"Uma conversa longa com a família e momentos de observação lúdica para entender repertórios, interesses, sensibilidades e o que já funciona em casa e na escola.",tags:["escuta da família","observação lúdica","devolutiva clara"],checks:["História do desenvolvimento contada sem pressa","Observação em brincadeira livre e dirigida","Devolutiva com próximos passos por escrito"],meta:["Formato","a confirmar com a clínica"],meta2:["Quem participa","família + criança"]},
+ {name:"Intervenção comportamental",sub:"metas pequenas, progresso visível",img:U("photo-1503454537195-1dcabb73ffb9"),alt:"Criança em atividade criativa (imagem ilustrativa)",title:"Passos pequenos, celebrados um a um.",text:"Programas individualizados inspirados na análise do comportamento, com metas quebradas em passos ensináveis e registro do progresso para a família acompanhar.",tags:["plano individual","registro de progresso","revisões combinadas"],checks:["Metas escolhidas com a família, não impostas","Sessões estruturadas e também brincantes","Relatórios em linguagem simples"],meta:["Frequência","definida caso a caso"],meta2:["Revisão","periódica, combinada"]},
+ {name:"Comunicação",sub:"todas as formas de dizer",img:U("photo-1513364776144-60967b0f800f"),alt:"Materiais de arte coloridos (imagem ilustrativa)",title:"Comunicar vai muito além de falar.",text:"Gestos, figuras, tecnologia assistiva e fala: o conceito apresenta a comunicação multimodal como direito da criança, sem esperar a fala para começar.",tags:["comunicação alternativa","linguagem","expressão"],checks:["Mapa de como a criança já se comunica hoje","Recursos visuais para casa e escola","Família treinada para usar junto"],meta:["Recursos","a confirmar com a clínica"],meta2:["Foco","autonomia para pedir e escolher"]},
+ {name:"Habilidades sociais",sub:"conviver no próprio ritmo",img:U("photo-1596464716127-f2a82984de30"),alt:"Crianças pintando juntas (imagem ilustrativa)",title:"Amizade não se força. Se constrói.",text:"Situações sociais praticadas em contextos seguros e motivadores, respeitando o tempo e o estilo de cada criança — sem treinar 'normalidade'.",tags:["grupos pequenos","brincar compartilhado","respeito ao ritmo"],checks:["Atividades a partir de interesses comuns","Mediação adulta que vai saindo de cena","Generalização para escola e família"],meta:["Formato","individual ou grupo — a confirmar"],meta2:["Princípio","convivência, não camuflagem"]},
+ {name:"Orientação familiar",sub:"quem cuida também é cuidado",img:U("photo-1515488042361-ee00e0ddd4e4"),alt:"Brinquedos e materiais de atividade (imagem ilustrativa)",title:"A família é parte da equipe.",text:"Encontros para traduzir estratégias para a vida real: rotina, sono, alimentação, crises e comemorações. Sem culpa, com repertório prático.",tags:["rotina","manejo gentil","rede de apoio"],checks:["Estratégias testadas em casa, revisadas juntas","Espaço para dúvidas e cansaço de quem cuida","Irmãos incluídos quando fizer sentido"],meta:["Formato","a confirmar com a clínica"],meta2:["Tom","acolhimento, zero culpa"]},
+ {name:"Ponte com a escola",sub:"o cuidado atravessa o portão",img:U("photo-1509062522246-3755977927d7"),alt:"Sala de aula com alunos em atividade (imagem ilustrativa)",title:"Clínica e escola falando a mesma língua.",text:"Com autorização da família, o conceito propõe alinhamento com a escola: adaptações, comunicação e metas compartilhadas para a criança não viver dois mundos.",tags:["inclusão","adaptações","metas compartilhadas"],checks:["Reuniões de alinhamento autorizadas pela família","Sugestões práticas para a sala de aula","Acompanhamento das adaptações combinadas"],meta:["Pré-requisito","autorização da família"],meta2:["Objetivo","continuidade do cuidado"]}
+];
+var list=$("#programList"),panel=$("#programPanel");
+list.innerHTML=programs.map(function(p,i){
+ return '<button class="prog-btn" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'"><span class="n">0'+(i+1)+'</span><span><b>'+p.name+'</b><small>'+p.sub+'</small></span><span class="arr" aria-hidden="true">+</span></button>';
+}).join("");
+function showProgram(i){
+ var p=programs[i];
+ $$(".prog-btn",list).forEach(function(b,j){b.setAttribute("aria-selected",j===i)});
+ panel.innerHTML='<figure><img src="'+p.img+'" alt="'+p.alt+'" width="1000" height="594" loading="lazy" decoding="async"><figcaption style="padding:10px 20px 0">Imagem ilustrativa de banco — não é a clínica</figcaption></figure>'
+ +'<div class="panel-body"><span class="kicker">Programa 0'+(i+1)+' · proposta de conteúdo</span><h3>'+p.title+'</h3><p>'+p.text+'</p>'
+ +'<div class="tags">'+p.tags.map(function(t){return "<span>"+t+"</span>"}).join("")+'</div>'
+ +'<ul class="checks">'+p.checks.map(function(c){return "<li>"+c+"</li>"}).join("")+'</ul>'
+ +'<div class="panel-meta"><div><span>'+p.meta[0]+'</span><b>'+p.meta[1]+'</b></div><div><span>'+p.meta2[0]+'</span><b>'+p.meta2[1]+'</b></div></div></div>';
+ if(window.gsap&&!reduced){gsap.fromTo($$(".panel-body > *",panel),{y:20,opacity:0},{y:0,opacity:1,duration:.55,stagger:.06,ease:"power3.out"});}
 }
-const IMG={
- play:"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=82",
- art:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=82",
- paint:"https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1000&q=82",
- tablet:"https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=82",
- sense:"https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=1000&q=82",
- classroom:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=82"};
-const programs=[
- {id:"avaliacao",name:"Avaliação inicial",sub:"conhecer antes de propor",img:IMG.tablet,alt:"Profissional com tablet (imagem ilustrativa)",title:"Primeiro, conhecer a criança de verdade.",text:"Uma conversa longa com a família e momentos de observação lúdica para entender repertórios, interesses, sensibilidades e o que já funciona em casa e na escola.",tags:["escuta da família","observação lúdica","devolutiva clara"],checks:["História do desenvolvimento contada sem pressa","Observação em brincadeira livre e dirigida","Devolutiva com próximos passos por escrito"],meta:["Formato","a confirmar com a clínica"],meta2:["Quem participa","família + criança"]},
- {id:"aba",name:"Intervenção comportamental",sub:"metas pequenas, progresso visível",img:IMG.play,alt:"Criança em atividade criativa (imagem ilustrativa)",title:"Passos pequenos, celebrados um a um.",text:"Programas individualizados inspirados na análise do comportamento, com metas quebradas em passos ensináveis e registro do progresso para a família acompanhar.",tags:["plano individual","registro de progresso","revisões combinadas"],checks:["Metas escolhidas com a família, não impostas","Sessões estruturadas e também brincantes","Relatórios em linguagem simples"],meta:["Frequência","definida caso a caso"],meta2:["Revisão","periódica, combinada"]},
- {id:"comunicacao",name:"Comunicação",sub:"todas as formas de dizer",img:IMG.art,alt:"Materiais de arte coloridos (imagem ilustrativa)",title:"Comunicar vai muito além de falar.",text:"Gestos, figuras, tecnologia assistiva e fala: o conceito apresenta a comunicação multimodal como direito da criança, sem esperar a fala para começar.",tags:["comunicação alternativa","linguagem","expressão"],checks:["Mapa de como a criança já se comunica hoje","Recursos visuais para casa e escola","Família treinada para usar junto"],meta:["Recursos","a confirmar com a clínica"],meta2:["Foco","autonomia para pedir e escolher"]},
- {id:"social",name:"Habilidades sociais",sub:"conviver no próprio ritmo",img:IMG.paint,alt:"Crianças pintando juntas (imagem ilustrativa)",title:"Amizade não se força. Se constrói.",text:"Situações sociais praticadas em contextos seguros e motivadores, respeitando o tempo e o estilo de cada criança — sem treinar 'normalidade'.",tags:["grupos pequenos","brincar compartilhado","respeito ao ritmo"],checks:["Atividades a partir de interesses comuns","Mediação adulta que vai saindo de cena","Generalização para escola e família"],meta:["Formato","individual ou grupo — a confirmar"],meta2:["Princípio","convivência, não camuflagem"]},
- {id:"familia",name:"Orientação familiar",sub:"quem cuida também é cuidado",img:IMG.sense,alt:"Brinquedos e materiais de atividade (imagem ilustrativa)",title:"A família é parte da equipe.",text:"Encontros para traduzir estratégias para a vida real: rotina, sono, alimentação, crises e comemorações. Sem culpa, com repertório prático.",tags:["rotina","manejo gentil","rede de apoio"],checks:["Estratégias testadas em casa, revisadas juntas","Espaço para dúvidas e cansaço de quem cuida","Irmãos incluídos quando fizer sentido"],meta:["Formato","a confirmar com a clínica"],meta2:["Tom","acolhimento, zero culpa"]},
- {id:"escola",name:"Ponte com a escola",sub:"o cuidado atravessa o portão",img:IMG.classroom,alt:"Sala de aula com alunos em atividade (imagem ilustrativa)",title:"Clínica e escola falando a mesma língua.",text:"Com autorização da família, o conceito propõe alinhamento com a escola: adaptações, comunicação e metas compartilhadas para a criança não viver dois mundos.",tags:["inclusão","adaptações","metas compartilhadas"],checks:["Reuniões de alinhamento autorizadas pela família","Sugestões práticas para a sala de aula","Acompanhamento das adaptações combinadas"],meta:["Pré-requisito","autorização da família"],meta2:["Objetivo","continuidade do cuidado"]}];
-const list=$("#programList"),panel=$("#programPanel");
-list.innerHTML=programs.map((p,i)=>`<button class="program-btn" role="tab" id="tab-${p.id}" aria-selected="${i===0}" data-i="${i}"><span><b>${p.name}</b><small>${p.sub}</small></span><span class="num">0${i+1}</span></button>`).join("");
-function showProgram(i){const p=programs[i];
- $$(".program-btn").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- panel.innerHTML=`<figure class="panel-media"><img src="${p.img}" srcset="${p.img.replace("w=1000","w=480")} 480w, ${p.img.replace("w=1000","w=800")} 800w, ${p.img} 1000w" sizes="(max-width:960px) 92vw, 520px" width="1000" height="750" alt="${p.alt}" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
- <div class="panel-body"><span class="eyebrow" style="color:var(--coral)">Programa 0${i+1} · proposta de conteúdo</span><h3>${p.title}</h3><p>${p.text}</p>
- <div class="panel-tags">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
- <ul class="checklist">${p.checks.map(c=>`<li>${c}</li>`).join("")}</ul>
- <div class="panel-meta"><div><span>${p.meta[0]}</span><b>${p.meta[1]}</b></div><div><span>${p.meta2[0]}</span><b>${p.meta2[1]}</b></div></div></div>`;
- if(window.gsap&&!reduced)gsap.fromTo(panel.querySelectorAll(".panel-body > *"),{y:22,opacity:0},{y:0,opacity:1,duration:.55,stagger:.06,ease:"power3.out"});}
-list.addEventListener("click",e=>{const b=e.target.closest(".program-btn");if(b)showProgram(+b.dataset.i)});showProgram(0);
-const questions=[
+list.addEventListener("click",function(e){var b=e.target.closest(".prog-btn");if(b)showProgram(+b.dataset.i)});
+showProgram(0);
+var questions=[
  {key:"momento",q:"1 · Em que momento vocês estão?",opts:[["descoberta","Recebemos o diagnóstico há pouco"],["duvida","Ainda temos dúvidas, sem diagnóstico"],["continuidade","Já faz terapias e buscamos continuidade"]]},
  {key:"foco",q:"2 · O que mais preocupa hoje?",opts:[["comunicacao","Comunicação"],["rotina","Rotina e comportamento"],["escola","Escola e convivência"],["autonomia","Autonomia no dia a dia"]]},
- {key:"formato",q:"3 · Como preferem começar?",opts:[["conversa","Uma conversa primeiro"],["avaliacao","Avaliação completa"],["visita","Conhecer o espaço"]]}];
-const answers={};
-$("#quiz").innerHTML=questions.map(q=>`<div class="q"><h3>${q.q}</h3><div class="q-opts" data-key="${q.key}">${q.opts.map(o=>`<button class="q-opt" data-v="${o[0]}" aria-pressed="false">${o[1]}</button>`).join("")}</div></div>`).join("")+`<p class="disclaimer">Suas respostas ficam só nesta página — nada é enviado ou salvo.</p>`;
-const focusMap={
+ {key:"formato",q:"3 · Como preferem começar?",opts:[["conversa","Uma conversa primeiro"],["avaliacao","Avaliação completa"],["visita","Conhecer o espaço"]]}
+];
+var answers={};
+$("#quiz").innerHTML=questions.map(function(q){
+ return '<div class="q"><h3>'+q.q+'</h3><div class="q-opts" data-key="'+q.key+'">'
+ +q.opts.map(function(o){return '<button class="q-opt" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'}).join("")
+ +'</div></div>';
+}).join("");
+var focusMap={
  comunicacao:["Comece pela comunicação","Um primeiro passo gentil é mapear como seu filho já se comunica hoje — gestos, sons, figuras, fala — e ampliar essas vias sem esperar.",["Pedir uma conversa sobre comunicação multimodal","Levar exemplos do dia a dia (vídeos curtos ajudam)","Combinar 2 ou 3 metas iniciais visíveis"]],
  rotina:["Comece pela rotina da casa","Mapear sono, alimentação, transições e momentos difíceis costuma revelar onde pequenas mudanças trazem alívio rápido para todos.",["Montar um mapa simples da rotina atual","Escolher um momento do dia para começar","Combinar estratégias gentis e revisar em conjunto"]],
  escola:["Comece pela ponte com a escola","Alinhar clínica, família e escola evita que a criança viva dois mundos — e transforma adaptações em acordo, não em favor.",["Listar o que funciona e o que trava na escola","Autorizar contato com a equipe escolar","Combinar adaptações e como acompanhá-las"]],
- autonomia:["Comece pela autonomia possível","Vestir, comer, pedir, escolher: autonomia se constrói em passos pequenos, celebrados, dentro da rotina real da família.",["Escolher uma habilidade para começar","Quebrar em passos ensináveis e visíveis","Registrar conquistas — inclusive as pequenas"]]};
-function updateResult(){const{momento,foco,formato}=answers;if(!foco)return;
- const[title,text,steps]=focusMap[foco];let extra="";
- if(momento==="descoberta")extra=" Como o diagnóstico é recente, a primeira conversa também serve para organizar dúvidas e prioridades — sem pressa de decidir tudo.";
- if(momento==="duvida")extra=" Sem diagnóstico fechado, o caminho costuma começar por uma avaliação cuidadosa e devolutiva clara.";
- if(momento==="continuidade")extra=" Traga relatórios anteriores: continuidade boa é a que conversa com o que já foi feito.";
- if(formato==="visita")extra+=" E sim: conhecer o espaço antes ajuda a criança — e vocês — a se sentirem seguros.";
- if(formato==="avaliacao")extra+=" Uma avaliação completa organiza o plano desde o início.";
- $("#resultTitle").textContent=title;$("#resultText").textContent=text+extra;
- $("#resultSteps").innerHTML=steps.map((s,i)=>`<li>${i+1}. ${s}</li>`).join("");
- if(window.gsap&&!reduced)gsap.fromTo(".result",{scale:.985},{scale:1,duration:.45,ease:"back.out(2)"});}
-$("#quiz").addEventListener("click",e=>{const b=e.target.closest(".q-opt");if(!b)return;const g=b.parentElement;
- g.querySelectorAll(".q-opt").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
- answers[g.dataset.key]=b.dataset.v;updateResult();});
-const steps=[
- ["Conversa inicial","A família conta sua história, dúvidas e prioridades — sem compromisso e sem formulário frio.","Você recebe: escuta e próximos passos claros","sem compromisso"],
- ["Avaliação","Observação lúdica e instrumentos adequados à idade, sempre explicados antes de acontecer.","Você recebe: devolutiva por escrito","a confirmar"],
- ["Plano combinado","Metas escolhidas com a família, em linguagem simples, com o que será feito e como será medido.","Você recebe: plano visível e revisável","metas da família"],
- ["Intervenção","Sessões no ritmo da criança, com registro de progresso e comunicação frequente com quem cuida.","Você recebe: atualizações regulares","progresso visível"],
- ["Revisão e rede","Reavaliação das metas e, com autorização, alinhamento com escola e outros profissionais.","Você recebe: novos passos combinados","cuidado contínuo"]];
-let current=0;
-$("#timeline").innerHTML=steps.map((s,i)=>`<button class="step" data-i="${i}" aria-pressed="${i===0}"><span class="n">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></button>`).join("");
-function showStep(i){current=(i+steps.length)%steps.length;
- $$(".step").forEach((el,j)=>el.setAttribute("aria-pressed",j===current));
+ autonomia:["Comece pela autonomia possível","Vestir, comer, pedir, escolher: autonomia se constrói em passos pequenos, celebrados, dentro da rotina real da família.",["Escolher uma habilidade para começar","Quebrar em passos ensináveis e visíveis","Registrar conquistas — inclusive as pequenas"]]
+};
+function updateResult(){
+ if(!answers.foco)return;
+ var f=focusMap[answers.foco],extra="";
+ if(answers.momento==="descoberta")extra=" Como o diagnóstico é recente, a primeira conversa também serve para organizar dúvidas e prioridades — sem pressa de decidir tudo.";
+ if(answers.momento==="duvida")extra=" Sem diagnóstico fechado, o caminho costuma começar por uma avaliação cuidadosa e devolutiva clara.";
+ if(answers.momento==="continuidade")extra=" Traga relatórios anteriores: continuidade boa é a que conversa com o que já foi feito.";
+ if(answers.formato==="visita")extra+=" E sim: conhecer o espaço antes ajuda a criança — e vocês — a se sentirem seguros.";
+ if(answers.formato==="avaliacao")extra+=" Uma avaliação completa organiza o plano desde o início.";
+ $("#resultTitle").textContent=f[0];
+ $("#resultText").textContent=f[1]+extra;
+ $("#resultSteps").innerHTML=f[2].map(function(s){return "<li>"+s+"</li>"}).join("");
+ if(window.gsap&&!reduced){gsap.fromTo(".result",{y:14,opacity:.6},{y:0,opacity:1,duration:.5,ease:"power3.out"});}
+}
+$("#quiz").addEventListener("click",function(e){
+ var b=e.target.closest(".q-opt");if(!b)return;
+ var g=b.parentElement;
+ $$(".q-opt",g).forEach(function(x){x.setAttribute("aria-pressed","false")});
+ b.setAttribute("aria-pressed","true");
+ answers[g.dataset.key]=b.dataset.v;updateResult();
+});
+var steps=[
+ ["Conversa inicial","A família conta sua história, dúvidas e prioridades — sem compromisso e sem formulário frio.","Você recebe: escuta e próximos passos claros"],
+ ["Avaliação","Observação lúdica e instrumentos adequados à idade, sempre explicados antes de acontecer.","Você recebe: devolutiva por escrito"],
+ ["Plano combinado","Metas escolhidas com a família, em linguagem simples, com o que será feito e como será medido.","Você recebe: plano visível e revisável"],
+ ["Intervenção","Sessões no ritmo da criança, com registro de progresso e comunicação frequente com quem cuida.","Você recebe: atualizações regulares"],
+ ["Revisão e rede","Reavaliação das metas e, com autorização, alinhamento com escola e outros profissionais.","Você recebe: novos passos combinados"]
+];
+var current=0;
+$("#timeline").innerHTML=steps.map(function(s,i){
+ return '<button class="step" data-i="'+i+'" aria-pressed="'+(i===0)+'"><span class="n">'+(i+1)+'</span><span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="recv">'+s[2]+'. Prazos e formatos reais são definidos pela clínica.</span></span></button>';
+}).join("");
+function showStep(i){
+ current=(i+steps.length)%steps.length;
+ $$(".step").forEach(function(el,j){el.setAttribute("aria-pressed",j===current)});
  $("#progressBar").style.width=((current+1)/steps.length*100)+"%";
- $("#progressLabel").textContent=`Etapa ${current+1} de ${steps.length}`;
- $("#detailTitle").textContent=steps[current][0];
- $("#detailText").textContent=steps[current][2]+". Prazos e formatos reais são definidos pela clínica.";
- $("#detailChip").textContent=steps[current][3];}
-$("#timeline").addEventListener("click",e=>{const b=e.target.closest(".step");if(b)showStep(+b.dataset.i)});
-$("#nextStep").addEventListener("click",()=>showStep(current+1));showStep(0);
-const gallery=[
- ["Brincar livre","brincar",IMG.play,"Criança em atividade criativa colorida"],
- ["Cores e texturas","criar",IMG.art,"Materiais de arte coloridos"],
- ["Pintura coletiva","criar",IMG.paint,"Crianças pintando juntas"],
- ["Registro e plano","cuidar",IMG.tablet,"Profissional registrando informações em tablet"],
- ["Ambiente calmo","cuidar",IMG.sense,"Brinquedos e materiais coloridos"],
- ["Ponte com a escola","cuidar",IMG.classroom,"Sala de aula em atividade"]];
-const cats=[["todos","Todos"],["brincar","Brincar"],["criar","Criar"],["cuidar","Cuidar"]];
-$("#filters").innerHTML=cats.map((c,i)=>`<button class="filter-btn" data-cat="${c[0]}" aria-pressed="${i===0}">${c[1]}</button>`).join("");
-$("#gallery").innerHTML=gallery.map(g=>`<button class="g-item" data-cat="${g[1]}" data-title="${g[0]}"><img src="${g[2]}" srcset="${g[2].replace("w=1000","w=480")} 480w, ${g[2].replace("w=1000","w=800")} 800w, ${g[2]} 1000w" sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 300px" width="1000" height="750" alt="${g[3]} (imagem ilustrativa de banco)" loading="lazy" decoding="async"><span>${g[0]}<small>imagem ilustrativa · toque para ampliar</small></span></button>`).join("");
-$("#filters").addEventListener("click",e=>{const b=e.target.closest(".filter-btn");if(!b)return;
- $$(".filter-btn").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
- $$(".g-item").forEach(item=>{item.hidden=b.dataset.cat!=="todos"&&item.dataset.cat!==b.dataset.cat;});});
-const dlg=$("#lightbox");
-$("#gallery").addEventListener("click",e=>{const b=e.target.closest(".g-item");if(!b)return;const img=b.querySelector("img");
- $("#lightboxImg").src=img.src.replace("w=1000","w=1400");$("#lightboxImg").alt=img.alt;
- $("#lightboxTitle").textContent=b.dataset.title;if(dlg.showModal)dlg.showModal();});
-$("#lightboxClose").addEventListener("click",()=>dlg.close());
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
-const faqs=[
+ $("#progressLabel").textContent="Etapa "+(current+1)+" de "+steps.length;
+}
+$("#timeline").addEventListener("click",function(e){var b=e.target.closest(".step");if(b)showStep(+b.dataset.i)});
+$("#nextStep").addEventListener("click",function(){showStep(current+1)});
+showStep(0);
+var faqs=[
  ["Este é o site oficial da clínica?","Não. É um conceito criado pela Yang Tech para apresentação, sem contato prévio com a clínica. Conteúdo, equipe, endereço, horários e contatos precisam ser confirmados por ela antes de qualquer uso oficial."],
  ["Vocês atendem quais idades?","Neste conceito, deixamos a faixa etária em aberto de propósito: é uma informação que só a clínica pode confirmar. Na versão oficial, ela apareceria aqui com clareza."],
  ["Precisa de diagnóstico fechado para começar?","Em geral, famílias com dúvidas também podem buscar uma primeira conversa e avaliação. O caminho exato — e a necessidade de encaminhamento — deve ser confirmado com a clínica e com os profissionais que acompanham a criança."],
  ["A família participa das sessões?","A proposta deste conceito é que sim: metas combinadas, orientação para a rotina e devolutivas regulares. O formato real de participação é definido pela equipe responsável."],
  ["Vocês prometem resultados?","Não — e desconfie de quem promete. Desenvolvimento é processo individual. O que um bom serviço pode prometer é método, registro, transparência e revisão constante das metas com a família."],
- ["Atendem por convênio? Quais os valores?","Não exibimos convênios nem valores porque não temos essa informação confirmada. Na versão oficial, condições comerciais só entram com dados reais da clínica."]];
-$("#faqList").innerHTML=faqs.map((f,i)=>`<div class="faq-item${i===0?" open":""}"><button class="faq-q" aria-expanded="${i===0}"><span>${f[0]}</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><div><p>${f[1]}</p></div></div></div>`).join("");
-$("#faqList").addEventListener("click",e=>{const q=e.target.closest(".faq-q");if(!q)return;const item=q.parentElement,was=item.classList.contains("open");
- $$(".faq-item").forEach(it=>{it.classList.remove("open");it.querySelector(".faq-q").setAttribute("aria-expanded","false");});
- if(!was){item.classList.add("open");q.setAttribute("aria-expanded","true");}});
-$("#saleClose").addEventListener("click",()=>{$("#venda").hidden=true;});
+ ["Atendem por convênio? Quais os valores?","Não exibimos convênios nem valores porque não temos essa informação confirmada. Na versão oficial, condições comerciais só entram com dados reais da clínica."]
+];
+$("#faqList").innerHTML=faqs.map(function(f,i){
+ return '<div class="faq-item'+(i===0?" open":"")+'"><button class="faq-q" aria-expanded="'+(i===0)+'"><span>'+f[0]+'</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><div><p>'+f[1]+'</p></div></div></div>';
+}).join("");
+$("#faqList").addEventListener("click",function(e){
+ var q=e.target.closest(".faq-q");if(!q)return;
+ var item=q.parentElement,was=item.classList.contains("open");
+ $$(".faq-item").forEach(function(it){it.classList.remove("open");$(".faq-q",it).setAttribute("aria-expanded","false")});
+ if(!was){item.classList.add("open");q.setAttribute("aria-expanded","true");}
+});
+$("#saleClose").addEventListener("click",function(){$("#venda").hidden=true;document.body.style.paddingBottom="0";});
 if(window.gsap&&window.ScrollTrigger&&!reduced){
  gsap.registerPlugin(ScrollTrigger);
- gsap.from(".hero h1",{y:44,opacity:0,duration:1,ease:"power3.out"});
- gsap.from(".photo-card.main",{y:60,opacity:0,rotate:6,duration:1.1,delay:.15,ease:"power3.out"});
- gsap.from(".sticker",{scale:.6,opacity:0,duration:.7,stagger:.14,delay:.45,ease:"back.out(2.2)"});
- $$(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"},onComplete:()=>el.classList.add("in")}));
-}else{document.body.classList.add("no-anim");}
+ gsap.from(".hero-title",{y:56,opacity:0,duration:1.05,ease:"power3.out"});
+ gsap.from(".hero-fig",{y:70,opacity:0,duration:1.1,delay:.18,ease:"power3.out"});
+ gsap.to(".hero-fig img",{yPercent:6,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ gsap.to("#stripTrack",{xPercent:-25,duration:26,ease:"none",repeat:-1});
+ $$(".reveal").forEach(function(el){
+  gsap.to(el,{opacity:1,y:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});
+ });
+ gsap.from(".sale",{y:90,opacity:0,duration:.8,delay:1.1,ease:"power3.out"});
+}else{
+ document.body.classList.add("no-anim");
+}
 })();
-});
 </script>
 </body>
 </html>

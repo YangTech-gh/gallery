@@ -4,428 +4,461 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#211712">
+<meta name="theme-color" content="#221610">
 <meta name="description" content="Conceito navegável de site para odontologia criado pela Yang Tech. Não é o site oficial da clínica.">
 <meta property="og:title" content="Mais Sorriso — conceito de site Yang Tech">
 <meta property="og:description" content="Proposta visual e interativa criada pela Yang Tech. Ainda não é o site oficial.">
 <meta property="og:type" content="website">
 <title>Mais Sorriso — Conceito Yang Tech</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23211712'/%3E%3Cpath d='M14 24c6 14 30 14 36 0' fill='none' stroke='%23E8B98A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23221610'/%3E%3Cpath d='M14 24c6 14 30 14 36 0' fill='none' stroke='%23E9C39A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preload" as="image" href="maissorriso-assets/0%20(1).jpeg" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
- --cream:#F7F0E4;--paper:#FFFaf1;--ink:#211712;--ink2:#57453A;--clay:#9A3F1D;--clay2:#C05A2E;
- --gold:#C99A5B;--sand:#EADCC6;--line:rgba(33,23,18,.16);--dark:#211712;--ease:cubic-bezier(.16,1,.3,1);
- --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;
+:root{--porcelain:#F5EEE3;--paper:#FBF7EE;--ink:#221610;--ink2:#5C4636;--clay:#9C421C;--sand:#E7D9C2;--line:rgba(34,22,16,.22);--line2:rgba(34,22,16,.45);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--porcelain);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--clay);color:#fff}:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.wrap{width:min(1320px,100% - 36px);margin-inline:auto}
+.kicker{font-size:.68rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--clay)}
+.strip{background:var(--ink);color:#F1E4CF;font-size:.78rem}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:9px 0}
+.strip b{letter-spacing:.22em;text-transform:uppercase;font-size:.66rem;color:#E9C39A}
+.strip a{text-decoration:underline;text-underline-offset:3px;font-weight:600;white-space:nowrap}
+header{position:sticky;top:0;z-index:60;background:var(--porcelain);border-bottom:1px solid var(--line2)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand .name{font-family:var(--serif);font-size:1.65rem;font-weight:600;line-height:1;white-space:nowrap}
+.brand .name em{color:var(--clay)}
+.brand small{font-size:.62rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2)}
+nav.main{display:none;gap:26px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+nav.main a{padding:6px 0;border-bottom:1px solid transparent}
+nav.main a:hover{border-color:var(--clay);color:var(--clay)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border:1px solid var(--ink);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--clay);border-color:var(--clay)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.light{border-color:#E9C39A;color:#F5EEE3}
+.btn.light:hover{background:#E9C39A;color:var(--ink)}
+.mast .btn{display:none}
+#burger{min-width:48px;min-height:48px;font-size:1.3rem;line-height:1}
+#menu{display:none;border-top:1px solid var(--line);padding:8px 0 18px}
+#menu.open{display:block}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.5rem}
+#menu a small{font-family:var(--sans);font-size:.65rem;letter-spacing:.24em;color:var(--clay);font-weight:700}
+@media(min-width:960px){nav.main{display:flex}#burger,#menu{display:none!important}.mast .btn{display:inline-flex}}
+.hero{padding:26px 0 0}
+.cover-meta{display:flex;justify-content:space-between;gap:14px;font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2);padding-bottom:14px}
+.cover{display:grid}
+.cover h1{font-family:var(--serif);font-weight:500;line-height:.88;font-size:clamp(4.2rem,17vw,11.5rem);position:relative;z-index:2}
+.cover h1 .hl{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.cover h1 .l2{font-style:italic;color:var(--clay);margin-left:.55em}
+.cover h1 .amp{font-size:.42em;font-style:italic;color:var(--ink2);vertical-align:.55em}
+.plate{position:relative;margin-top:-.4rem;z-index:1}
+.plate .arch{overflow:hidden;border-radius:999px 999px 0 0}
+.plate img{width:100%;height:clamp(340px,62vw,620px);object-fit:cover;object-position:62% 30%}
+.plate figcaption{display:flex;justify-content:space-between;gap:14px;padding-top:10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);border-top:1px solid var(--line2);margin-top:12px}
+.cover-side{padding:26px 0 34px;display:grid;gap:20px;align-content:start}
+.cover-side p.lede{font-family:var(--serif);font-size:clamp(1.45rem,5.4vw,2rem);line-height:1.28;font-weight:500;max-width:26ch}
+.cover-side p.lede em{color:var(--clay)}
+.cover-side .sub{color:var(--ink2);max-width:52ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:.85rem;color:var(--ink2);border-left:2px solid var(--clay);padding-left:14px;max-width:60ch}
+.index{border-top:1px solid var(--line2)}
+.index a{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line);font-weight:600}
+.index a small{color:var(--clay);font-weight:700;letter-spacing:.18em}
+.index a span:last-child{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--ink2)}
+.index a:hover{color:var(--clay)}
+@media(min-width:960px){
+ .cover{grid-template-columns:1.15fr .85fr;align-items:end}
+ .cover h1{grid-column:1/3}
+ .plate{grid-column:2;margin-top:-7rem}
+ .cover-side{grid-column:1;grid-row:2;padding:0 8% 8px 0}
+ .index{grid-column:1/3;margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:44px}
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:104px}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-::selection{background:var(--clay);color:#fff}:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:4px}
-.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
-.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--clay);display:flex;align-items:center;gap:12px}
-.eyebrow:before{content:"";width:34px;height:1px;background:var(--clay)}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.98;margin:0}
-h2{font-size:clamp(2.6rem,5.6vw,5.2rem);letter-spacing:-.02em}h2 em,h1 em{font-style:italic;color:var(--clay);font-weight:500}
-p{line-height:1.7;color:var(--ink2)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;letter-spacing:.04em;border:1px solid var(--ink);transition:.35s var(--ease)}
-.btn:hover{transform:translateY(-3px)}.btn-solid{background:var(--ink);color:var(--cream)}.btn-solid:hover{background:var(--clay);border-color:var(--clay)}
-.btn-ghost{background:transparent;color:var(--ink)}.btn-ghost:hover{background:var(--sand)}
-.btn-light{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-.concept{background:var(--dark);color:#F3E7D3;font-size:.82rem;position:relative;z-index:60}
-.concept .wrap{display:flex;gap:14px;align-items:center;justify-content:center;padding:9px 0;text-align:center;flex-wrap:wrap}
-.concept b{color:#E8B98A;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
-.concept a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
-header{position:sticky;top:0;z-index:50;background:rgba(247,240,228,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 0}
-.logo{display:flex;align-items:center;gap:12px}.logo-mark{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
-.logo strong{font-family:var(--serif);font-size:1.55rem;line-height:1;display:block}.logo span{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--clay);font-weight:700}
-.links{display:flex;gap:32px;font-weight:500}.links a{position:relative;padding:6px 0}.links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--clay);transition:.3s}.links a:hover:after{width:100%}
-.nav .btn{padding:11px 20px}.burger{display:none;background:none;border:1px solid var(--line);border-radius:999px;width:46px;height:46px;font-size:1.2rem}
-.hero{position:relative;padding:clamp(36px,6vw,84px) 0 0;overflow:hidden}
-.hero:before{content:"SORRISO";position:absolute;top:8px;right:-2%;font-family:var(--serif);font-size:clamp(7rem,19vw,19rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(154,63,29,.18);pointer-events:none;white-space:nowrap}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;position:relative}
-.hero h1{font-size:clamp(3.6rem,8.2vw,7.8rem);letter-spacing:-.025em;margin:20px 0 24px}
-.hero .lead{font-size:1.16rem;max-width:34rem}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-.hero-note{display:flex;gap:12px;align-items:center;margin-top:28px;font-size:.92rem;color:var(--ink2)}
-.hero-note i{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-style:normal;color:var(--clay);flex:none}
-.hero-visual{position:relative;min-height:620px}
-.arch{position:absolute;inset:0 8% 0 12%;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(33,23,18,.5)}
-.arch img{width:100%;height:112%;object-fit:cover;object-position:62% center;will-change:transform}
-.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(33,23,18,.34))}
-.float-card{position:absolute;background:rgba(255,250,241,.94);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:16px 18px;box-shadow:0 28px 55px -24px rgba(33,23,18,.45);max-width:250px;will-change:transform}
-.float-a{left:0;bottom:74px}.float-a b{font-family:var(--serif);font-size:1.45rem;display:block;line-height:1.05}.float-a span{color:var(--ink2);font-size:.9rem;line-height:1.45;display:block;margin-top:5px}
-.float-b{right:0;top:52px;padding:10px;width:196px}.float-b img{border-radius:14px;height:132px;width:100%;object-fit:cover}.float-b span{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--clay);display:block;padding:9px 4px 2px}
-.badge-rot{position:absolute;left:4%;top:26px;width:118px;height:118px;will-change:transform}
-.badge-rot svg{width:100%;height:100%;animation:spin 16s linear infinite}
-.badge-rot .core{position:absolute;inset:34px;background:var(--clay);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:1.35rem}
-@keyframes spin{to{transform:rotate(360deg)}}
-.marquee{margin-top:clamp(44px,6vw,76px);border-block:1px solid var(--line);padding:16px 0;overflow:hidden;white-space:nowrap;background:var(--paper)}
-.marquee-track{display:inline-flex;gap:44px;padding-right:44px;animation:mq 30s linear infinite;font-family:var(--serif);font-size:1.5rem}
-.marquee-track span{display:inline-flex;gap:44px;align-items:center}.marquee-track i{color:var(--clay);font-style:normal}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:clamp(72px,9vw,128px) 0}
-.sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:end;margin-bottom:52px}
-.sec-head p{max-width:30rem;justify-self:end;font-size:1.05rem}
-.explorer{background:var(--dark);color:var(--cream);border-radius:clamp(28px,4vw,56px);margin-inline:clamp(8px,2vw,28px)}
-.explorer h2{color:var(--cream)}.explorer .eyebrow{color:#E8B98A}.explorer .eyebrow:before{background:#E8B98A}
-.explorer .sec-head p{color:#D8C7B2}
-.ex-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,4vw,60px);align-items:start}
-.svc-list{display:grid;border-top:1px solid rgba(247,240,228,.18)}
-.svc-btn{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid rgba(247,240,228,.18);color:#D8C7B2;padding:22px 8px;transition:.35s var(--ease)}
-.svc-btn small{letter-spacing:.18em;font-weight:700}.svc-btn strong{font-family:var(--serif);font-size:clamp(1.55rem,2.6vw,2.25rem);font-weight:600;line-height:1}
-.svc-btn .arr{width:42px;height:42px;border:1px solid rgba(247,240,228,.3);border-radius:50%;display:grid;place-items:center;transition:.35s}
-.svc-btn:hover{color:#fff;padding-left:16px}.svc-btn.active{color:#fff;background:linear-gradient(90deg,rgba(192,90,46,.28),transparent)}
-.svc-btn.active .arr{background:var(--clay2);border-color:var(--clay2);transform:rotate(-38deg)}
-.svc-panel{position:sticky;top:112px}
-.svc-media{border-radius:30px;overflow:hidden;position:relative;aspect-ratio:16/10;background:#3a2a20}
-.svc-media img{width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform 1.2s var(--ease)}
-.svc-media.switching img{opacity:.25;transform:scale(1.05)}
-.svc-tag{position:absolute;left:18px;bottom:18px;background:rgba(33,23,18,.82);color:#F3E7D3;padding:9px 15px;border-radius:999px;font-size:.8rem;letter-spacing:.08em}
-.svc-body{padding:28px 4px 0}.svc-body h3{font-size:2.4rem;color:var(--cream)}.svc-body p{color:#D8C7B2;max-width:36rem}
-.svc-points{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 26px;padding:0}.svc-points li{list-style:none;border:1px solid rgba(247,240,228,.28);border-radius:999px;padding:8px 14px;font-size:.9rem}
-.svc-meta{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid rgba(247,240,228,.18);padding-top:18px;font-size:.92rem;color:#D8C7B2}.svc-meta b{color:#fff;display:block;font-size:1rem}
-.selector-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
-.goals{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.goal{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;transition:.3s var(--ease);color:var(--ink)}
-.goal .ic{font-size:1.5rem;color:var(--clay);display:block;margin-bottom:12px}
-.goal strong{font-family:var(--serif);font-size:1.5rem;display:block;line-height:1.05}.goal span{color:var(--ink2);font-size:.92rem;line-height:1.5;display:block;margin-top:7px}
-.goal:hover{transform:translateY(-4px);border-color:var(--gold)}
-.goal[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}.goal[aria-pressed="true"] span{color:#D8C7B2}
-.result{background:linear-gradient(150deg,#FFF7E9,var(--sand));border:1px solid var(--line);border-radius:32px;padding:clamp(26px,4vw,44px);position:sticky;top:112px;overflow:hidden}
-.result:before{content:"✦";position:absolute;right:22px;top:8px;font-size:5rem;color:rgba(154,63,29,.14)}
-.result h3{font-size:2.5rem;margin:14px 0 12px;max-width:12ch}
-.result .rec{display:grid;gap:10px;margin:22px 0}.result .rec div{display:flex;gap:12px;align-items:flex-start;background:rgba(255,250,241,.75);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.result .rec b{color:var(--clay)}.result small{color:var(--ink2);line-height:1.55;display:block;margin-top:16px}
-.about{background:var(--paper);border-block:1px solid var(--line)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
-.about-media{position:relative}.about-media .main{border-radius:34px;aspect-ratio:4/4.6;object-fit:cover;width:82%}
-.about-media .small{position:absolute;right:0;bottom:-34px;width:52%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;border:8px solid var(--paper);box-shadow:0 34px 60px -30px rgba(33,23,18,.5)}
-.principles{margin-top:36px;border-top:1px solid var(--line)}
-.principles div{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:19px 0;border-bottom:1px solid var(--line)}
-.principles b{color:var(--clay);letter-spacing:.14em}.principles strong{font-family:var(--serif);font-size:1.45rem;display:block}.principles span{color:var(--ink2);line-height:1.55}
-.tl-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:10px}
-.tl-track:before{content:"";position:absolute;left:4%;right:4%;top:27px;height:2px;background:var(--sand)}
-.tl-fill{position:absolute;left:4%;top:27px;height:2px;background:var(--clay);width:0;transition:width .7s var(--ease)}
-.tl-step{background:none;border:0;text-align:left;padding:0;color:var(--ink2);position:relative}
-.tl-dot{width:56px;height:56px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;position:relative;z-index:1;transition:.35s}
-.tl-step strong{font-family:var(--serif);font-size:1.45rem;display:block;margin-top:16px;color:var(--ink);line-height:1.05}
-.tl-step span{font-size:.92rem;line-height:1.5;display:block;margin-top:6px}
-.tl-step.active .tl-dot{background:var(--clay);color:#fff;border-color:var(--clay);transform:scale(1.12)}
-.tl-detail{margin-top:44px;background:var(--ink);color:var(--cream);border-radius:30px;padding:clamp(26px,4vw,46px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,52px);align-items:center}
-.tl-detail .num{font-family:var(--serif);font-size:clamp(3.4rem,7vw,6rem);color:#E8B98A;line-height:1}
-.tl-detail h3{font-size:2.3rem}.tl-detail p{color:#D8C7B2;max-width:38rem}
-.tl-nav{display:flex;gap:10px}.tl-nav button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(247,240,228,.35);background:none;color:#fff;font-size:1.2rem}.tl-nav button:hover{background:var(--clay)}
-.gallery{background:linear-gradient(180deg,var(--cream),#EFE2CC)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.filters button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 18px;font-weight:600;color:var(--ink2)}
-.filters button.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px;grid-auto-flow:dense}
-.g-item{border:0;padding:0;border-radius:24px;overflow:hidden;position:relative;background:var(--sand);text-align:left}
-.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.g-item:hover img{transform:scale(1.07)}
-.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(33,23,18,.82));font-weight:600}
-.g-item figcaption small{display:block;font-weight:500;opacity:.85;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem}
-.g-item.tall{grid-row:span 2}.g-item.wide{grid-column:span 2}.g-item.hide{display:none}
-.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,84px);align-items:start}
+.marquee{border-block:1px solid var(--line2);overflow:hidden;padding:14px 0;background:var(--paper);margin-top:44px}
+.mq-track{display:flex;width:max-content;will-change:transform}
+.mq-track span{font-family:var(--serif);font-style:italic;font-size:1.5rem;padding:0 26px;white-space:nowrap}
+.mq-track i{color:var(--clay);font-style:normal}
+section{padding:clamp(64px,10vw,120px) 0}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(34px,6vw,60px)}
+.sec-head .no{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--clay)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,9vw,5.2rem);line-height:.98}
+h2 em{color:var(--clay)}
+.sec-head p{color:var(--ink2);max-width:56ch}
+@media(min-width:960px){.sec-head{grid-template-columns:110px 1.2fr .8fr;align-items:end}.sec-head p{padding-bottom:10px}}
+.treat{display:grid;gap:28px}
+.svc-list{border-top:1px solid var(--line2)}
+.svc-btn{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:baseline;width:100%;text-align:left;padding:17px 4px;border-bottom:1px solid var(--line);min-height:56px;transition:padding-left .3s,color .3s}
+.svc-btn small{font-size:.68rem;font-weight:700;letter-spacing:.2em;color:var(--ink2)}
+.svc-btn strong{font-family:var(--serif);font-size:clamp(1.45rem,5.6vw,2.1rem);font-weight:500;line-height:1.05}
+.svc-btn .arr{font-family:var(--serif);font-style:italic;color:var(--clay);opacity:0;transition:opacity .3s}
+.svc-btn:hover{padding-left:12px}
+.svc-btn.active{color:var(--clay);padding-left:12px}
+.svc-btn.active .arr{opacity:1}
+.svc-media{overflow:hidden}
+.svc-media img{width:100%;height:clamp(260px,58vw,440px);object-fit:cover}
+.svc-media figcaption{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding-top:10px;display:flex;justify-content:space-between;gap:12px}
+.svc-body{padding-top:22px;display:grid;gap:16px}
+.svc-body h3{font-family:var(--serif);font-size:clamp(2rem,7vw,3rem);font-weight:500;line-height:1}
+.svc-body .desc{color:var(--ink2);max-width:54ch}
+.svc-points{list-style:none;border-top:1px solid var(--line)}
+.svc-points li{display:flex;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);font-weight:500}
+.svc-points li::before{content:"—";color:var(--clay)}
+.svc-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.svc-meta small{display:block;font-size:.64rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--clay);margin-bottom:4px}
+.svc-meta b{font-family:var(--serif);font-size:1.25rem;font-weight:600}
+@media(min-width:960px){.treat{grid-template-columns:.92fr 1.08fr;gap:64px}.svc-panel{position:sticky;top:104px}}
+.rota{background:var(--ink);color:#F3E9D7}
+.rota .kicker{color:#E9C39A}.rota h2 em{color:#E9C39A}.rota .sec-head p{color:rgba(243,233,215,.72)}.rota .sec-head .no{color:#E9C39A}
+.goals{border-top:1px solid rgba(243,233,215,.35)}
+.goal{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:baseline;text-align:left;width:100%;padding:18px 4px;border-bottom:1px solid rgba(243,233,215,.22);min-height:60px;transition:padding-left .3s}
+.goal small{font-size:.68rem;font-weight:700;letter-spacing:.2em;color:#E9C39A}
+.goal strong{font-family:var(--serif);font-size:clamp(1.4rem,5.4vw,2rem);font-weight:500;line-height:1.05;display:block}
+.goal span.sub{font-size:.88rem;color:rgba(243,233,215,.66)}
+.goal .dot{width:14px;height:14px;border:1px solid #E9C39A;border-radius:50%;align-self:center}
+.goal:hover{padding-left:12px}
+.goal[aria-pressed="true"]{padding-left:12px;color:#E9C39A}
+.goal[aria-pressed="true"] .dot{background:#E9C39A}
+.route{margin-top:34px;background:var(--paper);color:var(--ink);padding:clamp(24px,6vw,44px);position:relative}
+.route::before{content:"Sua rota sugerida";position:absolute;top:-11px;left:22px;background:var(--clay);color:#fff;font-size:.64rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding:4px 12px}
+.route h3{font-family:var(--serif);font-size:clamp(1.9rem,6.6vw,2.8rem);font-weight:500;line-height:1.02;margin:8px 0 10px}
+.route>p{color:var(--ink2);max-width:52ch}
+.route ol{list-style:none;margin-top:22px;border-top:1px solid var(--line2)}
+.route li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.route li b.num{font-family:var(--serif);font-style:italic;font-size:1.7rem;color:var(--clay);line-height:1}
+.route li strong{display:block}
+.route li span{color:var(--ink2);font-size:.92rem}
+.route .foot{margin-top:24px;display:grid;gap:16px}
+.route .fine{font-size:.8rem;color:var(--ink2)}
+@media(min-width:960px){.rota-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}.route{margin-top:0;position:sticky;top:104px}}
+.about-grid{display:grid;gap:34px;margin-bottom:56px}
+.about-grid .lede{font-family:var(--serif);font-size:clamp(1.5rem,5.6vw,2.15rem);line-height:1.3;font-weight:500;max-width:30ch}
+.about-grid .lede em{color:var(--clay)}
+.about-grid p.body{color:var(--ink2);max-width:54ch;margin-top:18px}
+.about-img img{width:100%;height:clamp(280px,60vw,480px);object-fit:cover}
+.about-img figcaption{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding-top:10px;display:flex;justify-content:space-between;gap:12px}
+@media(min-width:960px){.about-grid{grid-template-columns:1.1fr .9fr;align-items:end}}
+.prins{display:grid;border-top:1px solid var(--line2)}
+.prin{display:grid;gap:8px;padding:28px 2px;border-bottom:1px solid var(--line);align-content:start}
+.prin .n{font-family:var(--serif);font-style:italic;font-size:2.6rem;color:var(--clay);line-height:1}
+.prin h3{font-family:var(--serif);font-size:1.8rem;font-weight:500}
+.prin p{color:var(--ink2);max-width:46ch}
+@media(min-width:860px){.prins{grid-template-columns:repeat(3,1fr)}.prin{padding-right:34px}.prin+.prin{border-left:1px solid var(--line);padding-left:34px}}
+.journey{background:var(--sand)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.chapter{scroll-snap-align:start;flex:0 0 min(82vw,400px);background:var(--paper);padding:30px 28px 36px;display:grid;gap:14px;align-content:start;min-height:340px}
+.chapter .n{font-family:var(--serif);font-style:italic;font-size:4.6rem;line-height:.9;color:var(--clay)}
+.chapter h3{font-family:var(--serif);font-size:1.9rem;font-weight:500;line-height:1.05}
+.chapter p{color:var(--ink2)}
+.chapter .tag{margin-top:auto;font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--clay);border-top:1px solid var(--line);padding-top:14px}
+.rail-nav{display:flex;align-items:center;gap:18px}
+.rail-nav button{min-width:52px;min-height:52px;border:1px solid var(--ink);font-size:1.15rem}
+.rail-nav button:hover{background:var(--ink);color:var(--paper)}
+.rail-bar{flex:1;height:1px;background:var(--line2);position:relative}
+.rail-fill{position:absolute;inset:0 auto 0 0;width:20%;background:var(--clay);transition:width .4s}
+.rail-count{font-family:var(--serif);font-style:italic;font-size:1.2rem;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filters button{min-height:46px;padding:10px 20px;border:1px solid var(--line2);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.filters button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.g-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g-item{position:relative;overflow:hidden;text-align:left;padding:0}
+.g-item img{width:100%;height:100%;min-height:190px;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.g-item:hover img{transform:scale(1.05)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(34,22,16,.88);color:#F5EEE3;padding:12px 14px;font-family:var(--serif);font-size:1.15rem;line-height:1.15}
+.g-item figcaption small{display:block;font-family:var(--sans);font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#E9C39A;margin-bottom:3px}
+.g-item.tall{grid-row:span 2}.g-item.tall img{min-height:394px}
+.g-item.wide{grid-column:span 2}.g-item.wide img{min-height:230px}
+.g-item.hide{display:none}
+@media(min-width:860px){.g-grid{grid-template-columns:repeat(4,1fr);gap:18px}.g-item img{min-height:250px}.g-item.tall img{min-height:518px}.g-item.wide img{min-height:250px}}
+.faq{border-top:1px solid var(--line2)}
 .faq-item{border-bottom:1px solid var(--line)}
-.faq-q{width:100%;background:none;border:0;display:flex;justify-content:space-between;gap:20px;align-items:center;text-align:left;padding:24px 2px;font-family:var(--serif);font-size:1.55rem;font-weight:600;color:var(--ink)}
-.faq-q i{width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--sans);transition:.35s}
-.faq-item.open .faq-q i{background:var(--clay);color:#fff;transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}.faq-a p{padding:0 52px 24px 2px}
-.sale{padding-top:0}
-.sale-card{background:radial-gradient(700px 380px at 85% -10%,rgba(232,185,138,.4),transparent 60%),var(--dark);color:var(--cream);border-radius:clamp(28px,4vw,52px);padding:clamp(34px,6vw,72px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);align-items:center;overflow:hidden;position:relative}
-.sale-card h2{color:var(--cream)}.sale-card p{color:#D8C7B2;max-width:34rem;font-size:1.05rem}
-.sale-list{display:grid;gap:12px;margin:26px 0 0;padding:0;list-style:none}.sale-list li{display:flex;gap:12px;color:#EFE3D0}.sale-list b{color:#E8B98A}
-.contact-box{background:rgba(247,240,228,.07);border:1px solid rgba(247,240,228,.2);border-radius:28px;padding:28px;backdrop-filter:blur(8px)}
-.contact-box small{letter-spacing:.22em;text-transform:uppercase;color:#E8B98A;font-weight:700}
-.contact-box a.big{display:block;font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);margin:14px 0 4px;word-break:break-word}
-.contact-box .btn{width:100%;justify-content:center;margin-top:20px}
-footer{padding:44px 0 110px;border-top:1px solid var(--line)}
-.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink2);font-size:.92rem}
-.sale-pill{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--ink);color:var(--cream);border-radius:20px;padding:14px 16px;box-shadow:0 30px 60px -24px rgba(33,23,18,.6);display:flex;gap:14px;align-items:center;max-width:min(400px,calc(100vw - 36px));transition:.5s var(--ease)}
-.sale-pill.hide{transform:translateY(140%);opacity:0;pointer-events:none}
-.sale-pill b{font-family:var(--serif);font-size:1.2rem;display:block;line-height:1.05}.sale-pill span{font-size:.82rem;color:#D8C7B2}
-.sale-pill .go{background:#25D366;color:#0B2E1A;font-weight:700;border-radius:999px;padding:11px 16px;white-space:nowrap}
-.sale-pill .x{position:absolute;top:-10px;right:-6px;width:28px;height:28px;border-radius:50%;border:0;background:var(--clay);color:#fff;line-height:1}
-.lightbox{position:fixed;inset:0;z-index:90;background:rgba(20,13,9,.94);display:none;place-items:center;padding:22px}
-.lightbox.open{display:grid}.lightbox figure{margin:0;max-width:min(1060px,100%)}
-.lightbox img{max-height:78vh;width:100%;object-fit:contain;border-radius:20px}
-.lightbox figcaption{color:#F3E7D3;display:flex;justify-content:space-between;gap:18px;padding:16px 4px;flex-wrap:wrap}
-.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(33,23,18,.7);color:#fff;font-size:1.4rem}
-.lb-prev{left:18px}.lb-next{right:18px}.lb-close{top:20px;right:20px;transform:none}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-@media(max-width:980px){
- .links{display:none;position:absolute;top:100%;left:16px;right:16px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;flex-direction:column;gap:6px;box-shadow:0 30px 60px -30px rgba(33,23,18,.45)}
- .links.open{display:flex}.links a{padding:12px}.burger{display:block}.nav .btn{display:none}
- .hero-grid,.ex-grid,.selector-grid,.about-grid,.faq-grid,.sale-card{grid-template-columns:1fr}
- .sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}
- .hero-visual{min-height:520px}.svc-panel,.result{position:static}
- .g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
- .tl-track{grid-template-columns:1fr;gap:22px}.tl-track:before,.tl-fill{display:none}
- .tl-step{display:grid;grid-template-columns:56px 1fr;column-gap:16px}.tl-step strong{margin-top:4px}
- .tl-detail{grid-template-columns:1fr}.about-media{margin-bottom:44px}
-}
-@media(max-width:560px){
- .wrap{width:calc(100% - 32px)}html{scroll-padding-top:92px}
- .hero h1{font-size:3.55rem}.hero-visual{min-height:470px}
- .arch{inset:0 0 64px 10%}.float-b{display:none}.float-a{left:0;right:18%;bottom:0;max-width:none}
- .badge-rot{width:92px;height:92px;left:0;top:8px}.badge-rot .core{inset:27px}
- .goals{grid-template-columns:1fr}.g-grid{grid-auto-rows:168px;gap:10px}
- .g-item.wide{grid-column:span 2}.svc-btn{grid-template-columns:38px 1fr auto;padding:18px 2px}
- .sale-pill{left:14px;right:14px;bottom:14px}.sale-pill span{display:none}
- footer{padding-bottom:130px}.lb-btn{width:46px;height:46px}.lb-prev{left:8px}.lb-next{right:8px}
-}
-</style>
-<style>/* mobile+performance */
-html,body{overflow-x:clip}img,video{max-width:100%}img{height:auto}
-a,button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media(prefers-reduced-motion:reduce){.marquee-track,.strip-track{animation:none!important}}
-#sobre,#jornada,#galeria,#faq,#yang,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
-@media(hover:none){.btn:hover,.goal:hover,.g-item:hover img,.svc-btn:hover{transform:none}.svc-btn:hover{padding-left:8px}}
-@media(max-width:640px){
-.wrap{width:calc(100% - 32px)}section{padding:64px 0}
-.hero h1{font-size:clamp(3rem,14.5vw,3.8rem);overflow-wrap:break-word}h2{font-size:clamp(2.3rem,11vw,3rem)}
-header,.float-card,.contact-box{backdrop-filter:blur(8px)}
-.logo{min-height:44px}.burger{width:48px;height:48px}.links a{display:flex;align-items:center;min-height:44px}
-.concept a{display:inline-flex;align-items:center;min-height:44px}
-.btn{min-height:48px;justify-content:center}.filters button{min-height:44px}.faq-q{min-height:56px}
-.tl-nav button{width:48px;height:48px}.foot a{display:inline-flex;align-items:center;min-height:44px}
-.hero:before{font-size:6.5rem}.hero-visual{min-height:440px}.arch{inset:0 0 72px 8%}
-.arch img,.float-card,.badge-rot{will-change:auto}.badge-rot svg{animation:none}
-.float-a{right:12%}.marquee-track{font-size:1.15rem;animation-duration:38s}
-.g-grid{grid-auto-rows:150px;gap:10px}.g-item figcaption{font-size:.88rem;padding:36px 12px 12px}
-.svc-btn strong{font-size:1.35rem}.goal{padding:18px}.result{padding:22px}.tl-detail{padding:22px}
-.sale-card{padding:26px 20px;border-radius:28px}.contact-box{padding:20px}
-.contact-box a.big{font-size:1.55rem;overflow-wrap:anywhere}
-.sale-pill{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none}
-.sale-pill .go{display:inline-flex;align-items:center;min-height:48px}
-.sale-pill .x{width:44px;height:44px;top:-16px;right:-4px}
-}
-@media(max-width:430px){
-.hero-cta .btn{flex:1 1 100%}.svc-btn{grid-template-columns:32px 1fr auto;padding:18px 2px}
-.svc-btn .arr{width:38px;height:38px}.principles div{grid-template-columns:44px 1fr}
-.faq-a p{padding-right:2px}.hero-visual{min-height:420px}
-}
+.faq-q{display:flex;justify-content:space-between;gap:20px;align-items:baseline;width:100%;text-align:left;padding:22px 2px;min-height:60px;font-family:var(--serif);font-size:clamp(1.35rem,5vw,1.8rem);font-weight:500}
+.faq-q i{font-style:normal;color:var(--clay);font-size:1.5rem;transition:transform .35s}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.16,1,.3,1)}
+.faq-a p{padding:0 2px 24px;color:var(--ink2);max-width:62ch}
+.sale{background:var(--ink);color:#F3E9D7;padding:clamp(72px,11vw,130px) 0 0;overflow:hidden}
+.sale .kicker{color:#E9C39A}
+.sale h2{font-size:clamp(3rem,12vw,7.5rem)}
+.sale h2 em{color:#E9C39A}
+.sale .lede{color:rgba(243,233,215,.78);max-width:56ch;margin-top:22px;font-size:1.05rem}
+.sale-list{list-style:none;margin:38px 0;border-top:1px solid rgba(243,233,215,.35)}
+.sale-list li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:17px 2px;border-bottom:1px solid rgba(243,233,215,.22);font-weight:500}
+.sale-list li b{font-family:var(--serif);font-style:italic;color:#E9C39A;font-size:1.25rem}
+.sale-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.sale-contact{font-size:.92rem;color:rgba(243,233,215,.78)}
+.sale-contact a{text-decoration:underline;text-underline-offset:3px}
+.giant{font-family:var(--serif);font-style:italic;font-size:clamp(4.6rem,17vw,15rem);line-height:.82;color:transparent;-webkit-text-stroke:1px rgba(233,195,154,.5);white-space:nowrap;margin-top:64px;transform:translateY(.18em)}
+footer{background:var(--ink);color:rgba(243,233,215,.7);font-size:.85rem;border-top:1px solid rgba(243,233,215,.25);padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{text-decoration:underline;text-underline-offset:3px}
+.sell{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:80;background:var(--paper);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--clay);padding:20px;max-width:420px}
+.sell .x{position:absolute;top:4px;right:4px;min-width:44px;min-height:44px;font-size:1.05rem}
+.sell b{font-family:var(--serif);font-size:1.45rem;font-weight:600;display:block;padding-right:36px;line-height:1.1}
+.sell p{font-size:.88rem;color:var(--ink2);margin:8px 0 14px}
+.sell .row{display:flex;gap:10px;flex-wrap:wrap}
+.sell .row .btn{min-height:46px;padding:10px 16px}
+@media(min-width:760px){.sell{left:auto;right:26px;bottom:26px}}
+dialog#lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,980px);width:100%}
+dialog#lightbox::backdrop{background:rgba(20,12,8,.92)}
+.lb-box{background:var(--paper);padding:14px}
+.lb-box img{width:100%;max-height:74vh;object-fit:contain;background:var(--ink)}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px}
+.lb-bar p{font-size:.85rem;color:var(--ink2)}
+.lb-bar .btns{display:flex;gap:8px}
+.lb-bar button{min-width:48px;min-height:48px;border:1px solid var(--ink);font-size:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<div class="concept"><div class="wrap">
- <b>Conceito Yang Tech</b>
- <span>Proposta visual navegável — ainda <strong>não é o site oficial</strong> da clínica e não agenda consultas.</span>
- <a href="#yang">Quero um site assim →</a>
+<div class="strip"><div class="wrap">
+<span><b>Conceito Yang Tech</b>&nbsp; Proposta visual navegável — ainda não é o site oficial da clínica e não agenda consultas.</span>
+<a href="#yang">Quero um site assim →</a>
 </div></div>
-
-<header><div class="wrap nav">
- <a class="logo" href="#inicio" aria-label="Mais Sorriso — conceito">
-  <span class="logo-mark"><svg width="26" height="16" viewBox="0 0 36 20" aria-hidden="true"><path d="M3 4c5 12 25 12 30 0" fill="none" stroke="#E8B98A" stroke-width="3.4" stroke-linecap="round"/></svg></span>
-  <span><strong>Mais Sorriso</strong><span>Odontologia · Conceito</span></span>
- </a>
- <nav class="links" id="menu" aria-label="Navegação do conceito">
-  <a href="#tratamentos">Tratamentos</a><a href="#descubra">Descubra</a><a href="#sobre">A clínica</a>
-  <a href="#jornada">Jornada</a><a href="#galeria">Galeria</a><a href="#faq">Dúvidas</a>
- </nav>
- <a class="btn btn-solid" href="#yang">Quero este site</a>
- <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
-</div></header>
-
+<header><div class="wrap mast">
+<a class="brand" href="#inicio"><span class="name">Mais <em>Sorriso</em></span><small>Odontologia · Conceito</small></a>
+<nav class="main" aria-label="Principal">
+<a href="#tratamentos">Tratamentos</a><a href="#descubra">Descubra</a><a href="#sobre">A clínica</a><a href="#jornada">Jornada</a><a href="#galeria">Galeria</a><a href="#faq">Dúvidas</a>
+</nav>
+<a class="btn solid" href="#yang">Quero este site</a>
+<button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">☰</button>
+</div>
+<div class="wrap"><nav id="menu" aria-label="Menu">
+<a href="#tratamentos">Tratamentos <small>01</small></a>
+<a href="#descubra">O que você quer melhorar? <small>02</small></a>
+<a href="#sobre">A clínica <small>03</small></a>
+<a href="#jornada">Jornada <small>04</small></a>
+<a href="#galeria">Galeria <small>05</small></a>
+<a href="#faq">Dúvidas <small>06</small></a>
+<a href="#yang">Quero este site <small>Yang Tech</small></a>
+</nav></div>
+</header>
 <main id="inicio">
 <div class="hero"><div class="wrap">
- <div class="hero-grid">
-  <div>
-   <p class="eyebrow">Odontologia estética &amp; humanizada</p>
-   <h1>O sorriso que<br>você <em>merece</em><br>mostrar.</h1>
-   <p class="lead">Um conceito de presença digital pensado para transformar cuidado em confiança: tratamentos explicados com clareza, estética sem exagero e uma jornada simples — do primeiro clique à avaliação.</p>
-   <div class="hero-cta">
-    <a class="btn btn-solid" href="#tratamentos">Explorar tratamentos ↓</a>
-    <a class="btn btn-ghost" href="#descubra">O que você quer melhorar?</a>
-   </div>
-   <div class="hero-note"><i>✦</i><span>Imagens ilustrativas de conceito. Nenhum resultado, preço ou depoimento é prometido nesta proposta.</span></div>
-  </div>
-  <div class="hero-visual" id="heroVisual">
-   <div class="arch" data-depth="8"><img id="heroImg" src="maissorriso-assets/0%20(1).jpeg" alt="Mulher sorrindo de perfil em ambiente claro e acolhedor (imagem ilustrativa)" width="1376" height="768" loading="eager" decoding="async" fetchpriority="high"></div>
-   <div class="badge-rot" data-depth="26" aria-hidden="true">
-    <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-    <text font-size="10.5" letter-spacing="3.2" fill="#9A3F1D" font-weight="700"><textPath href="#circ">MAIS SORRISO · CONCEITO · YANG TECH · </textPath></text></svg>
-    <span class="core">⌒</span>
-   </div>
-   <div class="float-card float-b" data-depth="20">
-    <img src="maissorriso-assets/0%20(3).jpeg" alt="Sorriso amplo em close (imagem ilustrativa)" width="1376" height="768" loading="lazy" decoding="async">
-    <span>Estética natural</span>
-   </div>
-   <div class="float-card float-a" data-depth="16">
-    <b>Cuidado que se vê no espelho</b>
-    <span>Planejamento individual, tecnologia e escuta — sem pressa e sem promessas milagrosas.</span>
-   </div>
-  </div>
- </div>
+<div class="cover-meta"><span>Odontologia estética &amp; humanizada</span><span>Edição conceito · Yang Tech</span></div>
+<div class="cover">
+<h1><span class="hl">O sorriso</span><span class="hl l2">que você</span><span class="hl">merece <span class="amp">mostrar.</span></span></h1>
+<figure class="plate" data-reveal>
+<div class="arch"><img id="heroImg" src="maissorriso-assets/0%20(1).jpeg" width="1376" height="768" fetchpriority="high" alt="Mulher sorrindo de perfil em ambiente claro (imagem ilustrativa do conceito)"></div>
+<figcaption><span>Capa · imagem ilustrativa</span><span>Não é paciente nem equipe</span></figcaption>
+</figure>
+<div class="cover-side">
+<p class="lede">Cuidado que se vê no espelho — <em>sem pressa, sem exagero,</em> sem promessa milagrosa.</p>
+<p class="sub">Um conceito de presença digital pensado para transformar cuidado em confiança: tratamentos explicados com clareza, estética sem exagero e uma jornada simples — do primeiro clique à avaliação.</p>
+<div class="cover-cta">
+<a class="btn solid" href="#tratamentos">Explorar tratamentos ↓</a>
+<a class="btn ghost" href="#descubra">O que você quer melhorar?</a>
 </div>
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+<p class="note">Imagens ilustrativas de conceito. Nenhum resultado, preço ou depoimento é prometido nesta proposta.</p>
 </div>
-
-<section class="explorer" id="tratamentos"><div class="wrap">
- <div class="sec-head reveal">
-  <div><p class="eyebrow">Explorador de tratamentos</p><h2>Escolha um caminho.<br><em>Veja como funciona.</em></h2></div>
-  <p>Toque em cada tratamento para explorar a proposta de conteúdo da página. Indicação, prazos e valores reais só podem ser definidos após avaliação clínica.</p>
- </div>
- <div class="ex-grid">
-  <div class="svc-list" role="tablist" aria-label="Tratamentos" id="svcList"></div>
-  <article class="svc-panel reveal" aria-live="polite">
-   <div class="svc-media" id="svcMedia"><img id="svcImg" src="maissorriso-assets/0%20(3).jpeg" alt="" width="1376" height="768" loading="lazy" decoding="async"><span class="svc-tag" id="svcTag"></span></div>
-   <div class="svc-body">
-    <h3 id="svcTitle"></h3><p id="svcDesc"></p>
-    <ul class="svc-points" id="svcPoints"></ul>
-    <div class="svc-meta">
-     <div>Primeiro passo<b id="svcStep"></b></div>
-     <div>Planejamento<b id="svcPlan"></b></div>
-     <div>Transparência<b>Sem promessa de resultado</b></div>
-    </div>
-   </div>
-  </article>
- </div>
+<nav class="index" aria-label="Índice da página">
+<a href="#tratamentos"><small>01</small> Tratamentos <span>escolha um caminho</span></a>
+<a href="#descubra"><small>02</small> Descubra <span>sua rota sugerida</span></a>
+<a href="#sobre"><small>03</small> A clínica <span>técnica &amp; presença</span></a>
+<a href="#jornada"><small>04</small> Jornada <span>cinco capítulos</span></a>
+<a href="#galeria"><small>05</small> Galeria <span>ambiente &amp; detalhe</span></a>
+<a href="#faq"><small>06</small> Dúvidas <span>sem letra miúda</span></a>
+</nav>
+</div>
+</div></div>
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+<section id="tratamentos"><div class="wrap">
+<div class="sec-head" data-reveal>
+<span class="no">Nº 01</span>
+<div><p class="kicker">Explorador de tratamentos</p><h2>Escolha um caminho.<br><em>Veja como funciona.</em></h2></div>
+<p>Toque em cada tratamento para explorar a proposta de conteúdo da página. Indicação, prazos e valores reais só podem ser definidos após avaliação clínica.</p>
+</div>
+<div class="treat">
+<div class="svc-list" id="svcList" role="tablist" aria-label="Tratamentos"></div>
+<div class="svc-panel" data-reveal>
+<figure class="svc-media"><img id="svcImg" src="maissorriso-assets/0%20(3).jpeg" width="1376" height="768" alt="">
+<figcaption><span id="svcTag"></span><span>Imagem ilustrativa</span></figcaption></figure>
+<div class="svc-body" id="svcBody">
+<h3 id="svcTitle"></h3>
+<p class="desc" id="svcDesc"></p>
+<ul class="svc-points" id="svcPoints"></ul>
+<div class="svc-meta">
+<div><small>Primeiro passo</small><b id="svcStep"></b></div>
+<div><small>Planejamento</small><b id="svcPlan"></b></div>
+</div>
+<p class="note">Transparência: sem promessa de resultado. Cada caso é avaliado presencialmente.</p>
+</div>
+</div>
+</div>
+</div></section>
+<section class="rota" id="descubra"><div class="wrap">
+<div class="sec-head" data-reveal>
+<span class="no">Nº 02</span>
+<div><p class="kicker">Seletor guiado</p><h2>O que você quer<br><em>melhorar hoje?</em></h2></div>
+<p>Uma experiência interativa para o visitante se reconhecer no site — e chegar à conversa já sabendo por onde começar.</p>
+</div>
+<div class="rota-grid">
+<div class="goals" id="goals" role="group" aria-label="Objetivos"></div>
+<aside class="route" aria-live="polite">
+<h3 id="resTitle">Comece pela escuta</h3>
+<p id="resText">Selecione um objetivo e veja quais tratamentos costumam entrar na conversa inicial.</p>
+<ol id="resList"></ol>
+<div class="foot">
+<a class="btn solid" href="#yang">Quero essa experiência no meu site →</a>
+<p class="fine">Orientação apenas ilustrativa deste conceito. Não substitui diagnóstico nem avaliação presencial com profissional habilitado.</p>
+</div>
+</aside>
+</div>
+</div></section>
+<section id="sobre"><div class="wrap">
+<div class="sec-head" data-reveal>
+<span class="no">Nº 03</span>
+<div><p class="kicker">A clínica — texto de conceito</p><h2>Técnica precisa.<br><em>Presença acolhedora.</em></h2></div>
+<p>Estética natural: planejamento individual, tecnologia e escuta — sem pressa e sem promessas milagrosas.</p>
+</div>
+<div class="about-grid">
+<div data-reveal>
+<p class="lede">Nesta proposta, a história da clínica seria contada <em>sem números inventados</em> e sem depoimentos fictícios.</p>
+<p class="body">Com princípios claros, fotografia real do espaço e a equipe apresentada pelo nome — quando o conteúdo oficial for fornecido. O que você lê aqui é a estrutura editorial do site, pronta para receber a verdade da clínica.</p>
+</div>
+<figure class="about-img" data-reveal>
+<img src="maissorriso-assets/0%20(7).jpeg" width="1376" height="768" loading="lazy" decoding="async" alt="Ambiente clínico organizado (imagem ilustrativa do conceito)">
+<figcaption><span>Ambiente · ilustrativa</span><span>Foto real entra na versão final</span></figcaption>
+</figure>
+</div>
+<div class="prins">
+<article class="prin" data-reveal><span class="n">01</span><h3>Escuta antes da técnica</h3><p>Entender rotina, receios e expectativas antes de propor qualquer tratamento.</p></article>
+<article class="prin" data-reveal><span class="n">02</span><h3>Estética com naturalidade</h3><p>Proporção, função e saúde caminhando juntas — nunca um sorriso “de catálogo”.</p></article>
+<article class="prin" data-reveal><span class="n">03</span><h3>Transparência em cada etapa</h3><p>Alternativas, limites e cuidados explicados em linguagem simples.</p></article>
+</div>
 </div></section>
 
-<section id="descubra"><div class="wrap">
- <div class="sec-head reveal">
-  <div><p class="eyebrow">Seletor guiado</p><h2>O que você quer<br><em>melhorar hoje?</em></h2></div>
-  <p>Uma experiência interativa para o visitante se reconhecer no site — e chegar à conversa já sabendo por onde começar.</p>
- </div>
- <div class="selector-grid">
-  <div class="goals" id="goals"></div>
-  <aside class="result reveal" aria-live="polite">
-   <p class="eyebrow">Sua rota sugerida</p>
-   <h3 id="resTitle">Comece pela escuta</h3>
-   <p id="resText">Selecione um objetivo ao lado e veja quais tratamentos costumam entrar na conversa inicial.</p>
-   <div class="rec" id="resList"></div>
-   <a class="btn btn-solid" href="#yang">Quero essa experiência no meu site →</a>
-   <small>Orientação apenas ilustrativa deste conceito. Não substitui diagnóstico nem avaliação presencial com profissional habilitado.</small>
-  </aside>
- </div>
+<section class="journey" id="jornada"><div class="wrap">
+<div class="sec-head" data-reveal>
+<span class="no">Nº 04</span>
+<div><p class="kicker">Jornada do paciente</p><h2>Da primeira conversa<br><em>ao novo sorriso.</em></h2></div>
+<p>Cinco capítulos. Arraste, role ou avance pelas setas para ver como o site guiaria o visitante sem fricção.</p>
+</div>
+<div class="rail" id="rail" tabindex="0" aria-label="Etapas da jornada"></div>
+<div class="rail-nav">
+<button id="railPrev" aria-label="Capítulo anterior">←</button>
+<div class="rail-bar"><div class="rail-fill" id="railFill"></div></div>
+<span class="rail-count" id="railCount">01 / 05</span>
+<button id="railNext" aria-label="Próximo capítulo">→</button>
+</div>
 </div></section>
 
-<section class="about" id="sobre"><div class="wrap about-grid">
- <div class="about-media reveal">
-  <img class="main" src="maissorriso-assets/0%20(7).jpeg" alt="Ambiente clínico claro com instrumental organizado (imagem ilustrativa)" width="1376" height="768" loading="lazy" decoding="async">
-  <img class="small" src="maissorriso-assets/0%20(6).jpeg" alt="Detalhe de trabalho laboratorial odontológico (imagem ilustrativa)" width="1376" height="768" loading="lazy" decoding="async">
- </div>
- <div class="reveal">
-  <p class="eyebrow">A clínica — texto de conceito</p>
-  <h2>Técnica precisa.<br><em>Presença acolhedora.</em></h2>
-  <p style="margin-top:22px;font-size:1.06rem">Nesta proposta, a história da clínica seria contada sem números inventados e sem depoimentos fictícios: com princípios claros, fotografia real do espaço e a equipe apresentada pelo nome — quando o conteúdo oficial for fornecido.</p>
-  <div class="principles">
-   <div><b>01</b><div><strong>Escuta antes da técnica</strong><span>Entender rotina, receios e expectativas antes de propor qualquer tratamento.</span></div></div>
-   <div><b>02</b><div><strong>Estética com naturalidade</strong><span>Proporção, função e saúde caminhando juntas — nunca um sorriso “de catálogo”.</span></div></div>
-   <div><b>03</b><div><strong>Transparência em cada etapa</strong><span>Alternativas, limites e cuidados explicados em linguagem simples.</span></div></div>
-  </div>
- </div>
+<section id="galeria"><div class="wrap">
+<div class="sec-head" data-reveal>
+<span class="no">Nº 05</span>
+<div><p class="kicker">Galeria do conceito</p><h2>Ambiente, detalhe<br><em>e sorriso.</em></h2></div>
+<p>Filtre por tema e toque para ampliar. As imagens são ilustrativas desta proposta; as de banco (Unsplash) estão identificadas como tal e não mostram pacientes nem a equipe. No site final, entram fotos reais e autorizadas da clínica.</p>
+</div>
+<div class="filters" id="filters" role="group" aria-label="Filtrar galeria">
+<button data-f="all" class="active">Tudo</button>
+<button data-f="sorriso">Sorrisos</button>
+<button data-f="clinica">Clínica</button>
+<button data-f="detalhe">Detalhes</button>
+</div>
+<div class="g-grid" id="gGrid"></div>
 </div></section>
 
-<section id="jornada"><div class="wrap">
- <div class="sec-head reveal">
-  <div><p class="eyebrow">Jornada do paciente</p><h2>Da primeira conversa<br>ao <em>novo sorriso.</em></h2></div>
-  <p>Clique em cada etapa — ou avance pelas setas — para ver como o site guiaria o visitante sem fricção.</p>
- </div>
- <div class="tl-track" id="tlTrack"><span class="tl-fill" id="tlFill"></span></div>
- <div class="tl-detail reveal" aria-live="polite">
-  <div class="num" id="tlNum">01</div>
-  <div><h3 id="tlTitle"></h3><p id="tlText"></p></div>
-  <div class="tl-nav">
-   <button id="tlPrev" aria-label="Etapa anterior">←</button>
-   <button id="tlNext" aria-label="Próxima etapa">→</button>
-  </div>
- </div>
-</div></section>
-
-<section class="gallery" id="galeria"><div class="wrap">
- <div class="sec-head reveal">
-  <div><p class="eyebrow">Galeria do conceito</p><h2>Ambiente, detalhe<br>e <em>sorriso.</em></h2></div>
-  <p>Filtre por tema e toque para ampliar. As imagens são ilustrativas desta proposta; as de banco (Unsplash) estão identificadas como tal e não mostram pacientes nem a equipe. No site final, entram fotos reais e autorizadas da clínica.</p>
- </div>
- <div class="filters" id="filters" role="group" aria-label="Filtrar galeria">
-  <button class="active" data-f="all">Tudo</button><button data-f="sorriso">Sorrisos</button>
-  <button data-f="clinica">Clínica</button><button data-f="detalhe">Detalhes</button>
- </div>
- <div class="g-grid" id="gGrid"></div>
-</div></section>
-
-<section id="faq"><div class="wrap faq-grid">
- <div class="reveal">
-  <p class="eyebrow">Perguntas frequentes</p>
-  <h2>Dúvidas, sem<br><em>letra miúda.</em></h2>
-  <p style="margin-top:20px;max-width:26rem">Respostas-modelo para o conceito. No site oficial, cada resposta deve ser validada pela equipe responsável.</p>
-  <a class="btn btn-ghost" href="#yang" style="margin-top:14px">Falar com a Yang Tech</a>
- </div>
- <div id="faqList"></div>
+<section id="faq" style="padding-top:0"><div class="wrap">
+<div class="sec-head" data-reveal>
+<span class="no">Nº 06</span>
+<div><p class="kicker">Perguntas frequentes</p><h2>Dúvidas,<br><em>sem letra miúda.</em></h2></div>
+<p>Respostas-modelo para o conceito. No site oficial, cada resposta deve ser validada pela equipe responsável.</p>
+</div>
+<div class="faq" id="faqList"></div>
 </div></section>
 
 <section class="sale" id="yang"><div class="wrap">
- <div class="sale-card reveal">
-  <div>
-   <p class="eyebrow" style="color:#E8B98A">Yang Tech · Site à venda</p>
-   <h2>Gostou deste conceito?<br><em style="color:#E8B98A">Ele pode ser seu.</em></h2>
-   <p style="margin-top:20px">Esta página é uma proposta criada pela Yang Tech e ainda não pertence à clínica. Podemos adaptar identidade, textos, fotos reais, agendamento e canais oficiais — e publicar a versão final no seu domínio.</p>
-   <ul class="sale-list">
-    <li><b>✦</b> Design exclusivo, rápido e pensado para celular</li>
-    <li><b>✦</b> Conteúdo honesto: sem estatísticas ou depoimentos inventados</li>
-    <li><b>✦</b> Botões de WhatsApp, mapa, agendamento e SEO local na versão final</li>
-   </ul>
-  </div>
-  <div class="contact-box">
-   <small>Comprar / adaptar este site</small>
-   <a class="big" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20Mais%20Sorriso%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">+55 19 99914-8596</a>
-   <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
-   <a class="btn btn-light" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20Mais%20Sorriso%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp →</a>
-   <a class="btn" style="border-color:rgba(247,240,228,.4);color:var(--cream)" href="mailto:earth.tupa@gmail.com?subject=Conceito%20Mais%20Sorriso%20—%20Yang%20Tech">Enviar e-mail</a>
-  </div>
- </div>
+<p class="kicker">Yang Tech · Site à venda</p>
+<h2 data-reveal>Gostou deste conceito?<br><em>Ele pode ser seu.</em></h2>
+<p class="lede">Esta página é uma proposta criada pela Yang Tech e ainda não pertence à clínica. Podemos adaptar identidade, textos, fotos reais, agendamento e canais oficiais — e publicar a versão final no seu domínio.</p>
+<ul class="sale-list">
+<li><b>a.</b><span>Design exclusivo, rápido e pensado primeiro para o celular</span></li>
+<li><b>b.</b><span>Conteúdo honesto: sem estatísticas ou depoimentos inventados</span></li>
+<li><b>c.</b><span>Botões de WhatsApp, mapa, agendamento e SEO local na versão final</span></li>
+</ul>
+<div class="sale-cta">
+<a class="btn light" target="_blank" rel="noopener" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20Mais%20Sorriso%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim.">Comprar / adaptar este site →</a>
+<a class="btn light" href="mailto:earth.tupa@gmail.com?subject=Conceito%20Mais%20Sorriso%20—%20Yang%20Tech">Enviar e-mail</a>
+<p class="sale-contact">WhatsApp <a href="https://wa.me/5519999148596" target="_blank" rel="noopener">+55 19 99914-8596</a><br><a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></p>
+</div>
+<div class="giant" aria-hidden="true">mais sorriso</div>
 </div></section>
 </main>
 
-<footer><div class="wrap foot">
- <span><strong style="font-family:var(--serif);font-size:1.25rem;color:var(--ink)">Mais Sorriso</strong> · conceito visual sem vínculo oficial publicado.</span>
- <span>Imagens ilustrativas · Página não indexada (noindex)</span>
- <span>Feito pela <a href="#yang" style="text-decoration:underline"><strong>Yang Tech</strong></a></span>
+<footer><div class="wrap">
+<span>Mais Sorriso · conceito visual sem vínculo oficial publicado.</span>
+<span>Imagens ilustrativas · Página não indexada (noindex)</span>
+<span>Feito pela <a href="#yang">Yang Tech</a> · <a href="index.html">Galeria</a></span>
 </div></footer>
 
-<aside class="sale-pill" id="salePill" aria-label="Comprar este conceito">
- <button class="x" id="pillClose" aria-label="Fechar aviso">×</button>
- <div><b>Este site está à venda</b><span>Conceito Yang Tech — adapte para a sua clínica.</span></div>
- <a class="go" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20Mais%20Sorriso%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp</a>
+<aside class="sell" id="sellCard" aria-label="Proposta Yang Tech" hidden>
+<button class="x" id="sellClose" aria-label="Fechar">×</button>
+<b>Este site está à venda</b>
+<p>Conceito Yang Tech — adapte para a sua clínica, com suas fotos, horários e WhatsApp.</p>
+<div class="row">
+<a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20Mais%20Sorriso%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim.">Quero este site</a>
+<a class="btn ghost" href="mailto:earth.tupa@gmail.com?subject=Conceito%20Mais%20Sorriso%20—%20Yang%20Tech">E-mail</a>
+</div>
 </aside>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
- <button class="lb-btn lb-close" id="lbClose" aria-label="Fechar">×</button>
- <button class="lb-btn lb-prev" id="lbPrev" aria-label="Imagem anterior">←</button>
- <figure><img id="lbImg" src="" alt="" decoding="async"><figcaption><span id="lbCap"></span><span id="lbCount"></span></figcaption></figure>
- <button class="lb-btn lb-next" id="lbNext" aria-label="Próxima imagem">→</button>
+<dialog id="lightbox" aria-label="Imagem ampliada">
+<div class="lb-box">
+<img id="lbImg" src="" alt="">
+<div class="lb-bar">
+<p id="lbCap"></p>
+<div class="btns">
+<button id="lbPrev" aria-label="Anterior">←</button>
+<button id="lbNext" aria-label="Próxima">→</button>
+<button id="lbClose" aria-label="Fechar">×</button>
 </div>
+</div>
+<p id="lbCount" style="font-size:.75rem;letter-spacing:.2em;color:var(--ink2);padding-top:8px"></p>
+</div>
+</dialog>
 
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap/Flip.min.js"></script>
 <script>
-const A=n=>`maissorriso-assets/0%20(${n}).jpeg`;
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const words=['Clareamento','Implantes','Ortodontia','Lentes & Facetas','Harmonização','Prevenção'];
-const seq=words.map(w=>`<span>${w} <i>✦</i></span>`).join('');
-$('#mq').innerHTML=seq+seq;
-const burger=$('#burger'),menu=$('#menu');
-burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'×':'☰'};
-menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.textContent='☰'}});
-const hv=$('#heroVisual'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduced&&matchMedia('(pointer:fine)').matches&&innerWidth>820){
- hv.addEventListener('pointermove',e=>{
-  const r=hv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  $$('#heroVisual [data-depth]').forEach(el=>{const d=+el.dataset.depth;el.style.transform=`translate(${x*d}px,${y*d}px)`});
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var A=function(n){return 'maissorriso-assets/0%20('+n+').jpeg'};
+var hasGsap=typeof gsap!=='undefined';
+if(hasGsap&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
+if(hasGsap&&typeof Flip!=='undefined')gsap.registerPlugin(Flip);
+
+/* menu */
+var burger=$('#burger'),menu=$('#menu');
+burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'×':'☰';});
+menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');burger.textContent='☰';burger.setAttribute('aria-expanded','false');}});
+
+/* marquee */
+var words=['Clareamento','Implantes','Ortodontia','Lentes & Facetas','Harmonização','Prevenção'];
+var seq=words.map(function(w){return '<span>'+w+' <i>·</i></span>'}).join('');
+$('#mq').innerHTML=seq+seq+seq+seq;
+if(hasGsap&&!reduced){
+ gsap.to('#mq',{xPercent:-50,duration:36,ease:'none',repeat:-1});
+ /* cover reveal */
+ gsap.from('.cover h1 .hl',{yPercent:110,duration:1.15,ease:'power4.out',stagger:.13,delay:.1});
+ gsap.from('.plate .arch',{clipPath:'inset(100% 0 0 0)',duration:1.3,ease:'power4.inOut',delay:.35});
+ gsap.from('#heroImg',{scale:1.18,duration:1.6,ease:'power3.out',delay:.35});
+ gsap.from('.cover-side > *',{y:26,opacity:0,duration:.9,ease:'power3.out',stagger:.09,delay:.7});
+ gsap.to('#heroImg',{yPercent:7,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.giant',{xPercent:-6,ease:'none',scrollTrigger:{trigger:'.sale',start:'top bottom',end:'bottom top',scrub:true}});
+ $$('[data-reveal]').forEach(function(el){
+  gsap.from(el,{y:36,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
  });
- hv.addEventListener('pointerleave',()=>$$('#heroVisual [data-depth]').forEach(el=>el.style.transform=''));
- addEventListener('scroll',()=>{const y=Math.min(scrollY,700);$('#heroImg').style.transform=`translateY(${y*-.06}px) scale(1.04)`},{passive:true});
 }
-const services=[
+
+/* treatments */
+var services=[
  {name:'Estética do sorriso',tag:'Lentes · Facetas · Design',img:3,alt:'Sorriso amplo em close (imagem ilustrativa)',
   desc:'Proporção, cor e forma pensadas para o seu rosto — não para um molde. O conceito mostraria simulação, materiais e cuidados antes de qualquer decisão.',
   points:['Estudo de proporção facial','Escolha de cor natural','Mock-up antes do definitivo'],step:'Avaliação + fotos',plan:'Individual, por etapas'},
@@ -443,85 +476,110 @@ const services=[
   points:['Análise facial completa','Sutileza como regra','Cuidados pós explicados'],step:'Avaliação facial',plan:'Conservador'},
  {name:'Prevenção & limpeza',tag:'Saúde · Rotina · Longevidade',img:7,alt:'Ambiente clínico organizado (imagem ilustrativa)',
   desc:'A base de tudo: limpeza, revisão e orientação de rotina para manter saúde e estética por mais tempo — e detectar cedo o que precisa de atenção.',
-  points:['Profilaxia completa','Revisão periódica','Orientação de rotina'],step:'Consulta de revisão',plan:'Preventivo'},
+  points:['Profilaxia completa','Revisão periódica','Orientação de rotina'],step:'Consulta de revisão',plan:'Preventivo'}
 ];
-const svcList=$('#svcList');
-services.forEach((s,i)=>{
- const b=document.createElement('button');b.className='svc-btn'+(i?'':' active');b.setAttribute('role','tab');
- b.setAttribute('aria-selected',!i);b.innerHTML=`<small>0${i+1}</small><strong>${s.name}</strong><span class="arr">→</span>`;
- b.onclick=()=>selectSvc(i);svcList.appendChild(b);
+var svcList=$('#svcList'),svcCur=-1;
+services.forEach(function(s,i){
+ var b=document.createElement('button');b.className='svc-btn';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');
+ b.innerHTML='<small>0'+(i+1)+'</small><strong>'+s.name+'</strong><span class="arr">ler →</span>';
+ b.addEventListener('click',function(){selectSvc(i)});
+ svcList.appendChild(b);
 });
-let svcCur=0,svcFirst=true;
 function selectSvc(i){
- if(i===svcCur&&$('#svcTitle').textContent)return;svcCur=i;const s=services[i];
- $$('.svc-btn').forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-selected',j===i)});
- const media=$('#svcMedia');media.classList.add('switching');
- setTimeout(()=>{const im=$('#svcImg');im.src=A(s.img);im.alt=s.alt;
-  im.onload=()=>media.classList.remove('switching');setTimeout(()=>media.classList.remove('switching'),350);
-  $('#svcTag').textContent=s.tag;$('#svcTitle').textContent=s.name;$('#svcDesc').textContent=s.desc;
-  $('#svcPoints').innerHTML=s.points.map(p=>`<li>${p}</li>`).join('');
-  $('#svcStep').textContent=s.step;$('#svcPlan').textContent=s.plan;
- },(reduced||svcFirst)?0:220);svcFirst=false;
+ if(i===svcCur)return;svcCur=i;var s=services[i];
+ $$('.svc-btn').forEach(function(b,j){b.classList.toggle('active',j===i);b.setAttribute('aria-selected',j===i)});
+ var im=$('#svcImg');im.src=A(s.img);im.alt=s.alt;
+ $('#svcTag').textContent=s.tag;$('#svcTitle').textContent=s.name;$('#svcDesc').textContent=s.desc;
+ $('#svcPoints').innerHTML=s.points.map(function(p){return '<li>'+p+'</li>'}).join('');
+ $('#svcStep').textContent=s.step;$('#svcPlan').textContent=s.plan;
+ if(hasGsap&&!reduced){
+  gsap.fromTo(im,{clipPath:'inset(0 0 100% 0)',scale:1.08},{clipPath:'inset(0 0 0% 0)',scale:1,duration:.85,ease:'power4.out'});
+  gsap.from('#svcBody > *',{y:18,opacity:0,duration:.65,ease:'power3.out',stagger:.06});
+ }
 }
 selectSvc(0);
-svcList.addEventListener('keydown',e=>{
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
-  const n=(svcCur+(e.key==='ArrowDown'?1:-1)+services.length)%services.length;
-  selectSvc(n);$$('.svc-btn')[n].focus();}
+svcList.addEventListener('keydown',function(e){
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();
+ var n=(svcCur+(e.key==='ArrowDown'?1:-1)+services.length)%services.length;
+ selectSvc(n);$$('.svc-btn')[n].focus();
 });
-const goals=[
- {ic:'☀',t:'Dentes mais claros',s:'Cor apagada ou manchas no dia a dia',title:'Rota do brilho natural',
+
+/* goals */
+var goals=[
+ {t:'Dentes mais claros',s:'Cor apagada ou manchas no dia a dia',title:'Rota do brilho natural',
   text:'Começar entendendo a causa da cor e a sensibilidade do esmalte.',
   rec:[['Clareamento orientado','Protocolo definido após avaliação.'],['Limpeza prévia','Remove pigmentos superficiais e tártaro.'],['Manutenção','Hábitos e revisões para preservar o resultado.']]},
- {ic:'⌒',t:'Sorriso mais harmônico',s:'Formato, tamanho ou proporção',title:'Rota do design do sorriso',
+ {t:'Sorriso mais harmônico',s:'Formato, tamanho ou proporção',title:'Rota do design do sorriso',
   text:'Estudar rosto, lábios e proporção antes de falar em material.',
   rec:[['Estudo estético','Fotos e análise de proporção.'],['Lentes ou facetas','Somente se indicadas para o caso.'],['Mock-up','Pré-visualização antes do definitivo.']]},
- {ic:'✦',t:'Repor um dente',s:'Falha no sorriso ou na mastigação',title:'Rota da reabilitação',
+ {t:'Repor um dente',s:'Falha no sorriso ou na mastigação',title:'Rota da reabilitação',
   text:'Recuperar função e estética com planejamento por etapas.',
   rec:[['Avaliação + exames','Imagem para planejar com segurança.'],['Implante ou prótese','Alternativas comparadas com transparência.'],['Acompanhamento','Cicatrização e revisões programadas.']]},
- {ic:'⇋',t:'Alinhar os dentes',s:'Apinhamento, espaços ou mordida',title:'Rota do alinhamento',
+ {t:'Alinhar os dentes',s:'Apinhamento, espaços ou mordida',title:'Rota do alinhamento',
   text:'Corrigir posição e mordida com acompanhamento próximo.',
   rec:[['Documentação ortodôntica','Base para o plano de movimento.'],['Aparelho ou alinhadores','Escolha conforme rotina e caso.'],['Contenção','Etapa essencial para manter o resultado.']]},
- {ic:'♡',t:'Rosto em equilíbrio',s:'Lábios, contorno e expressão',title:'Rota da harmonização sutil',
+ {t:'Rosto em equilíbrio',s:'Lábios, contorno e expressão',title:'Rota da harmonização sutil',
   text:'Olhar o conjunto — sorriso e face — com parcimônia.',
   rec:[['Análise facial','Proporções e limites definidos juntos.'],['Procedimento indicado','Somente o necessário, sem exagero.'],['Cuidados pós','Orientações claras de recuperação.']]},
- {ic:'✓',t:'Só manter a saúde',s:'Revisão, limpeza e prevenção',title:'Rota da prevenção',
+ {t:'Só manter a saúde',s:'Revisão, limpeza e prevenção',title:'Rota da prevenção',
   text:'O caminho mais simples — e o que sustenta todos os outros.',
-  rec:[['Limpeza completa','Profilaxia e polimento.'],['Revisão clínica','Detecção precoce de problemas.'],['Rotina em casa','Orientação prática e personalizada.']]},
+  rec:[['Limpeza completa','Profilaxia e polimento.'],['Revisão clínica','Detecção precoce de problemas.'],['Rotina em casa','Orientação prática e personalizada.']]}
 ];
-const goalsEl=$('#goals');
-goals.forEach((g,i)=>{
- const b=document.createElement('button');b.className='goal';b.setAttribute('aria-pressed','false');
- b.innerHTML=`<span class="ic">${g.ic}</span><strong>${g.t}</strong><span>${g.s}</span>`;
- b.onclick=()=>{
-  $$('.goal').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));
+var goalsEl=$('#goals');
+goals.forEach(function(g,i){
+ var b=document.createElement('button');b.className='goal';b.setAttribute('aria-pressed','false');
+ b.innerHTML='<small>0'+(i+1)+'</small><span><strong>'+g.t+'</strong><span class="sub">'+g.s+'</span></span><span class="dot"></span>';
+ b.addEventListener('click',function(){
+  $$('.goal').forEach(function(x,j){x.setAttribute('aria-pressed',j===i)});
   $('#resTitle').textContent=g.title;$('#resText').textContent=g.text;
-  $('#resList').innerHTML=g.rec.map((r,j)=>`<div><b>0${j+1}</b><span><strong>${r[0]}</strong><br>${r[1]}</span></div>`).join('');
- };
+  $('#resList').innerHTML=g.rec.map(function(r,j){
+   return '<li><b class="num">0'+(j+1)+'</b><span><strong>'+r[0]+'</strong><span>'+r[1]+'</span></span></li>'}).join('');
+  if(hasGsap&&!reduced){
+   gsap.from('.route h3, .route > p',{y:14,opacity:0,duration:.55,ease:'power3.out',stagger:.07});
+   gsap.from('#resList li',{x:24,opacity:0,duration:.6,ease:'power3.out',stagger:.09});
+  }
+ });
  goalsEl.appendChild(b);
 });
 goalsEl.children[0].click();
-const steps=[
- ['Escuta & avaliação','A conversa inicial entende objetivos, histórico e receios. Nada é proposto antes de examinar e ouvir.'],
- ['Exames & estudo','Imagens e registros orientam o plano. Você vê o que a equipe vê — em linguagem simples.'],
- ['Plano transparente','Alternativas, etapas, cuidados e investimento apresentados por escrito, sem surpresa.'],
- ['Tratamento por etapas','Cada fase com orientação prévia e acompanhamento próximo, no seu ritmo.'],
- ['Manutenção do sorriso','Revisões e prevenção para proteger saúde, função e estética ao longo do tempo.'],
+
+/* journey rail */
+var steps=[
+ ['Escuta & avaliação','A conversa inicial entende objetivos, histórico e receios. Nada é proposto antes de examinar e ouvir.','Começo sem pressa'],
+ ['Exames & estudo','Imagens e registros orientam o plano. Você vê o que a equipe vê — em linguagem simples.','Ver para decidir'],
+ ['Plano transparente','Alternativas, etapas, cuidados e investimento apresentados por escrito, sem surpresa.','Sem letra miúda'],
+ ['Tratamento por etapas','Cada fase com orientação prévia e acompanhamento próximo, no seu ritmo.','Cuidado contínuo'],
+ ['Manutenção do sorriso','Revisões e prevenção para proteger saúde, função e estética ao longo do tempo.','Resultado protegido']
 ];
-const tlTrack=$('#tlTrack');let tlCur=0;
-steps.forEach((s,i)=>{
- const b=document.createElement('button');b.className='tl-step'+(i?'':' active');
- b.innerHTML=`<span class="tl-dot">0${i+1}</span><strong>${s[0]}</strong><span>${['Começo sem pressa','Ver para decidir','Sem letra miúda','Cuidado contínuo','Resultado protegido'][i]}</span>`;
- b.onclick=()=>setStep(i);tlTrack.appendChild(b);
-});
-function setStep(i){
- tlCur=(i+steps.length)%steps.length;
- $$('.tl-step').forEach((b,j)=>b.classList.toggle('active',j===tlCur));
- $('#tlFill').style.width=(tlCur/(steps.length-1))*92+'%';
- $('#tlNum').textContent='0'+(tlCur+1);$('#tlTitle').textContent=steps[tlCur][0];$('#tlText').textContent=steps[tlCur][1];
+var rail=$('#rail');
+rail.innerHTML=steps.map(function(s,i){
+ return '<article class="chapter"><span class="n">0'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="tag">'+s[2]+'</span></article>'}).join('');
+function railGo(d){
+ var card=rail.querySelector('.chapter');
+ var w=card?card.offsetWidth+18:320;
+ rail.scrollBy({left:d*w,behavior:reduced?'auto':'smooth'});
 }
-$('#tlPrev').onclick=()=>setStep(tlCur-1);$('#tlNext').onclick=()=>setStep(tlCur+1);setStep(0);
-const gallery=[
+$('#railPrev').addEventListener('click',function(){railGo(-1)});
+$('#railNext').addEventListener('click',function(){railGo(1)});
+var railRaf=0;
+rail.addEventListener('scroll',function(){
+ if(railRaf)return;
+ railRaf=requestAnimationFrame(function(){
+  railRaf=0;
+  var max=rail.scrollWidth-rail.clientWidth;
+  var p=max>0?rail.scrollLeft/max:0;
+  $('#railFill').style.width=(20+p*80)+'%';
+  var idx=Math.min(steps.length-1,Math.round(p*(steps.length-1)));
+  $('#railCount').textContent='0'+(idx+1)+' / 0'+steps.length;
+ });
+},{passive:true});
+if(hasGsap&&!reduced&&typeof ScrollTrigger!=='undefined'){
+ gsap.from('.chapter',{y:44,opacity:0,duration:.9,ease:'power3.out',stagger:.1,
+  scrollTrigger:{trigger:'#rail',start:'top 85%'}});
+}
+
+/* gallery */
+var gallery=[
  {img:1,cat:'sorriso',cls:'tall',t:'Perfil & luz',s:'Sorriso'},
  {img:5,cat:'clinica',cls:'wide',t:'Planejamento digital',s:'Clínica'},
  {img:6,cat:'detalhe',cls:'',t:'Detalhe laboratorial',s:'Detalhe'},
@@ -531,55 +589,92 @@ const gallery=[
  {img:8,cat:'clinica',cls:'',t:'Atendimento em detalhe',s:'Clínica'},
  {src:'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=82',cat:'clinica',cls:'wide',t:'Ambiente clínico',s:'Clínica',stock:true},
  {src:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=82',cat:'sorriso',cls:'tall',t:'Sorriso aberto',s:'Sorriso',stock:true},
- {src:'https://images.unsplash.com/photo-1609840112855-9ab5ad8f66e4?auto=format&fit=crop&w=900&q=82',cat:'detalhe',cls:'',t:'Prevenção no dia a dia',s:'Detalhe',stock:true},
+ {src:'https://images.unsplash.com/photo-1609840112855-9ab5ad8f66e4?auto=format&fit=crop&w=900&q=82',cat:'detalhe',cls:'',t:'Prevenção no dia a dia',s:'Detalhe',stock:true}
 ];
-const gGrid=$('#gGrid');
-gallery.forEach((g,i)=>{
- const b=document.createElement('button');b.className='g-item '+g.cls;b.dataset.cat=g.cat;b.dataset.i=i;
- b.innerHTML=`<img src="${g.src||A(g.img)}"${g.stock?` srcset="${g.src.replace(/w=\d+/,'w=480')} 480w, ${g.src.replace(/w=\d+/,'w=800')} 800w, ${g.src} ${g.src.match(/w=(\d+)/)[1]}w" sizes="(max-width:640px) 92vw, 420px"`:''} alt="${g.t} (imagem ilustrativa${g.stock?' de banco, não é paciente nem equipe':''})" width="1376" height="768" loading="lazy" decoding="async"><figcaption><small>${g.s} · ${g.stock?'banco · ':''}ilustrativa</small>${g.t}</figcaption>`;
- b.onclick=()=>openLb(i);gGrid.appendChild(b);
+var gGrid=$('#gGrid');
+gallery.forEach(function(g,i){
+ var b=document.createElement('button');b.className='g-item '+g.cls;b.dataset.cat=g.cat;
+ var src=g.src||A(g.img);
+ var srcset=g.stock?' srcset="'+g.src.replace(/w=\d+/,'w=480')+' 480w, '+g.src.replace(/w=\d+/,'w=800')+' 800w" sizes="(max-width:640px) 92vw, 420px"':'';
+ b.innerHTML='<img src="'+src+'"'+srcset+' alt="'+g.t+' (imagem ilustrativa'+(g.stock?' de banco, não é paciente nem equipe':'')+')" width="1376" height="768" loading="lazy" decoding="async">'
+  +'<figcaption><small>'+g.s+' · '+(g.stock?'banco Unsplash · ':'')+'ilustrativa</small>'+g.t+'</figcaption>';
+ b.addEventListener('click',function(){openLb(i)});
+ gGrid.appendChild(b);
 });
-$('#filters').addEventListener('click',e=>{
- const btn=e.target.closest('button');if(!btn)return;
- $$('#filters button').forEach(b=>b.classList.toggle('active',b===btn));
- $$('.g-item').forEach(it=>it.classList.toggle('hide',btn.dataset.f!=='all'&&it.dataset.cat!==btn.dataset.f));
+$('#filters').addEventListener('click',function(e){
+ var btn=e.target.closest('button');if(!btn)return;
+ $$('#filters button').forEach(function(b){b.classList.toggle('active',b===btn)});
+ var items=$$('.g-item');
+ var apply=function(){items.forEach(function(it){it.classList.toggle('hide',btn.dataset.f!=='all'&&it.dataset.cat!==btn.dataset.f)})};
+ if(hasGsap&&!reduced&&typeof Flip!=='undefined'){
+  var state=Flip.getState(items.filter(function(it){return !it.classList.contains('hide')}));
+  apply();
+  Flip.from(state,{duration:.7,ease:'power3.inOut',absolute:true,
+   onEnter:function(els){return gsap.fromTo(els,{opacity:0,scale:.94},{opacity:1,scale:1,duration:.5})},
+   onLeave:function(els){return gsap.to(els,{opacity:0,scale:.94,duration:.35})}});
+ }else apply();
 });
-let lbCur=0;const lb=$('#lightbox');
-function openLb(i){lbCur=i;renderLb();lb.classList.add('open');document.body.style.overflow='hidden';$('#lbClose').focus()}
-function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
-function renderLb(){const g=gallery[lbCur];$('#lbImg').src=g.src||A(g.img);$('#lbImg').alt=g.t+' (imagem ilustrativa'+(g.stock?' de banco':'')+')';
- $('#lbCap').textContent=g.t+' — imagem ilustrativa'+(g.stock?' de banco (Unsplash), não é paciente nem equipe':'')+' do conceito';$('#lbCount').textContent=(lbCur+1)+' / '+gallery.length}
-$('#lbClose').onclick=closeLb;
-$('#lbPrev').onclick=()=>{lbCur=(lbCur-1+gallery.length)%gallery.length;renderLb()};
-$('#lbNext').onclick=()=>{lbCur=(lbCur+1)%gallery.length;renderLb()};
-lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
- if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')$('#lbPrev').click();if(e.key==='ArrowRight')$('#lbNext').click()});
-const faqs=[
+var lbCur=0,lb=$('#lightbox');
+function renderLb(){
+ var g=gallery[lbCur];
+ $('#lbImg').src=g.src||A(g.img);
+ $('#lbImg').alt=g.t+' (imagem ilustrativa'+(g.stock?' de banco':'')+')';
+ $('#lbCap').textContent=g.t+' — imagem ilustrativa'+(g.stock?' de banco (Unsplash), não é paciente nem equipe':'')+' do conceito';
+ $('#lbCount').textContent=(lbCur+1)+' / '+gallery.length;
+}
+function openLb(i){lbCur=i;renderLb();if(!lb.open)lb.showModal();}
+$('#lbClose').addEventListener('click',function(){lb.close()});
+$('#lbPrev').addEventListener('click',function(){lbCur=(lbCur-1+gallery.length)%gallery.length;renderLb()});
+$('#lbNext').addEventListener('click',function(){lbCur=(lbCur+1)%gallery.length;renderLb()});
+lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+document.addEventListener('keydown',function(e){
+ if(!lb.open)return;
+ if(e.key==='ArrowLeft')$('#lbPrev').click();
+ if(e.key==='ArrowRight')$('#lbNext').click();
+});
+
+/* faq */
+var faqs=[
  ['Este é o site oficial da clínica?','Não. Esta é uma proposta visual criada pela Yang Tech para apresentar como o site poderia ser. Ela não agenda consultas, não publica preços e não representa oficialmente a clínica.'],
- ['As fotos são de pacientes reais?','Não. As imagens desta página são ilustrativas do conceito. Na versão final, entram fotos reais do espaço e da equipe, sempre com autorização.'],
+ ['As fotos são de pacientes reais?','Não. As imagens desta página são ilustrativas do conceito — as de banco (Unsplash) estão identificadas. Na versão final, entram fotos reais do espaço e da equipe, sempre com autorização.'],
  ['Os tratamentos servem para qualquer pessoa?','Não necessariamente. Cada caso exige avaliação clínica presencial. As descrições aqui são educativas e não prometem resultados, prazos ou valores.'],
  ['Como funciona para comprar este site?','Fale com a Yang Tech pelo WhatsApp +55 19 99914-8596 ou pelo e-mail earth.tupa@gmail.com. Adaptamos identidade, textos, fotos, canais oficiais e publicamos no seu domínio.'],
- ['Posso mudar cores, textos e seções?','Sim. O conceito é um ponto de partida: identidade visual, serviços, equipe, convênios, mapa e agendamento entram conforme a realidade da sua clínica.'],
+ ['Posso mudar cores, textos e seções?','Sim. O conceito é um ponto de partida: identidade visual, serviços, equipe, convênios, mapa e agendamento entram conforme a realidade da sua clínica.']
 ];
-const faqList=$('#faqList');
-faqs.forEach((f,i)=>{
- const d=document.createElement('div');d.className='faq-item'+(i?'':' open');
- d.innerHTML=`<button class="faq-q" aria-expanded="${!i}">${f[0]}<i>+</i></button><div class="faq-a"><p>${f[1]}</p></div>`;
- const q=d.querySelector('.faq-q'),a=d.querySelector('.faq-a');
- if(!i)requestAnimationFrame(()=>a.style.maxHeight=a.scrollHeight+'px');
- q.onclick=()=>{
-  const open=d.classList.contains('open');
-  $$('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=0;x.querySelector('.faq-q').setAttribute('aria-expanded','false')});
-  if(!open){d.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';q.setAttribute('aria-expanded','true')}
- };
+var faqList=$('#faqList');
+faqs.forEach(function(f,i){
+ var d=document.createElement('div');d.className='faq-item'+(i?'':' open');
+ d.innerHTML='<button class="faq-q" aria-expanded="'+(!i)+'">'+f[0]+'<i>+</i></button><div class="faq-a"><p>'+f[1]+'</p></div>';
+ var q=d.querySelector('.faq-q'),a=d.querySelector('.faq-a');
+ if(!i)requestAnimationFrame(function(){a.style.maxHeight=a.scrollHeight+'px'});
+ q.addEventListener('click',function(){
+  var open=d.classList.contains('open');
+  $$('.faq-item').forEach(function(x){x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight='0px';x.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+  if(!open){d.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';q.setAttribute('aria-expanded','true');}
+ });
  faqList.appendChild(d);
 });
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('.reveal').forEach(el=>io.observe(el));
-const pill=$('#salePill');
-$('#pillClose').onclick=()=>pill.classList.add('hide');
-new IntersectionObserver(es=>es.forEach(e=>pill.classList.toggle('hide',e.isIntersecting)),{threshold:.25}).observe($('#yang'));
+
+/* floating sale card */
+var sellOff=false;try{sellOff=!!sessionStorage.getItem('yt-sell-mais')}catch(e){}
+if(!sellOff){
+ var card=$('#sellCard');
+ var show=function(){
+  card.hidden=false;
+  if(hasGsap&&!reduced)gsap.from(card,{y:60,opacity:0,duration:.8,ease:'power3.out'});
+ };
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+   es.forEach(function(en){if(en.isIntersecting){show();io.disconnect();}});
+  },{threshold:.15});
+  io.observe($('#tratamentos'));
+ }else setTimeout(show,1600);
+ $('#sellClose').addEventListener('click',function(){
+  card.hidden=true;
+  try{sessionStorage.setItem('yt-sell-mais','1')}catch(e){}
+ });
+}
+})();
 </script>
 </body>
 </html>
