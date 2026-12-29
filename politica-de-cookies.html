@@ -1,257 +1,224 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Política de Cookies — Dr. Franz Maier</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de Cookies — Dr. Franz Maier | Yang Tech</title>
 <meta name="description" content="Política de Cookies do site do Dr. Franz Maier — Medicina Intervencionista da Dor em Poços de Caldas, MG.">
-<meta name="theme-color" content="#061218" id="themeColor">
+<meta name="theme-color" content="#06060a">
 <meta name="color-scheme" content="dark">
-
-<link rel="icon" type="image/png" href="franzmayer-assets/logo-azul.png">
-<link rel="apple-touch-icon" href="franzmayer-assets/logo-azul.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306060a' stroke='%23c5ff32' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%23c5ff32' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#06060a;--bg2:#0b0b12;--card:#0e0e16;--paper:#f4f3ee;--body:#d9d8d1;--muted:#b3b2aa;--line:rgba(244,243,238,.14);--acid:#c5ff32;--orange:#ff6b35;--radius:20px;--pad:clamp(20px,4.5vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--body);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--acid);color:#0a0f00}
+:focus-visible{outline:3px solid var(--acid);outline-offset:3px;border-radius:6px}
+a{color:var(--acid);text-underline-offset:3px}a:hover{color:var(--paper)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acid),var(--orange));z-index:200}
+.skip{position:absolute;left:-999px;top:0;background:var(--acid);color:#0a0f00;padding:12px 18px;font-weight:700;z-index:300;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+header{position:sticky;top:0;z-index:100;background:rgba(6,6,10,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1180px,100%);margin:0 auto;padding:14px var(--pad);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--paper);text-decoration:none;font:800 13px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+.brand b{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--acid);border-radius:50%;color:var(--acid);font-size:16px;flex:none}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em;margin-top:3px}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;padding:14px 14px;border-radius:99px;border:1px solid transparent;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:var(--paper);border-color:var(--line)}
+.nav nav a.back{color:#0a0f00;background:var(--acid)}
+.nav nav a.back:hover{background:var(--paper)}
+.hero{position:relative;padding:clamp(56px,9vw,104px) 0 clamp(36px,6vw,64px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:90%;background:radial-gradient(620px 380px at 16% 18%,rgba(197,255,50,.13),transparent 60%),radial-gradient(680px 420px at 86% 8%,rgba(124,140,255,.15),transparent 60%),radial-gradient(480px 320px at 60% 60%,rgba(255,107,53,.09),transparent 60%);pointer-events:none}
+.shell{width:min(1180px,100%);margin:0 auto;padding:0 var(--pad);position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--acid);font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase}
+.kicker::before{content:"";width:30px;height:1px;background:currentColor}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(40px,6.4vw,76px);line-height:1.04;letter-spacing:-.02em;color:var(--paper);margin:20px 0 18px;max-width:820px}
+h1 em{font-style:italic;color:var(--acid)}
+.lead{color:var(--muted);font-size:clamp(16px,1.8vw,19px);max-width:680px;line-height:1.65}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.meta span{border:1px solid var(--line);border-radius:99px;padding:9px 15px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}
+.meta span strong{color:var(--paper)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(20px,4vw,44px) 0 clamp(72px,10vw,120px);align-items:start}
+.toc{position:sticky;top:96px;border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--bg2)}
+.toc h2{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--acid);margin-bottom:16px}
+.toc ol{list-style:none;counter-reset:t;display:grid;gap:2px}
+.toc a{display:flex;gap:10px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.45;padding:8px 8px;border-radius:10px;min-height:40px;align-items:center}
+.toc a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font:700 11px ui-monospace,Menlo,monospace;color:var(--acid);flex:none}
+.toc a:hover,.toc a.active{color:var(--paper);background:rgba(197,255,50,.07)}
+.toc-mobile{display:none}
+.doc{display:grid;gap:18px;min-width:0}
+section.clause{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 55%),var(--card);padding:clamp(26px,4vw,42px);scroll-margin-top:100px}
+section.clause h2{font-size:clamp(22px,2.8vw,30px);line-height:1.2;letter-spacing:-.02em;color:var(--paper);margin-bottom:16px;display:flex;gap:14px;align-items:baseline}
+section.clause h2 .n{font:800 13px ui-monospace,Menlo,monospace;color:var(--acid);letter-spacing:.14em;flex:none}
+section.clause h3{font-size:17px;color:var(--paper);margin:26px 0 10px}
+section.clause p{margin-bottom:14px;max-width:72ch}
+section.clause p:last-child{margin-bottom:0}
+section.clause ul{margin:6px 0 16px 0;list-style:none;display:grid;gap:9px}
+section.clause li{padding-left:26px;position:relative;max-width:70ch}
+section.clause li::before{content:"—";position:absolute;left:0;color:var(--acid);font-weight:800}
+strong{color:var(--paper)}
+.callout{border:1px solid rgba(255,107,53,.55);background:rgba(255,107,53,.08);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+.callout strong{color:#ffb59a}
+.note{border:1px dashed rgba(197,255,50,.45);border-radius:16px;padding:20px 22px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin:14px 0 22px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+caption{text-align:left;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acid);padding:16px 18px 4px}
+th{text-align:left;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 18px;border-bottom:1px solid var(--line)}
+td{padding:12px 18px;border-bottom:1px solid rgba(244,243,238,.07);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td code{font:600 13px ui-monospace,Menlo,monospace;color:var(--acid);background:rgba(197,255,50,.08);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.contact div{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(255,255,255,.025)}
+.contact span{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.contact a,.contact p{font-size:15px;line-height:1.55;margin:0}
+.next{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border-radius:99px;border:1px solid var(--line);color:var(--paper);text-decoration:none;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
+.btn:hover{border-color:var(--paper);color:var(--paper)}
+.btn.primary{background:var(--acid);color:#0a0f00;border-color:var(--acid)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(197,255,50,.25);color:#0a0f00}
+footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px;background:var(--bg2)}
+.foot{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot a{color:var(--muted);text-decoration:none;padding:10px 0}
+.foot a:hover{color:var(--acid)}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .toc{display:none}
+ .toc-mobile{display:block;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);padding:6px 22px}
+ .toc-mobile summary{cursor:pointer;padding:18px 0;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--acid);min-height:44px}
+ .toc-mobile ol{list-style:none;counter-reset:t;padding-bottom:18px;display:grid;gap:2px}
+ .toc-mobile a{display:flex;gap:10px;color:var(--muted);text-decoration:none;font-size:15px;padding:10px 6px;border-radius:10px;min-height:44px;align-items:center}
+ .toc-mobile a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font:700 11px ui-monospace,Menlo,monospace;color:var(--acid)}
+}
+@media(max-width:560px){
+ body{font-size:16px}
+ .nav{padding:12px 20px}.brand small{display:none}
+ .nav nav a{padding:12px 10px;font-size:10px}
+ section.clause h2{flex-direction:column;gap:6px}
+ .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{header,#progress,.next,.toc,.toc-mobile{display:none}body{background:#fff;color:#111}section.clause{border-color:#ccc;background:#fff}h1,section.clause h2,strong{color:#000}.lead,.meta span{color:#333}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div id="progress" aria-hidden="true"></div>
+<header>
+ <div class="nav">
+  <a class="brand" href="index.html" aria-label="Yang Tech — voltar para a galeria"><b aria-hidden="true">Y</b><span>Yang Tech<small>Documento legal</small></span></a>
+  <nav aria-label="Navegação principal">
+   <a class="back" href="index.html">← Galeria</a>
+   <a href="franz-maier.html">Conceito Franz Maier</a>
+   <a href="licenca.html">Licença e Termos de Uso</a>
+  </nav>
+ </div>
+</header>
+<main id="conteudo">
+ <div class="hero"><div class="shell">
+  <span class="kicker">Legal · Política de Cookies</span>
+  <h1>Política de<br><em>Cookies</em></h1>
+  <p class="lead">Quais cookies o site do Dr. Franz Maier usa, para quê, por quanto tempo — e como você desativa qualquer um deles no seu navegador, quando quiser.</p>
+  <div class="meta"><span>Última atualização <strong>30/08/2026</strong></span><span>Base legal <strong>LGPD</strong></span><span>Cookies listados <strong>15</strong></span><span>Leitura <strong>≈ 5 min</strong></span></div>
+ </div></div>
+ <div class="shell"><div class="layout">
+  <aside class="toc" aria-label="Índice"><h2>Nesta página</h2><ol><li><a href="#introducao">Introdução</a></li><li><a href="#o-que-sao-cookies">O que são cookies?</a></li><li><a href="#scripts">O que são scripts?</a></li><li><a href="#web-beacon">O que é um web beacon?</a></li><li><a href="#tipos">Cookies que utilizamos</a></li><li><a href="#detalhados">Cookies detalhados</a></li><li><a href="#gerenciar">Ativação, desativação e exclusão</a></li><li><a href="#direitos">Seus direitos (LGPD)</a></li><li><a href="#contato">Detalhes de contato</a></li></ol></aside>
+  <div class="doc">
+   <details class="toc-mobile"><summary>Índice desta página</summary><ol><li><a href="#introducao">Introdução</a></li><li><a href="#o-que-sao-cookies">O que são cookies?</a></li><li><a href="#scripts">O que são scripts?</a></li><li><a href="#web-beacon">O que é um web beacon?</a></li><li><a href="#tipos">Cookies que utilizamos</a></li><li><a href="#detalhados">Cookies detalhados</a></li><li><a href="#gerenciar">Ativação, desativação e exclusão</a></li><li><a href="#direitos">Seus direitos (LGPD)</a></li><li><a href="#contato">Detalhes de contato</a></li></ol></details>
+   <section class="clause" id="introducao"><h2><span class="n">01</span>Introdução</h2>
+<p>Este site, <a href="https://drfranzmaier.com.br" rel="noopener">https://drfranzmaier.com.br</a> (doravante: “o site”), usa cookies e outras tecnologias relacionadas para melhorar sua experiência de navegação. Nos documentos abaixo, informamos sobre o uso de cookies no nosso site, seus tipos, finalidades e como você pode gerenciá-los.</p>
+   </section>
+   <section class="clause" id="o-que-sao-cookies"><h2><span class="n">02</span>O que são cookies?</h2>
+<p>Um cookie é um pequeno arquivo simples enviado junto com as páginas deste site e armazenado pelo seu navegador no disco rígido do seu computador ou em outro dispositivo. As informações armazenadas nele podem ser retornadas aos nossos servidores, ou aos servidores de terceiros relevantes, durante um acesso posterior.</p>
+   </section>
+   <section class="clause" id="scripts"><h2><span class="n">03</span>O que são scripts?</h2>
+<p>Um script é um trecho de código de programa, usado para fazer com que nosso site funcione de forma adequada e interativa. Esse código é executado em nosso servidor ou no seu dispositivo.</p>
+   </section>
+   <section class="clause" id="web-beacon"><h2><span class="n">04</span>O que é um web beacon?</h2>
+<p>Um web beacon (ou pixel de rastreamento) é um pequeno trecho invisível de texto ou imagem em um site, usado para monitorar o tráfego. Para isso, vários dados sobre você são armazenados usando web beacons.</p>
+   </section>
+   <section class="clause" id="tipos"><h2><span class="n">05</span>Cookies que utilizamos</h2>
+<h3>5.1 Cookies técnicos ou funcionais</h3>
+<p>Alguns cookies garantem que determinadas partes do site funcionem corretamente e que suas preferências de usuário sejam armazenadas. Ao inserir cookies funcionais, facilitamos seu acesso ao nosso site. Assim, você não precisa inserir repetidamente as mesmas informações ao acessar nosso site. Podemos inserir esses cookies sem seu consentimento.</p>
+<h3>5.2 Cookies de estatísticas</h3>
+<p>Usamos cookies de estatísticas para otimizar a experiência do site para nossos usuários. Com esses cookies, recebemos informações sobre o uso do nosso site. Solicitamos sua permissão para inserir cookies de estatísticas.</p>
+<h3>5.3 Cookies de publicidade</h3>
+<p>Neste site, usamos cookies de publicidade, o que nos permite ter informações sobre os resultados da campanha. Isso acontece com base em um perfil que criamos baseado no seu comportamento em nosso site. Com esses cookies, você, como visitante do site, é vinculado a um ID único, mas esses cookies não criarão um perfil do seu comportamento e interesses para veicular anúncios personalizados.</p>
+<h3>5.4 Cookies de marketing/rastreamento</h3>
+<p>Cookies de marketing/rastreamento são cookies ou qualquer outra forma de armazenamento local, usados para criar perfis de usuário, para exibir publicidade ou para rastrear o usuário neste site, ou em vários sites, com objetivos de marketing semelhantes. Solicitamos sua permissão para inseri-los.</p>
+<h3>5.5 Redes sociais</h3>
+<p>Em nosso site, incluímos conteúdo de WhatsApp, Instagram e Facebook para promover páginas da internet ou compartilhar em redes sociais. Esse conteúdo é incorporado com código derivado dessas plataformas e insere cookies.</p>
+   </section>
+   <section class="clause" id="detalhados"><h2><span class="n">06</span>Cookies detalhados</h2>
+<p>A lista abaixo detalha os cookies conhecidos deste site, com tempo de expiração e finalidade de cada um.</p><div class="table-wrap"><table><caption>Google Analytics</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>_ga</code></td><td>2 anos</td><td>Armazenar identificador de visitante único</td></tr><tr><td><code>_ga_*</code></td><td>2 anos</td><td>Manter estado da sessão</td></tr><tr><td><code>_gid</code></td><td>24 horas</td><td>Armazenar identificador de visitante único</td></tr><tr><td><code>_gat</code></td><td>1 minuto</td><td>Controlar taxa de requisições</td></tr></tbody></table></div><div class="table-wrap"><table><caption>Google Ads</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>_gcl_au</code></td><td>3 meses</td><td>Armazenar e rastrear conversões</td></tr><tr><td><code>IDE</code></td><td>13 meses</td><td>Habilitar funcionalidade de remarketing</td></tr><tr><td><code>NID</code></td><td>6 meses</td><td>Armazenar preferências e informações</td></tr><tr><td><code>test_cookie</code></td><td>15 minutos</td><td>Verificar se o navegador suporta cookies</td></tr></tbody></table></div><div class="table-wrap"><table><caption>Facebook / Meta</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>_fbp</code></td><td>3 meses</td><td>Armazenar e rastrear visitas entre sites</td></tr><tr><td><code>_fbc</code></td><td>2 anos</td><td>Armazenar última visita</td></tr><tr><td><code>fr</code></td><td>3 meses</td><td>Habilitar entrega de anúncios</td></tr></tbody></table></div><div class="table-wrap"><table><caption>WhatsApp</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>wa_lang_pref</code></td><td>6 dias</td><td>Armazenar configurações de idioma</td></tr><tr><td><code>wa_ul</code></td><td>Sessão</td><td>Conceder acesso</td></tr></tbody></table></div><div class="table-wrap"><table><caption>Funcionais (internos)</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>fm-theme</code></td><td>Persistente</td><td>Armazenar preferência de tema (claro/escuro)</td></tr><tr><td><code>cmplz_*</code></td><td>365 dias</td><td>Gerenciar consentimento de cookies</td></tr></tbody></table></div>
+   </section>
+   <section class="clause" id="gerenciar"><h2><span class="n">07</span>Ativação, desativação e exclusão de cookies</h2>
+<p>Você pode usar seu navegador para excluir cookies automática ou manualmente. Você também pode especificar que determinados cookies não podem ser inseridos. Outra opção é alterar as configurações do navegador para que você receba uma mensagem sempre que um cookie for inserido.</p>
+<div class="note"><p><strong>Observe:</strong> nosso site pode não funcionar corretamente se todos os cookies estiverem desativados. Se você excluir os cookies do seu navegador, eles serão inseridos novamente, após seu consentimento, quando você acessar nosso site novamente.</p></div>
+<h3>Onde gerenciar, por navegador</h3>
+<ul><li><strong>Chrome:</strong> Configurações → Privacidade e segurança → Cookies</li>
+<li><strong>Firefox:</strong> Configurações → Privacidade e segurança → Cookies e dados de sites</li>
+<li><strong>Safari:</strong> Preferências → Privacidade → Gerenciar dados do site</li>
+<li><strong>Edge:</strong> Configurações → Privacidade, pesquisa e serviços → Cookies</li></ul>
+   </section>
+   <section class="clause" id="direitos"><h2><span class="n">08</span>Seus direitos em relação aos dados pessoais</h2>
+<p>Você tem os seguintes direitos em relação aos seus dados pessoais:</p>
+<ul><li>Confirmação da existência do processamento;</li>
+<li>Acesso aos dados;</li>
+<li>Correção de dados incompletos, imprecisos ou desatualizados;</li>
+<li>Anonimização, bloqueio ou exclusão dos dados desnecessários, excessivos ou processados em desacordo com a LGPD;</li>
+<li>Portabilidade dos dados para outro provedor de serviços ou produtos;</li>
+<li>Exclusão dos dados pessoais processados com o consentimento do titular;</li>
+<li>Informações sobre entidades públicas e privadas com as quais o controlador compartilhou dados;</li>
+<li>Informações sobre a possibilidade de não fornecer consentimento e as consequências da rejeição.</li></ul>
+<p>Para exercer esses direitos, fale conosco pelos canais da seção 09. Se tiver uma reclamação sobre como processamos seus dados, você também tem o direito de enviar uma reclamação à Autoridade Nacional de Proteção de Dados (ANPD):</p>
+<div class="contact">
+<div><span>Autoridade</span><p><strong>ANPD</strong> — Autoridade Nacional de Proteção de Dados</p></div>
+<div><span>Endereço</span><p>Esplanada dos Ministérios, Bloco C, 2º andar<br>CEP 70297-400 — Brasília, DF</p></div>
+<div><span>Canal oficial</span><p><a href="https://www.gov.br/anpd/pt-br/canais_atendimento/" rel="noopener">Site da ANPD</a></p></div>
+</div>
+   </section>
+   <section class="clause" id="contato"><h2><span class="n">09</span>Detalhes de contato</h2>
+<div class="contact">
+<div><span>Titular</span><p><strong>Dr. Franz Maier</strong><br>CRM/MG 61337 · RQE 38385</p></div>
+<div><span>Endereço</span><p>Rua Ceará, Nº 500, Centro<br>Poços de Caldas, MG · CEP 37.701-712</p></div>
+<div><span>Site</span><p><a href="https://drfranzmaier.com.br" rel="noopener">drfranzmaier.com.br</a></p></div>
+<div><span>WhatsApp</span><p><a href="https://wa.me/5535997542383" rel="noopener">(35) 99754-2383</a></p></div>
+<div><span>Telefone</span><p><a href="tel:+553537142601">(35) 3714-2601</a></p></div>
+</div><p style="margin-top:20px">Esta política de cookies foi elaborada com base na legislação brasileira (LGPD) e nas melhores práticas de privacidade digital.</p>
+   </section>
+   <div class="next">
+    <a class="btn primary" href="index.html">← Voltar para a galeria Yang Tech</a>
+    <a class="btn" href="licenca.html">Ler: Licença e Termos de Uso</a>
+   </div>
+  </div>
+ </div></div>
+</main>
+<footer><div class="shell"><div class="foot">
+ <span>© 2026 Dr. Franz Maier · Todos os direitos reservados<br>Página redesenhada pela Yang Tech — o conteúdo legal é do titular indicado acima.</span>
+ <nav aria-label="Rodapé">
+  <a href="index.html">Galeria Yang Tech</a>
+  <a href="franz-maier.html">Conceito Franz Maier</a>
+  <a href="licenca.html">Licença</a>
+  <a href="politica-de-cookies.html">Cookies</a>
+ </nav>
+</div></div></footer>
 
 <script>
 (function(){
-  try{
-    var t=localStorage.getItem('fm-theme');
-    if(!t) t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    if(t==='light'){
-      var m=document.getElementById('themeColor'); if(m) m.setAttribute('content','#fbf9f3');
-      document.documentElement.style.colorScheme='light';
-    }
-  }catch(e){}
+ var bar=document.getElementById('progress');
+ function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ var links=[].slice.call(document.querySelectorAll('.toc a'));
+ if('IntersectionObserver' in window&&links.length){
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active');});var a=map[e.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('section.clause').forEach(function(s){io.observe(s);});
+ }
 })();
 </script>
 
-<style>
-:root{
-  --rgb-hero:6,18,24; --rgb-deep:6,18,24; --rgb-deep-2:8,13,20;
-  --rgb-ink:243,239,230; --rgb-ink-dim:169,173,196; --rgb-ink-mute:124,130,150;
-  --rgb-gold:214,178,122; --rgb-gold-soft:236,217,173;
-  --rgb-blue:126,175,196; --rgb-blue-soft:168,207,224;
-
-  --bg-hero:rgb(var(--rgb-hero)); --bg-deep:rgb(var(--rgb-deep)); --bg-deep-2:rgb(var(--rgb-deep-2));
-  --ink:rgb(var(--rgb-ink)); --ink-dim:rgb(var(--rgb-ink-dim)); --ink-mute:rgb(var(--rgb-ink-mute));
-  --gold:rgb(var(--rgb-gold)); --gold-soft:rgb(var(--rgb-gold-soft));
-  --blue:rgb(var(--rgb-blue)); --blue-soft:rgb(var(--rgb-blue-soft));
-
-  --gold-line:rgba(var(--rgb-gold),.28); --blue-line:rgba(var(--rgb-blue),.28);
-  --deco-line:rgba(var(--rgb-gold),.08);
-  --surface-glass:rgba(var(--rgb-deep),.55);
-
-  --serif:'Fraunces',Georgia,serif;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;
-  --gutter:clamp(1.1rem,4vw,3.2rem);
-  --radius:16px;
-}
-
-[data-theme="light"]{
-  --rgb-hero:245,242,234; --rgb-deep:251,249,243; --rgb-deep-2:255,253,250;
-  --rgb-ink:22,28,42; --rgb-ink-dim:64,72,90; --rgb-ink-mute:124,132,150;
-  --rgb-gold:154,103,46; --rgb-gold-soft:196,148,84;
-  --rgb-blue:85,130,160; --rgb-blue-soft:118,162,188;
-}
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;background:var(--bg-deep);color:var(--ink);font-family:var(--sans);}
-body{min-height:100vh;line-height:1.65;font-size:15px;}
-
-/* HEADER */
-.header{position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;
-  padding:.75rem var(--gutter);background:var(--bg-deep);border-bottom:1px solid var(--deco-line);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
-.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--ink);}
-.brand img{width:36px;height:36px;border-radius:50%;}
-.brand-name{font-family:var(--serif);font-weight:600;font-size:1.1rem;letter-spacing:-.01em;}
-.brand-name small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-soft);}
-.back-link{font-size:.78rem;color:var(--blue-soft);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;
-  transition:color .25s;}
-.back-link:hover{color:var(--gold-soft);}
-
-/* CONTENT */
-.policy{max-width:760px;margin-inline:auto;padding:clamp(3rem,8vw,5rem) var(--gutter) clamp(4rem,10vw,7rem);}
-.policy h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.01em;margin-bottom:1rem;}
-.policy .updated{font-size:.82rem;color:var(--ink-mute);margin-bottom:2.5rem;display:block;}
-.policy h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2.5vw,1.6rem);
-  margin:2.5rem 0 1rem;color:var(--blue-soft);letter-spacing:-.005em;}
-.policy h3{font-family:var(--sans);font-weight:600;font-size:1rem;margin:1.8rem 0 .6rem;color:var(--gold-soft);}
-.policy p{color:var(--ink-dim);margin-bottom:1rem;max-width:68ch;}
-.policy ul{color:var(--ink-dim);margin:.6rem 0 1.2rem 1.4rem;}
-.policy li{margin-bottom:.4rem;}
-.policy a{color:var(--blue-soft);text-decoration:underline;text-decoration-color:var(--blue-line);text-underline-offset:3px;}
-.policy a:hover{color:var(--gold-soft);text-decoration-color:var(--gold-line);}
-.policy strong{color:var(--ink);}
-
-.cookie-table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.85rem;}
-.cookie-table th{text-align:left;padding:.6rem .8rem;background:var(--bg-deep-2);color:var(--blue-soft);
-  font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--deco-line);}
-.cookie-table td{padding:.55rem .8rem;border-bottom:1px solid var(--deco-line);color:var(--ink-dim);vertical-align:top;}
-.cookie-table tr:last-child td{border-bottom:0;}
-.cookie-table td:first-child{color:var(--ink);font-weight:500;}
-
-.contact-block{background:var(--surface-glass);border:1px solid var(--deco-line);border-radius:var(--radius);
-  padding:1.6rem;margin:2rem 0;}
-.contact-block p{margin-bottom:.4rem;}
-
-/* FOOTER */
-.footer{border-top:1px solid var(--deco-line);background:var(--bg-deep-2);padding:2rem var(--gutter);}
-.footer-inner{max-width:760px;margin-inline:auto;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
-  align-items:center;font-size:.72rem;color:var(--ink-mute);}
-.footer-inner a{color:var(--gold-soft);text-decoration:none;transition:color .25s;}
-.footer-inner a:hover{color:var(--blue-soft);}
-</style>
-<link rel="stylesheet" href="yangtech-ui.css"></head>
-<body>
-
-<header class="header">
-  <a href="franz-maier.html" class="brand">
-    <img src="franzmayer-assets/logo-azul.png" alt="Logo Dr. Franz Maier">
-    <span class="brand-name">Dr. Franz Maier<small>Medicina Intervencionista da Dor</small></span>
-  </a>
-  <a href="franz-maier.html" class="back-link">← Voltar</a>
-</header>
-
-<main class="policy">
-  <h1>Política de Cookies</h1>
-  <span class="updated">Última atualização: 30/08/2026</span>
-
-  <h2>1. Introdução</h2>
-  <p>Este site, <a href="https://drfranzmaier.com.br">https://drfranzmaier.com.br</a> (doravante: "o site"), usa cookies e outras tecnologias relacionadas para melhorar sua experiência de navegação. Nos documentos abaixo, informamos sobre o uso de cookies no nosso site, seus tipos, finalidades e como você pode gerenciá-los.</p>
-
-  <h2>2. O que são cookies?</h2>
-  <p>Um cookie é um pequeno arquivo simples enviado junto com as páginas deste site e armazenado pelo seu navegador no disco rígido do seu computador ou em outro dispositivo. As informações armazenadas nele podem ser retornadas aos nossos servidores, ou aos servidores de terceiros relevantes, durante um acesso posterior.</p>
-
-  <h2>3. O que são scripts?</h2>
-  <p>Um script é um trecho de código de programa, usado para fazer com que nosso site funcione de forma adequada e interativa. Esse código é executado em nosso servidor ou no seu dispositivo.</p>
-
-  <h2>4. O que é um web beacon?</h2>
-  <p>Um web beacon (ou pixel de rastreamento) é um pequeno trecho invisível de texto ou imagem em um site, usado para monitorar o tráfego. Para isso, vários dados sobre você são armazenados usando web beacons.</p>
-
-  <h2>5. Cookies que utilizamos</h2>
-
-  <h3>5.1 Cookies técnicos ou funcionais</h3>
-  <p>Alguns cookies garantem que determinadas partes do site funcionem corretamente e que suas preferências de usuário sejam armazenadas. Ao inserir cookies funcionais, facilitamos seu acesso ao nosso site. Assim, você não precisa inserir repetidamente as mesmas informações ao acessar nosso site. Podemos inserir esses cookies sem seu consentimento.</p>
-
-  <h3>5.2 Cookies de estatísticas</h3>
-  <p>Usamos cookies de estatísticas para otimizar a experiência do site para nossos usuários. Com esses cookies, recebemos informações sobre o uso do nosso site. Solicitamos sua permissão para inserir cookies de estatísticas.</p>
-
-  <h3>5.3 Cookies de publicidade</h3>
-  <p>Neste site, usamos cookies de publicidade, o que nos permite ter informações sobre os resultados da campanha. Isso acontece com base em um perfil que criamos baseado no seu comportamento em nosso site. Com esses cookies, você, como visitante do site, é vinculado a um ID único, mas esses cookies não criarão um perfil do seu comportamento e interesses para veicular anúncios personalizados.</p>
-
-  <h3>5.4 Cookies de marketing/rastreamento</h3>
-  <p>Cookies de marketing/rastreamento são cookies ou qualquer outra forma de armazenamento local, usados para criar perfis de usuário, para exibir publicidade ou para rastrear o usuário neste site, ou em vários sites, com objetivos de marketing semelhantes. Solicitamos sua permissão para inseri-los.</p>
-
-  <h3>5.5 Redes sociais</h3>
-  <p>Em nosso site, incluímos conteúdo de WhatsApp, Instagram e Facebook para promover páginas da internet ou compartilhar em redes sociais. Esse conteúdo é incorporado com código derivado dessas plataformas e insere cookies.</p>
-
-  <h2>6. Cookies detalhados</h2>
-
-  <h3>Google Analytics</h3>
-  <table class="cookie-table">
-    <thead><tr><th>Nome</th><th>Expiração</th><th>Finalidade</th></tr></thead>
-    <tbody>
-      <tr><td>_ga</td><td>2 anos</td><td>Armazenar identificador de visitante único</td></tr>
-      <tr><td>_ga_*</td><td>2 anos</td><td>Manter estado da sessão</td></tr>
-      <tr><td>_gid</td><td>24 horas</td><td>Armazenar identificador de visitante único</td></tr>
-      <tr><td>_gat</td><td>1 minuto</td><td>Controlar taxa de requisições</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Google Ads</h3>
-  <table class="cookie-table">
-    <thead><tr><th>Nome</th><th>Expiração</th><th>Finalidade</th></tr></thead>
-    <tbody>
-      <tr><td>_gcl_au</td><td>3 meses</td><td>Armazenar e rastrear conversões</td></tr>
-      <tr><td>IDE</td><td>13 meses</td><td>Habilitar funcionalidade de remarketing</td></tr>
-      <tr><td>NID</td><td>6 meses</td><td>Armazenar preferências e informações</td></tr>
-      <tr><td>test_cookie</td><td>15 minutos</td><td>Verificar se o navegador suporta cookies</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Facebook / Meta</h3>
-  <table class="cookie-table">
-    <thead><tr><th>Nome</th><th>Expiração</th><th>Finalidade</th></tr></thead>
-    <tbody>
-      <tr><td>_fbp</td><td>3 meses</td><td>Armazenar e rastrear visitas entre sites</td></tr>
-      <tr><td>_fbc</td><td>2 anos</td><td>Armazenar última visita</td></tr>
-      <tr><td>fr</td><td>3 meses</td><td>Habilitar entrega de anúncios</td></tr>
-    </tbody>
-  </table>
-
-  <h3>WhatsApp</h3>
-  <table class="cookie-table">
-    <thead><tr><th>Nome</th><th>Expiração</th><th>Finalidade</th></tr></thead>
-    <tbody>
-      <tr><td>wa_lang_pref</td><td>6 dias</td><td>Armazenar configurações de idioma</td></tr>
-      <tr><td>wa_ul</td><td>Sessão</td><td>Conceder acesso</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Funcionais (Internos)</h3>
-  <table class="cookie-table">
-    <thead><tr><th>Nome</th><th>Expiração</th><th>Finalidade</th></tr></thead>
-    <tbody>
-      <tr><td>fm-theme</td><td>Persistente</td><td>Armazenar preferência de tema (claro/escuro)</td></tr>
-      <tr><td>cmplz_*</td><td>365 dias</td><td>Gerenciar consentimento de cookies</td></tr>
-    </tbody>
-  </table>
-
-  <h2>7. Ativação/desativação e exclusão de cookies</h2>
-  <p>Você pode usar seu navegador para excluir cookies automática ou manualmente. Você também pode especificar que determinados cookies não podem ser inseridos. Outra opção é alterar as configurações do navegador para que você receba uma mensagem sempre que um cookie for inserido.</p>
-  <p>Observe que nosso site pode não funcionar corretamente se todos os cookies estiverem desativados. Se você excluir os cookies do seu navegador, eles serão inseridos novamente, após seu consentimento, quando você acessar nosso site novamente.</p>
-  <ul>
-    <li><strong>Chrome:</strong> Configurações → Privacidade e segurança → Cookies</li>
-    <li><strong>Firefox:</strong> Configurações → Privacidade e segurança → Cookies e dados de sites</li>
-    <li><strong>Safari:</strong> Preferências → Privacidade → Gerenciar dados do site</li>
-    <li><strong>Edge:</strong> Configurações → Privacidade, pesquisa e serviços → Cookies</li>
-  </ul>
-
-  <h2>8. Seus direitos em relação aos dados pessoais</h2>
-  <p>Você tem os seguintes direitos em relação aos seus dados pessoais:</p>
-  <ul>
-    <li>Confirmação da existência do processamento;</li>
-    <li>Acesso aos dados;</li>
-    <li>Correção de dados incompletos, imprecisos ou desatualizados;</li>
-    <li>Anonimização, bloqueio ou exclusão dos dados desnecessários, excessivos ou processados em desacordo com a LGPD;</li>
-    <li>Portabilidade dos dados para outro provedor de serviços ou produtos;</li>
-    <li>Exclusão dos dados pessoais processados com o consentimento do titular;</li>
-    <li>Informações sobre entidades públicas e privadas com as quais o controlador compartilhou dados;</li>
-    <li>Informações sobre a possibilidade de não fornecer consentimento e as consequências da rejeição.</li>
-  </ul>
-  <p>Para exercer esses direitos, fale conosco. Se tiver uma reclamação sobre como processamos seus dados, você também tem o direito de enviar uma reclamação à Autoridade Nacional de Proteção de Dados (ANPD):</p>
-
-  <div class="contact-block">
-    <p><strong>Autoridade Nacional de Proteção de Dados — ANPD</strong></p>
-    <p>Esplanada dos Ministérios, Bloco C, 2º andar</p>
-    <p>CEP 70297-400 — Brasília – DF</p>
-    <p><a href="https://www.gov.br/anpd/pt-br/canais_atendimento/" target="_blank" rel="noopener">Site da ANPD</a></p>
-  </div>
-
-  <h2>9. Detalhes de contato</h2>
-  <div class="contact-block">
-    <p><strong>Dr. Franz Maier</strong></p>
-    <p>Rua Ceará, Nº 500, Centro — Poços de Caldas, MG</p>
-    <p>CEP: 37.701-712</p>
-    <p>Site: <a href="https://drfranzmaier.com.br">drfranzmaier.com.br</a></p>
-    <p>WhatsApp: <a href="https://wa.me/5535997542383">(35) 99754-2383</a></p>
-    <p>Telefone: <a href="tel:+553537142601">(35) 3714-2601</a></p>
-  </div>
-
-  <p style="color:var(--ink-mute);font-size:.82rem;margin-top:2rem;">Esta política de cookies foi elaborada com base na legislação brasileira (LGPD) e nas melhores práticas de privacidade digital.</p>
-</main>
-
-<footer class="footer">
-  <div class="footer-inner">
-    <span>© 2026 Dr. Franz Maier · Todos os direitos reservados</span>
-    <span><a href="politica-de-cookies.html">Cookies</a> · <a href="licenca.html">Licença</a> · <a href="franz-maier.html">Site principal</a></span>
-  </div>
-</footer>
-
-<script src="yangtech-ui.js" defer></script></body>
+</body>
 </html>

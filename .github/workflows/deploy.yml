@@ -40,6 +40,7 @@ jobs:
 
           # Copy all static HTML files from repo root
           cp *.html _deploy/
+          cp yangtech-ui.css yangtech-ui.js _deploy/ 2>/dev/null || true
 
           # Copy vendor GSAP plugins
           cp -r vendor _deploy/vendor
@@ -48,6 +49,8 @@ jobs:
           for dir in lobomayer-assets maissorriso-assets franzmayer-assets; do
             [ -d "$dir" ] && cp -r "$dir" "_deploy/$dir"
           done
+
+          cp -r gsap-modern-sites _deploy/gsap-modern-sites
 
           # Copy .nojekyll to disable Jekyll processing
           cp .nojekyll _deploy/.nojekyll 2>/dev/null || true
