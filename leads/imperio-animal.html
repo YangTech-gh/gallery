@@ -45,118 +45,94 @@ footer{padding:30px 20px 10px;max-width:1180px;margin:auto;font-size:13px;opacit
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--accent);color:#fff;text-align:center;font-weight:900;padding:16px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
 body.dark .sticky{color:#111}
 @media(min-width:820px){.grid{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1.05fr .95fr;align-items:center}.split .heroimg{height:560px;margin:0}.photos{grid-template-columns:1fr 1fr}.ph{height:340px}.demo{padding:36px}}
-</style><style id="yt-mobile-v2">
-@media(max-width:700px){
-html,body{overflow-x:clip!important;max-width:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
-*,*::before,*::after{box-sizing:border-box}img,video,iframe,canvas,svg{max-width:100%!important}img,video{height:auto}iframe{width:100%}
-h1{font-size:clamp(2.1rem,11.5vw,4rem)!important;line-height:.98!important;overflow-wrap:break-word;hyphens:auto}
-h2{font-size:clamp(1.65rem,8vw,2.6rem)!important;line-height:1.05!important;overflow-wrap:break-word}
-h3{font-size:clamp(1.15rem,5.5vw,1.6rem)!important;line-height:1.15!important}
-p,li{font-size:max(16px,1em);line-height:1.6}
-a,button,[role=button],input,select,textarea,label{min-height:44px}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-input,select,textarea{font-size:16px!important;max-width:100%}
-nav,header{flex-wrap:wrap!important;max-width:100%}nav a,header a{padding-top:10px;padding-bottom:10px}
-[class*=grid i],[class*=cards i],[class*=columns i]{grid-template-columns:1fr!important}
-[class*=hero i]{min-height:auto!important}
-section,main,article,footer{max-width:100%}
-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{overflow-x:auto;max-width:100%}
-[class*=person i] img,[class*=team i] img,[class*=avatar i] img,[class*=portrait i] img,[class*=people i] img{width:100%!important;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:18px}
-.yt-sell{left:12px!important;right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-width:none!important;max-height:42svh;overflow:auto}
-.yt-nav{bottom:calc(70px + env(safe-area-inset-bottom))!important;max-width:calc(100% - 20px);overflow-x:auto;scrollbar-width:none}
-.yt-top{bottom:calc(132px + env(safe-area-inset-bottom))!important;right:12px!important}
-.yt-sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99997;display:flex;gap:8px}
-.yt-sticky-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:16px;background:#111;color:#fff!important;text-decoration:none;font:700 15px/1.2 system-ui,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.35);text-align:center}
-.yt-sticky-cta a:last-child{background:#25d366;color:#062b16!important}
-*{backdrop-filter:none!important}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Source+Sans+3:wght@400;700;800&display=swap" rel="stylesheet"><script src="https://code.iconify.design/3/3.1.0/iconify.min.js" defer></script>
-<style id="cine-css">
-:root{--cine-bg:#fdf6e3;--cine-ink:#33270e;--cine-acc:#b45309;--cine-acc2:#15803d;--cine-r:20px;--bg:#fdf6e3;--ink:#33270e;--acc:#b45309;--accent:#b45309;--acc2:#15803d;--accent2:#15803d}
-html{scroll-behavior:smooth}html,body{overflow-x:clip;max-width:100%}
-body{background:var(--cine-bg)!important;color:var(--cine-ink);font-family:'Source Sans 3',sans-serif!important}
-h1,h2,h3,.big,.logo{font-family:'Playfair Display',serif!important;letter-spacing:.01em}
-h1{font-size:clamp(2.4rem,9vw,6.2rem);line-height:.98;text-wrap:balance}
-h2{font-size:clamp(1.9rem,6vw,3.6rem);line-height:1.04;text-wrap:balance}
-img,video{max-width:100%}section{min-height:auto!important}
-::selection{background:var(--cine-acc);color:var(--cine-bg)}
-.cine-progress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;background:linear-gradient(90deg,var(--cine-acc),var(--cine-acc2));transform-origin:0 50%;transform:scaleX(0);z-index:9999;pointer-events:none}
-.btn,.cta,.send,.fab,.hdr-wa,.call{background:var(--cine-acc)!important;color:#ffffff!important;border-radius:var(--cine-r)!important;min-height:44px}
-.chip,.pill{border-radius:var(--cine-r)}
-.card,.demo,.sale,.contact{border-radius:var(--cine-r);box-shadow:0 24px 60px -28px rgba(0,0,0,.45)}
-.hero img,.hero-photo img,.heroimg{border-radius:var(--cine-r);filter:saturate(1.12) contrast(1.06)}
-input,select,textarea{max-width:100%;font-size:16px}
-.cine{position:relative;padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,72px);overflow:clip;background:linear-gradient(160deg,var(--cine-bg),color-mix(in srgb,var(--cine-acc) 14%,var(--cine-bg)))}
-.cine-head{width:min(1180px,calc(100% - 40px));margin:0 auto 28px}
-.cine-kicker{text-transform:uppercase;letter-spacing:.32em;font-size:.72rem;font-weight:700;color:var(--cine-acc)}
-.cine-head h2{margin:.35rem 0 0}
-.cine-icons{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.cine-icons span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid color-mix(in srgb,var(--cine-ink) 28%,transparent);border-radius:999px;font-weight:600;font-size:.92rem}
-.cine-icons .iconify{font-size:1.25rem;color:var(--cine-acc)}
-.cine-viewport{overflow:clip}
-.cine-track{display:flex;gap:clamp(14px,3vw,28px);padding:6px max(20px,calc((100% - 1180px)/2)) 18px;width:max-content;max-width:none;will-change:transform}
-.cine-card{flex:0 0 min(440px,80svw);margin:0}
-.cine-card figure{margin:0;overflow:clip;border-radius:var(--cine-r);box-shadow:0 30px 70px -30px rgba(0,0,0,.55)}
-.cine-card img{display:block;width:100%;height:min(56svh,480px);object-fit:cover;transform:scale(1.08)}
-.cine-card figcaption{padding:12px 4px 0;font-size:.82rem;opacity:.75}
-.cine-h2icon{color:var(--cine-acc);margin-right:.35em;vertical-align:-.08em;font-size:.82em}
-@media (max-width:720px){.cine{padding:44px 0 36px}.cine-head{width:calc(100% - 32px)}.cine-track{padding-left:16px;padding-right:16px}.cine-card{flex-basis:82svw}.cine-card img{height:52svh}h1{font-size:clamp(2.3rem,12vw,3.4rem)}h2{font-size:clamp(1.8rem,9vw,2.5rem)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-<style id="yt-fix-guard">
-html,body{overflow-x:clip!important;max-width:100%}
-*,*::before,*::after{box-sizing:border-box}
-img,video{max-width:100%}
-h1,h2,h3,p,span,b{overflow-wrap:break-word}
-.reveal,.rv,[data-r]{opacity:1!important;transform:none!important}
-.sale h2,.board h2,footer h2,.cine-panel b{color:#fff!important;opacity:1!important}
-footer{opacity:1!important}
-.cine-strip{width:auto!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;overflow:hidden!important}
-.hero figure{width:auto!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
-.cine-panel{flex:0 0 min(82vw,880px)!important;max-width:100vw!important;padding:clamp(20px,5vw,56px)!important}
-.cine-panel b{max-width:13ch!important;font-size:clamp(30px,7vw,64px)!important}
-.cine-panel span{max-width:min(42ch,100%)!important}
-.cta,.btn,.send,button,a[class*="cta"]{max-width:100%!important;white-space:normal!important;text-align:center}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px}
-.cta-row>*{flex:1 1 auto;min-width:min(100%,220px)}
-.sticky a{min-width:0!important}
-@media(max-width:640px){.cine-panel{flex-basis:84vw!important}.cine-panel b{font-size:clamp(28px,8.5vw,40px)!important}h1{max-width:100%!important}}
-</style><style id="yt-brand">:root{--brand:#111111!important;--brand2:#555555!important;--acc:#111111!important;--cine:#111111!important;--terra:#111111!important}
+
+<style id="yt-brand">:root{--brand:#111111!important;--brand2:#555555!important;--acc:#111111!important;--cine:#111111!important;--terra:#111111!important}
 .yt-screen .kicker,.yt-screen .k{color:#111111!important}
 .yt-nav button[aria-current="true"],.yt-progress{background:#111111!important}
 .yt-brand small{color:#111111!important}
 
-</style><style id="yt-app">
-:root{--brand:var(--acc,var(--cine,#111));--brand2:var(--acc2,var(--cine-dark,#000));--paper2:#fff;--ink2:#101010}
-body.yt-on{height:100dvh!important;overflow:hidden!important;background:var(--paper2)!important;color:var(--ink2)!important;padding-bottom:0!important}
-body.yt-on>header,body.yt-on>nav,body.yt-on .dock,body.yt-on .fab,body.yt-on .marquee,body.yt-on .ticker,body.yt-on .band,body.yt-on .mq,body.yt-on .cine-strip,body.yt-on .sticky,body.yt-on .yt-sticky-cta{display:none!important}
-.concept{position:relative;z-index:80}
-.yt-app{position:relative;height:calc(100dvh - 34px);overflow:hidden;background:var(--paper2)}
-.yt-screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:18px clamp(16px,5vw,56px) 132px;scrollbar-width:thin;background:var(--paper2);color:var(--ink2);overscroll-behavior:contain}
-.yt-screen>*{max-width:1080px;margin-left:auto;margin-right:auto}
-.yt-screen h1,.yt-screen h2,.yt-screen h3{color:var(--ink2)!important;opacity:1!important}
-.yt-screen .reveal,.yt-screen .rv,.yt-screen [data-r]{opacity:1!important;transform:none!important}
-.yt-screen .kicker,.yt-screen .k{color:var(--brand)!important}
-.yt-screen .cta,.yt-screen .btn,.yt-screen .send{background:var(--brand)!important;color:#fff!important;border:2px solid var(--ink2)!important;box-shadow:5px 5px 0 var(--ink2)!important}
-.yt-screen .cta.ghost,.yt-screen .btn.ghost{background:#fff!important;color:var(--ink2)!important}
-.yt-screen .sale,.yt-screen .board{background:var(--ink2)!important;color:#fff!important;border-radius:24px;padding:28px 22px}
-.yt-screen .sale h2,.yt-screen .board h2{color:#fff!important}
-.yt-top{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:12px;padding:10px clamp(16px,5vw,56px);background:#fff;border-bottom:3px solid var(--ink2)}
-.yt-logo{width:46px;height:46px;border-radius:14px;object-fit:cover;border:2px solid var(--ink2);flex:none;background:var(--brand)}
-.yt-brand{font-weight:900;font-size:18px;line-height:1.1;color:var(--ink2);min-width:0}
-.yt-brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
-.yt-stepcount{margin-left:auto;font-weight:900;background:var(--ink2);color:#fff;padding:8px 12px;border-radius:99px;font-size:13px;flex:none}
-.yt-nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;background:var(--ink2);border-radius:22px;padding:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-.yt-nav::-webkit-scrollbar{display:none}
-.yt-nav button{flex:1 0 auto;min-width:74px;min-height:52px;border:0;border-radius:16px;background:transparent;color:#fff;font-weight:800;font-size:12.5px;padding:8px 10px;cursor:pointer;white-space:nowrap}
-.yt-nav button[aria-current="true"]{background:var(--brand);color:#fff;outline:2px solid #fff}
-.yt-prevnext{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:89;display:flex;gap:8px}
-.yt-prevnext button{min-height:48px;padding:12px 18px;border-radius:99px;border:2px solid var(--ink2);background:#fff;color:var(--ink2);font-weight:900;box-shadow:4px 4px 0 var(--ink2);cursor:pointer}
-.yt-prevnext button:last-child{background:var(--brand);color:#fff}
-.yt-progress{position:fixed;top:0;left:0;height:5px;background:var(--brand);z-index:99;transition:width .45s ease}
-@media(min-width:900px){.yt-nav{left:50%;right:auto;transform:translateX(-50%);width:min(860px,94vw)}.yt-screen{padding-top:34px}}
+</style><style id="yt-topic-css">
+/* topic index nav — one type per business category, no step flow */
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{height:auto!important;overflow-y:auto!important}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe{max-width:100%}
+section[id],footer[id]{scroll-margin-top:118px}
+.rv,[data-r],[data-reveal],[class*="reveal"]{opacity:1!important;visibility:visible!important;filter:none!important;clip-path:none!important}
+.yt-idx{--idx-brand:var(--brand,var(--acc,#111));--idx-ink:#101010;font-family:inherit}
+.yt-idx a{text-decoration:none;color:inherit}
+.yt-idx .yt-idx-label{font-size:10.5px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.yt-idx .yt-idx-label iconify-icon{font-size:17px;color:var(--idx-brand)}
+.yt-idx nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.yt-idx nav::-webkit-scrollbar{display:none}
+.yt-idx nav a{white-space:nowrap;font-weight:800;font-size:13.5px;line-height:1;display:inline-flex;align-items:center;min-height:42px;transition:background .2s,color .2s,transform .2s}
+.yt-idx nav a[aria-current="true"]{background:var(--idx-brand);color:#fff}
+/* menu — sticky top, dotted leaders like a printed menu */
+.yt-idx-menu{position:sticky;top:0;z-index:60;background:#fff;color:var(--idx-ink);border-block:3px solid var(--idx-ink);padding:8px clamp(14px,4vw,44px);display:flex;align-items:center;gap:16px}
+.yt-idx-menu nav a{padding:10px 4px;border-bottom:2px dotted #10101066;border-radius:0}
+.yt-idx-menu nav a[aria-current="true"]{background:none;color:var(--idx-brand);border-bottom:3px solid var(--idx-brand)}
+/* care — sticky top clinical rail, numbered topics */
+.yt-idx-care{position:sticky;top:0;z-index:60;background:var(--idx-ink);color:#fff;padding:9px clamp(14px,4vw,44px);display:flex;align-items:center;gap:16px}
+.yt-idx-care .yt-idx-label iconify-icon{color:#fff}
+.yt-idx-care nav a{padding:10px 13px;border:1.5px solid #ffffff55;border-radius:99px;color:#fff}
+.yt-idx-care nav a b{color:var(--idx-brand);filter:brightness(1.9);margin-right:7px;font-size:11px}
+.yt-idx-care nav a[aria-current="true"] b{color:#fff}
+/* grade — bottom dock, timetable cells */
+.yt-idx-grade{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;background:#fff;color:var(--idx-ink);border:3px solid var(--idx-ink);box-shadow:6px 6px 0 var(--idx-brand);padding:7px 10px 9px}
+.yt-idx-grade .yt-idx-label{margin:2px 2px 6px}
+.yt-idx-grade nav a{padding:10px 12px;border:2px solid var(--idx-ink);background:#fff}
+body{padding-bottom:104px}
+/* agenda — right-edge appointment tabs (desktop) / top strip (mobile) */
+.yt-idx-agenda{position:sticky;top:0;z-index:60;background:var(--idx-brand);color:#fff;padding:8px clamp(14px,4vw,44px);display:flex;align-items:center;gap:16px}
+.yt-idx-agenda .yt-idx-label iconify-icon{color:#fff}
+.yt-idx-agenda nav a{padding:10px 14px;background:#ffffff22;color:#fff;border-radius:99px}
+.yt-idx-agenda nav a[aria-current="true"]{background:#fff;color:var(--idx-ink)}
+@media(min-width:1100px){.yt-idx-agenda{position:fixed;right:0;top:50%;transform:translateY(-50%);flex-direction:column;align-items:stretch;padding:16px 10px;border:3px solid var(--idx-ink);border-right:0;max-height:86dvh}
+.yt-idx-agenda nav{flex-direction:column;overflow-y:auto;overflow-x:hidden}.yt-idx-agenda nav a{justify-content:flex-start}}
+/* rota — journey rail: sticky top with route line + dots */
+.yt-idx-rota{position:sticky;top:0;z-index:60;background:#fff;color:var(--idx-ink);border-bottom:3px solid var(--idx-ink);padding:10px clamp(14px,4vw,44px) 12px}
+.yt-idx-rota .yt-idx-label{margin-bottom:8px}
+.yt-idx-rota nav{position:relative;padding-top:2px}
+.yt-idx-rota nav a{flex-direction:column;gap:7px;padding:2px 10px;font-size:12.5px}
+.yt-idx-rota nav a i{width:13px;height:13px;border-radius:50%;border:3px solid var(--idx-ink);background:#fff;flex:none}
+.yt-idx-rota nav a[aria-current="true"]{background:none;color:var(--idx-brand)}
+.yt-idx-rota nav a[aria-current="true"] i{background:var(--idx-brand);border-color:var(--idx-brand)}
+/* catalogo — index drawer button + grid panel */
+.yt-idx-catalogo{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:70}
+.yt-idx-catalogo>button{min-height:54px;padding:14px 20px;background:var(--idx-ink);color:#fff;border:3px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.35);font:900 14px inherit;cursor:pointer;display:flex;gap:9px;align-items:center}
+.yt-idx-catalogo>button iconify-icon{font-size:20px;color:var(--idx-brand);filter:brightness(1.8)}
+.yt-idx-catalogo .yt-idx-panel{display:none;position:absolute;right:0;bottom:66px;width:min(340px,88vw);background:#fff;color:var(--idx-ink);border:3px solid var(--idx-ink);box-shadow:8px 8px 0 var(--idx-brand);padding:16px}
+.yt-idx-catalogo.open .yt-idx-panel{display:block}
+.yt-idx-catalogo nav{flex-direction:column;overflow:visible;gap:0;margin-top:10px}
+.yt-idx-catalogo nav a{padding:12px 10px;border-top:1.5px solid #10101022;justify-content:space-between}
+.yt-idx-catalogo nav a::after{content:"→";color:var(--idx-brand);font-weight:900}
+.yt-idx-catalogo nav a[aria-current="true"]::after{color:#fff}
+/* servico — bottom work-order bar */
+.yt-idx-servico{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--idx-ink);color:#fff;border-top:4px solid var(--idx-brand);padding:8px clamp(12px,4vw,40px) calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:16px}
+.yt-idx-servico .yt-idx-label iconify-icon{color:#fff}
+.yt-idx-servico nav a{padding:10px 12px;color:#fff;border:1.5px dashed #ffffff66}
+.yt-idx-servico nav a[aria-current="true"]{border-style:solid}
+/* prateleira — shelf strip under header */
+.yt-idx-prateleira{position:sticky;top:0;z-index:60;background:#fff;color:var(--idx-ink);padding:10px clamp(14px,4vw,44px);border-bottom:6px solid var(--idx-brand);display:flex;align-items:center;gap:16px}
+.yt-idx-prateleira nav a{padding:10px 14px;border:2px solid var(--idx-ink);border-radius:3px 14px 3px 3px;background:#fff}
+.yt-idx-prateleira nav a[aria-current="true"]{transform:translateY(-3px)}
+/* dossie — document index tabs, sticky top */
+.yt-idx-dossie{position:sticky;top:0;z-index:60;background:#fff;color:var(--idx-ink);border-bottom:3px solid var(--idx-ink);padding:8px clamp(14px,4vw,44px) 0;display:flex;align-items:flex-end;gap:16px}
+.yt-idx-dossie .yt-idx-label{padding-bottom:14px}
+.yt-idx-dossie nav a{padding:11px 14px;border:2px solid var(--idx-ink);border-bottom:0;border-radius:10px 10px 0 0;background:#f2f2f2}
+.yt-idx-dossie nav a[aria-current="true"]{background:var(--idx-brand);color:#fff}
+/* vitrine — gallery topic wall, sticky top big type */
+.yt-idx-vitrine{position:sticky;top:0;z-index:60;background:var(--idx-ink);color:#fff;padding:10px clamp(14px,4vw,44px);display:flex;align-items:center;gap:18px}
+.yt-idx-vitrine .yt-idx-label iconify-icon{color:#fff}
+.yt-idx-vitrine nav a{padding:9px 6px;color:#fff;text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid transparent}
+.yt-idx-vitrine nav a[aria-current="true"]{background:none;border-bottom-color:var(--idx-brand);color:#fff}
+@media(max-width:640px){.yt-idx .yt-idx-label{display:none}.yt-idx-grade .yt-idx-label,.yt-idx-rota .yt-idx-label{display:flex}
+section[id],footer[id]{scroll-margin-top:84px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.yt-idx nav a{transition:none}}
 </style></head>
-<body class=""><div class="cine-progress" aria-hidden="true"></div>
+<body class=""><div id="inicio" class="cine-progress" aria-hidden="true"></div>
 <div class="concept">Conceito Yang Tech · <b>proposta demonstrativa</b> · fotos ilustrativas</div>
 <nav><a class="logo" href="#top">Imperio Animal <i>·</i></a><a class="call" href="tel:+5519991132330">Ligar (19) 99113-2330</a></nav>
 <main class="wrap" id="top">
@@ -170,7 +146,7 @@ body.yt-on>header,body.yt-on>nav,body.yt-on .dock,body.yt-on .fab,body.yt-on .ma
 <figure class="heroimg" data-r><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa (Unsplash), não é do local"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
 </div>
 <div class="marquee" aria-hidden="true"><div>Consultas · Vacinas · Prevenção · Orientação ao tutor · Águas da Prata · SP · Consultas · Vacinas · Prevenção · Orientação ao tutor · Águas da Prata · SP · Consultas · Vacinas · Prevenção · Orientação ao tutor · Águas da Prata · SP · </div></div>
-<section><h2 data-r><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>O que o <em>sistema</em> resolve</h2><p class="sub" data-r>Agenda de consultas e lembrete de vacina. Hoje a ficha do negócio não mostra site próprio (nenhum) — quem procura no Google encontra só rede social ou nada. Este conceito mostra site + sistema trabalhando juntos.</p>
+<section id="topico-o-que-o-sistema"><h2 data-r><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>O que o <em>sistema</em> resolve</h2><p class="sub" data-r>Agenda de consultas e lembrete de vacina. Hoje a ficha do negócio não mostra site próprio (nenhum) — quem procura no Google encontra só rede social ou nada. Este conceito mostra site + sistema trabalhando juntos.</p>
 <div class="grid"><div class="card" data-r><b>Consultas</b><p>Organizado pelo sistema: pedido, agenda e lembrete sem depender de caderno ou conversa perdida.</p></div><div class="card" data-r><b>Vacinas</b><p>Organizado pelo sistema: pedido, agenda e lembrete sem depender de caderno ou conversa perdida.</p></div><div class="card" data-r><b>Prevenção</b><p>Organizado pelo sistema: pedido, agenda e lembrete sem depender de caderno ou conversa perdida.</p></div><div class="card" data-r><b>Orientação ao tutor</b><p>Organizado pelo sistema: pedido, agenda e lembrete sem depender de caderno ou conversa perdida.</p></div></div></section>
 <section id="demo"><h2 data-r><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Testa aí: <em>demo ao vivo</em></h2><p class="sub" data-r>Sem cadastro e sem preço inventado: a demo monta o pedido e entrega no WhatsApp real do negócio, que confirma valor e horário.</p>
 <div class="demo" data-r><h3>Demo · agenda online</h3><p>Teste como o cliente agendaria — no fim, o pedido chega pronto no WhatsApp do negócio. Horários da demo, a confirmar.</p>
@@ -179,35 +155,29 @@ body.yt-on>header,body.yt-on>nav,body.yt-on .dock,body.yt-on .fab,body.yt-on .ma
 <label>Hora</label><div class="chips" id="cHora"><button class="chip" type="button">9h</button><button class="chip" type="button">10h30</button><button class="chip" type="button">14h</button><button class="chip" type="button">16h</button></div>
 <label>Seu nome e o do pet</label><input id="nome" placeholder="Ex.: Ana · Thor (poodle)">
 <div class="summary" id="sum">Escolha o serviço</div><button class="btn" id="send" type="button">Enviar pedido no WhatsApp do negócio</button></div></section>
-<section><h2 data-r><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Como funciona <em>no dia a dia</em></h2><p class="sub" data-r>Nada de aplicativo novo pro cliente baixar: ele chega pelo Google, entende o serviço em segundos e chama no WhatsApp que o negócio já usa. Por dentro, o sistema organiza a fila.</p>
+<section id="topico-como-funciona-no-dia"><h2 data-r><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Como funciona <em>no dia a dia</em></h2><p class="sub" data-r>Nada de aplicativo novo pro cliente baixar: ele chega pelo Google, entende o serviço em segundos e chama no WhatsApp que o negócio já usa. Por dentro, o sistema organiza a fila.</p>
 <div class="grid" style="grid-template-columns:1fr">
 <div class="card" data-r><b>1 · Cliente encontra</b><p>Site próprio aparece na busca pelo nome e pelo serviço na cidade — hoje, sem site, quem aparece é o concorrente que tem.</p></div>
 <div class="card" data-r><b>2 · Pedido chega organizado</b><p>Serviço, dia, nome e veículo/pet já vêm na mensagem. Menos vai-e-vem de pergunta, menos pedido esquecido no meio da conversa.</p></div>
 <div class="card" data-r><b>3 · Negócio confirma e lembra</b><p>Confirmação, lembrete e aviso de pronto/retorno saem do mesmo lugar. O cliente volta porque foi lembrado — não porque lembrou sozinho.</p></div>
 </div></section>
-<section><div class="photos">
+<section id="topico-onde-fica"><div class="photos">
 <figure class="ph" data-r><img loading="lazy" src="https://images.unsplash.com/photo-1477884213360-7e9d7dcc1e48?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa (Unsplash), não é do local"><figcaption>Ilustrativa · Unsplash</figcaption></figure>
 <figure class="ph" data-r><img loading="lazy" src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa (Unsplash), não é do local"><figcaption>Ilustrativa · Unsplash</figcaption></figure>
 </div></section>
-<section><h2 data-r><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Onde fica</h2><p class="sub" data-r><b>Imperio Animal</b><br>Praça da Bandeira, 477 — Águas da Prata · SP<br>Seg a Sex · 8h–17h30<br>Telefone: <a href="tel:+5519991132330"><b>(19) 99113-2330</b></a></p>
+<section id="topico-onde-fica-2"><h2 data-r><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Onde fica</h2><p class="sub" data-r><b>Imperio Animal</b><br>Praça da Bandeira, 477 — Águas da Prata · SP<br>Seg a Sex · 8h–17h30<br>Telefone: <a href="tel:+5519991132330"><b>(19) 99113-2330</b></a></p>
 <p data-r><a class="btn ghost" style="margin:0" href="https://www.google.com/maps/search/Imperio%20Animal%20Pra%C3%A7a%20da%20Bandeira%2C%20477%20%C3%81guas%20da%20Prata%20%C2%B7%20SP" target="_blank" rel="noopener">Abrir no Google Maps</a></p></section>
-<section><h2 data-r><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Perguntas <em>frequentes</em></h2>
+<section id="topico-perguntas-frequentes"><h2 data-r><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Perguntas <em>frequentes</em></h2>
 <div class="card" data-r style="margin-bottom:12px"><b>Preciso baixar aplicativo?</b><p>Não. O pedido é montado aqui na página e enviado pelo WhatsApp que você já usa. O negócio confirma valor e horário na conversa.</p></div>
 <div class="card" data-r><b>Os valores estão no site?</b><p>Não inventamos preço: cada serviço é confirmado pelo próprio negócio antes de fechar. Na versão final, a tabela real pode entrar aqui se o negócio quiser.</p></div></section>
-<section><div class="sale" data-r><h2><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Quer este site de verdade?</h2>
+<section id="topico-quero-este-site"><div class="sale" data-r><h2><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Quer este site de verdade?</h2>
 <p>Este é um conceito gratuito da <b>Yang Tech</b> para a Imperio Animal: site próprio no Google + agenda de consultas e lembrete de vacina, com fotos, serviços e preços reais do negócio. Quem faz é o Tupã, aqui da região.</p>
 <a class="btn" href="https://wa.me/5519999148596?text=Ol%C3%A1%2C%20Tup%C3%A3%21%20Vi%20o%20conceito%20da%20Imperio%20Animal%20e%20quero%20um%20site%20assim%20pra%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site assim — WhatsApp +55 19 99914-8596</a></div></section>
 </main>
-<section class="cine" aria-label="Galeria ilustrativa"><div class="cine-head"><p class="cine-kicker">Cena a cena</p><h2><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Quem manda é eles</h2><div class="cine-icons"><span><span class="iconify" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Cães</span><span><span class="iconify" data-icon="icon-park-outline:cat" aria-hidden="true"></span>Gatos</span><span><span class="iconify" data-icon="icon-park-outline:shopping-bag" aria-hidden="true"></span>Pet shop</span><span><span class="iconify" data-icon="icon-park-outline:heart" aria-hidden="true"></span>Cuidado</span></div></div><div class="cine-viewport"><div class="cine-track"><div class="cine-card"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa — não retrata o local, a equipe ou clientes"><figcaption>Foto ilustrativa · Unsplash — não retrata o local, a equipe ou clientes</figcaption></figure></div><div class="cine-card"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa — não retrata o local, a equipe ou clientes"><figcaption>Foto ilustrativa · Unsplash — não retrata o local, a equipe ou clientes</figcaption></figure></div></div></div></section>
-<footer>Conceito demonstrativo criado pela Yang Tech — não é o site oficial de Imperio Animal. Fotos ilustrativas de banco livre (Unsplash), não são do local. Endereço, telefone e horários conforme ficha pública; serviços, valores e disponibilidade a confirmar com o negócio.</footer>
+<section class="cine" aria-label="Galeria ilustrativa" id="topico-quem-manda-e-eles"><div class="cine-head"><p class="cine-kicker">Cena a cena</p><h2><span class="iconify cine-h2icon" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Quem manda é eles</h2><div class="cine-icons"><span><span class="iconify" data-icon="icon-park-outline:dog" aria-hidden="true"></span>Cães</span><span><span class="iconify" data-icon="icon-park-outline:cat" aria-hidden="true"></span>Gatos</span><span><span class="iconify" data-icon="icon-park-outline:shopping-bag" aria-hidden="true"></span>Pet shop</span><span><span class="iconify" data-icon="icon-park-outline:heart" aria-hidden="true"></span>Cuidado</span></div></div><div class="cine-viewport"><div class="cine-track"><div class="cine-card"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa — não retrata o local, a equipe ou clientes"><figcaption>Foto ilustrativa · Unsplash — não retrata o local, a equipe ou clientes</figcaption></figure></div><div class="cine-card"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa — não retrata o local, a equipe ou clientes"><figcaption>Foto ilustrativa · Unsplash — não retrata o local, a equipe ou clientes</figcaption></figure></div></div></div></section>
+<footer id="info">Conceito demonstrativo criado pela Yang Tech — não é o site oficial de Imperio Animal. Fotos ilustrativas de banco livre (Unsplash), não são do local. Endereço, telefone e horários conforme ficha pública; serviços, valores e disponibilidade a confirmar com o negócio.</footer>
 <a class="sticky" href="https://wa.me/5519999148596?text=Ol%C3%A1%2C%20Tup%C3%A3%21%20Vi%20o%20conceito%20da%20Imperio%20Animal%20e%20quero%20um%20site%20assim%20pra%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero este site · Yang Tech</a>
-<script src="../vendor/gsap/gsap.min.js"></script><script id="yt-st-stub">window.ScrollTrigger={version:"app-stub",isTouch:0,
-register:function(){},config:function(){},defaults:function(){},refresh:function(){},
-getAll:function(){return[]},clearScrollMemory:function(){},addEventListener:function(){},
-removeEventListener:function(){},update:function(){},
-create:function(v){if(v&&v.onEnter){try{v.onEnter({})}catch(e){}}return{kill:function(){},refresh:function(){}}},
-batch:function(t,v){var els=typeof t==="string"?Array.prototype.slice.call(document.querySelectorAll(t)):(t&&t.length?Array.prototype.slice.call(t):[t]);
-if(v&&v.onEnter){try{v.onEnter(els)}catch(e){}}return[]}};</script>
+<script src="../vendor/gsap/gsap.min.js"></script>
 <script>const BIZ="Imperio Animal",PHONE="5519991132330";
 const S={serv:'',dia:'',hora:''};function chips(id,key){document.querySelectorAll('#'+id+' .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');S[key]=c.textContent.trim();upd()})}
 chips('cServ','serv');chips('cDia','dia');chips('cHora','hora');document.getElementById('nome').addEventListener('input',upd);
@@ -219,196 +189,30 @@ gsap.to('.marquee div',{xPercent:-33.333,duration:18,ease:'none',repeat:-1});
 gsap.from('.heroimg img',{scale:1.12,duration:1.6,ease:'power2.out'});}
 </script>
 
-<script id="yt-app-js">(function(){
-"use strict";
-var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* 1. Kill every scroll-era tween (delayed/scrub/from) so nothing re-renders opacity later.
-      Click-triggered tweens created after this point are unaffected. */
-if(window.gsap){try{gsap.globalTimeline.clear();}catch(e){}}
-if(window.ScrollTrigger&&ScrollTrigger.getAll){try{ScrollTrigger.getAll().forEach(function(t){t.kill();});}catch(e){}}
-document.querySelectorAll(".pin-spacer").forEach(function(p){while(p.firstChild)p.parentNode.insertBefore(p.firstChild,p);p.remove();});
-document.querySelectorAll(".cine-strip,.cine-progress,#cine-progress,.yt-cine-progress,.bench-rail").forEach(function(el){el.remove();});
-/* 2. Collect screens: top-level sections in document order (never nested, never duplicated).
-      Hero counts once; sale/footer inside a section stay inside that section. */
-function topLevel(el){var p=el.parentElement;while(p){if(p.tagName==="SECTION")return false;p=p.parentElement;}return true;}
-var secs=Array.prototype.slice.call(document.querySelectorAll("section")).filter(function(s){
- return topLevel(s)&&!s.classList.contains("cine-h")&&!s.classList.contains("yt-cine-chapter")&&s.textContent.trim().length>0;});
-var hero=document.querySelector(".hero");
-var screens=[];
-if(hero&&hero.tagName!=="SECTION"&&topLevel(hero))screens.push({el:hero,label:"Início"});
-secs.forEach(function(s){
- var lab=null;
- if(s.querySelector(".sale")||s.classList.contains("sale"))lab="Quero";
- else if(s.id==="demo"||s.querySelector("#demo,form"))lab="Pedir";
- else{var h=s.querySelector("h1,h2");lab=h?h.textContent.trim().replace(/\s+/g," ").split(" ").slice(0,2).join(" "):"Passo";}
- if(hero&&s.contains(hero))lab="Início";
- screens.push({el:s,label:lab||"Passo"});
-});
-var sale=document.querySelector(".sale");
-if(sale&&!screens.some(function(sc){return sc.el.contains(sale);})){screens.push({el:sale,label:"Quero"});}
-var footer=document.querySelector("footer");
-if(footer&&!screens.some(function(sc){return sc.el.contains(footer);})){screens.push({el:footer,label:"Info"});}
-if(screens.length<2)return; /* leave page as normal scroll, no CSS lock */
-/* dedupe labels for nav clarity */
-var seen={};screens.forEach(function(sc){if(seen[sc.label]){seen[sc.label]++;sc.label=sc.label+" "+seen[sc.label];}else seen[sc.label]=1;});
-/* 3. Clear inline animation end-states inside screens (source inline styles restore via CSS) */
-screens.forEach(function(sc){
- sc.el.querySelectorAll("*").forEach(function(el){
-  if(el.style){el.style.opacity="";el.style.transform="";el.style.visibility="";el.style.filter="";el.style.clipPath="";}
- });
- if(sc.el.style){sc.el.style.opacity="";sc.el.style.transform="";}
-});
-document.querySelectorAll("[data-count]").forEach(function(el){el.textContent=el.getAttribute("data-count");});
-/* 4. Build app shell */
-var brandEl=document.querySelector("header .brand,header .logo,.brand,.logo,header h1");
-var brandName=brandEl?brandEl.textContent.trim().split("\n")[0].trim():document.title.split("—")[0].trim();
-if(!brandName)brandName=document.title;
-var top=document.createElement("div");top.className="yt-top";
-var logoSrc=document.documentElement.getAttribute("data-brand-logo");
-var handle=document.documentElement.getAttribute("data-brand-handle");
-var logo;
-if(logoSrc){logo=document.createElement("img");logo.className="yt-logo";logo.alt="Logo "+brandName;logo.src=logoSrc;}
-else{logo=document.createElement("a");logo.className="yt-logo";
- logo.style.cssText="display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;text-decoration:none";
- logo.textContent=brandName.replace(/[^A-Za-zÀ-ÿ ]/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase()||"YT";
- if(handle){logo.href="https://www.instagram.com/"+handle;logo.target="_blank";logo.rel="noopener";logo.title="Instagram @"+handle;}}
-var bt=document.createElement("div");bt.className="yt-brand";bt.textContent=brandName;
-var bs=document.createElement("small");bs.textContent="toque nos passos abaixo";bt.appendChild(bs);
-var count=document.createElement("div");count.className="yt-stepcount";count.setAttribute("aria-live","polite");
-top.appendChild(logo);top.appendChild(bt);top.appendChild(count);
-var app=document.createElement("div");app.className="yt-app";app.setAttribute("role","region");app.setAttribute("aria-label","Navegação por passos");
-var concept=document.querySelector(".concept");
-var anchor=concept||document.body.firstChild;
-document.body.insertBefore(top,anchor.nextSibling||null);
-document.body.insertBefore(app,top.nextSibling||null);
-screens.forEach(function(sc){var d=document.createElement("div");d.className="yt-screen";d.appendChild(sc.el);app.appendChild(d);sc.box=d;});
-/* hide leftover long-scroll originals (headers/navs/marquee/fab) but keep concept bar + app */
-Array.prototype.slice.call(document.body.children).forEach(function(el){
- if(el===app||el===top||el===concept||el.tagName==="SCRIPT"||el.tagName==="STYLE")return;
- if(el.querySelector&&el.querySelector(".yt-screen"))return;
- el.style.display="none";
-});
-document.body.classList.add("yt-on");
-var nav=document.createElement("nav");nav.className="yt-nav";nav.setAttribute("aria-label","Passos");
-var pn=document.createElement("div");pn.className="yt-prevnext";
-pn.innerHTML='<button type="button" aria-label="Passo anterior">← Voltar</button><button type="button">Avançar →</button>';
-var prog=document.createElement("div");prog.className="yt-progress";
-document.body.appendChild(prog);document.body.appendChild(pn);document.body.appendChild(nav);
-var cur=0,token=0;
-screens.forEach(function(sc,i){var b=document.createElement("button");b.type="button";b.textContent=sc.label;
- b.addEventListener("click",function(){go(i);});nav.appendChild(b);sc.btn=b;});
-function forceVisible(sc){
- if(window.gsap){try{gsap.killTweensOf(sc.box);gsap.killTweensOf(sc.box.querySelectorAll("*"));}catch(e){}}
- sc.box.style.opacity="";sc.box.style.transform="";
- sc.box.querySelectorAll("*").forEach(function(el){if(el.style&&(el.style.opacity||el.style.transform)){el.style.opacity="";el.style.transform="";}});
+
+
+
+<div class="yt-idx yt-idx-servico" id="yt-topic-nav" role="navigation" aria-label="Ordem de serviço"><span class="yt-idx-label"><iconify-icon icon="mdi:clipboard-list-outline"></iconify-icon>Ordem de serviço</span><nav><a href="#inicio">Início</a><a href="#topico-o-que-o-sistema">O que o sistema</a><a href="#demo">Pedir serviço</a><a href="#topico-como-funciona-no-dia">Como funciona no dia</a><a href="#topico-onde-fica">Onde fica</a><a href="#topico-perguntas-frequentes">Perguntas frequentes</a><a href="#topico-quero-este-site">Quero este site</a><a href="#topico-quem-manda-e-eles">Quem manda é eles</a><a href="#info">Info</a></nav></div><script src="../vendor/gsap/ScrollTrigger.min.js" defer></script><script src="../vendor/gsap/ScrollToPlugin.min.js" defer></script><script id="yt-topic-js">(function(){"use strict";
+var idx=document.querySelector('.yt-idx');if(!idx)return;
+var links=[].slice.call(idx.querySelectorAll('nav a[href^="#"]'));
+var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+function setCur(id){links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-current',on?'true':'false');
+ if(on&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});});}
+links.forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
+ idx.classList.remove('open');setCur(t.id);
+ if(window.gsap&&window.ScrollToPlugin&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.to(window,{duration:.85,ease:'power3.inOut',scrollTo:{y:t,offsetY:76}});}
+ else{t.scrollIntoView({behavior:'smooth'});}
+ try{history.replaceState(null,'','#'+t.id);}catch(err){}});});
+var btn=idx.querySelector(':scope > button');
+if(btn)btn.addEventListener('click',function(){idx.classList.toggle('open');});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setCur(en.target.id);});},{rootMargin:'-38% 0px -55% 0px'});
+ secs.forEach(function(s){io.observe(s);});}
+/* cinematic reveal, guaranteed visible */
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ gsap.registerPlugin(ScrollTrigger);
+ document.querySelectorAll('main section,section').forEach(function(s){
+  gsap.from(s.querySelectorAll(':scope h1,:scope h2'),{y:34,opacity:0,duration:.8,ease:'power3.out',clearProps:'transform,opacity',
+   scrollTrigger:{trigger:s,start:'top 86%',once:true}});});
 }
-function show(i,dir){
- token++;var my=token;
- screens.forEach(function(sc,j){
-  if(j!==i){forceVisible(sc);sc.box.style.display="none";}
-  sc.btn.setAttribute("aria-current",j===i?"true":"false");
- });
- var sc=screens[i];sc.box.style.display="block";sc.box.scrollTop=0;
- count.textContent=(i+1)+" / "+screens.length;
- prog.style.width=((i+1)/screens.length*100)+"%";
- pn.children[0].style.visibility=i===0?"hidden":"visible";
- pn.children[1].textContent=i===screens.length-1?"Recomeçar ↺":"Avançar →";
- if(sc.btn.scrollIntoView)sc.btn.scrollIntoView({block:"nearest",inline:"center",behavior:reduced?"auto":"smooth"});
- if(window.gsap&&!reduced){
-  var kids=Array.prototype.slice.call(sc.box.querySelectorAll("h1,h2,.cta,.btn,article,.card,.dish,.item")).slice(0,14);
-  gsap.fromTo(sc.box,{x:56*dir,opacity:0},{x:0,opacity:1,duration:.5,ease:"power3.out",overwrite:"auto",clearProps:"transform,opacity"});
-  if(kids.length)gsap.fromTo(kids,{y:24},{y:0,duration:.55,stagger:.045,ease:"power3.out",overwrite:"auto",clearProps:"transform"});
-  /* safety: even if rAF stalls (hidden tab), content ends visible */
-  setTimeout(function(){if(my===token)forceVisible(sc);},1100);
- }
- try{window.dispatchEvent(new Event("resize"));}catch(e){}
-}
-function go(i){
- var n=Math.max(0,Math.min(screens.length-1,i));if(n===cur&&screens[cur].box.style.display==="block")return;
- var dir=n>=cur?1:-1;cur=n;show(cur,dir);
- try{history.replaceState(null,"","#passo-"+(cur+1));}catch(e){}
-}
-pn.children[0].addEventListener("click",function(){go(cur-1);});
-pn.children[1].addEventListener("click",function(){go(cur===screens.length-1?0:cur+1);});
-document.addEventListener("keydown",function(e){
- var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
- if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);
-});
-var tx=null,ty=null;
-app.addEventListener("touchstart",function(e){
- if(e.target.closest("input,textarea,select,[data-noswipe],.cine-track,[class*=track],[class*=rail],[class*=carousel]")){tx=null;return;}
- tx=e.touches[0].clientX;ty=e.touches[0].clientY;
-},{passive:true});
-app.addEventListener("touchend",function(e){
- if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;ty=null;
- if(Math.abs(dx)>72&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1));
-},{passive:true});
-document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){
- var id=a.getAttribute("href").slice(1);if(!id||id.indexOf("passo-")===0)return;
- var t=document.getElementById(id);if(!t)return;
- for(var i=0;i<screens.length;i++){if(screens[i].box.contains(t)){e.preventDefault();go(i);return;}}
-});});
-var m=location.hash.match(/passo-(\d+)/);
-cur=m?Math.max(0,Math.min(screens.length-1,parseInt(m[1],10)-1)):0;
-show(cur,1);
-window.__ytApp={screens:screens.length,go:go};
-})();</script>
-<style id="yt-fix2-css">
-/* yt-fix2: final visible + real internal scroll */
-body.yt-on{display:flex!important;flex-direction:column!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
-body.yt-on>.concept,body.yt-on>.yt-top{flex:0 0 auto!important}
-body.yt-on>.yt-app{flex:1 1 auto!important;min-height:0!important;height:auto!important;position:relative!important}
-.yt-screen{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior:contain!important;scrollbar-width:thin!important;padding-bottom:158px!important}
-.yt-screen::-webkit-scrollbar{width:6px}.yt-screen::-webkit-scrollbar-thumb{background:var(--brand,#111);border-radius:99px}
-.yt-screen h1,.yt-screen h2,.yt-screen h3,.yt-screen h4,.yt-screen h5,.yt-screen h6,
-.yt-screen p,.yt-screen li,.yt-screen label,.yt-screen legend,.yt-screen figcaption,
-.yt-screen .kicker,.yt-screen .k,.yt-screen .tag,.yt-screen .label,.yt-screen .eyebrow,
-.yt-screen [class*="reveal"],.yt-screen [class*="fade"],.yt-screen .rv,.yt-screen [data-r],.yt-screen [data-reveal],
-.yt-screen .split-line,.yt-screen .line,.yt-screen article,.yt-screen .card,.yt-screen .dish,.yt-screen .item{
- opacity:1!important;visibility:visible!important;filter:none!important;clip-path:none!important}
-.yt-screen h1,.yt-screen h2,.yt-screen h3{-webkit-text-fill-color:currentColor!important}
-.yt-screen .sale h1,.yt-screen .sale h2,.yt-screen .sale h3,.yt-screen .board h1,.yt-screen .board h2,.yt-screen .board h3{color:#fff!important;-webkit-text-fill-color:#fff!important}
-.yt-scrollhint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(146px + env(safe-area-inset-bottom));z-index:88;background:#101010;color:#fff;border:2px solid #fff;border-radius:99px;padding:8px 14px;font:800 12.5px system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .3s}
-.yt-scrollhint.on{opacity:1}
-@media(max-height:700px){.yt-screen{padding-top:12px!important}.yt-screen h1{font-size:clamp(34px,9.5vw,54px)!important}}
-</style>
-<script id="yt-fix2-js">(function(){"use strict";
-function screens(){return Array.prototype.slice.call(document.querySelectorAll(".yt-screen"));}
-function active(){return screens().filter(function(s){return s.style.display!=="none"&&s.offsetParent!==null;})[0]||screens()[0];}
-function force(sc){if(!sc)return;
- if(window.gsap){try{gsap.killTweensOf(sc);gsap.killTweensOf(sc.querySelectorAll("h1,h2,h3,h4,p,li,label,legend,.kicker,.k,.tag,[class*=reveal],[data-r],[data-reveal],article,.card"));}catch(e){}}
- sc.style.opacity="1";sc.style.visibility="visible";
- sc.querySelectorAll("*").forEach(function(el){if(!el.style)return;
-  if(el.style.opacity&&parseFloat(el.style.opacity)<1)el.style.opacity="1";
-  if(el.style.visibility==="hidden")el.style.visibility="visible";
-  if(el.style.filter)el.style.filter="";
-  if(el.style.clipPath)el.style.clipPath="";
-  var t=el.style.transform||"";if(/translateY\((2[0-9]|[3-9][0-9])/.test(t))el.style.transform="";
- });}
-var hint=document.createElement("div");hint.className="yt-scrollhint";hint.textContent="Role para ver mais ↓ · ou Avançar →";
-function hintUpdate(){var sc=active();if(!sc){hint.classList.remove("on");return;}
- var more=sc.scrollHeight-sc.clientHeight-sc.scrollTop>40;
- hint.classList.toggle("on",more);}
-function boot(){if(!document.querySelector(".yt-app"))return;
- document.body.appendChild(hint);
- screens().forEach(function(sc){force(sc);sc.addEventListener("scroll",hintUpdate,{passive:true});});
- force(active());hintUpdate();
- [150,450,900,1600].forEach(function(ms){setTimeout(function(){force(active());hintUpdate();},ms);});
- document.addEventListener("click",function(){setTimeout(function(){force(active());hintUpdate();},60);
-  setTimeout(function(){force(active());hintUpdate();},620);},true);
- var ty=null,atTop=false,atBottom=false;
- document.addEventListener("touchstart",function(e){var sc=active();if(!sc||!sc.contains(e.target)){ty=null;return;}
-  if(e.target.closest("input,textarea,select")){ty=null;return;}
-  ty=e.touches[0].clientY;atTop=sc.scrollTop<=2;
-  atBottom=sc.scrollHeight-sc.clientHeight-sc.scrollTop<=4;},{passive:true});
- document.addEventListener("touchend",function(e){if(ty===null)return;
-  var dy=e.changedTouches[0].clientY-ty;ty=null;
-  var app=window.__ytApp;if(!app||!app.go)return;
-  var cur=0;screens().forEach(function(s,i){if(s===active())cur=i;});
-  if(dy<-90&&atBottom)app.go(cur+1);
-  else if(dy>90&&atTop)app.go(cur-1);
-  setTimeout(function(){force(active());hintUpdate();},80);},{passive:true});
-}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-})();</script>
-</body></html>
+})();</script></body></html>
