@@ -164,32 +164,33 @@ footer{opacity:1!important}
 @media(max-width:640px){.cine-panel{flex-basis:84vw!important}.cine-panel b{font-size:clamp(28px,8.5vw,40px)!important}h1{max-width:100%!important}}
 </style><style id="yt-app">
 :root{--brand:var(--acc,var(--cine,#111));--brand2:var(--acc2,var(--cine-dark,#000));--paper2:#fff;--ink2:#101010}
-html,body{height:100dvh!important;overflow:hidden!important}
-body{background:var(--paper2)!important;color:var(--ink2)!important;padding-bottom:0!important}
+body.yt-on{height:100dvh!important;overflow:hidden!important;background:var(--paper2)!important;color:var(--ink2)!important;padding-bottom:0!important}
+body.yt-on>header,body.yt-on>nav,body.yt-on .dock,body.yt-on .fab,body.yt-on .marquee,body.yt-on .ticker,body.yt-on .band,body.yt-on .mq,body.yt-on .cine-strip,body.yt-on .sticky,body.yt-on .yt-sticky-cta{display:none!important}
 .concept{position:relative;z-index:80}
 .yt-app{position:relative;height:calc(100dvh - 34px);overflow:hidden;background:var(--paper2)}
-.yt-screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:18px clamp(16px,5vw,56px) 118px;scrollbar-width:thin;background:var(--paper2);color:var(--ink2)}
+.yt-screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:18px clamp(16px,5vw,56px) 132px;scrollbar-width:thin;background:var(--paper2);color:var(--ink2);overscroll-behavior:contain}
 .yt-screen>*{max-width:1080px;margin-left:auto;margin-right:auto}
 .yt-screen h1,.yt-screen h2,.yt-screen h3{color:var(--ink2)!important;opacity:1!important}
+.yt-screen .reveal,.yt-screen .rv,.yt-screen [data-r]{opacity:1!important;transform:none!important}
 .yt-screen .kicker,.yt-screen .k{color:var(--brand)!important}
 .yt-screen .cta,.yt-screen .btn,.yt-screen .send{background:var(--brand)!important;color:#fff!important;border:2px solid var(--ink2)!important;box-shadow:5px 5px 0 var(--ink2)!important}
 .yt-screen .cta.ghost,.yt-screen .btn.ghost{background:#fff!important;color:var(--ink2)!important}
 .yt-screen .sale,.yt-screen .board{background:var(--ink2)!important;color:#fff!important;border-radius:24px;padding:28px 22px}
 .yt-screen .sale h2,.yt-screen .board h2{color:#fff!important}
-.cine-strip,.sticky{display:none!important}
 .yt-top{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:12px;padding:10px clamp(16px,5vw,56px);background:#fff;border-bottom:3px solid var(--ink2)}
 .yt-logo{width:46px;height:46px;border-radius:14px;object-fit:cover;border:2px solid var(--ink2);flex:none;background:var(--brand)}
-.yt-brand{font-weight:900;font-size:18px;line-height:1.1;color:var(--ink2)}
+.yt-brand{font-weight:900;font-size:18px;line-height:1.1;color:var(--ink2);min-width:0}
 .yt-brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
-.yt-stepcount{margin-left:auto;font-weight:900;background:var(--ink2);color:#fff;padding:8px 12px;border-radius:99px;font-size:13px}
-.yt-nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;background:var(--ink2);border-radius:22px;padding:8px;display:flex;gap:6px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-.yt-nav button{flex:1;min-width:0;min-height:52px;border:0;border-radius:16px;background:transparent;color:#fff;font-weight:800;font-size:12.5px;padding:8px 4px;cursor:pointer}
+.yt-stepcount{margin-left:auto;font-weight:900;background:var(--ink2);color:#fff;padding:8px 12px;border-radius:99px;font-size:13px;flex:none}
+.yt-nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;background:var(--ink2);border-radius:22px;padding:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.yt-nav::-webkit-scrollbar{display:none}
+.yt-nav button{flex:1 0 auto;min-width:74px;min-height:52px;border:0;border-radius:16px;background:transparent;color:#fff;font-weight:800;font-size:12.5px;padding:8px 10px;cursor:pointer;white-space:nowrap}
 .yt-nav button[aria-current="true"]{background:var(--brand);color:#fff;outline:2px solid #fff}
 .yt-prevnext{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:89;display:flex;gap:8px}
 .yt-prevnext button{min-height:48px;padding:12px 18px;border-radius:99px;border:2px solid var(--ink2);background:#fff;color:var(--ink2);font-weight:900;box-shadow:4px 4px 0 var(--ink2);cursor:pointer}
 .yt-prevnext button:last-child{background:var(--brand);color:#fff}
 .yt-progress{position:fixed;top:0;left:0;height:5px;background:var(--brand);z-index:99;transition:width .45s ease}
-@media(min-width:900px){.yt-nav{left:50%;right:auto;transform:translateX(-50%);width:min(760px,94vw)}.yt-screen{padding-top:34px}}
+@media(min-width:900px){.yt-nav{left:50%;right:auto;transform:translateX(-50%);width:min(860px,94vw)}.yt-screen{padding-top:34px}}
 </style></head><body>
 <div id="progress"></div>
 <header class="topbar"><div class="wrap">
@@ -313,7 +314,13 @@ body{background:var(--paper2)!important;color:var(--ink2)!important;padding-bott
  <button class="x" id="saleX" aria-label="Fechar">×</button>
 </aside>
 <script src="vendor/gsap/gsap.min.js"></script>
-<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script id="yt-st-stub">window.ScrollTrigger={version:"app-stub",isTouch:0,
+register:function(){},config:function(){},defaults:function(){},refresh:function(){},
+getAll:function(){return[]},clearScrollMemory:function(){},addEventListener:function(){},
+removeEventListener:function(){},update:function(){},
+create:function(v){if(v&&v.onEnter){try{v.onEnter({})}catch(e){}}return{kill:function(){},refresh:function(){}}},
+batch:function(t,v){var els=typeof t==="string"?Array.prototype.slice.call(document.querySelectorAll(t)):(t&&t.length?Array.prototype.slice.call(t):[t]);
+if(v&&v.onEnter){try{v.onEnter(els)}catch(e){}}return[]}};</script>
 <script>
 (function(){
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -353,129 +360,138 @@ inp.addEventListener("input",function(){
 </script>
 
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
-<script id="cine-redo-js">
-(function(){
-var ICONS=["iconoir:privacy-policy", "iconoir:shield-check", "iconoir:phone", "iconoir:map-pin", "iconoir:calendar", "iconoir:check-circle"], FALLBACK="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&q=80&auto=format&fit=crop";
-document.querySelectorAll("img").forEach(function(im){
- im.addEventListener("error",function h(){im.removeEventListener("error",h);if(im.src!==FALLBACK){im.src=FALLBACK;im.alt=(im.alt||"Imagem")+" (ilustrativa)";}});
- if(im.complete&&im.naturalWidth===0&&im.src)im.dispatchEvent(new Event("error"));
-});
-var heads=[].slice.call(document.querySelectorAll("main h2, section h2")).filter(function(h,i,a){return a.indexOf(h)===i;}).slice(0,6);
-heads.forEach(function(h,i){var ic=document.createElement("iconify-icon");ic.setAttribute("icon",ICONS[i%ICONS.length]);ic.setAttribute("aria-hidden","true");h.insertBefore(ic,h.firstChild);});
-if(heads.length>2){
- var sec=document.createElement("section");sec.className="cine-h";sec.setAttribute("aria-label","Percurso da página");
- var label=document.createElement("p");label.className="cine-label";
- label.innerHTML='<iconify-icon icon="'+ICONS[0]+'" aria-hidden="true"></iconify-icon> Percurso — role para atravessar';
- var track=document.createElement("div");track.className="cine-track";
- heads.forEach(function(h,i){
-  var a=document.createElement("a");a.className="cine-panel";
-  var host=h.closest("section[id],div[id]");a.href=host?("#"+host.id):"#";
-  a.innerHTML='<span class="n">0'+(i+1)+' / 0'+heads.length+'</span><iconify-icon icon="'+ICONS[i%ICONS.length]+'" aria-hidden="true"></iconify-icon>';
-  var t=document.createElement("span");t.className="t";t.textContent=h.textContent.replace(/\s+/g," ").trim();a.appendChild(t);track.appendChild(a);
- });
- sec.appendChild(label);sec.appendChild(track);
- var hero=document.querySelector(".hero,.cover")||document.querySelector("main");
- if(hero&&hero.parentNode)hero.parentNode.insertBefore(sec,hero.nextSibling);else document.querySelector("main").prepend(sec);
-}
-if(!window.gsap||!window.ScrollTrigger)return;
-gsap.registerPlugin(ScrollTrigger);
-var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(reduced)return;
-var hero=document.querySelector(".hero,.cover");
-if(hero){
- var himgs=hero.querySelectorAll("img:not([src*=logo])");
- var tl=gsap.timeline({scrollTrigger:{trigger:hero,start:"top top",end:"+=55%",scrub:1,pin:true,anticipatePin:1}});
- tl.to(hero.querySelector("h1"),{yPercent:-12,opacity:.25,ease:"none"},0);
- if(himgs.length)tl.fromTo(himgs,{scale:1.12},{scale:1,yPercent:4,ease:"none"},0);
-}
-var track=document.querySelector(".cine-track"),cine=document.querySelector(".cine-h");
-if(track&&cine){
- gsap.to(track,{x:function(){return -Math.max(0,track.scrollWidth-innerWidth+40);},ease:"none",
-  scrollTrigger:{trigger:cine,start:"top 18%",end:function(){return "+="+(track.scrollWidth-innerWidth+400);},scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
-}
-gsap.utils.toArray("main section h2, main .case, main .pack, main .clause, main article").forEach(function(el){
- gsap.fromTo(el,{y:44,opacity:0},{y:0,opacity:1,duration:.9,ease:"power3.out",
-  scrollTrigger:{trigger:el,start:"top 88%",once:true}});
-});
-gsap.utils.toArray("main figure img, main .imgbox img").forEach(function(im){
- if(hero&&hero.contains(im))return;
- gsap.fromTo(im,{scale:1.14,yPercent:-4},{scale:1.14,yPercent:4,ease:"none",
-  scrollTrigger:{trigger:im.closest("figure,.imgbox")||im,start:"top bottom",end:"bottom top",scrub:1}});
-});
-addEventListener("load",function(){ScrollTrigger.refresh();});
-})();
-</script>
-<script id="yt-fix-guard-js">(function(){
-function force(el){if(parseFloat(getComputedStyle(el).opacity)<0.99){el.style.setProperty('opacity','1','important');el.style.setProperty('transform','none','important');}}
-function sweep(){document.querySelectorAll('h1,h2,footer,.sale,.sale h2,.board h2,.hero > *').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)force(el);});}
-window.addEventListener('load',function(){setTimeout(sweep,1500);setTimeout(sweep,3200);if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh();sweep();},400);});
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setTimeout(function(){force(e.target);},1100);});},{threshold:.15});
-document.querySelectorAll('h2,article,.card,.dish,.item,.sale,footer').forEach(function(el){io.observe(el);});}
-})();</script><script id="yt-app-js">(function(){
+
+<script id="yt-app-js">(function(){
 "use strict";
-if(window.ScrollTrigger){try{ScrollTrigger.getAll().forEach(function(t){t.kill();});}catch(e){}}
-document.querySelectorAll('*').forEach(function(el){if(el.style&&(el.style.opacity||el.style.transform)){el.style.opacity='';el.style.transform='';}});
-var wrap=document.querySelector('.wrap')||document.querySelector('main')||document.body;
-var hero=wrap.querySelector('.hero');
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 1. Kill every scroll-era tween (delayed/scrub/from) so nothing re-renders opacity later.
+      Click-triggered tweens created after this point are unaffected. */
+if(window.gsap){try{gsap.globalTimeline.clear();}catch(e){}}
+if(window.ScrollTrigger&&ScrollTrigger.getAll){try{ScrollTrigger.getAll().forEach(function(t){t.kill();});}catch(e){}}
+document.querySelectorAll(".pin-spacer").forEach(function(p){while(p.firstChild)p.parentNode.insertBefore(p.firstChild,p);p.remove();});
+document.querySelectorAll(".cine-strip,.cine-progress,#cine-progress,.yt-cine-progress,.bench-rail").forEach(function(el){el.remove();});
+/* 2. Collect screens: top-level sections in document order (never nested, never duplicated).
+      Hero counts once; sale/footer inside a section stay inside that section. */
+function topLevel(el){var p=el.parentElement;while(p){if(p.tagName==="SECTION")return false;p=p.parentElement;}return true;}
+var secs=Array.prototype.slice.call(document.querySelectorAll("section")).filter(function(s){
+ return topLevel(s)&&!s.classList.contains("cine-h")&&!s.classList.contains("yt-cine-chapter")&&s.textContent.trim().length>0;});
+var hero=document.querySelector(".hero");
 var screens=[];
-if(hero)screens.push({el:hero,label:'Início'});
-wrap.querySelectorAll(':scope > section').forEach(function(s,i){
- var h=s.querySelector('h2');var lab=h?h.textContent.trim().split(/\s+/).slice(0,2).join(' '):('Passo '+(i+2));
- if(s.id==='demo'||/demonstra|pedir|agendar|reserva|monte/i.test(s.textContent.slice(0,300)))lab='Pedir';
- screens.push({el:s,label:lab});
+if(hero&&hero.tagName!=="SECTION"&&topLevel(hero))screens.push({el:hero,label:"Início"});
+secs.forEach(function(s){
+ var lab=null;
+ if(s.querySelector(".sale")||s.classList.contains("sale"))lab="Quero";
+ else if(s.id==="demo"||s.querySelector("#demo,form"))lab="Pedir";
+ else{var h=s.querySelector("h1,h2");lab=h?h.textContent.trim().replace(/\s+/g," ").split(" ").slice(0,2).join(" "):"Passo";}
+ if(hero&&s.contains(hero))lab="Início";
+ screens.push({el:s,label:lab||"Passo"});
 });
-var sale=wrap.querySelector('.sale');if(sale)screens.push({el:sale,label:'Quero'});
-var footer=wrap.querySelector('footer');if(footer)screens.push({el:footer,label:'Info'});
-if(screens.length<2)return;
-/* top bar with real logo slot (img injected when brand known) */
-var brandEl=wrap.querySelector('.brand,.logo,header h1,header .name');
-var brandName=brandEl?brandEl.textContent.trim().split('\n')[0]:document.title.split('—')[0].trim();
-var top=document.createElement('div');top.className='yt-top';
-var logo=document.createElement('img');logo.className='yt-logo';logo.alt='Logo '+brandName;
-var logoSrc=document.documentElement.getAttribute('data-brand-logo');
-var handle=document.documentElement.getAttribute('data-brand-handle');
-if(logoSrc){logo.src=logoSrc;}
-else{logo.remove();logo=document.createElement('a');logo.className='yt-logo';logo.style.cssText='display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;text-decoration:none';logo.textContent=brandName.replace(/[^A-Za-zÀ-ÿ ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0];}).join('').toUpperCase();if(handle){logo.href='https://www.instagram.com/'+handle;logo.target='_blank';logo.rel='noopener';logo.title='Instagram @'+handle+' — logo real no perfil';}}
-var bt=document.createElement('div');bt.className='yt-brand';bt.textContent=brandName;
-var bs=document.createElement('small');bs.textContent='toque nos passos abaixo';bt.appendChild(bs);
-var count=document.createElement('div');count.className='yt-stepcount';
+var sale=document.querySelector(".sale");
+if(sale&&!screens.some(function(sc){return sc.el.contains(sale);})){screens.push({el:sale,label:"Quero"});}
+var footer=document.querySelector("footer");
+if(footer&&!screens.some(function(sc){return sc.el.contains(footer);})){screens.push({el:footer,label:"Info"});}
+if(screens.length<2)return; /* leave page as normal scroll, no CSS lock */
+/* dedupe labels for nav clarity */
+var seen={};screens.forEach(function(sc){if(seen[sc.label]){seen[sc.label]++;sc.label=sc.label+" "+seen[sc.label];}else seen[sc.label]=1;});
+/* 3. Clear inline animation end-states inside screens (source inline styles restore via CSS) */
+screens.forEach(function(sc){
+ sc.el.querySelectorAll("*").forEach(function(el){
+  if(el.style){el.style.opacity="";el.style.transform="";el.style.visibility="";el.style.filter="";el.style.clipPath="";}
+ });
+ if(sc.el.style){sc.el.style.opacity="";sc.el.style.transform="";}
+});
+document.querySelectorAll("[data-count]").forEach(function(el){el.textContent=el.getAttribute("data-count");});
+/* 4. Build app shell */
+var brandEl=document.querySelector("header .brand,header .logo,.brand,.logo,header h1");
+var brandName=brandEl?brandEl.textContent.trim().split("\n")[0].trim():document.title.split("—")[0].trim();
+if(!brandName)brandName=document.title;
+var top=document.createElement("div");top.className="yt-top";
+var logoSrc=document.documentElement.getAttribute("data-brand-logo");
+var handle=document.documentElement.getAttribute("data-brand-handle");
+var logo;
+if(logoSrc){logo=document.createElement("img");logo.className="yt-logo";logo.alt="Logo "+brandName;logo.src=logoSrc;}
+else{logo=document.createElement("a");logo.className="yt-logo";
+ logo.style.cssText="display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;text-decoration:none";
+ logo.textContent=brandName.replace(/[^A-Za-zÀ-ÿ ]/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase()||"YT";
+ if(handle){logo.href="https://www.instagram.com/"+handle;logo.target="_blank";logo.rel="noopener";logo.title="Instagram @"+handle;}}
+var bt=document.createElement("div");bt.className="yt-brand";bt.textContent=brandName;
+var bs=document.createElement("small");bs.textContent="toque nos passos abaixo";bt.appendChild(bs);
+var count=document.createElement("div");count.className="yt-stepcount";count.setAttribute("aria-live","polite");
 top.appendChild(logo);top.appendChild(bt);top.appendChild(count);
-var app=document.createElement('div');app.className='yt-app';app.setAttribute('role','region');app.setAttribute('aria-label','Navegação por passos');
-wrap.parentNode.insertBefore(top,wrap);wrap.parentNode.insertBefore(app,wrap);
-screens.forEach(function(sc){var d=document.createElement('div');d.className='yt-screen';d.appendChild(sc.el);app.appendChild(d);sc.box=d;});
-/* hide leftover long-scroll content */
-Array.prototype.slice.call(wrap.children).forEach(function(el){if(el.tagName!=='HEADER')el.style.display='none';});
-wrap.style.display='none';
-var nav=document.createElement('nav');nav.className='yt-nav';nav.setAttribute('aria-label','Passos');
-var pn=document.createElement('div');pn.className='yt-prevnext';
+var app=document.createElement("div");app.className="yt-app";app.setAttribute("role","region");app.setAttribute("aria-label","Navegação por passos");
+var concept=document.querySelector(".concept");
+var anchor=concept||document.body.firstChild;
+document.body.insertBefore(top,anchor.nextSibling||null);
+document.body.insertBefore(app,top.nextSibling||null);
+screens.forEach(function(sc){var d=document.createElement("div");d.className="yt-screen";d.appendChild(sc.el);app.appendChild(d);sc.box=d;});
+/* hide leftover long-scroll originals (headers/navs/marquee/fab) but keep concept bar + app */
+Array.prototype.slice.call(document.body.children).forEach(function(el){
+ if(el===app||el===top||el===concept||el.tagName==="SCRIPT"||el.tagName==="STYLE")return;
+ if(el.querySelector&&el.querySelector(".yt-screen"))return;
+ el.style.display="none";
+});
+document.body.classList.add("yt-on");
+var nav=document.createElement("nav");nav.className="yt-nav";nav.setAttribute("aria-label","Passos");
+var pn=document.createElement("div");pn.className="yt-prevnext";
 pn.innerHTML='<button type="button" aria-label="Passo anterior">← Voltar</button><button type="button">Avançar →</button>';
-var prog=document.createElement('div');prog.className='yt-progress';
+var prog=document.createElement("div");prog.className="yt-progress";
 document.body.appendChild(prog);document.body.appendChild(pn);document.body.appendChild(nav);
-var cur=0,busy=false;
-screens.forEach(function(sc,i){var b=document.createElement('button');b.type='button';b.textContent=sc.label;b.addEventListener('click',function(){go(i);});nav.appendChild(b);sc.btn=b;});
-function show(i,dir){
- screens.forEach(function(sc,j){sc.box.style.display=j===i?'block':'none';sc.btn.setAttribute('aria-current',j===i?'true':'false');});
- count.textContent=(i+1)+' / '+screens.length;
- prog.style.width=((i+1)/screens.length*100)+'%';
- pn.children[0].style.visibility=i===0?'hidden':'visible';
- pn.children[1].textContent=i===screens.length-1?'Recomeçar ↺':'Avançar →';
- screens[i].box.scrollTop=0;
- if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  gsap.fromTo(screens[i].box,{x:60*dir,opacity:0,scale:.985},{x:0,opacity:1,scale:1,duration:.55,ease:'power3.out',clearProps:'transform,opacity'});
-  gsap.fromTo(screens[i].box.querySelectorAll('h1,h2,.cta,.btn,article,.card,.dish,.item'),{y:26,opacity:0},{y:0,opacity:1,duration:.6,stagger:.05,ease:'power3.out',clearProps:'transform,opacity',overwrite:true});
- }
+var cur=0,token=0;
+screens.forEach(function(sc,i){var b=document.createElement("button");b.type="button";b.textContent=sc.label;
+ b.addEventListener("click",function(){go(i);});nav.appendChild(b);sc.btn=b;});
+function forceVisible(sc){
+ if(window.gsap){try{gsap.killTweensOf(sc.box);gsap.killTweensOf(sc.box.querySelectorAll("*"));}catch(e){}}
+ sc.box.style.opacity="";sc.box.style.transform="";
+ sc.box.querySelectorAll("*").forEach(function(el){if(el.style&&(el.style.opacity||el.style.transform)){el.style.opacity="";el.style.transform="";}});
 }
-function go(i){if(busy)return;var n=Math.max(0,Math.min(screens.length-1,i));var dir=n>=cur?1:-1;cur=n;show(cur,dir);try{history.replaceState(null,'','#passo-'+(cur+1));}catch(e){}}
-pn.children[0].addEventListener('click',function(){go(cur-1);});
-pn.children[1].addEventListener('click',function(){go(cur===screens.length-1?0:cur+1);});
-document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
-var tx=null;
-app.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
-app.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1));},{passive:true});
-document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
- var id=a.getAttribute('href').slice(1);if(!id||id.indexOf('passo-')===0)return;
+function show(i,dir){
+ token++;var my=token;
+ screens.forEach(function(sc,j){
+  if(j!==i){forceVisible(sc);sc.box.style.display="none";}
+  sc.btn.setAttribute("aria-current",j===i?"true":"false");
+ });
+ var sc=screens[i];sc.box.style.display="block";sc.box.scrollTop=0;
+ count.textContent=(i+1)+" / "+screens.length;
+ prog.style.width=((i+1)/screens.length*100)+"%";
+ pn.children[0].style.visibility=i===0?"hidden":"visible";
+ pn.children[1].textContent=i===screens.length-1?"Recomeçar ↺":"Avançar →";
+ if(sc.btn.scrollIntoView)sc.btn.scrollIntoView({block:"nearest",inline:"center",behavior:reduced?"auto":"smooth"});
+ if(window.gsap&&!reduced){
+  var kids=Array.prototype.slice.call(sc.box.querySelectorAll("h1,h2,.cta,.btn,article,.card,.dish,.item")).slice(0,14);
+  gsap.fromTo(sc.box,{x:56*dir,opacity:0},{x:0,opacity:1,duration:.5,ease:"power3.out",overwrite:"auto",clearProps:"transform,opacity"});
+  if(kids.length)gsap.fromTo(kids,{y:24},{y:0,duration:.55,stagger:.045,ease:"power3.out",overwrite:"auto",clearProps:"transform"});
+  /* safety: even if rAF stalls (hidden tab), content ends visible */
+  setTimeout(function(){if(my===token)forceVisible(sc);},1100);
+ }
+ try{window.dispatchEvent(new Event("resize"));}catch(e){}
+}
+function go(i){
+ var n=Math.max(0,Math.min(screens.length-1,i));if(n===cur&&screens[cur].box.style.display==="block")return;
+ var dir=n>=cur?1:-1;cur=n;show(cur,dir);
+ try{history.replaceState(null,"","#passo-"+(cur+1));}catch(e){}
+}
+pn.children[0].addEventListener("click",function(){go(cur-1);});
+pn.children[1].addEventListener("click",function(){go(cur===screens.length-1?0:cur+1);});
+document.addEventListener("keydown",function(e){
+ var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
+ if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);
+});
+var tx=null,ty=null;
+app.addEventListener("touchstart",function(e){
+ if(e.target.closest("input,textarea,select,[data-noswipe],.cine-track,[class*=track],[class*=rail],[class*=carousel]")){tx=null;return;}
+ tx=e.touches[0].clientX;ty=e.touches[0].clientY;
+},{passive:true});
+app.addEventListener("touchend",function(e){
+ if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;ty=null;
+ if(Math.abs(dx)>72&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1));
+},{passive:true});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){
+ var id=a.getAttribute("href").slice(1);if(!id||id.indexOf("passo-")===0)return;
  var t=document.getElementById(id);if(!t)return;
  for(var i=0;i<screens.length;i++){if(screens[i].box.contains(t)){e.preventDefault();go(i);return;}}
 });});
-var m=location.hash.match(/passo-(\d+)/);cur=m?Math.min(screens.length-1,parseInt(m[1],10)-1):0;show(cur,1);
+var m=location.hash.match(/passo-(\d+)/);
+cur=m?Math.max(0,Math.min(screens.length-1,parseInt(m[1],10)-1)):0;
+show(cur,1);
+window.__ytApp={screens:screens.length,go:go};
 })();</script></body></html>
