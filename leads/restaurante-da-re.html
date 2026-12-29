@@ -1,190 +1,312 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Restaurante da Rê — Águas da Prata — SP | Conceito Yang Tech</title><meta name="description" content="Conceito de site criado pela Yang Tech para Restaurante da Rê. Ainda não é o site oficial. Fotos ilustrativas.">
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Restaurante da Rê — almoço caseiro em Águas da Prata · conceito Yang Tech</title>
+<meta name="description" content="Conceito demonstrativo Yang Tech para o Restaurante da Rê (Águas da Prata · SP): cardápio do dia, marmitex com horário de retirada e reserva de mesa na janela do almoço, 11h–14h. Não é o site oficial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,600&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Work+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3e9d7;--ink:#3a2417;--acc:#9a4a1f;--acc2:#5c6b3c;--r:10px}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Work Sans',sans-serif;line-height:1.55;padding-bottom:118px}
-.concept{position:sticky;top:0;z-index:40;background:#111;color:#fff;text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.04em;padding:.55rem 1rem}
-.wrap{max-width:960px;margin:0 auto;padding:0 1.1rem}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0}
-.brand{font-family:'Fraunces',serif;font-size:1.25rem}nav a{color:inherit;text-decoration:none;font-weight:700;margin-left:1rem;font-size:.92rem}
-.hero{padding:1.2rem 0 2.4rem}.kicker{text-transform:uppercase;font-size:.78rem;font-weight:800;letter-spacing:.18em;color:var(--acc)}
-.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.5rem,9vw,4.6rem);line-height:1.02;margin:.6rem 0}
-.hero p.lead{font-size:1.12rem;max-width:34rem}
-figure{margin:1.6rem 0 0}figure img{width:100%;height:min(58vw,460px);object-fit:cover;display:block;border-radius:var(--r)}
-figcaption{font-size:.78rem;opacity:.75;padding:.45rem 0}
-.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:var(--r);padding:.95rem 1.5rem;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;font-family:inherit}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid currentColor}
-.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
-section{padding:2.6rem 0}h2{font-family:'Fraunces',serif;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;margin-bottom:.8rem}
-.row{display:grid;grid-template-columns:1fr;gap:.2rem;padding:1.05rem 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
-.row b{font-family:'Fraunces',serif;font-size:1.18rem}@media(min-width:700px){.row{grid-template-columns:280px 1fr;gap:2rem}}
-.split{display:grid;gap:1.4rem}@media(min-width:760px){.split{grid-template-columns:1.1fr .9fr;align-items:start}}
-.split img{width:100%;height:320px;object-fit:cover;border-radius:var(--r);display:block}
-.panel{border-radius:var(--r);padding:1.2rem;background:color-mix(in srgb,var(--bg) 82%,var(--ink) 8%);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-.item{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.85rem 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.item small{display:block;opacity:.75}
-.qty{display:flex;align-items:center;gap:.55rem;flex:none}.qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--acc);background:transparent;color:inherit;font-size:1.15rem;font-weight:800;cursor:pointer}
-.qty output{min-width:1.4rem;text-align:center;font-weight:800;font-size:1.05rem}
-label{display:block;font-weight:700;margin:.9rem 0 .3rem;font-size:.92rem}
-input,select,textarea{width:100%;padding:.8rem;border-radius:calc(var(--r) / 2 + 4px);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);background:var(--bg);color:var(--ink);font:inherit}
-.modes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}.modes button{padding:.6rem 1rem;border-radius:999px;border:2px solid var(--acc2);background:transparent;color:inherit;font-weight:800;cursor:pointer;font-family:inherit}
-.modes button[aria-pressed="true"]{background:var(--acc2);color:#fff}
-#resumo{white-space:pre-wrap;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:var(--r);padding:1rem;margin:1rem 0;font-size:.95rem;min-height:4.5rem}
-.sale{position:fixed;left:.7rem;right:.7rem;bottom:.7rem;z-index:50;background:#111;color:#fff;border-radius:16px;padding:.85rem 1rem;display:flex;gap:.8rem;align-items:center;justify-content:space-between;box-shadow:0 14px 40px #0006}
-.sale p{font-size:.85rem;line-height:1.35}.sale a{flex:none;background:#25d366;color:#062b16;font-weight:900;text-decoration:none;padding:.8rem 1.05rem;border-radius:12px}
-.sale a.mail{background:#fff;color:#111}
-footer{padding:2.4rem 0 1rem;font-size:.92rem;opacity:.92}footer a{color:inherit}
-.reveal{opacity:0;transform:translateY(26px)}
-.hero{border-bottom:10px solid #6b4429}.kicker{color:var(--acc2);letter-spacing:.22em}
-</style><style id="yt-mobile-v2">
-@media(max-width:700px){
-html,body{overflow-x:clip!important;max-width:100vw}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
-*,*::before,*::after{box-sizing:border-box}img,video,iframe,canvas,svg{max-width:100%!important}img,video{height:auto}iframe{width:100%}
-h1{font-size:clamp(2.1rem,11.5vw,4rem)!important;line-height:.98!important;overflow-wrap:break-word;hyphens:auto}
-h2{font-size:clamp(1.65rem,8vw,2.6rem)!important;line-height:1.05!important;overflow-wrap:break-word}
-h3{font-size:clamp(1.15rem,5.5vw,1.6rem)!important;line-height:1.15!important}
-p,li{font-size:max(16px,1em);line-height:1.6}
-a,button,[role=button],input,select,textarea,label{min-height:44px}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-input,select,textarea{font-size:16px!important;max-width:100%}
-nav,header{flex-wrap:wrap!important;max-width:100vw}nav a,header a{padding-top:10px;padding-bottom:10px}
-[class*=grid i],[class*=cards i],[class*=columns i]{grid-template-columns:1fr!important}
-[class*=hero i]{min-height:auto!important}
-section,main,article,footer{max-width:100vw}
-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{overflow-x:auto;max-width:100%}
-[class*=person i] img,[class*=team i] img,[class*=avatar i] img,[class*=portrait i] img,[class*=people i] img{width:100%!important;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:18px}
-.yt-sell{left:12px!important;right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-width:none!important;max-height:42svh;overflow:auto}
-.yt-nav{bottom:calc(70px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
-.yt-top{bottom:calc(132px + env(safe-area-inset-bottom))!important;right:12px!important}
-.yt-sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99997;display:flex;gap:8px}
-.yt-sticky-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:16px;background:#111;color:#fff!important;text-decoration:none;font:700 15px/1.2 system-ui,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.35);text-align:center}
-.yt-sticky-cta a:last-child{background:#25d366;color:#062b16!important}
-*{backdrop-filter:none!important}
+:root{--bg:#f6ecdb;--ink:#38220f;--terra:#9a4a1f;--terra-d:#7c3a15;--olive:#5c6b3c;--board:#26331f;--chalk:#f2ecd9;--soft:#ecdcc0;--card:#fff8ec;--line:rgba(56,34,15,.18);--wa:#128c4b}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip;max-width:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+img{max-width:100%;height:auto;display:block}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-radius:6px}
+.concept{background:#241608;color:#f0dfc2;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.concept b{color:#e8b36a}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:2px solid var(--ink)}
+.brand{font:900 23px/1.05 "Fraunces",serif}
+.brand small{display:block;font:700 10px "Work Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-top:4px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-weight:800;font-size:13.5px;text-decoration:none;padding:11px 12px;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:42px 0 0}
+.clock{display:inline-flex;gap:10px;align-items:center;background:var(--board);color:var(--chalk);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;border-radius:99px}
+.clock b{color:#e8b36a}
+h1{font:900 clamp(40px,11vw,84px)/1.02 "Fraunces",serif;margin:20px 0 16px;max-width:14ch;overflow-wrap:break-word}
+h1 em{color:var(--terra);font-style:italic;font-weight:600}
+.lede{font-size:17px;max-width:50ch;color:rgba(56,34,15,.87)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--terra);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:99px;box-shadow:0 12px 28px rgba(154,74,31,.3)}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.meta span{font-size:13px;font-weight:700;background:var(--soft);border:1px solid var(--line);padding:8px 13px;border-radius:99px}
+figure{margin-top:30px}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+figcaption{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.62;margin-top:8px}
+section{padding:56px 0 6px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+h2{font:900 clamp(31px,8.5vw,52px)/1.08 "Fraunces",serif;margin:10px 0 12px;overflow-wrap:break-word}
+.sub{color:rgba(56,34,15,.85);max-width:58ch;margin-bottom:24px}
+/* lousa do dia */
+.board{background:var(--board);color:var(--chalk);border-radius:24px;padding:30px 22px;border:6px solid #4a3421}
+.board .kicker{color:#e8b36a}
+.board h2{color:#fff;margin-top:8px}
+.board .note{font-size:14.5px;opacity:.85;max-width:52ch;margin-bottom:20px}
+.dish{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px dashed rgba(242,236,217,.35)}
+.dish:last-of-type{border-bottom:0}
+.dish h3{font:600 20px "Fraunces",serif}
+.dish p{font-size:14px;opacity:.82}
+.dish .tag{flex:none;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e8b36a;border:1px solid rgba(232,179,106,.6);padding:6px 10px;border-radius:99px}
+/* modos */
+.modes{display:grid;gap:14px}
+.modes article{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px}
+.modes .n{font:900 15px "Fraunces",serif;color:#fff;background:var(--olive);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
+.modes h3{font:600 23px "Fraunces",serif;margin-bottom:5px}
+.modes p{font-size:15px;color:rgba(56,34,15,.86)}
+/* dor */
+.pain{display:grid;gap:14px}
+.pain article{background:var(--soft);border-radius:22px;padding:22px}
+.pain h3{font-size:17px;margin-bottom:6px}
+.pain p{font-size:15px;color:rgba(56,34,15,.88)}
+.pain .fix{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(56,34,15,.3);font-weight:700}
+.pain .fix b{color:var(--terra-d)}
+/* demo */
+.demo{background:linear-gradient(180deg,var(--card),var(--soft));border:1.5px solid var(--line);border-radius:28px;padding:28px 18px}
+.demo h2{margin-top:0}
+fieldset{border:0;padding:0}
+legend,.fld>span{display:block;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:11px 17px;min-height:48px;border-radius:99px;font-weight:700;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.item strong{font-size:15.5px}
+.item small{display:block;opacity:.72;font-size:13px}
+.qty{display:flex;align-items:center;gap:10px;flex:none}
+.qty button{width:46px;height:46px;border-radius:50%;border:2px solid var(--terra);background:transparent;color:var(--terra-d);font-size:20px;font-weight:800}
+.qty output{min-width:26px;text-align:center;font-weight:800;font-size:18px}
+.item.sel{outline:2px solid var(--terra)}
+.fld{display:block}
+.fld input,.fld textarea{display:block;width:100%;max-width:100%;padding:14px;border:1.5px solid rgba(56,34,15,.32);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:16px;min-height:52px}
+.row{display:grid;grid-template-columns:1fr;gap:0 12px}
+.hint{font-size:13.5px;margin-top:8px;color:var(--olive);font-weight:700}
+.summary{background:#241608;color:#f0dfc2;border-radius:20px;padding:20px;margin-top:26px;font-size:15px;overflow-wrap:anywhere}
+.summary h3{font:600 21px "Fraunces",serif;margin-bottom:10px;color:#e8b36a}
+.summary .muted{opacity:.65}
+.summary li{margin-left:18px;margin-bottom:3px}
+.err{display:none;background:#f6e0d2;border:1.5px solid var(--terra);color:var(--terra-d);font-weight:700;border-radius:14px;padding:13px 16px;margin-top:16px;font-size:15px}
+.err.show{display:block}
+.send{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--wa);color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:18px 16px;min-height:58px;border-radius:99px;margin-top:16px;width:100%;border:0}
+.fine{font-size:12.5px;opacity:.72;margin-top:12px;text-align:center}
+.visit{display:grid;gap:0}
+.visit div{display:grid;gap:2px;padding:15px 0;border-bottom:1px solid var(--line)}
+.visit b{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra-d)}
+.sale{background:#241608;color:#f0dfc2;border-radius:24px;padding:36px 22px;text-align:center;margin:20px 0 8px}
+.sale .tag{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#e8b36a;font-weight:800}
+.sale h2{color:#fff}
+.sale p{opacity:.89;max-width:50ch;margin:0 auto 22px}
+.sale a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:#e8b36a;color:#241608;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:99px}
+.sale .remove{display:block;margin-top:16px;font-size:13px;opacity:.78;text-decoration:underline;background:none;color:#f0dfc2;padding:8px}
+footer{padding:28px 0 40px;font-size:12.5px;opacity:.78;line-height:1.7}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;max-width:560px;margin-inline:auto}
+.sticky a{flex:1;display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 10px;border-radius:16px;background:var(--ink);color:#f6ecdb;text-decoration:none;font-weight:800;font-size:15px;text-align:center;box-shadow:0 14px 36px rgba(36,22,8,.4)}
+.sticky a:last-child{background:var(--wa);color:#fff}
+@media(min-width:700px){
+ figure img{aspect-ratio:16/8}
+ .modes{grid-template-columns:repeat(3,1fr)}
+ .pain{grid-template-columns:repeat(3,1fr)}
+ .row{grid-template-columns:1fr 1fr}
+ .demo{padding:42px}
+ .visit div{grid-template-columns:220px 1fr;gap:24px}
+ body{padding-bottom:0}.sticky{display:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body>
-<div class="concept">Conceito Yang Tech — ainda não é o site oficial de Restaurante da Rê. Fotos ilustrativas.</div>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<div class="concept"><span>Conceito demonstrativo · <b>Yang Tech</b></span><span>não é o site oficial</span></div>
 <div class="wrap">
-<header class="top"><div class="brand">Restaurante da Rê</div><nav><a href="#servicos">Serviços</a><a href="#sistema">Pedir / reservar</a><a href="#visite">Visite</a></nav></header>
+<header>
+ <div class="brand">Restaurante da Rê<small>Comida caseira · Águas da Prata · SP</small></div>
+ <nav><a href="#cardapio">Cardápio do dia</a><a href="#demo">Pedir / reservar</a><a href="#visite">Visite</a></nav>
+</header>
 <div class="hero">
-<p class="kicker">Restaurante · Águas da Prata — SP</p>
-<h1 class="reveal">Almoço de casa, no centro da Prata.</h1>
-<p class="lead reveal">Comida de almoço servida no ritmo da cidade pequena: reserve a mesa ou encomende a marmita do dia.</p>
-<div class="cta-row reveal"><a class="btn" href="#sistema">Usar o sistema de demonstração</a><a class="btn ghost" href="tel:+5519981834465">Ligar: +55 19 98183-4465</a></div>
-<figure class="reveal"><img src="https://images.unsplash.com/photo-1466978913421-501180b1ec31?q=80&w=1400&auto=format&fit=crop" alt="Foto ilustrativa de Restaurante"><figcaption>Foto ilustrativa (Unsplash) — não é foto real do estabelecimento.</figcaption></figure>
+ <span class="clock">Almoço <b>11h–14h</b> · todos os dias</span>
+ <h1>Almoço de casa, <em>sem disputar o telefone.</em></h1>
+ <p class="lede">Comida caseira no centro da Prata, numa janela curta: três horas de buffet por quilo e marmitex com a mesma equipe. Neste conceito, o cardápio do dia fica na página e o pedido chega resumido — a cozinha só cozinha.</p>
+ <div class="cta-row"><a class="cta" href="#demo">Pedir marmitex / reservar mesa</a><a class="cta ghost" href="tel:+5519981834465">Ligar · (19) 98183-4465</a></div>
+ <div class="meta"><span>R. Carlos Costa, 107 — Centro</span><span>Buffet por quilo + marmitex</span><span>Rota Gastronômica do Café</span></div>
+ <figure><img src="https://images.unsplash.com/photo-1466978913421-501180b1ec31?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa de almoço" fetchpriority="high"><figcaption>Foto ilustrativa do Unsplash — não é foto real do restaurante</figcaption></figure>
 </div>
 
-<section id="servicos"><p class="kicker">O que a casa oferece</p><h2>Serviços</h2>
-<div class="row"><b>Almoço diário</b><span>Janela curta de almoço, todos os dias da semana.</span></div>
-<div class="row"><b>Reserva de mesa</b><span>Informe pessoas e horário; a casa confirma.</span></div>
-<div class="row"><b>Marmita para retirar</b><span>Encomende antes e passe só para pegar.</span></div>
-<p style="margin-top:1rem">Valores: <strong>a consultar</strong> diretamente com o estabelecimento. Este conceito não inventa preço, avaliação nem depoimento.</p>
-</section>
-
-<section><div class="split">
-<div><p class="kicker">Como funcionaria</p><h2>Do celular para a cozinha, sem aplicativo</h2>
-<p>O cliente monta o pedido ou a reserva nesta página, confere o resumo e envia pelo WhatsApp do próprio negócio. A casa confirma disponibilidade, valor e prazo na conversa — nenhum pagamento acontece aqui.</p>
-<p style="margin-top:.8rem">Para o negócio, o ganho é organização: pedidos chegam completos, com nome, itens, quantidades, modo de entrega e horário, em vez de mensagens soltas no meio do movimento.</p></div>
-<figure style="margin:0"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1000&auto=format&fit=crop" alt="Foto ilustrativa complementar"><figcaption>Foto ilustrativa (Unsplash).</figcaption></figure>
+<section id="cardapio"><div class="board">
+ <p class="kicker">Lousa do dia · demonstração</p>
+ <h2>Cardápio de hoje</h2>
+ <p class="note">Assim a lousa ficaria na página: a casa atualiza os pratos do dia e o cliente decide antes de chamar. Os itens abaixo são a estrutura de exemplo — prato real do dia, só a casa confirma.</p>
+ <div class="dish"><div><h3>Buffet por quilo</h3><p>Comida caseira servida no salão, no ritmo da cidade.</p></div><span class="tag">11h–14h</span></div>
+ <div class="dish"><div><h3>Marmitex do dia</h3><p>Para retirar no horário combinado, sem esperar na fila do buffet.</p></div><span class="tag">Retirada</span></div>
+ <div class="dish"><div><h3>Mignon Suíno Aromas de Café</h3><p>Prato com que a casa participou da Rota Gastronômica do Café do Festival do Café e Gastronomia de Águas da Prata.</p></div><span class="tag">Festival</span></div>
+ <p class="note" style="margin:18px 0 0">Valores a consultar direto com a casa — nenhum preço é afirmado neste conceito.</p>
 </div></section>
 
-<section id="sistema"><p class="kicker">Demonstração funcional</p><h2>Reserva de mesa e encomenda de marmita do almoço</h2>
-<p>Selecione os itens, ajuste as quantidades, complete os dados e envie. O resumo é montado na hora e abre no WhatsApp de Restaurante da Rê (+55 19 98183-4465).</p>
-<div class="panel" style="margin-top:1.2rem">
-<div class="item"><div><strong>Prato do dia (cardápio a confirmar)</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="0" aria-label="Diminuir">−</button><output data-qty="0">0</output><button type="button" data-step="1" data-idx="0" aria-label="Aumentar">+</button></div></div>
-<div class="item"><div><strong>Marmita do dia</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="1" aria-label="Diminuir">−</button><output data-qty="1">0</output><button type="button" data-step="1" data-idx="1" aria-label="Aumentar">+</button></div></div>
-<div class="item"><div><strong>Salada da casa</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="2" aria-label="Diminuir">−</button><output data-qty="2">0</output><button type="button" data-step="1" data-idx="2" aria-label="Aumentar">+</button></div></div>
-<div class="item"><div><strong>Suco natural</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="3" aria-label="Diminuir">−</button><output data-qty="3">0</output><button type="button" data-step="1" data-idx="3" aria-label="Aumentar">+</button></div></div>
-<div class="item"><div><strong>Sobremesa do dia</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="4" aria-label="Diminuir">−</button><output data-qty="4">0</output><button type="button" data-step="1" data-idx="4" aria-label="Aumentar">+</button></div></div>
-<label>Como você quer?</label>
-<div class="modes" id="modes">
-<button type="button" data-mode="Retirada no local" aria-pressed="true">Retirada</button>
-<button type="button" data-mode="Entrega (delivery)" aria-pressed="false">Entrega</button>
-<button type="button" data-mode="Reserva de mesa" aria-pressed="false">Reserva de mesa</button>
-</div>
-<label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Como a casa deve te chamar">
-<label for="quando">Data e horário desejados</label><input id="quando" type="datetime-local">
-<label for="pessoas">Pessoas (se for reserva)</label><input id="pessoas" type="number" min="1" max="30" inputmode="numeric" placeholder="Ex.: 4">
-<label for="endereco">Endereço de entrega (se for delivery)</label><input id="endereco" autocomplete="street-address" placeholder="Rua, número, bairro">
-<label for="obs">Observações</label><textarea id="obs" rows="3" placeholder="Sabores, ponto, alergias, ocasião..."></textarea>
-<label>Resumo do pedido</label>
-<div id="resumo" aria-live="polite"></div>
-<button class="btn" id="enviar" type="button">Enviar pelo WhatsApp do negócio</button>
-<p style="margin-top:.7rem;font-size:.88rem;opacity:.8">Ao enviar, você confirma os dados na conversa. Valor final e disponibilidade são confirmados pela casa.</p>
-</div></section>
-
-<section id="visite"><p class="kicker">Visite</p><h2>Endereço e contato</h2>
-<div class="row"><b>Endereço</b><span>R. Carlos Costa, 107 — Águas da Prata — SP</span></div>
-<div class="row"><b>Telefone</b><span><a href="tel:+5519981834465">+55 19 98183-4465</a></span></div>
-<div class="row"><b>Horário</b><span>Todos os dias, 11h às 14h (segundo a ficha pública)</span></div>
-<div class="row"><b>Como chegar</b><span><a href="https://www.google.com/maps/search/?api=1&query=Restaurante%20da%20R%C3%AA%20R.%20Carlos%20Costa%2C%20107%20%C3%81guas%20da%20Prata%20%E2%80%94%20SP" target="_blank" rel="noopener">Abrir no Google Maps</a></span></div>
+<section>
+ <p class="kicker">Três jeitos de almoçar</p>
+ <h2>Salão, marmitex ou mesa reservada</h2>
+ <div class="modes">
+  <article><span class="n">1</span><h3>Buffet no salão</h3><p>Chegar, servir e almoçar — a página só avisa o horário e o cardápio do dia.</p></article>
+  <article><span class="n">2</span><h3>Marmitex com hora</h3><p>Encomenda antes, com quantidade e horário de retirada. Chegou, pegou, voltou ao trabalho.</p></article>
+  <article><span class="n">3</span><h3>Mesa reservada</h3><p>Turista e peregrino do Caminho da Fé reservam pessoas e horário sem travar o telefone do almoço.</p></article>
+ </div>
+ <figure><img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1000&auto=format&fit=crop" alt="Foto ilustrativa de comida caseira"><figcaption>Foto ilustrativa do Unsplash — não retrata pratos reais da casa</figcaption></figure>
 </section>
 
-<footer>
-<p><strong>Restaurante da Rê</strong> · R. Carlos Costa, 107 — Águas da Prata — SP · +55 19 98183-4465</p>
-<p style="margin-top:.5rem">Página conceito criada pela Yang Tech para demonstração comercial. Ainda não é o site oficial do estabelecimento; fotos ilustrativas do Unsplash; informações de endereço e telefone conforme ficha pública do negócio.</p>
-</footer>
+<section>
+ <p class="kicker">A dor que o sistema resolve</p>
+ <h2>Três horas de almoço, um telefone só</h2>
+ <div class="pain">
+  <article><h3>Buffet e marmitex disputando a equipe</h3><p>Na janela das 11h às 14h, atender mesa, montar marmitex e responder mensagem acontecem ao mesmo tempo.</p><p class="fix"><b>No conceito:</b> marmitex e reserva chegam resumidos, com hora — sem conversa longa no pico.</p></article>
+  <article><h3>Cardápio invisível</h3><p>Quem é de fora não acha o cardápio do dia nem sabe se vale parar — e segue viagem.</p><p class="fix"><b>No conceito:</b> lousa do dia na página, atualizável pela casa.</p></article>
+  <article><h3>Só rede social como endereço</h3><p>Sem site próprio, o restaurante depende do feed para ser encontrado por turista e peregrino.</p><p class="fix"><b>No conceito:</b> endereço, horário, cardápio e pedido num lugar só.</p></article>
+ </div>
+</section>
+
+<section id="demo"><div class="demo">
+ <p class="kicker">Demonstração funcional</p>
+ <h2>Marmitex ou mesa, em um minuto</h2>
+ <p class="sub">Escolha o modo, o horário dentro da janela do almoço e envie. O resumo abre no WhatsApp da casa — nada é cobrado aqui.</p>
+ <form id="form" novalidate>
+ <fieldset><legend>Como você quer almoçar</legend>
+  <div class="chips" id="modos">
+   <button type="button" class="chip" data-v="Marmitex para retirar" aria-pressed="true">Marmitex para retirar</button>
+   <button type="button" class="chip" data-v="Reserva de mesa" aria-pressed="false">Reserva de mesa</button>
+   <button type="button" class="chip" data-v="Buffet no salão (só avisar que vou)" aria-pressed="false">Buffet no salão</button>
+  </div>
+ </fieldset>
+ <div id="itens-box">
+  <fieldset><legend>Quantidade</legend><div id="items"></div></fieldset>
+ </div>
+ <fieldset><legend>Horário (janela do almoço)</legend>
+  <div class="chips" id="horas">
+   <button type="button" class="chip" data-v="11h" aria-pressed="false">11h</button>
+   <button type="button" class="chip" data-v="11h30" aria-pressed="false">11h30</button>
+   <button type="button" class="chip" data-v="12h" aria-pressed="false">12h</button>
+   <button type="button" class="chip" data-v="12h30" aria-pressed="false">12h30</button>
+   <button type="button" class="chip" data-v="13h" aria-pressed="false">13h</button>
+   <button type="button" class="chip" data-v="13h30" aria-pressed="false">13h30</button>
+  </div>
+  <p class="hint" id="hora-hint" aria-live="polite"></p>
+ </fieldset>
+ <div class="row">
+  <label class="fld"><span>Dia</span><input type="date" id="data"></label>
+  <label class="fld"><span>Pessoas (se for mesa)</span><input type="number" id="pessoas" min="1" max="40" inputmode="numeric" placeholder="Ex.: 4"></label>
+ </div>
+ <label class="fld"><span>Seu nome</span><input type="text" id="nome" autocomplete="name" placeholder="Como a casa te chama?"></label>
+ <label class="fld"><span>Observações</span><textarea id="obs" rows="3" maxlength="300" placeholder="Sem cebola, tamanho da marmitex, grupo de peregrinos…"></textarea></label>
+ <div class="summary" aria-live="polite"><h3>Resumo do pedido</h3><div id="summary"></div></div>
+ <p class="err" id="err" role="alert"></p>
+ <button class="send" id="send" type="button">Enviar no WhatsApp da casa →</button>
+ <p class="fine">Demonstração: cardápio do dia, tamanhos e valores são confirmados direto com o Restaurante da Rê.</p>
+ </form>
+</div></section>
+
+<section id="visite">
+ <p class="kicker">Visite</p>
+ <h2>Endereço e contato</h2>
+ <div class="visit">
+  <div><b>Endereço</b><span>R. Carlos Costa, 107 — Centro, Águas da Prata/SP</span></div>
+  <div><b>Telefone</b><span><a href="tel:+5519981834465">+55 19 98183-4465</a></span></div>
+  <div><b>Horário</b><span>Almoço todos os dias, 11h às 14h (ficha pública)</span></div>
+  <div><b>Como chegar</b><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante%20da%20R%C3%AA%20R.%20Carlos%20Costa%2C%20107%20%C3%81guas%20da%20Prata%20SP" target="_blank" rel="noopener">Abrir no Google Maps</a></span></div>
+ </div>
+</section>
+
+<div class="sale">
+ <p class="tag">Conceito Yang Tech · à venda</p>
+ <h2>Esse site pode ser do Restaurante da Rê.</h2>
+ <p>Com cardápio real da semana, fotos da casa, domínio próprio e marmitex/reserva funcionando de verdade — para as três horas de almoço renderem mais, com menos telefone.</p>
+ <a href="https://wa.me/5519999148596?text=Ol%C3%A1%20Tup%C3%A3%21%20Vi%20o%20conceito%20restaurante-da-re%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com Tupã · +55 19 99914-8596</a>
+ <a class="remove" href="https://wa.me/5519999148596?text=Ol%C3%A1%2C%20sou%20do%20Restaurante%20da%20R%C3%AA%20e%20quero%20que%20o%20conceito%20seja%20retirado%20do%20ar." target="_blank" rel="noopener">É da casa e quer o conceito fora do ar? Toque aqui.</a>
 </div>
-
-<div class="sale"><p><strong>Quer este site para o seu negócio?</strong><br>Conceito Yang Tech, pronto para virar oficial.</p>
-<a href="https://wa.me/5519999148596?text=Ol%C3%A1%20Tup%C3%A3%21%20Vi%20o%20conceito%20de%20site%20da%20Yang%20Tech%20para%20Restaurante%20da%20R%C3%AA%20e%20quero%20este%20site." target="_blank" rel="noopener">Quero este site</a>
-<a class="mail" href="mailto:earth.tupa@gmail.com?subject=Quero%20o%20site%20conceito%20%E2%80%94%20Restaurante%20da%20R%C3%AA">E-mail</a></div>
-
+<footer>Conceito demonstrativo criado pela Yang Tech — não é o site oficial do Restaurante da Rê. Dados públicos: R. Carlos Costa, 107 — Centro, Águas da Prata/SP · +55 19 98183-4465 · almoço 11h–14h, buffet por quilo e marmitex conforme ficha e publicações da casa; participação na Rota Gastronômica do Café conforme a prefeitura. Fotos do Unsplash, apenas ilustrativas. Nenhum preço ou avaliação é afirmado nesta página.</footer>
+</div>
+<nav class="sticky" aria-label="Ações rápidas"><a href="#demo">Pedir / reservar</a><a href="https://wa.me/5519981834465" target="_blank" rel="noopener">WhatsApp da casa</a></nav>
 <script src="../vendor/gsap/gsap.min.js"></script>
 <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
 (function(){
 "use strict";
-var BUSINESS="Restaurante da Rê", PHONE="5519981834465";
-var items=["Prato do dia (cardápio a confirmar)","Marmita do dia","Salada da casa","Suco natural","Sobremesa do dia"];
-var mode="Retirada no local";
-var $=function(id){return document.getElementById(id);};
-function fmtDate(v){if(!v)return "";var d=new Date(v);if(isNaN(d))return v;return d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}
-function build(){
-  var lines=["Olá, "+BUSINESS+"! Vim pelo site conceito e quero fazer um pedido/reserva:",""];
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var ITEMS=[
+ ["Marmitex do dia","Tamanho a confirmar — valor a consultar"],
+ ["Marmitex só salada/vegetariana","Se a casa fizer no dia — a confirmar"]
+];
+var box=$("#items"),qtys=ITEMS.map(function(){return 0});
+ITEMS.forEach(function(it,i){
+ var row=document.createElement("div");row.className="item";
+ var left=document.createElement("div");
+ var st=document.createElement("strong");st.textContent=it[0];
+ var sm=document.createElement("small");sm.textContent=it[1];
+ left.appendChild(st);left.appendChild(sm);
+ var q=document.createElement("div");q.className="qty";
+ var minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Diminuir "+it[0]);
+ var out=document.createElement("output");out.textContent="0";
+ var plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.setAttribute("aria-label","Aumentar "+it[0]);
+ minus.addEventListener("click",function(){qtys[i]=Math.max(0,qtys[i]-1);out.textContent=qtys[i];row.classList.toggle("sel",qtys[i]>0);update();});
+ plus.addEventListener("click",function(){qtys[i]=Math.min(60,qtys[i]+1);out.textContent=qtys[i];row.classList.toggle("sel",qtys[i]>0);update();});
+ q.appendChild(minus);q.appendChild(out);q.appendChild(plus);
+ row.appendChild(left);row.appendChild(q);box.appendChild(row);
+});
+var modo="Marmitex para retirar",hora="";
+$$("#modos .chip").forEach(function(c){c.addEventListener("click",function(){
+ $$("#modos .chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
+ c.setAttribute("aria-pressed","true");modo=c.dataset.v;
+ $("#itens-box").style.display=(modo.indexOf("Marmitex")===0)?"":"none";
+ update();
+});});
+$$("#horas .chip").forEach(function(c){c.addEventListener("click",function(){
+ $$("#horas .chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
+ c.setAttribute("aria-pressed","true");hora=c.dataset.v;
+ $("#hora-hint").textContent=(hora==="12h"||hora==="12h30")
+  ?"Horário de pico do almoço — pedir antes ajuda a casa a se organizar."
+  :"Dentro da janela do almoço (11h–14h).";
+ update();
+});});
+var dataEl=$("#data"),hoje=new Date();
+hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());
+dataEl.min=hoje.toISOString().slice(0,10);
+function fmt(v){var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function lines(){
+ var l=["Modo: "+modo];
+ if(modo.indexOf("Marmitex")===0){
   var any=false;
-  items.forEach(function(it,i){var q=parseInt(document.querySelector('[data-qty="'+i+'"]').textContent,10)||0;if(q>0){any=true;lines.push("- "+q+"x "+it+" (valor a consultar)");}});
-  if(!any)lines.push("- (nenhum item selecionado ainda)");
-  lines.push("","Modo: "+mode);
-  var nome=$("nome").value.trim(); if(nome)lines.push("Nome: "+nome);
-  var quando=fmtDate($("quando").value); if(quando)lines.push("Data/horário: "+quando);
-  var pessoas=$("pessoas").value.trim(); if(pessoas)lines.push("Pessoas: "+pessoas);
-  var end=$("endereco").value.trim(); if(end)lines.push("Endereço de entrega: "+end);
-  var obs=$("obs").value.trim(); if(obs)lines.push("Observações: "+obs);
-  lines.push("","Podem confirmar disponibilidade e valor? Obrigado!");
-  return lines.join("\n");
+  ITEMS.forEach(function(it,i){if(qtys[i]>0){any=true;l.push(qtys[i]+"x "+it[0]+" (valor a consultar)");}});
+  if(!any)l.push("(quantidade de marmitex a definir)");
+ }
+ if(dataEl.value)l.push("Dia: "+fmt(dataEl.value));
+ if(hora)l.push("Horário: "+hora);
+ if($("#pessoas").value)l.push("Pessoas: "+$("#pessoas").value);
+ if($("#obs").value.trim())l.push("Observações: "+$("#obs").value.trim());
+ if($("#nome").value.trim())l.push("Nome: "+$("#nome").value.trim());
+ return l;
 }
-function refresh(){$("resumo").textContent=build();}
-document.querySelectorAll("[data-step]").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    var out=document.querySelector('[data-qty="'+btn.getAttribute("data-idx")+'"]');
-    var q=(parseInt(out.textContent,10)||0)+parseInt(btn.getAttribute("data-step"),10);
-    out.textContent=Math.max(0,Math.min(30,q)); refresh();
-  });
+function build(){
+ return "Olá, Restaurante da Rê! Vim pelo site-conceito:\n"+lines().join("\n")+"\nPodem confirmar cardápio do dia e valor? Obrigado!";
+}
+function update(){
+ var l=lines(),box2=$("#summary");box2.textContent="";
+ var ul=document.createElement("ul");
+ l.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
+ box2.appendChild(ul);
+}
+$$("input,textarea").forEach(function(el){el.addEventListener("input",update);});
+$("#send").addEventListener("click",function(){
+ var falta=[];
+ if(modo.indexOf("Marmitex")===0&&!qtys.some(function(q){return q>0}))falta.push("escolha a quantidade de marmitex");
+ if(modo.indexOf("Reserva")===0&&!$("#pessoas").value)falta.push("informe quantas pessoas");
+ if(!hora)falta.push("escolha o horário (11h–13h30)");
+ if(!$("#nome").value.trim())falta.push("informe seu nome");
+ var err=$("#err");
+ if(falta.length){err.textContent="Falta só: "+falta.join("; ")+".";err.classList.add("show");err.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ err.classList.remove("show");
+ window.open("https://wa.me/5519981834465?text="+encodeURIComponent(build()),"_blank","noopener");
 });
-document.querySelectorAll("#modes button").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    document.querySelectorAll("#modes button").forEach(function(b){b.setAttribute("aria-pressed","false");});
-    btn.setAttribute("aria-pressed","true"); mode=btn.getAttribute("data-mode"); refresh();
-  });
-});
-["nome","quando","pessoas","endereco","obs"].forEach(function(id){$ (id).addEventListener("input",refresh);});
-$("enviar").addEventListener("click",function(){
-  window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(build()),"_blank","noopener");
-});
-refresh();
-if(window.gsap){
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray(".reveal").forEach(function(el,i){
-    gsap.to(el,{opacity:1,y:0,duration:.9,delay:i*.08,ease:"power3.out",
-      scrollTrigger:{trigger:el,start:"top 88%"}});
-  });
-  gsap.utils.toArray("section .row, section .panel").forEach(function(el){
-    gsap.from(el,{opacity:0,y:24,duration:.7,ease:"power2.out",
-      scrollTrigger:{trigger:el,start:"top 92%"}});
-  });
-}else{document.querySelectorAll(".reveal").forEach(function(el){el.style.opacity=1;el.style.transform="none";});}
+update();
+if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from(".hero > *",{y:32,opacity:0,duration:.9,stagger:.09,ease:"power3.out"});
+ $$("section").forEach(function(s){gsap.from(s,{y:28,opacity:0,duration:.8,ease:"power2.out",scrollTrigger:{trigger:s,start:"top 90%"}});});
+}
 })();
-</script><script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='↑ Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script></body></html>
+</script>
+</body></html>

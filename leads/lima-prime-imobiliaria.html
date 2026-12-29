@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lima Prime Imobiliária e Corretora de Seguros — conceito Yang Tech</title>
 <meta name="description" content="Conceito demonstrativo Yang Tech para Lima Prime Imobiliária e Corretora de Seguros, Andradas/MG: Catálogo de imóveis + CRM de leads + visitas. Não é o site oficial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,9 +112,40 @@ body.sober .cta,body.sober .chip{border-radius:3px}
  .demo{padding:34px}.kanban{overflow:visible}.col{flex:1;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><style id="yt-mobile-v2">
+</style>
+/* HOT2 — catálogo buscável + CRM + renovação de seguros */
+.hot2-filters{background:var(--dark);color:#f2efe8;border-radius:6px;padding:20px 18px;margin-top:18px;display:grid;gap:16px;min-width:0}
+.hot2-filters h4{font:600 24px var(--serif);letter-spacing:.01em}
+.hot2-filters h4 em{color:var(--acc2)}
+.hot2-search{width:100%;min-height:56px;border:1.5px solid #f2efe855;background:#ffffff14;color:#fff;border-radius:4px;padding:14px 16px;font:inherit;font-size:16px}
+.hot2-search::placeholder{color:#cfc9b8}
+.hot2-fgroup p{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);margin-bottom:9px}
+.hot2-filters .chip{background:transparent;color:#f2efe8;border-color:#f2efe866;border-radius:4px}
+.hot2-filters .chip[aria-pressed=true]{background:var(--acc2);border-color:var(--acc2);color:#191919}
+.hot2-count{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:14.5px;color:#e6e0cf}
+.hot2-count button{background:none;border:0;color:var(--acc2);font-weight:800;text-decoration:underline;min-height:44px;padding:8px 2px}
+.hot2-empty{display:none;border:1.5px dashed #b9b2a4;border-radius:6px;padding:22px;text-align:center;color:#5c574c;background:#fff}
+.hot2-empty.show{display:block}
+.prop{position:relative}
+.prop .fav{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1.5px solid #d8d4cc;background:#fff;font-size:20px;line-height:1;color:#8a8474;padding:0}
+.prop .fav[aria-pressed=true]{background:var(--acc2);border-color:var(--acc2);color:#191919}
+.prop .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.prop .meta span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid #e3ded2;border-radius:999px;padding:6px 10px;color:var(--acc)}
+.hot2-compare{display:none;background:#fff8e8;border:1.5px solid var(--acc2);border-radius:6px;padding:16px 18px;margin-top:16px;font-size:15px}
+.hot2-compare.show{display:block}
+.hot2-compare b{font-family:var(--serif);font-size:20px}
+.hot2-leadbox{border-top:2px solid var(--ink);margin-top:24px;padding-top:6px}
+.hot2-leadbox>h4{font:600 26px var(--serif);margin-top:14px}
+.hot2-leadbox>h4 em{color:var(--acc)}
+input[type=month]{width:100%;padding:15px;border:1.5px solid #d8d4cc;border-radius:4px;font:inherit;font-size:16px;background:#fff;min-height:56px;color:#1c1c1e}
+.hot2-renew{display:none;background:var(--dark);color:#f2efe8;border-radius:6px;padding:18px;margin-top:16px}
+.hot2-renew.show{display:grid;gap:6px}
+.hot2-renew small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2)}
+.hot2-renew strong{font:600 24px var(--serif)}
+.hot2-renew span{opacity:.82;font-size:14.5px}
+<style id="yt-mobile-v2">
 @media(max-width:700px){
-html,body{overflow-x:clip!important;max-width:100vw}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+html,body{overflow-x:clip!important;max-width:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 *,*::before,*::after{box-sizing:border-box}img,video,iframe,canvas,svg{max-width:100%!important}img,video{height:auto}iframe{width:100%}
 h1{font-size:clamp(2.1rem,11.5vw,4rem)!important;line-height:.98!important;overflow-wrap:break-word;hyphens:auto}
 h2{font-size:clamp(1.65rem,8vw,2.6rem)!important;line-height:1.05!important;overflow-wrap:break-word}
@@ -122,14 +153,14 @@ h3{font-size:clamp(1.15rem,5.5vw,1.6rem)!important;line-height:1.15!important}
 p,li{font-size:max(16px,1em);line-height:1.6}
 a,button,[role=button],input,select,textarea,label{min-height:44px}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input,select,textarea{font-size:16px!important;max-width:100%}
-nav,header{flex-wrap:wrap!important;max-width:100vw}nav a,header a{padding-top:10px;padding-bottom:10px}
+nav,header{flex-wrap:wrap!important;max-width:100%}nav a,header a{padding-top:10px;padding-bottom:10px}
 [class*=grid i],[class*=cards i],[class*=columns i]{grid-template-columns:1fr!important}
 [class*=hero i]{min-height:auto!important}
-section,main,article,footer{max-width:100vw}
+section,main,article,footer{max-width:100%}
 table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{overflow-x:auto;max-width:100%}
 [class*=person i] img,[class*=team i] img,[class*=avatar i] img,[class*=portrait i] img,[class*=people i] img{width:100%!important;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:18px}
 .yt-sell{left:12px!important;right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-width:none!important;max-height:42svh;overflow:auto}
-.yt-nav{bottom:calc(70px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+.yt-nav{bottom:calc(70px + env(safe-area-inset-bottom))!important;max-width:calc(100% - 20px);overflow-x:auto;scrollbar-width:none}
 .yt-top{bottom:calc(132px + env(safe-area-inset-bottom))!important;right:12px!important}
 .yt-sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99997;display:flex;gap:8px}
 .yt-sticky-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:16px;background:#111;color:#fff!important;text-decoration:none;font:700 15px/1.2 system-ui,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.35);text-align:center}
@@ -137,7 +168,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 *{backdrop-filter:none!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head>
+</style><style id="hot2-viewport">html,body{width:100%;max-width:100%;overflow-x:clip}*,*::before,*::after{box-sizing:border-box}img,video,iframe,canvas,svg{max-width:100%}input,select,textarea,button{max-width:100%}main,section,header,footer,nav{max-width:100%;min-width:0}h1,h2,h3,p,li,a,button{overflow-wrap:break-word}@media(max-width:700px){.concept{flex-wrap:wrap}header{flex-wrap:wrap}.logo{overflow-wrap:break-word}.kanban{max-width:100%}}</style></head>
 <body class="lux">
 <div class="concept"><span>Conceito demonstrativo · <b>Yang Tech</b></span><span>Não é o oficial</span></div>
 <header><div class="logo">Lima Prime Imobiliária e Corretora de Seguros<small>Imobiliária · Andradas/MG</small></div>
@@ -151,14 +182,53 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 <figure class="hero-photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1440&auto=format&fit=crop" alt="Foto ilustrativa relacionada a imobiliária">
 <div class="photo-tag">Lima Prime Imobiliária e Corretora de Seguros<br>R. Cel. Eduardo Amaral, 206 · Andradas/MG</div></figure>
 <figcaption>Foto ilustrativa · Unsplash — não retrata o local, a equipe ou clientes</figcaption>
-<div class="facts"><div><b>1</b><p>Imobiliária e corretora de seguros</p></div><div><b>2</b><p>R. Cel. Eduardo Amaral, 206, Andradas</p></div><div><b>3</b><p>Seg a Sex, 8h às 18h · (35) 99874-0786</p></div></div>
+<div class="facts"><div><b>1</b><p>Imobiliária e corretora de seguros</p></div><div><b>2</b><p>R. Cel. Eduardo Amaral, 206, Andradas</p></div><div><b>3</b><p>CRECI-MG 59895 · WhatsApp (35) 99874-0786</p></div></div>
 <div class="marquee" aria-hidden="true"><div><span>Imobiliária · Andradas/MG · Catálogo de imóveis + CRM de leads + visitas ·</span><span>Imobiliária · Andradas/MG · Catálogo de imóveis + CRM de leads + visitas ·</span></div></div>
 </div>
 <section>
 <p class="num">01 — Sistema demonstrativo</p>
-<h2>Catálogo de imóveis<br><em>direto do celular</em></h2>
-<p class="sec-p">Sistema proposto para este negócio: catálogo de imóveis + crm de leads + visitas. Abaixo, uma versão clicável — do jeito que o cliente usaria, com o resumo caindo no WhatsApp (35) 99874-0786.</p>
-<div class="demo" id="demo"><h3>Catálogo demonstrativo + CRM</h3><p class="hint">Demonstração interativa: escolha, veja o resumo e envie para o WhatsApp do negócio. Itens marcados como exemplo são fictícios; nenhum preço é exibido.</p><div class="chips" role="group" aria-label="Filtrar catálogo demonstrativo"><button type="button" class="chip" data-filter="Todos" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="Casa" aria-pressed="false">Casa</button><button type="button" class="chip" data-filter="Apartamento" aria-pressed="false">Apartamento</button><button type="button" class="chip" data-filter="Terreno" aria-pressed="false">Terreno</button><button type="button" class="chip" data-filter="Comercial" aria-pressed="false">Comercial</button></div><div class="catalog" style="margin-top:18px"><article class="prop" data-type="Casa"><p class="tag">Casa · demonstrativo</p><h4>Casa de exemplo 1</h4><p>3 quartos · quintal (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Casa de exemplo 1 (3 quartos · quintal (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Casa"><p class="tag">Casa · demonstrativo</p><h4>Casa de exemplo 2</h4><p>2 quartos · garagem (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Casa de exemplo 2 (2 quartos · garagem (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Apartamento"><p class="tag">Apartamento · demonstrativo</p><h4>Apartamento de exemplo 3</h4><p>2 quartos · varanda (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Apartamento de exemplo 3 (2 quartos · varanda (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Terreno"><p class="tag">Terreno · demonstrativo</p><h4>Terreno de exemplo 4</h4><p>Lote urbano (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Terreno de exemplo 4 (Lote urbano (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Comercial"><p class="tag">Comercial · demonstrativo</p><h4>Comercial de exemplo 5</h4><p>Ponto central (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Comercial de exemplo 5 (Ponto central (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Apartamento"><p class="tag">Apartamento · demonstrativo</p><h4>Apartamento de exemplo 6</h4><p>3 quartos · suíte (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Apartamento de exemplo 6 (3 quartos · suíte (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article></div><p class="hint" style="margin-top:22px"><b>CRM demonstrativo</b> — ao tocar em “Tenho interesse”, você entra como lead e pode avançar de etapa:</p><div class="kanban" id="kanban"></div><div class="q"><p>Como quer seguir?</p><div class="chips" data-group="0"></div></div><div class="field"><label class="flabel" for="f-nome">Seu nome</label><input id="f-nome" type="text" data-field="nome" autocomplete="off" placeholder="Seu nome"></div><div class="progress"><i id="bar"></i></div><div class="summary" id="summary" role="status"></div><a class="send off" id="send" href="#" target="_blank" rel="noopener">Tenho interesse — falar no WhatsApp</a><p class="note">Ao tocar, o WhatsApp abre com o resumo preenchido — você revisa antes de enviar.</p></div>
+<h2>Fora do feed.<br><em>Catálogo que se busca.</em></h2>
+<p class="sec-p">No Instagram, o imóvel some no feed e ninguém filtra por bairro. Aqui o interessado busca, compara, agenda a visita e entra no CRM — e o seguro ganha lembrete de renovação. Teste abaixo: o resumo cai no WhatsApp (35) 99874-0786.</p>
+<div class="demo" id="demo"><h3>Catálogo demonstrativo + CRM</h3><p class="hint">Demonstração interativa: escolha, veja o resumo e envie para o WhatsApp do negócio. Itens marcados como exemplo são fictícios; nenhum preço é exibido.</p><div class="chips" role="group" aria-label="Filtrar catálogo demonstrativo"><button type="button" class="chip" data-filter="Todos" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="Casa" aria-pressed="false">Casa</button><button type="button" class="chip" data-filter="Apartamento" aria-pressed="false">Apartamento</button><button type="button" class="chip" data-filter="Terreno" aria-pressed="false">Terreno</button><button type="button" class="chip" data-filter="Comercial" aria-pressed="false">Comercial</button></div>
+<div class="hot2-filters" aria-label="Buscar e filtrar imóveis demonstrativos">
+ <h4>Buscar como no <em>catálogo real</em></h4>
+ <input class="hot2-search" id="hot2Search" type="search" placeholder="Buscar: centro, suíte, lote, garagem…" aria-label="Buscar imóveis demonstrativos">
+ <div class="hot2-fgroup"><p>Bairro</p><div class="chips" data-hot2-bairro>
+  <button type="button" class="chip" aria-pressed="true">Todos</button>
+  <button type="button" class="chip" aria-pressed="false">Centro</button>
+  <button type="button" class="chip" aria-pressed="false">João Domiciano</button>
+  <button type="button" class="chip" aria-pressed="false">Jardim Mantiqueira</button>
+ </div></div>
+ <div class="hot2-fgroup"><p>Quartos</p><div class="chips" data-hot2-quartos>
+  <button type="button" class="chip" aria-pressed="true" data-q="0">Qualquer</button>
+  <button type="button" class="chip" aria-pressed="false" data-q="2">2+</button>
+  <button type="button" class="chip" aria-pressed="false" data-q="3">3+</button>
+ </div></div>
+ <div class="hot2-count"><span id="hot2Count" role="status" aria-live="polite"></span><button type="button" id="hot2Clear">Limpar filtros</button></div>
+</div>
+<div class="catalog" style="margin-top:18px"><article class="prop" data-type="Casa" data-bairro="Centro" data-quartos="3" data-busca="casa centro quintal"><p class="tag">Casa · Centro · demonstrativo</p><h4>Casa de exemplo 1</h4><p>3 quartos · quintal (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Casa de exemplo 1 (3 quartos · quintal (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Casa" data-bairro="Jardim Mantiqueira" data-quartos="2" data-busca="casa jardim mantiqueira garagem"><p class="tag">Casa · Jardim Mantiqueira · demonstrativo</p><h4>Casa de exemplo 2</h4><p>2 quartos · garagem (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Casa de exemplo 2 (2 quartos · garagem (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Apartamento" data-bairro="João Domiciano" data-quartos="2" data-busca="apartamento joao domiciano varanda"><p class="tag">Apartamento · João Domiciano · demonstrativo</p><h4>Apartamento de exemplo 3</h4><p>2 quartos · varanda (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Apartamento de exemplo 3 (2 quartos · varanda (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Terreno" data-bairro="Jardim Mantiqueira" data-quartos="0" data-busca="terreno lote jardim mantiqueira"><p class="tag">Terreno · Jardim Mantiqueira · demonstrativo</p><h4>Terreno de exemplo 4</h4><p>Lote urbano (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Terreno de exemplo 4 (Lote urbano (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Comercial" data-bairro="Centro" data-quartos="0" data-busca="comercial centro ponto loja"><p class="tag">Comercial · Centro · demonstrativo</p><h4>Comercial de exemplo 5</h4><p>Ponto central (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Comercial de exemplo 5 (Ponto central (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article><article class="prop" data-type="Apartamento" data-bairro="Centro" data-quartos="3" data-busca="apartamento centro suite"><p class="tag">Apartamento · Centro · demonstrativo</p><h4>Apartamento de exemplo 6</h4><p>3 quartos · suíte (exemplo). Sem preço: valores reais só com a imobiliária.</p><button type="button" data-item="Apartamento de exemplo 6 (3 quartos · suíte (exemplo))" aria-pressed="false">Tenho interesse (demo)</button></article></div><p class="hot2-empty" id="hot2Empty">Nenhum imóvel demonstrativo com esses filtros. Limpe os filtros ou peça no WhatsApp — no catálogo real, a equipe recebe esse pedido como lead qualificado.</p><div class="hot2-compare" id="hot2Compare" aria-live="polite"></div><p class="hint" style="margin-top:22px"><b>CRM demonstrativo</b> — ao tocar em “Tenho interesse”, você entra como lead e pode avançar de etapa:</p><div class="kanban" id="kanban"></div><div class="q"><p>Como quer seguir?</p><div class="chips" data-group="0"></div></div><div class="field"><label class="flabel" for="f-nome">Seu nome</label><input id="f-nome" type="text" data-field="nome" autocomplete="off" placeholder="Seu nome"></div>
+<div class="hot2-leadbox">
+ <h4>Qualifique o lead <em>antes</em> da conversa</h4>
+ <div class="q"><p>Faixa que você procura (sua preferência, sem preço de anúncio)</p><div class="chips" data-hot2-group="faixa">
+  <button type="button" class="chip" aria-pressed="false">Até R$ 400 mil</button>
+  <button type="button" class="chip" aria-pressed="false">R$ 400–700 mil</button>
+  <button type="button" class="chip" aria-pressed="false">Acima de R$ 700 mil</button>
+  <button type="button" class="chip" aria-pressed="false">Prefiro conversar</button>
+ </div></div>
+ <div class="q"><p>Visita — melhor período</p><div class="chips" data-hot2-group="visita">
+  <button type="button" class="chip" aria-pressed="false">Manhã</button>
+  <button type="button" class="chip" aria-pressed="false">Tarde</button>
+  <button type="button" class="chip" aria-pressed="false">Sábado</button>
+ </div></div>
+ <div class="field"><label class="flabel" for="hot2Seguro">Seguros — seu seguro vence em (opcional)</label>
+ <input id="hot2Seguro" type="month" aria-describedby="hot2RenewTxt"></div>
+ <div class="hot2-renew" id="hot2Renew" aria-live="polite">
+  <small>Renovação programada · demonstração</small>
+  <strong id="hot2RenewTitle"></strong>
+  <span id="hot2RenewTxt">No sistema proposto, a Lima Prime recebe o aviso antes do vencimento e chama você para renovar — em vez de descobrir depois que venceu.</span>
+ </div>
+</div>
+<div class="progress"><i id="bar"></i></div><div class="summary" id="summary" role="status"></div><a class="send off" id="send" href="#" target="_blank" rel="noopener">Tenho interesse — falar no WhatsApp</a><p class="note">Ao tocar, o WhatsApp abre com o resumo preenchido — você revisa antes de enviar.</p></div>
 </section>
 <section style="padding-top:0">
 <p class="num">02 — Como funciona</p>
@@ -172,7 +242,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{ov
 <section class="contact" id="contato" style="padding-top:0">
 <p class="kicker">Contato real</p>
 <p class="big">(35) 99874-0786<br>Lima Prime Imobiliária e Corretora de Seguros</p>
-<p>R. Cel. Eduardo Amaral, 206, Andradas/MG<br>Seg a Sex · 8h às 18h<br>Ficha pública: sem site na ficha — por isso este conceito.</p>
+<p>R. Cel. Eduardo Amaral, 206, Andradas/MG<br>CRECI-MG 59895 (marca d’água dos posts) · horário a confirmar<br>Sem site/catálogo próprio na ficha — por isso este conceito.</p>
 <a class="btn" href="https://wa.me/5535998740786" target="_blank" rel="noopener">Chamar no WhatsApp</a>
 <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Lima+Prime+Imobiliária+e+Corretora+de+Seguros+R.+Cel.+Eduardo+Amaral,+206+Andradas/MG" target="_blank" rel="noopener">Como chegar</a>
 </section>
@@ -215,7 +285,7 @@ if(bpmEl){const show=()=>{$('#bpmVal').textContent=bpmEl.value+' BPM';};bpmEl.on
 $('#metroBtn').onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='▶ Ligar metrônomo';return;}
 e.target.textContent='■ Parar';const tick=()=>{if(window.gsap)gsap.fromTo(dot,{scale:1.35,backgroundColor:'#ff5c28'},{scale:1,backgroundColor:'#ffb000',duration:.28});};
 tick();timer=setInterval(tick,60000/+bpmEl.value);};}
-function lines(){const out=[];D.groups.forEach(g=>{if(sel[g.label])out.push(g.label+': '+sel[g.label]);});
+function lines(){const out=[];if(window.__hot2Lines)out.push(...window.__hot2Lines());D.groups.forEach(g=>{if(sel[g.label])out.push(g.label+': '+sel[g.label]);});
 if(interest)out.push('Interesse: '+interest);
 const done=$$('.check[aria-pressed="true"]').map(b=>b.dataset.item);
 if(done.length)out.push('Documentos prontos: '+done.join(', '));
@@ -237,4 +307,76 @@ scrollTrigger:{trigger:el,start:'top 88%'}}));
 const mq=$('.marquee div');if(mq)gsap.to(mq,{xPercent:-50,repeat:-1,duration:22,ease:'none'});
 }
 </script>
+
+<script id="hot2-lima-js">(function(){
+ var state={bairro:'Todos',quartos:0,busca:'',faixa:'',visita:'',seguro:'',favs:[]};
+ var props=[].slice.call(document.querySelectorAll('.prop'));
+ function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+ props.forEach(function(card){
+  var fav=document.createElement('button');fav.type='button';fav.className='fav';fav.textContent='☆';
+  fav.setAttribute('aria-pressed','false');fav.setAttribute('aria-label','Guardar para comparar');
+  fav.addEventListener('click',function(){
+   var name=card.querySelector('h4').textContent.trim(),on=fav.getAttribute('aria-pressed')==='true';
+   fav.setAttribute('aria-pressed',on?'false':'true');fav.textContent=on?'☆':'★';
+   state.favs=on?state.favs.filter(function(x){return x!==name}):state.favs.concat(name);
+   var box=document.getElementById('hot2Compare');
+   box.className='hot2-compare'+(state.favs.length?' show':'');
+   box.innerHTML=state.favs.length?'<b>Para comparar ('+state.favs.length+'):</b> '+state.favs.join(' · ')+'<br>Na versão real, estes vão juntos no pedido de visita.':'';
+   if(window.update)update();
+  });
+  card.appendChild(fav);
+  var meta=document.createElement('div');meta.className='meta';
+  meta.innerHTML='<span>'+card.dataset.bairro+'</span>'+(+card.dataset.quartos?'<span>'+card.dataset.quartos+' quartos</span>':'<span>'+card.dataset.type+'</span>')+'<span>Foto real entra no oficial</span>';
+  card.insertBefore(meta,card.querySelector('button[data-item]'));
+ });
+ function apply(){
+  var typeBtn=document.querySelector('[data-filter][aria-pressed="true"]');
+  var type=typeBtn?typeBtn.dataset.filter:'Todos',visible=0;
+  props.forEach(function(card){
+   var ok=(type==='Todos'||card.dataset.type===type)
+    &&(state.bairro==='Todos'||card.dataset.bairro===state.bairro)
+    &&(+card.dataset.quartos>=state.quartos)
+    &&(!state.busca||norm(card.dataset.busca+' '+card.textContent).indexOf(norm(state.busca))>-1);
+   card.style.display=ok?'':'none';if(ok)visible++;
+  });
+  document.getElementById('hot2Count').textContent=visible+(visible===1?' imóvel demonstrativo':' imóveis demonstrativos')+' · exemplos fictícios, sem preço';
+  document.getElementById('hot2Empty').className='hot2-empty'+(visible?'':' show');
+ }
+ document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',apply)});
+ document.querySelector('[data-hot2-bairro]').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+  this.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  state.bairro=b.textContent.trim();apply();});
+ document.querySelector('[data-hot2-quartos]').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+  this.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  state.quartos=+b.dataset.q;apply();});
+ document.getElementById('hot2Search').addEventListener('input',function(){state.busca=this.value.trim();apply()});
+ document.getElementById('hot2Clear').addEventListener('click',function(){
+  state.bairro='Todos';state.quartos=0;state.busca='';document.getElementById('hot2Search').value='';
+  document.querySelectorAll('[data-hot2-bairro] .chip,[data-hot2-quartos] .chip').forEach(function(x,i){x.setAttribute('aria-pressed',(x.textContent.trim()==='Todos'||x.textContent.trim()==='Qualquer')?'true':'false')});
+  var all=document.querySelector('[data-filter="Todos"]');if(all)all.click();apply();});
+ document.querySelectorAll('[data-hot2-group]').forEach(function(g){
+  g.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+   var was=b.getAttribute('aria-pressed')==='true';
+   g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed',was?'false':'true');
+   state[g.dataset.hot2Group]=was?'':b.textContent.trim();
+   if(window.update)update();});
+ });
+ document.getElementById('hot2Seguro').addEventListener('change',function(){
+  state.seguro=this.value;
+  var box=document.getElementById('hot2Renew');
+  if(this.value){var parts=this.value.split('-');
+   document.getElementById('hot2RenewTitle').textContent='Lembrete antes de '+parts[1]+'/'+parts[0];
+   box.className='hot2-renew show';}
+  else box.className='hot2-renew';
+  if(window.update)update();
+ });
+ window.__hot2Lines=function(){var out=[];
+  if(state.favs.length)out.push('Guardar para comparar: '+state.favs.join(', '));
+  if(state.faixa)out.push('Faixa que procuro: '+state.faixa);
+  if(state.visita)out.push('Visita — melhor período: '+state.visita);
+  if(state.seguro){var p=state.seguro.split('-');out.push('Seguro vence em: '+p[1]+'/'+p[0]+' (quero lembrete de renovação)');}
+  return out;};
+ apply();if(window.update)update();
+})();</script>
 <script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='↑ Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script></body></html>

@@ -1,190 +1,287 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Padaria Nosso Pão — Poços de Caldas — MG | Conceito Yang Tech</title><meta name="description" content="Conceito de site criado pela Yang Tech para Padaria Nosso Pão. Ainda não é o site oficial. Fotos ilustrativas.">
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Padaria Nosso Pão — desde 1968 · Poços de Caldas · conceito Yang Tech</title>
+<meta name="description" content="Conceito demonstrativo Yang Tech para a Padaria Nosso Pão (Poços de Caldas · MG): encomenda com horário de retirada para fugir do pico, cardápio da casa e história desde 1968. Não é o site oficial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=IBM+Plex+Mono:wght@400;600&family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e8e6e1;--ink:#232323;--acc:#c75109;--acc2:#3d4852;--r:4px}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.55;padding-bottom:118px}
-.concept{position:sticky;top:0;z-index:40;background:#111;color:#fff;text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.04em;padding:.55rem 1rem}
-.wrap{max-width:960px;margin:0 auto;padding:0 1.1rem}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0}
-.brand{font-family:'Oswald',sans-serif;font-size:1.25rem}nav a{color:inherit;text-decoration:none;font-weight:700;margin-left:1rem;font-size:.92rem}
-.hero{padding:1.2rem 0 2.4rem}.kicker{text-transform:uppercase;font-size:.78rem;font-weight:800;letter-spacing:.18em;color:var(--acc)}
-.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(2.5rem,9vw,4.6rem);line-height:1.02;margin:.6rem 0}
-.hero p.lead{font-size:1.12rem;max-width:34rem}
-figure{margin:1.6rem 0 0}figure img{width:100%;height:min(58vw,460px);object-fit:cover;display:block;border-radius:var(--r)}
-figcaption{font-size:.78rem;opacity:.75;padding:.45rem 0}
-.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:var(--r);padding:.95rem 1.5rem;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;font-family:inherit}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid currentColor}
-.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
-section{padding:2.6rem 0}h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;margin-bottom:.8rem}
-.row{display:grid;grid-template-columns:1fr;gap:.2rem;padding:1.05rem 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
-.row b{font-family:'Oswald',sans-serif;font-size:1.18rem}@media(min-width:700px){.row{grid-template-columns:280px 1fr;gap:2rem}}
-.split{display:grid;gap:1.4rem}@media(min-width:760px){.split{grid-template-columns:1.1fr .9fr;align-items:start}}
-.split img{width:100%;height:320px;object-fit:cover;border-radius:var(--r);display:block}
-.panel{border-radius:var(--r);padding:1.2rem;background:color-mix(in srgb,var(--bg) 82%,var(--ink) 8%);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-.item{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.85rem 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.item small{display:block;opacity:.75}
-.qty{display:flex;align-items:center;gap:.55rem;flex:none}.qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--acc);background:transparent;color:inherit;font-size:1.15rem;font-weight:800;cursor:pointer}
-.qty output{min-width:1.4rem;text-align:center;font-weight:800;font-size:1.05rem}
-label{display:block;font-weight:700;margin:.9rem 0 .3rem;font-size:.92rem}
-input,select,textarea{width:100%;padding:.8rem;border-radius:calc(var(--r) / 2 + 4px);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);background:var(--bg);color:var(--ink);font:inherit}
-.modes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}.modes button{padding:.6rem 1rem;border-radius:999px;border:2px solid var(--acc2);background:transparent;color:inherit;font-weight:800;cursor:pointer;font-family:inherit}
-.modes button[aria-pressed="true"]{background:var(--acc2);color:#fff}
-#resumo{white-space:pre-wrap;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:var(--r);padding:1rem;margin:1rem 0;font-size:.95rem;min-height:4.5rem}
-.sale{position:fixed;left:.7rem;right:.7rem;bottom:.7rem;z-index:50;background:#111;color:#fff;border-radius:16px;padding:.85rem 1rem;display:flex;gap:.8rem;align-items:center;justify-content:space-between;box-shadow:0 14px 40px #0006}
-.sale p{font-size:.85rem;line-height:1.35}.sale a{flex:none;background:#25d366;color:#062b16;font-weight:900;text-decoration:none;padding:.8rem 1.05rem;border-radius:12px}
-.sale a.mail{background:#fff;color:#111}
-footer{padding:2.4rem 0 1rem;font-size:.92rem;opacity:.92}footer a{color:inherit}
-.reveal{opacity:0;transform:translateY(26px)}
-.hero h1{text-transform:uppercase;letter-spacing:.02em}.mono{font-family:'IBM Plex Mono',monospace}.panel{border:2px solid var(--ink);background:#f4f2ec}
-</style><style id="yt-mobile-v2">
-@media(max-width:700px){
-html,body{overflow-x:clip!important;max-width:100vw}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
-*,*::before,*::after{box-sizing:border-box}img,video,iframe,canvas,svg{max-width:100%!important}img,video{height:auto}iframe{width:100%}
-h1{font-size:clamp(2.1rem,11.5vw,4rem)!important;line-height:.98!important;overflow-wrap:break-word;hyphens:auto}
-h2{font-size:clamp(1.65rem,8vw,2.6rem)!important;line-height:1.05!important;overflow-wrap:break-word}
-h3{font-size:clamp(1.15rem,5.5vw,1.6rem)!important;line-height:1.15!important}
-p,li{font-size:max(16px,1em);line-height:1.6}
-a,button,[role=button],input,select,textarea,label{min-height:44px}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-input,select,textarea{font-size:16px!important;max-width:100%}
-nav,header{flex-wrap:wrap!important;max-width:100vw}nav a,header a{padding-top:10px;padding-bottom:10px}
-[class*=grid i],[class*=cards i],[class*=columns i]{grid-template-columns:1fr!important}
-[class*=hero i]{min-height:auto!important}
-section,main,article,footer{max-width:100vw}
-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{overflow-x:auto;max-width:100%}
-[class*=person i] img,[class*=team i] img,[class*=avatar i] img,[class*=portrait i] img,[class*=people i] img{width:100%!important;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:18px}
-.yt-sell{left:12px!important;right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-width:none!important;max-height:42svh;overflow:auto}
-.yt-nav{bottom:calc(70px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
-.yt-top{bottom:calc(132px + env(safe-area-inset-bottom))!important;right:12px!important}
-.yt-sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99997;display:flex;gap:8px}
-.yt-sticky-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:16px;background:#111;color:#fff!important;text-decoration:none;font:700 15px/1.2 system-ui,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.35);text-align:center}
-.yt-sticky-cta a:last-child{background:#25d366;color:#062b16!important}
-*{backdrop-filter:none!important}
+:root{--bg:#faf3e7;--paper:#fffaf0;--ink:#33241a;--crust:#a85a1e;--crust-d:#86450f;--wheat:#d9a441;--soft:#f1e2c8;--line:rgba(51,36,26,.18);--wa:#128c4b}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip;max-width:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+img{max-width:100%;height:auto;display:block}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--crust);outline-offset:2px;border-radius:6px}
+.concept{background:#241812;color:#f3e4cf;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.concept b{color:var(--wheat)}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:2px solid var(--ink)}
+.brand{font:900 22px/1.05 "Fraunces",serif}
+.brand small{display:block;font:700 10px "Public Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--crust);margin-top:4px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-weight:800;font-size:13.5px;text-decoration:none;padding:11px 12px;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:42px 0 0}
+.stamp{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--crust);color:var(--crust-d);padding:7px 12px;border-radius:4px;transform:rotate(-1.5deg)}
+h1{font:900 clamp(40px,11vw,84px)/1.02 "Fraunces",serif;margin:20px 0 16px;max-width:14ch;overflow-wrap:break-word}
+h1 em{color:var(--crust);font-style:italic;font-weight:600}
+.lede{font-size:17px;max-width:48ch;color:rgba(51,36,26,.86)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--crust);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:6px;box-shadow:0 12px 26px rgba(168,90,30,.3)}
+.cta.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.meta span{font:600 12.5px "IBM Plex Mono",monospace;background:var(--soft);border:1px solid var(--line);padding:8px 12px;border-radius:99px}
+figure{margin-top:30px}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--ink)}
+figcaption{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.62;margin-top:8px}
+section{padding:56px 0 6px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--crust)}
+h2{font:900 clamp(31px,8.5vw,52px)/1.08 "Fraunces",serif;margin:10px 0 12px;overflow-wrap:break-word}
+.sub{color:rgba(51,36,26,.84);max-width:58ch;margin-bottom:24px}
+/* linha do tempo */
+.timeline{display:grid;gap:0;border-left:3px solid var(--wheat);margin-left:6px}
+.tl{position:relative;padding:0 0 26px 26px}
+.tl::before{content:"";position:absolute;left:-10px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:4px solid var(--crust)}
+.tl .ano{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--crust-d)}
+.tl h3{font:600 23px "Fraunces",serif;margin:3px 0 5px}
+.tl p{font-size:15px;color:rgba(51,36,26,.85);max-width:52ch}
+/* cardápio da casa */
+.menu{display:grid;gap:12px}
+.menu article{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.menu .n{font:600 13px "IBM Plex Mono",monospace;color:#fff;background:var(--crust);border-radius:6px;padding:5px 8px;flex:none;margin-top:2px}
+.menu h3{font:600 20px "Fraunces",serif;margin-bottom:3px}
+.menu p{font-size:14.5px;color:rgba(51,36,26,.82)}
+.menu .v{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--crust-d);margin-top:8px;display:block}
+/* pico */
+.peak{display:grid;gap:14px}
+.peak article{background:var(--soft);border-radius:16px;padding:22px}
+.peak h3{font-size:17px;margin-bottom:6px}
+.peak p{font-size:15px;color:rgba(51,36,26,.87)}
+.peak .fix{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(51,36,26,.35);font-weight:700}
+.peak .fix b{color:var(--crust-d)}
+/* demo = talão de encomenda */
+.ticket{background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:26px 18px;position:relative;box-shadow:8px 8px 0 var(--soft)}
+.ticket::before{content:"TALÃO DE ENCOMENDA · DEMONSTRAÇÃO";display:block;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.18em;text-align:center;border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:18px;color:var(--crust-d)}
+.ticket h2{margin-top:0}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item strong{font-size:15.5px}
+.item small{display:block;opacity:.72;font-size:13px}
+.qty{display:flex;align-items:center;gap:10px;flex:none}
+.qty button{width:46px;height:46px;border-radius:50%;border:2px solid var(--crust);background:transparent;color:var(--crust-d);font-size:20px;font-weight:800}
+.qty output{min-width:26px;text-align:center;font:600 18px "IBM Plex Mono",monospace}
+.item.sel strong{color:var(--crust-d)}
+fieldset{border:0;padding:0}
+legend,.fld>span{display:block;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:11px 16px;min-height:48px;border-radius:99px;font-weight:700;font-size:14.5px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#faf3e7}
+.fld{display:block}
+.fld input,.fld textarea{display:block;width:100%;max-width:100%;padding:14px;border:1.5px solid rgba(51,36,26,.35);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px;min-height:52px}
+.row{display:grid;grid-template-columns:1fr;gap:0 12px}
+.hint{font-size:13.5px;margin-top:8px;color:var(--crust-d);font-weight:700}
+.summary{background:#241812;color:#f3e4cf;border-radius:8px;padding:20px;margin-top:26px;font:400 14.5px/1.65 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.summary h3{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--wheat);margin-bottom:10px}
+.err{display:none;background:#f7e3d3;border:1.5px solid var(--crust);color:var(--crust-d);font-weight:700;border-radius:8px;padding:13px 16px;margin-top:16px;font-size:15px}
+.err.show{display:block}
+.send{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--wa);color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:18px 16px;min-height:58px;border-radius:8px;margin-top:16px;width:100%;border:0}
+.fine{font-size:12.5px;opacity:.72;margin-top:12px;text-align:center}
+.visit{display:grid;gap:0}
+.visit div{display:grid;gap:2px;padding:15px 0;border-bottom:1px solid var(--line)}
+.visit b{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--crust-d)}
+.sale{background:#241812;color:#f3e4cf;border-radius:16px;padding:36px 22px;text-align:center;margin:20px 0 8px}
+.sale .tag{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--wheat);font-weight:800}
+.sale h2{color:#fff}
+.sale p{opacity:.88;max-width:50ch;margin:0 auto 22px}
+.sale a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:var(--wheat);color:#241812;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:8px}
+.sale .remove{display:block;margin-top:16px;font-size:13px;opacity:.78;text-decoration:underline;background:none;color:#f3e4cf;padding:8px}
+footer{padding:28px 0 40px;font-size:12.5px;opacity:.78;line-height:1.7}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;max-width:560px;margin-inline:auto}
+.sticky a{flex:1;display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 10px;border-radius:12px;background:var(--ink);color:#faf3e7;text-decoration:none;font-weight:800;font-size:15px;text-align:center;box-shadow:0 14px 36px rgba(36,24,18,.4)}
+.sticky a:last-child{background:var(--wa);color:#fff}
+@media(min-width:700px){
+ figure img{aspect-ratio:16/8}
+ .menu{grid-template-columns:1fr 1fr}
+ .peak{grid-template-columns:repeat(3,1fr)}
+ .row{grid-template-columns:1fr 1fr}
+ .ticket{padding:38px}
+ .visit div{grid-template-columns:220px 1fr;gap:24px}
+ body{padding-bottom:0}.sticky{display:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body>
-<div class="concept">Conceito Yang Tech — ainda não é o site oficial de Padaria Nosso Pão. Fotos ilustrativas.</div>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<div class="concept"><span>Conceito demonstrativo · <b>Yang Tech</b></span><span>não é o site oficial</span></div>
 <div class="wrap">
-<header class="top"><div class="brand">Padaria Nosso Pão</div><nav><a href="#servicos">Serviços</a><a href="#sistema">Pedir / reservar</a><a href="#visite">Visite</a></nav></header>
+<header>
+ <div class="brand">Padaria Nosso Pão<small>Desde 1968 · Poços de Caldas · MG</small></div>
+ <nav><a href="#historia">História</a><a href="#casa">A casa</a><a href="#demo">Encomendar</a></nav>
+</header>
 <div class="hero">
-<p class="kicker">Padaria · Poços de Caldas — MG</p>
-<h1 class="reveal">Pão quente tem hora. Encomende a sua.</h1>
-<p class="lead reveal">Padaria de bairro na Rua Junqueiras: encomende pães, bolos e salgados para retirar sem enfrentar a fila do balcão.</p>
-<div class="cta-row reveal"><a class="btn" href="#sistema">Usar o sistema de demonstração</a><a class="btn ghost" href="tel:+5535997323506">Ligar: +55 35 99732-3506</a></div>
-<figure class="reveal"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1400&auto=format&fit=crop" alt="Foto ilustrativa de Padaria"><figcaption>Foto ilustrativa (Unsplash) — não é foto real do estabelecimento.</figcaption></figure>
+ <span class="stamp">Tradição desde 1968</span>
+ <h1>Pão quente tem hora. <em>Encomende a sua.</em></h1>
+ <p class="lede">Na Rua Junqueiras, a Nosso Pão atravessa gerações — e o pico da manhã continua sendo fila no balcão. Neste conceito, a encomenda chega antes, com horário de retirada, e o cliente só passa para pegar.</p>
+ <div class="cta-row"><a class="cta" href="#demo">Fazer encomenda</a><a class="cta ghost" href="tel:+5535997323506">Ligar · (35) 99732-3506</a></div>
+ <div class="meta"><span>R. Junqueiras, 579 — Centro</span><span>Todos os dias, aprox. 6h30–20h*</span><span>Fermentação natural desde 2015</span></div>
+ <figure><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa de pães" fetchpriority="high"><figcaption>Foto ilustrativa do Unsplash — não é foto real da padaria · *horário público aproximado, a confirmar</figcaption></figure>
 </div>
 
-<section id="servicos"><p class="kicker">O que a casa oferece</p><h2>Serviços</h2>
-<div class="row"><b>Encomenda programada</b><span>Pão e bolo separados no horário que você escolher.</span></div>
-<div class="row"><b>Salgados para eventos</b><span>Quantidade e prazo combinados direto com a padaria.</span></div>
-<div class="row"><b>Retirada no balcão</b><span>Chegue, diga o nome e leve.</span></div>
-<p style="margin-top:1rem">Valores: <strong>a consultar</strong> diretamente com o estabelecimento. Este conceito não inventa preço, avaliação nem depoimento.</p>
+<section id="historia">
+ <p class="kicker">A história da casa</p>
+ <h2>Da Tia Gioconda e do Tio Edgar à nova geração</h2>
+ <p class="sub">Uma página própria guarda essa história melhor que um feed: quem chega pelo Google entende em segundos por que a cidade tem carinho por essa padaria.</p>
+ <div class="timeline">
+  <div class="tl"><span class="ano">1968</span><h3>Nasce a Nosso Pão</h3><p>Fundada por Tia Gioconda e Tio Edgar no centro de Poços de Caldas — tradição que a família mantém até hoje.</p></div>
+  <div class="tl"><span class="ano">2015</span><h3>Fermentação natural</h3><p>A casa passa a fazer pães de fermentação natural com farinha francesa, sem abandonar as quitandas de sempre.</p></div>
+  <div class="tl"><span class="ano">Hoje</span><h3>Segunda geração no balcão</h3><p>Marcus, Vanusa e Gabi tocam a padaria — interior reformado, galeria de fotos da família e o mesmo endereço na Junqueiras.</p></div>
+ </div>
 </section>
 
-<section><div class="split">
-<div><p class="kicker">Como funcionaria</p><h2>Do celular para a cozinha, sem aplicativo</h2>
-<p>O cliente monta o pedido ou a reserva nesta página, confere o resumo e envia pelo WhatsApp do próprio negócio. A casa confirma disponibilidade, valor e prazo na conversa — nenhum pagamento acontece aqui.</p>
-<p style="margin-top:.8rem">Para o negócio, o ganho é organização: pedidos chegam completos, com nome, itens, quantidades, modo de entrega e horário, em vez de mensagens soltas no meio do movimento.</p></div>
-<figure style="margin:0"><img src="https://images.unsplash.com/photo-1556217477-d325251ece38?q=80&w=1000&auto=format&fit=crop" alt="Foto ilustrativa complementar"><figcaption>Foto ilustrativa (Unsplash).</figcaption></figure>
-</div></section>
-
-<section id="sistema"><p class="kicker">Demonstração funcional</p><h2>Encomendas de padaria</h2>
-<p>Selecione os itens, ajuste as quantidades, complete os dados e envie. O resumo é montado na hora e abre no WhatsApp de Padaria Nosso Pão (+55 35 99732-3506).</p>
-<div class="panel" style="margin-top:1.2rem">
-<div class="item"><div><strong>Pão francês (quantidade)</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="0" aria-label="Diminuir">−</button><output data-qty="0">0</output><button type="button" data-step="1" data-idx="0" aria-label="Aumentar">+</button></div></div>
-<div class="item"><div><strong>Pão de queijo</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="1" aria-label="Diminuir">−</button><output data-qty="1">0</output><button type="button" data-step="1" data-idx="1" aria-label="Aumentar">+</button></div></div>
-<div class="item"><div><strong>Bolo caseiro (sabor a confirmar)</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="2" aria-label="Diminuir">−</button><output data-qty="2">0</output><button type="button" data-step="1" data-idx="2" aria-label="Aumentar">+</button></div></div>
-<div class="item"><div><strong>Salgados para festa (consultar)</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="3" aria-label="Diminuir">−</button><output data-qty="3">0</output><button type="button" data-step="1" data-idx="3" aria-label="Aumentar">+</button></div></div>
-<div class="item"><div><strong>Café coado para acompanhar</strong><small>Valor a consultar</small></div><div class="qty"><button type="button" data-step="-1" data-idx="4" aria-label="Diminuir">−</button><output data-qty="4">0</output><button type="button" data-step="1" data-idx="4" aria-label="Aumentar">+</button></div></div>
-<label>Como você quer?</label>
-<div class="modes" id="modes">
-<button type="button" data-mode="Retirada no local" aria-pressed="true">Retirada</button>
-<button type="button" data-mode="Entrega (delivery)" aria-pressed="false">Entrega</button>
-<button type="button" data-mode="Reserva de mesa" aria-pressed="false">Reserva de mesa</button>
-</div>
-<label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Como a casa deve te chamar">
-<label for="quando">Data e horário desejados</label><input id="quando" type="datetime-local">
-<label for="pessoas">Pessoas (se for reserva)</label><input id="pessoas" type="number" min="1" max="30" inputmode="numeric" placeholder="Ex.: 4">
-<label for="endereco">Endereço de entrega (se for delivery)</label><input id="endereco" autocomplete="street-address" placeholder="Rua, número, bairro">
-<label for="obs">Observações</label><textarea id="obs" rows="3" placeholder="Sabores, ponto, alergias, ocasião..."></textarea>
-<label>Resumo do pedido</label>
-<div id="resumo" aria-live="polite"></div>
-<button class="btn" id="enviar" type="button">Enviar pelo WhatsApp do negócio</button>
-<p style="margin-top:.7rem;font-size:.88rem;opacity:.8">Ao enviar, você confirma os dados na conversa. Valor final e disponibilidade são confirmados pela casa.</p>
-</div></section>
-
-<section id="visite"><p class="kicker">Visite</p><h2>Endereço e contato</h2>
-<div class="row"><b>Endereço</b><span>R. Junqueiras, 579 — Poços de Caldas — MG</span></div>
-<div class="row"><b>Telefone</b><span><a href="tel:+5535997323506">+55 35 99732-3506</a></span></div>
-<div class="row"><b>Horário</b><span>Horário a confirmar pelo telefone</span></div>
-<div class="row"><b>Como chegar</b><span><a href="https://www.google.com/maps/search/?api=1&query=Padaria%20Nosso%20P%C3%A3o%20R.%20Junqueiras%2C%20579%20Po%C3%A7os%20de%20Caldas%20%E2%80%94%20MG" target="_blank" rel="noopener">Abrir no Google Maps</a></span></div>
+<section id="casa">
+ <p class="kicker">O que a casa oferece</p>
+ <h2>Padaria, cafeteria e encomenda — numa página só</h2>
+ <p class="sub">Itens conforme a apresentação pública da casa. Valores sempre a consultar: este conceito não inventa preço.</p>
+ <div class="menu">
+  <article><span class="n">01</span><div><h3>Fermentação natural</h3><p>Pães de fermentação lenta e baguete, o carro-chefe desde 2015.</p><span class="v">Valor a consultar</span></div></article>
+  <article><span class="n">02</span><div><h3>Pão de queijo e quitandas</h3><p>Para o café da manhã no balcão ou para levar para casa.</p><span class="v">Valor a consultar</span></div></article>
+  <article><span class="n">03</span><div><h3>Bolos sob encomenda</h3><p>Sabor, tamanho e prazo combinados com a casa — o pedido abaixo já organiza isso.</p><span class="v">Valor a consultar</span></div></article>
+  <article><span class="n">04</span><div><h3>Café da manhã e lanches</h3><p>Cafeteria com sanduíches, sopa e café da manhã self-service, conforme a casa divulga.</p><span class="v">Valor a consultar</span></div></article>
+ </div>
+ <figure><img loading="lazy" src="https://images.unsplash.com/photo-1556217477-d325251ece38?q=80&w=1000&auto=format&fit=crop" alt="Foto ilustrativa de cafeteria"><figcaption>Foto ilustrativa do Unsplash — não retrata o interior real</figcaption></figure>
 </section>
 
-<footer>
-<p><strong>Padaria Nosso Pão</strong> · R. Junqueiras, 579 — Poços de Caldas — MG · +55 35 99732-3506</p>
-<p style="margin-top:.5rem">Página conceito criada pela Yang Tech para demonstração comercial. Ainda não é o site oficial do estabelecimento; fotos ilustrativas do Unsplash; informações de endereço e telefone conforme ficha pública do negócio.</p>
-</footer>
+<section>
+ <p class="kicker">A dor que o sistema resolve</p>
+ <h2>O pico não precisa virar espera</h2>
+ <div class="peak">
+  <article><h3>Fila no horário de pico</h3><p>Comentários públicos relatam espera longa sem atendimento nos horários cheios — movimento bom, gargalo real.</p><p class="fix"><b>No conceito:</b> encomenda com horário de retirada separa quem só vai pegar de quem vai escolher no balcão.</p></article>
+  <article><h3>Encomenda por mensagem solta</h3><p>Bolo e pão de fermentação dependem de ligar ou mandar mensagem sem estrutura, no meio do movimento.</p><p class="fix"><b>No conceito:</b> talão digital com itens, quantidades, nome e hora — chega pronto no WhatsApp.</p></article>
+  <article><h3>Só Instagram como vitrine</h3><p>Quem procura “padaria no centro” não acha cardápio, horário nem encomenda numa página própria.</p><p class="fix"><b>No conceito:</b> história, casa e encomenda num endereço só, sem depender de rede social.</p></article>
+ </div>
+</section>
+
+<section id="demo"><div class="ticket">
+ <p class="kicker">Demonstração funcional</p>
+ <h2>Encomenda com hora de retirada</h2>
+ <p class="sub">Monte o talão, escolha a janela de retirada e envie. O resumo abre no WhatsApp da padaria — nada é cobrado aqui.</p>
+ <form id="form" novalidate>
+ <div id="items"></div>
+ <fieldset><legend>Janela de retirada</legend>
+  <div class="chips" id="janelas">
+   <button type="button" class="chip" data-v="Manhã cedo (6h30–9h)" aria-pressed="false">Manhã cedo · 6h30–9h</button>
+   <button type="button" class="chip" data-v="Meio da manhã (9h–12h)" aria-pressed="false">Meio da manhã · 9h–12h</button>
+   <button type="button" class="chip" data-v="Tarde (14h–17h)" aria-pressed="false">Tarde · 14h–17h</button>
+   <button type="button" class="chip" data-v="Fim de tarde (17h–20h)" aria-pressed="false">Fim de tarde · 17h–20h</button>
+  </div>
+  <p class="hint" id="janela-hint" aria-live="polite"></p>
+ </fieldset>
+ <div class="row">
+  <label class="fld"><span>Dia da retirada</span><input type="date" id="data"></label>
+  <label class="fld"><span>Nome para retirar</span><input type="text" id="nome" autocomplete="name" placeholder="Quem passa para pegar?"></label>
+ </div>
+ <label class="fld"><span>Observações</span><textarea id="obs" rows="3" maxlength="300" placeholder="Sabor do bolo, ponto do pão, ocasião, alergias…"></textarea></label>
+ <div class="summary" aria-live="polite"><h3>Resumo do talão</h3><span id="summary"></span></div>
+ <p class="err" id="err" role="alert"></p>
+ <button class="send" id="send" type="button">Enviar encomenda no WhatsApp →</button>
+ <p class="fine">Demonstração: disponibilidade, prazo (bolo pede antecedência) e valores são confirmados pela casa.</p>
+ </form>
+</div></section>
+
+<section>
+ <p class="kicker">Visite</p>
+ <h2>Endereço e contato</h2>
+ <div class="visit">
+  <div><b>Endereço</b><span>R. Junqueiras, 579 — Centro, Poços de Caldas/MG</span></div>
+  <div><b>Telefone</b><span><a href="tel:+5535997323506">+55 35 99732-3506</a></span></div>
+  <div><b>Horário</b><span>Todos os dias, aproximadamente 6h30–20h (horário público, a confirmar)</span></div>
+  <div><b>Como chegar</b><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Padaria%20Nosso%20P%C3%A3o%20R.%20Junqueiras%2C%20579%20Po%C3%A7os%20de%20Caldas%20MG" target="_blank" rel="noopener">Abrir no Google Maps</a></span></div>
+ </div>
+</section>
+
+<div class="sale">
+ <p class="tag">Conceito Yang Tech · à venda</p>
+ <h2>Esse site pode ser da Nosso Pão.</h2>
+ <p>Com fotos, cardápio e valores reais da casa, domínio próprio e a encomenda com hora de retirada funcionando de verdade — para o pico virar fluxo, não fila.</p>
+ <a href="https://wa.me/5519999148596?text=Ol%C3%A1%20Tup%C3%A3%21%20Vi%20o%20conceito%20padaria-nosso-pao%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com Tupã · +55 19 99914-8596</a>
+ <a class="remove" href="https://wa.me/5519999148596?text=Ol%C3%A1%2C%20sou%20da%20Padaria%20Nosso%20P%C3%A3o%20e%20quero%20que%20o%20conceito%20seja%20retirado%20do%20ar." target="_blank" rel="noopener">É da Nosso Pão e quer o conceito fora do ar? Toque aqui.</a>
 </div>
-
-<div class="sale"><p><strong>Quer este site para o seu negócio?</strong><br>Conceito Yang Tech, pronto para virar oficial.</p>
-<a href="https://wa.me/5519999148596?text=Ol%C3%A1%20Tup%C3%A3%21%20Vi%20o%20conceito%20de%20site%20da%20Yang%20Tech%20para%20Padaria%20Nosso%20P%C3%A3o%20e%20quero%20este%20site." target="_blank" rel="noopener">Quero este site</a>
-<a class="mail" href="mailto:earth.tupa@gmail.com?subject=Quero%20o%20site%20conceito%20%E2%80%94%20Padaria%20Nosso%20P%C3%A3o">E-mail</a></div>
-
+<footer>Conceito demonstrativo criado pela Yang Tech — não é o site oficial da Padaria Nosso Pão. História, itens e horário conforme publicações públicas da casa (horário aproximado, a confirmar); endereço e telefone da ficha pública. Fotos do Unsplash, apenas ilustrativas. Nenhum preço, avaliação ou depoimento é afirmado nesta página.</footer>
+</div>
+<nav class="sticky" aria-label="Ações rápidas"><a href="#demo">Encomendar</a><a href="https://wa.me/5535997323506" target="_blank" rel="noopener">WhatsApp da padaria</a></nav>
 <script src="../vendor/gsap/gsap.min.js"></script>
 <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
 (function(){
 "use strict";
-var BUSINESS="Padaria Nosso Pão", PHONE="5535997323506";
-var items=["Pão francês (quantidade)","Pão de queijo","Bolo caseiro (sabor a confirmar)","Salgados para festa (consultar)","Café coado para acompanhar"];
-var mode="Retirada no local";
-var $=function(id){return document.getElementById(id);};
-function fmtDate(v){if(!v)return "";var d=new Date(v);if(isNaN(d))return v;return d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var ITEMS=[
+ ["Pão de fermentação natural","Unidade — valor a consultar"],
+ ["Baguete","Unidade — valor a consultar"],
+ ["Pão de queijo","Quantidade — valor a consultar"],
+ ["Bolo sob encomenda","Sabor/tamanho nas observações — pede antecedência"],
+ ["Quitandas / bolos caseiros","Para levar — valor a consultar"],
+ ["Salgados para evento","Quantidade e prazo a combinar"]
+];
+var box=$("#items"),qtys=ITEMS.map(function(){return 0});
+ITEMS.forEach(function(it,i){
+  var row=document.createElement("div");row.className="item";
+  var left=document.createElement("div");
+  var st=document.createElement("strong");st.textContent=it[0];
+  var sm=document.createElement("small");sm.textContent=it[1];
+  left.appendChild(st);left.appendChild(sm);
+  var q=document.createElement("div");q.className="qty";
+  var minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Diminuir "+it[0]);
+  var out=document.createElement("output");out.textContent="0";out.setAttribute("aria-label","Quantidade de "+it[0]);
+  var plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.setAttribute("aria-label","Aumentar "+it[0]);
+  minus.addEventListener("click",function(){qtys[i]=Math.max(0,qtys[i]-1);out.textContent=qtys[i];row.classList.toggle("sel",qtys[i]>0);update();});
+  plus.addEventListener("click",function(){qtys[i]=Math.min(99,qtys[i]+1);out.textContent=qtys[i];row.classList.toggle("sel",qtys[i]>0);update();});
+  q.appendChild(minus);q.appendChild(out);q.appendChild(plus);
+  row.appendChild(left);row.appendChild(q);box.appendChild(row);
+});
+var janela="";
+$$("#janelas .chip").forEach(function(c){c.addEventListener("click",function(){
+  $$("#janelas .chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
+  c.setAttribute("aria-pressed","true");janela=c.dataset.v;
+  $("#janela-hint").textContent=(janela.indexOf("Manhã cedo")===0)
+    ?"Horário de pico: encomendar antes é o que evita a fila do balcão."
+    :"Janela mais tranquila para retirar com calma.";
+  update();
+});});
+var dataEl=$("#data"),hoje=new Date();
+hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());
+dataEl.min=hoje.toISOString().slice(0,10);
+function fmt(v){var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
 function build(){
-  var lines=["Olá, "+BUSINESS+"! Vim pelo site conceito e quero fazer um pedido/reserva:",""];
+  var l=["Olá, Padaria Nosso Pão! Vim pelo site-conceito e quero encomendar:",""];
   var any=false;
-  items.forEach(function(it,i){var q=parseInt(document.querySelector('[data-qty="'+i+'"]').textContent,10)||0;if(q>0){any=true;lines.push("- "+q+"x "+it+" (valor a consultar)");}});
-  if(!any)lines.push("- (nenhum item selecionado ainda)");
-  lines.push("","Modo: "+mode);
-  var nome=$("nome").value.trim(); if(nome)lines.push("Nome: "+nome);
-  var quando=fmtDate($("quando").value); if(quando)lines.push("Data/horário: "+quando);
-  var pessoas=$("pessoas").value.trim(); if(pessoas)lines.push("Pessoas: "+pessoas);
-  var end=$("endereco").value.trim(); if(end)lines.push("Endereço de entrega: "+end);
-  var obs=$("obs").value.trim(); if(obs)lines.push("Observações: "+obs);
-  lines.push("","Podem confirmar disponibilidade e valor? Obrigado!");
-  return lines.join("\n");
+  ITEMS.forEach(function(it,i){if(qtys[i]>0){any=true;l.push("- "+qtys[i]+"x "+it[0]+" (valor a consultar)");}});
+  if(!any)l.push("- (nenhum item ainda)");
+  l.push("");
+  if(dataEl.value)l.push("Retirada: "+fmt(dataEl.value)+(janela?" · "+janela:""));
+  else if(janela)l.push("Janela de retirada: "+janela);
+  if($("#nome").value.trim())l.push("Nome para retirar: "+$("#nome").value.trim());
+  if($("#obs").value.trim())l.push("Observações: "+$("#obs").value.trim());
+  l.push("","Podem confirmar disponibilidade, prazo e valor? Obrigado!");
+  return l.join("\n");
 }
-function refresh(){$("resumo").textContent=build();}
-document.querySelectorAll("[data-step]").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    var out=document.querySelector('[data-qty="'+btn.getAttribute("data-idx")+'"]');
-    var q=(parseInt(out.textContent,10)||0)+parseInt(btn.getAttribute("data-step"),10);
-    out.textContent=Math.max(0,Math.min(30,q)); refresh();
-  });
+function update(){$("#summary").textContent=build();}
+$$("input,textarea").forEach(function(el){el.addEventListener("input",update);});
+$("#send").addEventListener("click",function(){
+  var falta=[];
+  if(!qtys.some(function(q){return q>0}))falta.push("escolha ao menos um item");
+  if(!janela)falta.push("escolha a janela de retirada");
+  if(!$("#nome").value.trim())falta.push("informe o nome para retirar");
+  var err=$("#err");
+  if(falta.length){err.textContent="Falta só: "+falta.join("; ")+".";err.classList.add("show");err.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  err.classList.remove("show");
+  window.open("https://wa.me/5535997323506?text="+encodeURIComponent(build()),"_blank","noopener");
 });
-document.querySelectorAll("#modes button").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    document.querySelectorAll("#modes button").forEach(function(b){b.setAttribute("aria-pressed","false");});
-    btn.setAttribute("aria-pressed","true"); mode=btn.getAttribute("data-mode"); refresh();
-  });
-});
-["nome","quando","pessoas","endereco","obs"].forEach(function(id){$ (id).addEventListener("input",refresh);});
-$("enviar").addEventListener("click",function(){
-  window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(build()),"_blank","noopener");
-});
-refresh();
-if(window.gsap){
+update();
+if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
   gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray(".reveal").forEach(function(el,i){
-    gsap.to(el,{opacity:1,y:0,duration:.9,delay:i*.08,ease:"power3.out",
-      scrollTrigger:{trigger:el,start:"top 88%"}});
-  });
-  gsap.utils.toArray("section .row, section .panel").forEach(function(el){
-    gsap.from(el,{opacity:0,y:24,duration:.7,ease:"power2.out",
-      scrollTrigger:{trigger:el,start:"top 92%"}});
-  });
-}else{document.querySelectorAll(".reveal").forEach(function(el){el.style.opacity=1;el.style.transform="none";});}
+  gsap.from(".hero > *",{y:32,opacity:0,duration:.9,stagger:.09,ease:"power3.out"});
+  $$("section").forEach(function(s){gsap.from(s,{y:28,opacity:0,duration:.8,ease:"power2.out",scrollTrigger:{trigger:s,start:"top 90%"}});});
+}
 })();
-</script><script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='↑ Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script></body></html>
+</script>
+</body></html>

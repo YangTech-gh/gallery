@@ -1,179 +1,304 @@
 <!doctype html>
 <html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <title>Aurora Flores — Poços de Caldas · MG · conceito Yang Tech</title>
-<meta name="description" content="Conceito demonstrativo Yang Tech para Aurora Flores (Poços de Caldas · MG): pedido de buquê com ocasião, cartão e horário de entrega chegando organizado no WhatsApp. Não é o site oficial.">
+<meta name="description" content="Conceito demonstrativo Yang Tech para Aurora Flores (Poços de Caldas · MG): catálogo de buquês, pedido com ocasião e cartão, entrega agendada — inclusive pedindo na quarta, dia de Holambra. Não é o site oficial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana:wght@500;600;700&family=Jost:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fdf6f2;--ink:#40262e;--accent:#c24d6d;--accent2:#5d7a4e;--soft:#f3ddd4;--card:color-mix(in srgb,var(--bg) 82%,#fff)}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Jost",sans-serif;overflow-x:hidden}
-a{color:inherit}button{font:inherit;cursor:pointer}img{display:block;max-width:100%}
-.concept{background:var(--ink);color:var(--bg);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding:9px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.concept b{color:var(--accent2)}
-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-.logo{font:700 21px/1.15 "Italiana",serif;max-width:62%}.logo small{display:block;font:700 10.5px "Jost";letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:3px}
-.tel{font-weight:800;font-size:13.5px;text-decoration:none;border:1.5px solid var(--ink);padding:9px 14px;border-radius:99px;white-space:nowrap}
-.hero{padding:40px 18px 8px;position:relative}
-.kicker{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-h1{font:600 clamp(44px,12.5vw,104px)/1.02 "Italiana",serif;margin:14px 0 16px}
-.lede{font-size:17.5px;max-width:46ch;margin-inline:auto}.hero[style] .lede{margin-inline:0}
-.cta{display:inline-block;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;padding:16px 26px;border-radius:99px;margin-top:24px}
-.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:8px}
-.hero-meta{display:flex;gap:12px 26px;flex-wrap:wrap;justify-content:center;margin-top:26px;font-size:13.5px;font-weight:600}
-.hero-img{overflow:hidden;position:relative}.hero-img img{width:100%;height:112%;object-fit:cover}
-.hero-img figcaption,.gallery figcaption{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-top:6px;text-align:left}
-.marquee{overflow:hidden;border-block:1px solid color-mix(in srgb,var(--ink) 20%,transparent);margin-top:36px;padding:11px 0}
-.marquee-track{display:flex;width:max-content;font:600 19px "Italiana",serif;white-space:nowrap}
-.marquee-track span{padding-right:14px}
-section{padding:56px 18px;max-width:1080px;margin-inline:auto}
-h2{font:600 clamp(34px,9vw,58px)/1.08 "Italiana",serif;margin-bottom:12px}
-.sub{opacity:.82;max-width:52ch;margin-bottom:26px}
-.gallery{display:grid;gap:18px}.gallery img{width:100%;height:250px;object-fit:cover;border-radius:14px}
-.cards{display:grid;gap:14px;margin-top:26px}
-.card{background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:22px}
-.card .no{font:600 15px "Italiana",serif;color:var(--accent)}
-.card h3{font:600 23px "Italiana",serif;margin:6px 0 8px}.card p{font-size:15px;opacity:.86}
-.demo{background:var(--soft);border-radius:24px;padding:30px 20px}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
-.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:.2s}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.04)}
-.fld{display:block;font-weight:700;font-size:13.5px;letter-spacing:.02em;margin:18px 0}
-.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:8px;padding:14px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:500}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row .fld{margin:6px 0}
-.checks{display:grid;gap:10px;margin:16px 0}
-.check{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;background:var(--bg);padding:13px 15px;border-radius:12px;cursor:pointer}
-.check input{width:19px;height:19px;accent-color:var(--accent)}
-.items{display:grid;gap:10px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);padding:14px 16px;border-radius:14px;font-weight:700}
-.item.sel{outline:2px solid var(--accent)}
-.qty{display:flex;align-items:center;gap:12px}.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:19px;font-weight:800}
-.qty b{min-width:20px;text-align:center;font-size:17px}
-.summary{background:var(--ink);color:var(--bg);border-radius:16px;padding:20px;margin-top:24px;font-size:15px}
-.summary h3{font:600 20px "Italiana",serif;margin-bottom:10px}.summary .muted{opacity:.6}
-.send{display:block;text-align:center;background:#1faa55;color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:18px;border-radius:99px;margin-top:16px}
-.steps{display:grid;gap:14px;counter-reset:s}
-.step{display:flex;gap:16px;align-items:flex-start}.step i{counter-increment:s;font:700 15px "Jost";background:var(--accent);color:#fff;width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal}
-.step i:before{content:counter(s)}.step p{opacity:.86;font-size:15px}
-.sale{background:var(--ink);color:var(--bg);border-radius:24px;padding:32px 22px;text-align:center}
-.sale .tag{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);font-weight:800}
-.sale h2{margin:12px 0}.sale p{opacity:.85;max-width:48ch;margin:0 auto 22px}
-.sale a{display:inline-block;background:var(--accent2);color:#141414;font-weight:800;text-decoration:none;padding:16px 26px;border-radius:99px}
-footer{padding:34px 18px 46px;font-size:12.5px;opacity:.75;max-width:1080px;margin-inline:auto;line-height:1.7}
-@media(min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(3,1fr)}.demo{padding:44px}.row{grid-template-columns:repeat(3,1fr)}.items{grid-template-columns:1fr 1fr}h1{max-width:12ch}.hero{text-align:left}.lede{margin-inline:0}.hero-meta{justify-content:flex-start}}
-.hero{text-align:center;padding-top:56px}h1{letter-spacing:.01em}.hero-img{height:54svh;border-radius:200px 200px 24px 24px;margin:28px 12px 0}.card{border-radius:22px}
-</style><style id="yt-mobile-v2">
-@media(max-width:700px){
-html,body{overflow-x:clip!important;max-width:100vw}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
-*,*::before,*::after{box-sizing:border-box}img,video,iframe,canvas,svg{max-width:100%!important}img,video{height:auto}iframe{width:100%}
-h1{font-size:clamp(2.1rem,11.5vw,4rem)!important;line-height:.98!important;overflow-wrap:break-word;hyphens:auto}
-h2{font-size:clamp(1.65rem,8vw,2.6rem)!important;line-height:1.05!important;overflow-wrap:break-word}
-h3{font-size:clamp(1.15rem,5.5vw,1.6rem)!important;line-height:1.15!important}
-p,li{font-size:max(16px,1em);line-height:1.6}
-a,button,[role=button],input,select,textarea,label{min-height:44px}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-input,select,textarea{font-size:16px!important;max-width:100%}
-nav,header{flex-wrap:wrap!important;max-width:100vw}nav a,header a{padding-top:10px;padding-bottom:10px}
-[class*=grid i],[class*=cards i],[class*=columns i]{grid-template-columns:1fr!important}
-[class*=hero i]{min-height:auto!important}
-section,main,article,footer{max-width:100vw}
-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{overflow-x:auto;max-width:100%}
-[class*=person i] img,[class*=team i] img,[class*=avatar i] img,[class*=portrait i] img,[class*=people i] img{width:100%!important;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:18px}
-.yt-sell{left:12px!important;right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-width:none!important;max-height:42svh;overflow:auto}
-.yt-nav{bottom:calc(70px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
-.yt-top{bottom:calc(132px + env(safe-area-inset-bottom))!important;right:12px!important}
-.yt-sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99997;display:flex;gap:8px}
-.yt-sticky-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:16px;background:#111;color:#fff!important;text-decoration:none;font:700 15px/1.2 system-ui,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.35);text-align:center}
-.yt-sticky-cta a:last-child{background:#25d366;color:#062b16!important}
-*{backdrop-filter:none!important}
+:root{--bg:#fdf7f2;--ink:#3d222b;--rose:#b83a5e;--rose-d:#96294a;--leaf:#4c6b3c;--soft:#f6e3d8;--card:#fffaf6;--line:rgba(61,34,43,.16);--wa:#128c4b}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip;max-width:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+img{max-width:100%;height:auto;display:block}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px;border-radius:6px}
+.concept{background:var(--ink);color:#f7e8df;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.concept b{color:#f0b7c8}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);max-width:1120px;margin-inline:auto}
+.logo{font:400 24px/1.05 "Italiana",serif;letter-spacing:.04em}
+.logo small{display:block;font:700 10px "Jost",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-top:4px}
+.tel{font-weight:800;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);padding:11px 16px;border-radius:99px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+main{max-width:1120px;margin-inline:auto}
+.hero{padding:44px 18px 0;text-align:center}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+h1{font:400 clamp(42px,11.5vw,92px)/1.04 "Italiana",serif;margin:14px auto 16px;max-width:13ch;overflow-wrap:break-word}
+h1 em{color:var(--rose);font-style:normal}
+.lede{font-size:17px;max-width:46ch;margin-inline:auto;color:rgba(61,34,43,.86)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--rose);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:99px;box-shadow:0 12px 28px rgba(184,58,94,.28)}
+.cta:active{background:var(--rose-d)}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.meta span{font-size:13px;font-weight:700;background:var(--soft);border:1px solid var(--line);padding:8px 13px;border-radius:99px}
+.hero-img{margin:30px auto 0;max-width:860px}
+.hero-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:999px 999px 26px 26px}
+figcaption{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.62;margin-top:8px;text-align:center}
+section{padding:58px 18px 8px}
+h2{font:400 clamp(32px,8.5vw,54px)/1.1 "Italiana",serif;margin:10px 0 12px;overflow-wrap:break-word}
+.sub{color:rgba(61,34,43,.84);max-width:56ch;margin-bottom:24px}
+/* semana / Holambra */
+.week{display:grid;gap:10px}
+.day{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.day .d{font:400 21px "Italiana",serif;color:var(--rose);flex:0 0 86px}
+.day p{font-size:15px;color:rgba(61,34,43,.86)}
+.day.closed{background:var(--ink);color:#f7e8df;border-color:var(--ink)}
+.day.closed .d{color:#f0b7c8}.day.closed p{color:rgba(247,232,223,.88)}
+.day.closed b{color:#fff}
+/* ocasiões */
+.occ{display:grid;gap:14px}
+.occ button{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:0;overflow:hidden;color:var(--ink);width:100%}
+.occ img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.occ .t{padding:16px 18px 18px}
+.occ h3{font:400 24px "Italiana",serif;margin-bottom:4px}
+.occ p{font-size:14.5px;color:rgba(61,34,43,.8)}
+.occ .go{display:inline-block;margin-top:10px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.occ button[aria-pressed="true"]{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose)}
+/* dor -> sistema */
+.pain{display:grid;gap:14px}
+.pain article{background:var(--soft);border-radius:22px;padding:22px}
+.pain h3{font-size:17px;margin-bottom:6px}
+.pain p{font-size:15px;color:rgba(61,34,43,.86)}
+.pain .fix{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(61,34,43,.3);font-weight:700}
+.pain .fix b{color:var(--leaf)}
+/* demo */
+.demo{background:linear-gradient(180deg,#fffaf6,var(--soft));border:1.5px solid var(--line);border-radius:28px;padding:28px 18px;margin-top:8px}
+.demo h2{margin-top:0}
+fieldset{border:0;padding:0;margin:0 0 6px}
+legend,.fld>span{display:block;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin:20px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:11px 17px;min-height:48px;border-radius:99px;font-weight:700;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+.fld{display:block}
+.fld input,.fld select,.fld textarea{display:block;width:100%;max-width:100%;padding:14px;border:1.5px solid rgba(61,34,43,.32);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:16px;min-height:52px}
+.row{display:grid;grid-template-columns:1fr;gap:0 12px}
+.hint{font-size:13.5px;margin-top:8px;color:var(--leaf);font-weight:700}
+.hint.warn{color:var(--rose-d)}
+.checks{display:grid;gap:10px;margin-top:10px}
+.check{display:flex;gap:11px;align-items:center;font-weight:600;font-size:15px;background:#fff;padding:14px 16px;border-radius:14px;cursor:pointer;border:1px solid var(--line);min-height:52px}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--rose)}
+.summary{background:var(--ink);color:#f7e8df;border-radius:20px;padding:20px;margin-top:26px;font-size:15px;overflow-wrap:anywhere}
+.summary h3{font:400 22px "Italiana",serif;margin-bottom:10px;color:#f0b7c8}
+.summary .muted{opacity:.65}
+.summary li{margin-left:18px;margin-bottom:3px}
+.err{display:none;background:#fbe3ea;border:1.5px solid var(--rose);color:var(--rose-d);font-weight:700;border-radius:14px;padding:13px 16px;margin-top:16px;font-size:15px}
+.err.show{display:block}
+.send{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--wa);color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:18px 16px;min-height:58px;border-radius:99px;margin-top:16px}
+.fine{font-size:12.5px;opacity:.72;margin-top:12px;text-align:center}
+.steps{display:grid;gap:16px;counter-reset:s}
+.step{display:flex;gap:15px;align-items:flex-start}
+.step i{counter-increment:s;font:800 15px "Jost",sans-serif;background:var(--rose);color:#fff;width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.step i::before{content:counter(s)}
+.step p{font-size:15.5px;color:rgba(61,34,43,.88)}
+.sale{background:var(--ink);color:#f7e8df;border-radius:28px;padding:36px 22px;text-align:center;margin-bottom:10px}
+.sale .tag{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#f0b7c8;font-weight:800}
+.sale h2{color:#fff}
+.sale p{opacity:.88;max-width:50ch;margin:0 auto 22px}
+.sale a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:#f0b7c8;color:#3d222b;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:99px}
+.sale .remove{display:block;margin-top:16px;font-size:13px;opacity:.75;text-decoration:underline;background:none;color:#f7e8df;padding:8px}
+footer{padding:30px 18px 40px;font-size:12.5px;opacity:.78;max-width:1120px;margin-inline:auto;line-height:1.7}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;max-width:560px;margin-inline:auto}
+.sticky a{flex:1;display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 10px;border-radius:16px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:15px;text-align:center;box-shadow:0 14px 36px rgba(61,34,43,.35)}
+.sticky a:last-child{background:var(--wa)}
+@media(min-width:700px){
+ .hero-img img{aspect-ratio:16/8}
+ .week{grid-template-columns:repeat(3,1fr)}
+ .occ{grid-template-columns:repeat(3,1fr)}
+ .pain{grid-template-columns:repeat(3,1fr)}
+ .row{grid-template-columns:1fr 1fr}
+ .demo{padding:42px}
+ .checks{grid-template-columns:1fr 1fr}
+ body{padding-bottom:0}.sticky{display:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head>
-<body data-demo="flores" data-wa="5535998247312" data-name="Aurora Flores">
+<body>
 <div class="concept"><span>Conceito demonstrativo · <b>Yang Tech</b></span><span>não é o site oficial</span></div>
-<header><div class="logo">Aurora Flores<small>Floricultura · Poços de Caldas · MG</small></div><a class="tel" href="https://wa.me/5535998247312" target="_blank" rel="noopener">(35) 99824-7312</a></header>
+<header>
+ <div class="logo">Aurora Flores<small>Floricultura · Poços de Caldas · MG</small></div>
+ <a class="tel" href="https://wa.me/5535998247312" target="_blank" rel="noopener">(35) 99824-7312</a>
+</header>
 <main>
 <div class="hero">
-<p class="kicker reveal">Floricultura — Poços de Caldas · MG</p>
-<h1 class="reveal">Flores que chegam dizendo tudo.</h1>
-<p class="lede reveal">Buquês prontos, vasos de flores e presentes para todas as ocasiões na Rua Correa Neto, 56 — como a Aurora se apresenta. Monte o pedido e a loja confirma pelo WhatsApp.</p>
-<div class="reveal"><a class="cta" href="#demo">Montar pedido</a><a class="cta ghost" href="https://wa.me/5535998247312" target="_blank" rel="noopener">WhatsApp</a></div>
-<div class="hero-meta reveal"><span>R. Correa Neto, 56 — Poços de Caldas/MG</span><span>(35) 99824-7312</span></div>
-<figure class="hero-img"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1400&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Foto ilustrativa do Unsplash — não retrata o local real</figcaption></figure>
+ <p class="kicker">Floricultura nova na Correa Neto, 56</p>
+ <h1>Flor fresca tem dia. <em>Pedido, todo dia.</em></h1>
+ <p class="lede">Buquês prontos, vasos e presentes — e toda quarta a loja fecha para buscar flor fresca em Holambra. Neste conceito, o cliente pede até na quarta e recebe na quinta, com cartão e horário já organizados.</p>
+ <div class="cta-row"><a class="cta" href="#demo">Montar meu pedido</a><a class="cta ghost" href="#semana">Como funciona a semana</a></div>
+ <div class="meta"><span>R. Correa Neto, 56 — Poços de Caldas/MG</span><span>Seg · Ter · Qui · Sex 10h–18h30</span><span>Sáb 9h–12h</span></div>
+ <figure class="hero-img"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa de flores" fetchpriority="high"><figcaption>Foto ilustrativa do Unsplash — não retrata a loja real</figcaption></figure>
 </div>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Floricultura · Poços de Caldas · MG · pedido direto no WhatsApp · Pedidos online + entrega agendada · Floricultura · Poços de Caldas · MG · pedido direto no WhatsApp · Pedidos online + entrega agendada · </span><span>Floricultura · Poços de Caldas · MG · pedido direto no WhatsApp · Pedidos online + entrega agendada · Floricultura · Poços de Caldas · MG · pedido direto no WhatsApp · Pedidos online + entrega agendada · </span></div></div>
-<section>
-<p class="kicker reveal">O sistema por trás</p>
-<h2 class="reveal">Pedidos online + entrega agendada</h2>
-<p class="sub reveal">Hoje a ficha pública de Aurora Flores está só Instagram na ficha. Este conceito mostra pedido de buquê com ocasião, cartão e horário de entrega chegando organizado no WhatsApp — sem comissão de plataforma e com a conversa já organizada quando chega no celular da equipe.</p>
-<div class="gallery"><figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure><figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure><figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure></div>
-<div class="cards">
-<article class="card"><span class="no">01</span><h3>Cliente monta sozinho</h3><p>Escolhas, datas e quantidades numa tela só, pensada para o celular — onde o cliente já está.</p></article>
-<article class="card"><span class="no">02</span><h3>Chega pronto no WhatsApp</h3><p>Nada de “oi, tem vaga?” perdido: o pedido chega estruturado, pronto para confirmar.</p></article>
-<article class="card"><span class="no">03</span><h3>Sem comissão</h3><p>Relação direta com o cliente, lista própria de contatos e retorno sem pagar plataforma.</p></article>
-</div>
+
+<section id="semana">
+ <p class="kicker">O ritmo da casa</p>
+ <h2>Quarta é dia de Holambra. O pedido não para.</h2>
+ <p class="sub">Hoje, quem lembra do aniversário na quarta encontra a loja fechada e o pedido depende de mensagem solta no WhatsApp. Com pedido online, a quarta vira encomenda para a flor que chega na quinta.</p>
+ <div class="week">
+  <article class="day"><span class="d">Seg · Ter</span><p><b>Loja aberta 10h–18h30.</b> Buquês prontos, vasos e presentes para retirar ou entregar no mesmo dia, conforme a casa confirmar.</p></article>
+  <article class="day closed"><span class="d">Quarta</span><p><b>Fechado — viagem a Holambra</b> para selecionar flores frescas. No conceito, o site continua recebendo pedidos para quinta em diante.</p></article>
+  <article class="day"><span class="d">Qui · Sex · Sáb</span><p><b>Flor nova na loja.</b> Qui/sex 10h–18h30 e sáb 9h–12h: entregas agendadas e retiradas dos pedidos feitos na quarta.</p></article>
+ </div>
 </section>
+
+<section>
+ <p class="kicker">Para cada ocasião</p>
+ <h2>Comece pela ocasião, não pelo “oi, tem buquê?”</h2>
+ <p class="sub">Toque numa ocasião e ela já entra no pedido abaixo. Valores e flores do dia são confirmados pela loja — aqui não há preço inventado.</p>
+ <div class="occ" id="occ">
+  <button type="button" data-occ="Aniversário" aria-pressed="false"><img loading="lazy" src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=800&auto=format&fit=crop" alt="Foto ilustrativa de buquê"><span class="t"><h3>Aniversário</h3><p>Buquê pronto ou arranjo para presente, com cartão escrito por você.</p><span class="go">Pedir para aniversário →</span></span></button>
+  <button type="button" data-occ="Romântico" aria-pressed="false"><img loading="lazy" src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=800&auto=format&fit=crop" alt="Foto ilustrativa de flores"><span class="t"><h3>Romântico</h3><p>Entrega agendada com horário e foto antes de sair, se a casa confirmar.</p><span class="go">Pedir romântico →</span></span></button>
+  <button type="button" data-occ="Agradecimento / visita" aria-pressed="false"><img loading="lazy" src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?q=80&w=800&auto=format&fit=crop" alt="Foto ilustrativa de vaso de flores"><span class="t"><h3>Agradecimento</h3><p>Vaso de flores ou cesta para levar na visita — retirar na loja ou entregar.</p><span class="go">Pedir agradecimento →</span></span></button>
+ </div>
+ <p class="fine" style="text-align:left">Fotos ilustrativas do Unsplash — não são produtos reais da Aurora Flores.</p>
+</section>
+
+<section>
+ <p class="kicker">A dor que o sistema resolve</p>
+ <h2>Data forte não pode depender de mensagem solta</h2>
+ <div class="pain">
+  <article><h3>Quarta fechada, cliente perdido</h3><p>Quem procura flor na quarta não sabe da viagem a Holambra e desiste.</p><p class="fix"><b>No conceito:</b> o site explica a quarta e agenda a entrega para quinta.</p></article>
+  <article><h3>Pico de data comemorativa</h3><p>Dia das Mães e namorados concentram pedidos, cartões e endereços no mesmo WhatsApp manual.</p><p class="fix"><b>No conceito:</b> cada pedido chega completo — ocasião, cartão, destinatário e horário.</p></article>
+  <article><h3>“Qual o valor?” sem contexto</h3><p>Sem vitrine de pedidos, toda conversa começa do zero.</p><p class="fix"><b>No conceito:</b> o cliente monta o pedido e a loja só confirma flor do dia e valor.</p></article>
+ </div>
+</section>
+
 <section id="demo"><div class="demo">
-<h2>Monte seu pedido</h2><p class="sub">Ocasião, tipo e cartão — a floricultura confirma e combina a entrega.</p>
-    <label class="fld">O que você procura<div class="chips" data-single><button type="button" class="chip" data-v="Buquê pronto">Buquê pronto</button><button type="button" class="chip" data-v="Vaso de flores">Vaso de flores</button><button type="button" class="chip" data-v="Arranjo para presente">Arranjo para presente</button><button type="button" class="chip" data-v="Cesta com flores">Cesta com flores</button></div></label>
-    <div class="row"><label class="fld">Data da entrega<input type="date" id="f-ini"></label>
-    <label class="fld">Horário<input type="time" id="f-fim"></label>
-    <label class="fld">Quantidade<input type="number" id="f-qtd" min="1" max="60" value="2" inputmode="numeric"></label></div>
-    <label class="fld">Mensagem do cartão<textarea id="f-msg" rows="2" placeholder="Escreva aqui a mensagem…"></textarea></label><label class="fld">Ocasião<select id="f-ocas"><option>Aniversário</option><option>Romântico</option><option>Agradecimento</option><option>Condolências</option><option>Outra</option></select></label><div class="checks"><label class="check"><input type="checkbox" value="Cartão com mensagem"> Cartão com mensagem</label><label class="check"><input type="checkbox" value="Entrega agendada"> Entrega agendada</label><label class="check"><input type="checkbox" value="Retirar na loja"> Retirar na loja</label><label class="check"><input type="checkbox" value="Foto antes da entrega"> Foto antes da entrega</label></div>
-<label class="fld">Seu nome<input type="text" id="f-nome" placeholder="Como podemos te chamar?" autocomplete="name"></label>
-<div class="summary"><h3>Resumo do pedido</h3><div id="summary"></div></div>
-<a class="send" id="send" href="https://wa.me/5535998247312" target="_blank" rel="noopener">Enviar para Aurora Flores no WhatsApp →</a>
-<p style="font-size:12.5px;opacity:.7;margin-top:12px;text-align:center">Demonstração: nada é cobrado aqui. Disponibilidade e valores reais são confirmados direto com o negócio.</p>
+ <p class="kicker">Demonstração funcional</p>
+ <h2>Monte seu pedido</h2>
+ <p class="sub">Escolha, data e cartão. Ao enviar, o resumo abre no WhatsApp da Aurora Flores — nada é cobrado aqui.</p>
+ <form id="form" novalidate>
+ <fieldset><legend>O que você procura</legend>
+  <div class="chips" id="tipos">
+   <button type="button" class="chip" data-v="Buquê pronto" aria-pressed="false">Buquê pronto</button>
+   <button type="button" class="chip" data-v="Vaso de flores" aria-pressed="false">Vaso de flores</button>
+   <button type="button" class="chip" data-v="Arranjo para presente" aria-pressed="false">Arranjo para presente</button>
+   <button type="button" class="chip" data-v="Cesta com flores" aria-pressed="false">Cesta com flores</button>
+  </div>
+ </fieldset>
+ <fieldset><legend>Como recebe</legend>
+  <div class="chips" id="modos">
+   <button type="button" class="chip" data-v="Entrega agendada" aria-pressed="true">Entrega agendada</button>
+   <button type="button" class="chip" data-v="Retirar na loja" aria-pressed="false">Retirar na loja</button>
+  </div>
+ </fieldset>
+ <div class="row">
+  <label class="fld"><span>Data</span><input type="date" id="data" required></label>
+  <label class="fld"><span>Horário desejado</span><input type="time" id="hora"></label>
+ </div>
+ <p class="hint" id="data-hint" aria-live="polite"></p>
+ <div class="row">
+  <label class="fld"><span>Ocasião</span><select id="ocasiao"><option>Aniversário</option><option>Romântico</option><option>Agradecimento / visita</option><option>Condolências</option><option>Outra</option></select></label>
+  <label class="fld"><span>Quantidade</span><input type="number" id="qtd" min="1" max="30" value="1" inputmode="numeric"></label>
+ </div>
+ <div id="entrega-campos">
+  <div class="row">
+   <label class="fld"><span>Nome de quem recebe</span><input type="text" id="dest" autocomplete="off" placeholder="Ex.: Maria"></label>
+   <label class="fld"><span>Bairro da entrega</span><input type="text" id="bairro" autocomplete="off" placeholder="Ex.: Centro"></label>
+  </div>
+ </div>
+ <label class="fld"><span>Mensagem do cartão</span><textarea id="cartao" rows="2" maxlength="240" placeholder="Escreva como deve ir no cartão…"></textarea></label>
+ <div class="checks">
+  <label class="check"><input type="checkbox" id="foto" value="Foto antes da entrega"> Quero foto antes da entrega</label>
+  <label class="check"><input type="checkbox" id="surpresa" value="Entrega surpresa (não revelar remetente)"> É surpresa — não revelar quem mandou</label>
+ </div>
+ <label class="fld"><span>Seu nome</span><input type="text" id="nome" autocomplete="name" placeholder="Como a loja te chama?"></label>
+ <div class="summary" aria-live="polite"><h3>Resumo do pedido</h3><div id="summary"></div></div>
+ <p class="err" id="err" role="alert"></p>
+ <a class="send" id="send" href="https://wa.me/5535998247312" target="_blank" rel="noopener">Enviar pedido no WhatsApp →</a>
+ <p class="fine">Demonstração: disponibilidade, flor do dia e valores reais são confirmados direto com a Aurora Flores.</p>
+ </form>
 </div></section>
+
 <section>
-<p class="kicker reveal">Como funcionaria</p><h2 class="reveal">Três passos, zero fricção</h2>
-<div class="steps">
-<div class="step reveal"><i></i><p><b>Cliente escolhe</b> no site — datas, itens ou medidas, do celular, em menos de um minuto.</p></div>
-<div class="step reveal"><i></i><p><b>Pedido chega organizado</b> no WhatsApp de Aurora Flores ((35) 99824-7312), com tudo que a equipe precisa para responder.</p></div>
-<div class="step reveal"><i></i><p><b>Equipe confirma</b> disponibilidade e valor na mesma conversa — e o histórico fica salvo para a próxima vez.</p></div>
-</div>
+ <p class="kicker">Como funcionaria</p>
+ <h2>Três passos, inclusive na quarta</h2>
+ <div class="steps">
+  <div class="step"><i></i><p><b>Cliente monta o pedido</b> do celular — ocasião, data, cartão e destinatário, em menos de um minuto.</p></div>
+  <div class="step"><i></i><p><b>Chega organizado</b> no WhatsApp da loja (35) 99824-7312, pronto para confirmar — mesmo com a loja em Holambra.</p></div>
+  <div class="step"><i></i><p><b>Loja confirma</b> flor do dia, valor e horário na mesma conversa, e o histórico fica para a próxima data.</p></div>
+ </div>
 </section>
-<section><div class="sale reveal">
-<p class="tag">Conceito Yang Tech · à venda</p>
-<h2>Gostou? Esse site pode ser de Aurora Flores.</h2>
-<p>Conceito criado pela Yang Tech para demonstração. Com cores, fotos e textos reais do negócio, domínio próprio e o sistema de pedidos online + entrega agendada funcionando de verdade.</p>
-<a href="https://wa.me/5519999148596?text=Ol%C3%A1%20Tup%C3%A3%21%20Vi%20o%20conceito%20aurora-flores%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com Tupã · +55 19 99914-8596</a>
+
+<section><div class="sale">
+ <p class="tag">Conceito Yang Tech · à venda</p>
+ <h2>Esse site pode ser da Aurora Flores.</h2>
+ <p>Com fotos, buquês e valores reais da loja, domínio próprio e o pedido online funcionando de verdade — para a quarta de Holambra virar encomenda, não cliente perdido.</p>
+ <a href="https://wa.me/5519999148596?text=Ol%C3%A1%20Tup%C3%A3%21%20Vi%20o%20conceito%20aurora-flores%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com Tupã · +55 19 99914-8596</a>
+ <a class="remove" href="https://wa.me/5519999148596?text=Ol%C3%A1%2C%20sou%20da%20Aurora%20Flores%20e%20quero%20que%20o%20conceito%20seja%20retirado%20do%20ar." target="_blank" rel="noopener">É da Aurora e quer o conceito fora do ar? Toque aqui.</a>
 </div></section>
 </main>
-<footer>Conceito demonstrativo criado pela Yang Tech — não é o site oficial de Aurora Flores. Dados públicos da ficha do negócio: R. Correa Neto, 56 — Poços de Caldas/MG · (35) 99824-7312 · só Instagram na ficha. Fotos do Unsplash, apenas ilustrativas: não retratam o local, produtos ou equipe reais. Itens, opções e a simulação são exemplos; disponibilidade e valores são confirmados direto com o negócio.</footer>
+<footer>Conceito demonstrativo criado pela Yang Tech — não é o site oficial da Aurora Flores. Dados públicos: R. Correa Neto, 56 — Poços de Caldas/MG · (35) 99824-7312 · horários e quarta em Holambra conforme publicações da loja. Fotos do Unsplash, apenas ilustrativas: não retratam a loja, produtos ou equipe reais. Nenhum preço ou avaliação é afirmado nesta página; valores são confirmados direto com o negócio.</footer>
+<nav class="sticky" aria-label="Ações rápidas"><a href="#demo">Montar pedido</a><a href="https://wa.me/5535998247312" target="_blank" rel="noopener">WhatsApp da loja</a></nav>
 <script src="../vendor/gsap/gsap.min.js"></script>
 <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let chosen='';
-$$('.chips[data-single] .chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');chosen=c.dataset.v;update()});
-$$('.item').forEach(it=>{let n=0;const b=it.querySelector('b');it.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{n=Math.max(0,Math.min(99,n+ +btn.dataset.d));b.textContent=n;it.classList.toggle('sel',n>0);if(window.gsap)gsap.fromTo(b,{scale:1.5},{scale:1,duration:.35,ease:'back.out(2)'});update()})});
-$$('input,select,textarea').forEach(el=>el.addEventListener('input',update));
-function fmtDate(v){if(!v)return'';const[a,m,d]=v.split('-');return d+'/'+m+'/'+a}
-function collect(){
- const lines=[];const demo=document.body.dataset.demo;
- if(chosen)lines.push('• '+(demo==='orcamento'?'Ambiente: ':'Escolha: ')+chosen);
- const ini=$('#f-ini'),fim=$('#f-fim'),qtd=$('#f-qtd');
- if(ini&&ini.value)lines.push('• Data: '+fmtDate(ini.value)+(fim&&fim.value?(fim.type==='date'?' até '+fmtDate(fim.value)+' ('+Math.max(0,(new Date(fim.value)-new Date(ini.value))/864e5)+' noite(s))':' às '+fim.value):''));
- if(qtd)lines.push('• Quantidade/pessoas: '+qtd.value);
- const larg=$('#f-larg'),alt=$('#f-alt'),acab=$('#f-acab');
- if(larg&&(larg.value||alt.value))lines.push('• Medidas aprox.: '+(larg.value||'?')+' m × '+(alt.value||'?')+' m');
- if(acab)lines.push('• Acabamento: '+acab.value);
- const ocas=$('#f-ocas');if(ocas)lines.push('• Ocasião: '+ocas.value);
- const msg=$('#f-msg');if(msg&&msg.value.trim())lines.push('• Cartão: "'+msg.value.trim()+'"');
- $$('.item.sel').forEach(it=>lines.push('• '+it.querySelector('span').textContent+' × '+it.querySelector('b').textContent));
- const ex=$$('.check input:checked').map(i=>i.value);if(ex.length)lines.push('• Extras: '+ex.join(', '));
- const nome=$('#f-nome');if(nome&&nome.value.trim())lines.push('• Nome: '+nome.value.trim());
- return lines;
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var tipo="",modo="Entrega agendada";
+function single(id,fn){$$(id+" .chip").forEach(function(c){c.addEventListener("click",function(){$$(id+" .chip").forEach(function(x){x.setAttribute("aria-pressed","false")});c.setAttribute("aria-pressed","true");fn(c.dataset.v);update();});});}
+single("#tipos",function(v){tipo=v});
+single("#modos",function(v){modo=v;$("#entrega-campos").style.display=(v==="Entrega agendada")?"":"none";});
+$$("#occ button").forEach(function(b){b.addEventListener("click",function(){
+  $$("#occ button").forEach(function(x){x.setAttribute("aria-pressed","false")});
+  b.setAttribute("aria-pressed","true");$("#ocasiao").value=b.dataset.occ;update();
+  document.getElementById("demo").scrollIntoView({behavior:"smooth"});
+});});
+var dataEl=$("#data"),hint=$("#data-hint");
+var hoje=new Date();hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());
+dataEl.min=hoje.toISOString().slice(0,10);
+function diaSemana(v){var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2]).getDay();}
+function fmt(v){var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function avisoData(){
+  if(!dataEl.value){hint.textContent="";hint.className="hint";return "";}
+  var d=diaSemana(dataEl.value);
+  if(d===3){hint.textContent="Quarta a loja fecha para buscar flor em Holambra — o pedido fica agendado e a loja confirma para quinta em diante.";hint.className="hint warn";return " (quarta: loja em Holambra, confirmar para quinta+)";}
+  if(d===0){hint.textContent="Domingo não consta no horário público — a loja confirma se consegue atender.";hint.className="hint warn";return " (domingo: a confirmar)";}
+  if(d===6){hint.textContent="Sábado a loja abre 9h–12h — prefira horário de manhã.";hint.className="hint";return "";}
+  hint.textContent="Dia de loja aberta (10h–18h30).";hint.className="hint";return "";
 }
-function update(){const l=collect();$('#summary').innerHTML=l.length?l.map(x=>'<div>'+x+'</div>').join(''):'<div class="muted">Suas escolhas aparecem aqui…</div>';
- $('#send').href='https://wa.me/'+document.body.dataset.wa+'?text='+encodeURIComponent('Olá, '+document.body.dataset.name+'! Vim pelo site-conceito e quero:\n'+(l.join('\n')||'(a definir)')+'\nPodem me confirmar disponibilidade e valores?');}
+function lines(){
+  var l=[];
+  if(tipo)l.push("Pedido: "+tipo+" × "+Math.max(1,+$("#qtd").value||1));
+  l.push("Ocasião: "+$("#ocasiao").value);
+  l.push("Como: "+modo);
+  if(dataEl.value)l.push("Data: "+fmt(dataEl.value)+($("#hora").value?" às "+$("#hora").value:"")+avisoData());
+  if(modo==="Entrega agendada"){
+    if($("#dest").value.trim())l.push("Recebe: "+$("#dest").value.trim());
+    if($("#bairro").value.trim())l.push("Bairro: "+$("#bairro").value.trim());
+  }
+  if($("#cartao").value.trim())l.push('Cartão: "'+$("#cartao").value.trim()+'"');
+  var ex=$$(".check input:checked").map(function(i){return i.value});
+  if(ex.length)l.push("Extras: "+ex.join(", "));
+  if($("#nome").value.trim())l.push("Meu nome: "+$("#nome").value.trim());
+  return l;
+}
+function update(){
+  avisoData();
+  var l=lines(),box=$("#summary");box.textContent="";
+  if(!tipo&&!dataEl.value){var m=document.createElement("div");m.className="muted";m.textContent="Suas escolhas aparecem aqui…";box.appendChild(m);}
+  var ul=document.createElement("ul");
+  l.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
+  box.appendChild(ul);
+  $("#send").href="https://wa.me/5535998247312?text="+encodeURIComponent("Olá, Aurora Flores! Vim pelo site-conceito e quero fazer um pedido:\n"+l.join("\n")+"\nPodem confirmar a flor do dia e o valor?");
+}
+$$("input,select,textarea").forEach(function(el){el.addEventListener("input",update);el.addEventListener("change",update);});
+$("#send").addEventListener("click",function(e){
+  var falta=[];
+  if(!tipo)falta.push("escolha o que você procura (buquê, vaso…)");
+  if(!dataEl.value)falta.push("escolha a data");
+  if(modo==="Entrega agendada"&&!$("#bairro").value.trim())falta.push("informe o bairro da entrega");
+  var err=$("#err");
+  if(falta.length){e.preventDefault();err.textContent="Falta só: "+falta.join("; ")+".";err.classList.add("show");
+    err.scrollIntoView({behavior:"smooth",block:"center"});}
+  else err.classList.remove("show");
+});
 update();
-if(window.gsap){gsap.registerPlugin(ScrollTrigger);
- gsap.from('.hero .reveal',{y:44,opacity:0,duration:1,stagger:.12,ease:'power3.out'});
- gsap.to('.hero-img img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}});
- $$('.card,section .reveal').forEach(el=>gsap.from(el,{y:36,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
- gsap.to('.marquee-track',{xPercent:-50,duration:22,ease:'none',repeat:-1});
+if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from(".hero > *",{y:34,opacity:0,duration:.9,stagger:.09,ease:"power3.out"});
+  $$("section").forEach(function(s){gsap.from(s,{y:30,opacity:0,duration:.8,ease:"power2.out",scrollTrigger:{trigger:s,start:"top 90%"}});});
 }
+})();
 </script>
-<script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='↑ Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script></body></html>
+</body></html>

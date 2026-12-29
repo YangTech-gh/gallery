@@ -1,179 +1,285 @@
 <!doctype html>
 <html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pousada Recanto da Prata — Águas da Prata · SP · conceito Yang Tech</title>
-<meta name="description" content="Conceito demonstrativo Yang Tech para Pousada Recanto da Prata (Águas da Prata · SP): reserva direta sem comissão de plataforma, com calendário e confirmação no WhatsApp. Não é o site oficial.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Pousada Recanto da Prata — Caminho da Fé · Águas da Prata · conceito Yang Tech</title>
+<meta name="description" content="Conceito demonstrativo Yang Tech para a Pousada Recanto da Prata (Águas da Prata · SP): reserva direta por tipo de quarto, grupo de peregrinos/ciclistas e confirmação no WhatsApp, sem comissão. Não é o site oficial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4efe3;--ink:#23351f;--accent:#3f6b35;--accent2:#d98e32;--soft:#e7dcc3;--card:color-mix(in srgb,var(--bg) 82%,#fff)}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Public Sans",sans-serif;overflow-x:hidden}
-a{color:inherit}button{font:inherit;cursor:pointer}img{display:block;max-width:100%}
-.concept{background:var(--ink);color:var(--bg);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding:9px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.concept b{color:var(--accent2)}
-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-.logo{font:700 21px/1.15 "Fraunces",serif;max-width:62%}.logo small{display:block;font:700 10.5px "Public Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:3px}
-.tel{font-weight:800;font-size:13.5px;text-decoration:none;border:1.5px solid var(--ink);padding:9px 14px;border-radius:99px;white-space:nowrap}
-.hero{padding:40px 18px 8px;position:relative}
-.kicker{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-h1{font:600 clamp(44px,12.5vw,104px)/1.02 "Fraunces",serif;margin:14px 0 16px}
-.lede{font-size:17.5px;max-width:46ch;margin-inline:auto}.hero[style] .lede{margin-inline:0}
-.cta{display:inline-block;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;padding:16px 26px;border-radius:99px;margin-top:24px}
-.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:8px}
-.hero-meta{display:flex;gap:12px 26px;flex-wrap:wrap;justify-content:center;margin-top:26px;font-size:13.5px;font-weight:600}
-.hero-img{overflow:hidden;position:relative}.hero-img img{width:100%;height:112%;object-fit:cover}
-.hero-img figcaption,.gallery figcaption{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-top:6px;text-align:left}
-.marquee{overflow:hidden;border-block:1px solid color-mix(in srgb,var(--ink) 20%,transparent);margin-top:36px;padding:11px 0}
-.marquee-track{display:flex;width:max-content;font:600 19px "Fraunces",serif;white-space:nowrap}
-.marquee-track span{padding-right:14px}
-section{padding:56px 18px;max-width:1080px;margin-inline:auto}
-h2{font:600 clamp(34px,9vw,58px)/1.08 "Fraunces",serif;margin-bottom:12px}
-.sub{opacity:.82;max-width:52ch;margin-bottom:26px}
-.gallery{display:grid;gap:18px}.gallery img{width:100%;height:250px;object-fit:cover;border-radius:14px}
-.cards{display:grid;gap:14px;margin-top:26px}
-.card{background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:22px}
-.card .no{font:600 15px "Fraunces",serif;color:var(--accent)}
-.card h3{font:600 23px "Fraunces",serif;margin:6px 0 8px}.card p{font-size:15px;opacity:.86}
-.demo{background:var(--soft);border-radius:24px;padding:30px 20px}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
-.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:.2s}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.04)}
-.fld{display:block;font-weight:700;font-size:13.5px;letter-spacing:.02em;margin:18px 0}
-.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:8px;padding:14px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:500}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row .fld{margin:6px 0}
-.checks{display:grid;gap:10px;margin:16px 0}
-.check{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;background:var(--bg);padding:13px 15px;border-radius:12px;cursor:pointer}
-.check input{width:19px;height:19px;accent-color:var(--accent)}
-.items{display:grid;gap:10px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);padding:14px 16px;border-radius:14px;font-weight:700}
-.item.sel{outline:2px solid var(--accent)}
-.qty{display:flex;align-items:center;gap:12px}.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:19px;font-weight:800}
-.qty b{min-width:20px;text-align:center;font-size:17px}
-.summary{background:var(--ink);color:var(--bg);border-radius:16px;padding:20px;margin-top:24px;font-size:15px}
-.summary h3{font:600 20px "Fraunces",serif;margin-bottom:10px}.summary .muted{opacity:.6}
-.send{display:block;text-align:center;background:#1faa55;color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:18px;border-radius:99px;margin-top:16px}
-.steps{display:grid;gap:14px;counter-reset:s}
-.step{display:flex;gap:16px;align-items:flex-start}.step i{counter-increment:s;font:700 15px "Public Sans";background:var(--accent);color:#fff;width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal}
-.step i:before{content:counter(s)}.step p{opacity:.86;font-size:15px}
-.sale{background:var(--ink);color:var(--bg);border-radius:24px;padding:32px 22px;text-align:center}
-.sale .tag{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);font-weight:800}
-.sale h2{margin:12px 0}.sale p{opacity:.85;max-width:48ch;margin:0 auto 22px}
-.sale a{display:inline-block;background:var(--accent2);color:#141414;font-weight:800;text-decoration:none;padding:16px 26px;border-radius:99px}
-footer{padding:34px 18px 46px;font-size:12.5px;opacity:.75;max-width:1080px;margin-inline:auto;line-height:1.7}
-@media(min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(3,1fr)}.demo{padding:44px}.row{grid-template-columns:repeat(3,1fr)}.items{grid-template-columns:1fr 1fr}h1{max-width:12ch}.hero{text-align:left}.lede{margin-inline:0}.hero-meta{justify-content:flex-start}}
-.hero{text-align:left}.hero-img{margin:28px -18px 0;height:56svh}.card{border-radius:4px}
-</style><style id="yt-mobile-v2">
-@media(max-width:700px){
-html,body{overflow-x:clip!important;max-width:100vw}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
-*,*::before,*::after{box-sizing:border-box}img,video,iframe,canvas,svg{max-width:100%!important}img,video{height:auto}iframe{width:100%}
-h1{font-size:clamp(2.1rem,11.5vw,4rem)!important;line-height:.98!important;overflow-wrap:break-word;hyphens:auto}
-h2{font-size:clamp(1.65rem,8vw,2.6rem)!important;line-height:1.05!important;overflow-wrap:break-word}
-h3{font-size:clamp(1.15rem,5.5vw,1.6rem)!important;line-height:1.15!important}
-p,li{font-size:max(16px,1em);line-height:1.6}
-a,button,[role=button],input,select,textarea,label{min-height:44px}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-input,select,textarea{font-size:16px!important;max-width:100%}
-nav,header{flex-wrap:wrap!important;max-width:100vw}nav a,header a{padding-top:10px;padding-bottom:10px}
-[class*=grid i],[class*=cards i],[class*=columns i]{grid-template-columns:1fr!important}
-[class*=hero i]{min-height:auto!important}
-section,main,article,footer{max-width:100vw}
-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{overflow-x:auto;max-width:100%}
-[class*=person i] img,[class*=team i] img,[class*=avatar i] img,[class*=portrait i] img,[class*=people i] img{width:100%!important;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:18px}
-.yt-sell{left:12px!important;right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-width:none!important;max-height:42svh;overflow:auto}
-.yt-nav{bottom:calc(70px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
-.yt-top{bottom:calc(132px + env(safe-area-inset-bottom))!important;right:12px!important}
-.yt-sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99997;display:flex;gap:8px}
-.yt-sticky-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:16px;background:#111;color:#fff!important;text-decoration:none;font:700 15px/1.2 system-ui,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.35);text-align:center}
-.yt-sticky-cta a:last-child{background:#25d366;color:#062b16!important}
-*{backdrop-filter:none!important}
+:root{--bg:#f4efe1;--ink:#22331f;--forest:#3f6b35;--forest-d:#2e5127;--amber:#c97a1d;--soft:#e6dbc0;--card:#fdfaf1;--line:rgba(34,51,31,.18);--wa:#128c4b}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip;max-width:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+img{max-width:100%;height:auto;display:block}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--forest);outline-offset:2px;border-radius:6px}
+.concept{background:#1a2817;color:#ece2c8;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.concept b{color:#e8b36a}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);max-width:1120px;margin-inline:auto}
+.logo{font:900 21px/1.1 "Fraunces",serif}
+.logo small{display:block;font:700 10px "Public Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);margin-top:4px}
+.tel{font-weight:800;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);padding:11px 16px;border-radius:99px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+main{max-width:1120px;margin-inline:auto}
+.hero{padding:44px 18px 0}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--forest)}
+h1{font:900 clamp(40px,11vw,86px)/1.03 "Fraunces",serif;margin:14px 0 16px;max-width:13ch;overflow-wrap:break-word}
+h1 em{color:var(--amber);font-style:italic;font-weight:600}
+.lede{font-size:17px;max-width:50ch;color:rgba(34,51,31,.87)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--forest);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:99px;box-shadow:0 12px 28px rgba(63,107,53,.3)}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.meta span{font-size:13px;font-weight:700;background:var(--soft);border:1px solid var(--line);padding:8px 13px;border-radius:99px}
+.hero-img{margin-top:30px}
+.hero-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+figcaption{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.62;margin-top:8px}
+section{padding:58px 18px 8px}
+h2{font:900 clamp(31px,8.5vw,52px)/1.08 "Fraunces",serif;margin:10px 0 12px;overflow-wrap:break-word}
+.sub{color:rgba(34,51,31,.85);max-width:58ch;margin-bottom:24px}
+.route{display:grid;gap:0}
+.stop{display:flex;gap:16px;align-items:flex-start;position:relative;padding-bottom:28px}
+.stop::before{content:"";position:absolute;left:17px;top:40px;bottom:0;border-left:3px dashed rgba(63,107,53,.45)}
+.stop:last-child::before{display:none}
+.stop .dot{flex:none;width:36px;height:36px;border-radius:50%;background:var(--card);border:3px solid var(--forest);display:grid;place-items:center;font-weight:900;font-size:14px;color:var(--forest-d);z-index:1}
+.stop.here .dot{background:var(--amber);border-color:var(--amber);color:#fff}
+.stop h3{font:600 21px "Fraunces",serif;margin-bottom:3px}
+.stop p{font-size:15px;color:rgba(34,51,31,.85);max-width:52ch}
+.rooms{display:grid;gap:14px}
+.rooms button{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px;color:var(--ink);width:100%}
+.rooms button[aria-pressed="true"]{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest)}
+.rooms .beds{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.rooms h3{font:600 25px "Fraunces",serif;margin:6px 0}
+.rooms p{font-size:14.5px;color:rgba(34,51,31,.84)}
+.rooms .go{display:inline-block;margin-top:12px;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--forest)}
+.gallery{display:grid;gap:14px;margin-top:8px}
+.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+.pain{display:grid;gap:14px}
+.pain article{background:var(--soft);border-radius:22px;padding:22px}
+.pain h3{font-size:17px;margin-bottom:6px}
+.pain p{font-size:15px;color:rgba(34,51,31,.87)}
+.pain .fix{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(34,51,31,.3);font-weight:700}
+.pain .fix b{color:var(--forest-d)}
+.demo{background:linear-gradient(180deg,var(--card),var(--soft));border:1.5px solid var(--line);border-radius:28px;padding:28px 18px}
+.demo h2{margin-top:0}
+fieldset{border:0;padding:0}
+legend,.fld>span{display:block;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:11px 17px;min-height:48px;border-radius:99px;font-weight:700;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.fld{display:block}
+.fld input,.fld textarea{display:block;width:100%;max-width:100%;padding:14px;border:1.5px solid rgba(34,51,31,.32);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:16px;min-height:52px}
+.row{display:grid;grid-template-columns:1fr;gap:0 12px}
+.hint{font-size:13.5px;margin-top:8px;color:var(--forest-d);font-weight:700}
+.hint.warn{color:#9a4a12}
+.checks{display:grid;gap:10px;margin-top:10px}
+.check{display:flex;gap:11px;align-items:center;font-weight:600;font-size:15px;background:#fff;padding:14px 16px;border-radius:14px;cursor:pointer;border:1px solid var(--line);min-height:52px}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--forest)}
+.summary{background:#1a2817;color:#ece2c8;border-radius:20px;padding:20px;margin-top:26px;font-size:15px;overflow-wrap:anywhere}
+.summary h3{font:600 21px "Fraunces",serif;margin-bottom:10px;color:#e8b36a}
+.summary .muted{opacity:.65}
+.summary li{margin-left:18px;margin-bottom:3px}
+.err{display:none;background:#f6e3cf;border:1.5px solid var(--amber);color:#7a4408;font-weight:700;border-radius:14px;padding:13px 16px;margin-top:16px;font-size:15px}
+.err.show{display:block}
+.send{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--wa);color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:18px 16px;min-height:58px;border-radius:99px;margin-top:16px}
+.fine{font-size:12.5px;opacity:.72;margin-top:12px;text-align:center}
+.steps{display:grid;gap:16px;counter-reset:s}
+.step{display:flex;gap:15px;align-items:flex-start}
+.step i{counter-increment:s;font:800 15px "Public Sans",sans-serif;background:var(--forest);color:#fff;width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.step i::before{content:counter(s)}
+.step p{font-size:15.5px;color:rgba(34,51,31,.89)}
+.sale{background:#1a2817;color:#ece2c8;border-radius:28px;padding:36px 22px;text-align:center;margin-bottom:10px}
+.sale .tag{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#e8b36a;font-weight:800}
+.sale h2{color:#fff}
+.sale p{opacity:.89;max-width:50ch;margin:0 auto 22px}
+.sale a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:#e8b36a;color:#1a2817;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:99px}
+.sale .remove{display:block;margin-top:16px;font-size:13px;opacity:.78;text-decoration:underline;background:none;color:#ece2c8;padding:8px}
+footer{padding:30px 18px 40px;font-size:12.5px;opacity:.78;max-width:1120px;margin-inline:auto;line-height:1.7}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;max-width:560px;margin-inline:auto}
+.sticky a{flex:1;display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 10px;border-radius:16px;background:var(--ink);color:#f4efe1;text-decoration:none;font-weight:800;font-size:15px;text-align:center;box-shadow:0 14px 36px rgba(26,40,23,.4)}
+.sticky a:last-child{background:var(--wa);color:#fff}
+@media(min-width:700px){
+ .hero-img img{aspect-ratio:16/8}
+ .rooms{grid-template-columns:repeat(3,1fr)}
+ .gallery{grid-template-columns:repeat(3,1fr)}
+ .pain{grid-template-columns:repeat(3,1fr)}
+ .row{grid-template-columns:1fr 1fr}
+ .row3{grid-template-columns:repeat(3,1fr)}
+ .demo{padding:42px}
+ .checks{grid-template-columns:1fr 1fr}
+ body{padding-bottom:0}.sticky{display:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head>
-<body data-demo="reserva" data-wa="5519994481401" data-name="Pousada Recanto da Prata">
+<body>
 <div class="concept"><span>Conceito demonstrativo · <b>Yang Tech</b></span><span>não é o site oficial</span></div>
-<header><div class="logo">Pousada Recanto da Prata<small>Pousada · Caminho da Fé · Águas da Prata · SP</small></div><a class="tel" href="https://wa.me/5519994481401" target="_blank" rel="noopener">(19) 99448-1401</a></header>
+<header>
+ <div class="logo">Pousada Recanto da Prata<small>Caminho da Fé · Águas da Prata · SP</small></div>
+ <a class="tel" href="https://wa.me/5519994481401" target="_blank" rel="noopener">(19) 99448-1401</a>
+</header>
 <main>
 <div class="hero">
-<p class="kicker reveal">Pousada · Caminho da Fé — Águas da Prata · SP</p>
-<h1 class="reveal">Pausa de peregrino, sono de verdade.</h1>
-<p class="lede reveal">Hospedagem para peregrinos e ciclistas do Caminho da Fé em Águas da Prata — como a própria pousada se apresenta. Aqui, a reserva seria direta: escolha as datas e fale com a casa, sem intermediário.</p>
-<div class="reveal"><a class="cta" href="#demo">Reservar direto</a><a class="cta ghost" href="https://wa.me/5519994481401" target="_blank" rel="noopener">WhatsApp</a></div>
-<div class="hero-meta reveal"><span>Rua Helena Ferreira Brandão, 85 — Águas da Prata/SP</span><span>(19) 99448-1401</span></div>
-<figure class="hero-img"><img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1400&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Foto ilustrativa do Unsplash — não retrata o local real</figcaption></figure>
+ <p class="kicker">Pousada credenciada ao Caminho da Fé</p>
+ <h1>Pausa de peregrino, <em>sono de verdade.</em></h1>
+ <p class="lede">Águas da Prata é ponto de partida clássico da rota — e a Recanto recebe peregrinos e ciclistas, com casa cheia até em dia de chuva. Neste conceito, quem planeja a rota reserva direto, sem comissão de plataforma e sem esperar resposta para saber o básico.</p>
+ <div class="cta-row"><a class="cta" href="#demo">Reservar direto</a><a class="cta ghost" href="#quartos">Ver quartos</a></div>
+ <div class="meta"><span>Rua Helena Ferreira Brandão, 85</span><span>Quartos de 1 a 4 camas · TV e ar-condicionado</span><span>Área de massagem/recuperação</span></div>
+ <figure class="hero-img"><img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1200&auto=format&fit=crop" alt="Foto ilustrativa de mata" fetchpriority="high"><figcaption>Foto ilustrativa do Unsplash — não retrata a pousada real</figcaption></figure>
 </div>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Pousada · Caminho da Fé · Águas da Prata · SP · pedido direto no WhatsApp · Reservas diretas + calendário de quartos · Pousada · Caminho da Fé · Águas da Prata · SP · pedido direto no WhatsApp · Reservas diretas + calendário de quartos · </span><span>Pousada · Caminho da Fé · Águas da Prata · SP · pedido direto no WhatsApp · Reservas diretas + calendário de quartos · Pousada · Caminho da Fé · Águas da Prata · SP · pedido direto no WhatsApp · Reservas diretas + calendário de quartos · </span></div></div>
 <section>
-<p class="kicker reveal">O sistema por trás</p>
-<h2 class="reveal">Reservas diretas + calendário de quartos</h2>
-<p class="sub reveal">Hoje a ficha pública de Pousada Recanto da Prata está sem site próprio na ficha (só rede social). Este conceito mostra reserva direta sem comissão de plataforma, com calendário e confirmação no WhatsApp — sem comissão de plataforma e com a conversa já organizada quando chega no celular da equipe.</p>
-<div class="gallery"><figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure><figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure><figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure></div>
-<div class="cards">
-<article class="card"><span class="no">01</span><h3>Cliente monta sozinho</h3><p>Escolhas, datas e quantidades numa tela só, pensada para o celular — onde o cliente já está.</p></article>
-<article class="card"><span class="no">02</span><h3>Chega pronto no WhatsApp</h3><p>Nada de “oi, tem vaga?” perdido: o pedido chega estruturado, pronto para confirmar.</p></article>
-<article class="card"><span class="no">03</span><h3>Sem comissão</h3><p>Relação direta com o cliente, lista própria de contatos e retorno sem pagar plataforma.</p></article>
-</div>
+ <p class="kicker">Onde a casa entra na rota</p>
+ <h2>Quem planeja a rota, planeja a noite</h2>
+ <div class="route">
+  <div class="stop"><span class="dot">1</span><div><h3>Planejamento em casa</h3><p>O peregrino monta o roteiro dias antes e precisa saber: tem cama na data? Para quantos? Quanto custa? Hoje, tudo isso só no WhatsApp, esperando resposta.</p></div></div>
+  <div class="stop here"><span class="dot">2</span><div><h3>Chegada em Águas da Prata</h3><p>Cama confortável, chuveiro quente e recuperação para o corpo — a promessa que a própria pousada faz a quem chega da estrada.</p></div></div>
+  <div class="stop"><span class="dot">3</span><div><h3>Grupo, van e bicicleta</h3><p>Turmas de cicloturismo e vans de apoio chegam em onda. Reservar várias camas de uma vez, com bikes e horário de chegada, precisa caber num pedido só.</p></div></div>
+ </div>
+</section>
+<section id="quartos">
+ <p class="kicker">Quartos</p>
+ <h2>De 1 a 4 camas, sem mistério</h2>
+ <p class="sub">Configurações conforme a apresentação pública da pousada. Tarifas não são afirmadas aqui — a casa confirma na conversa. Toque num quarto e ele entra na reserva.</p>
+ <div class="rooms" id="rooms">
+  <button type="button" data-room="Quarto 1–2 camas" aria-pressed="false"><span class="beds">1–2 camas · TV · ar-condicionado</span><h3>Peregrino solo ou casal</h3><p>Para quem chega a pé ou de bike e quer cama, banho quente e silêncio.</p><span class="go">Reservar este →</span></button>
+  <button type="button" data-room="Quarto 3–4 camas" aria-pressed="false"><span class="beds">3–4 camas · TV · ar-condicionado</span><h3>Turma pequena</h3><p>Amigos de rota dividindo o quarto e o custo da noite.</p><span class="go">Reservar este →</span></button>
+  <button type="button" data-room="Grupo / várias camas" aria-pressed="false"><span class="beds">Grupo · van de apoio · ciclistas</span><h3>Grupo inteiro</h3><p>Várias camas de uma vez, com chegada e bikes informadas no pedido.</p><span class="go">Reservar grupo →</span></button>
+ </div>
+ <div class="gallery">
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=800&auto=format&fit=crop" alt="Foto ilustrativa de natureza"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure>
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=800&auto=format&fit=crop" alt="Foto ilustrativa de floresta"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure>
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=800&auto=format&fit=crop" alt="Foto ilustrativa de montanha"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure>
+ </div>
+</section>
+<section>
+ <p class="kicker">A dor que o sistema resolve</p>
+ <h2>Casa lotada, WhatsApp lotado junto</h2>
+ <div class="pain">
+  <article><h3>Demanda em ondas</h3><p>Grupos, vans e fins de semana de rota concentram pedidos — geridos um a um, na mão.</p><p class="fix"><b>No conceito:</b> pedido de grupo com camas, bikes e chegada num resumo só.</p></article>
+  <article><h3>Sem disponibilidade visível</h3><p>Quem planeja a rota não sabe quarto nem preço sem chamar e esperar.</p><p class="fix"><b>No conceito:</b> datas e tipo de quarto na página; a casa só confirma e passa a tarifa.</p></article>
+  <article><h3>Comissão ou invisibilidade</h3><p>Sem site próprio, sobra depender de rede social ou pagar plataforma de reserva.</p><p class="fix"><b>No conceito:</b> reserva direta no WhatsApp da casa, sem comissão.</p></article>
+ </div>
 </section>
 <section id="demo"><div class="demo">
-<h2>Reserve direto</h2><p class="sub">Datas e hóspedes — a confirmação vem da própria casa, no WhatsApp.</p>
-    <label class="fld">Tipo de quarto<div class="chips" data-single><button type="button" class="chip" data-v="Quarto peregrino">Quarto peregrino</button><button type="button" class="chip" data-v="Quarto casal">Quarto casal</button><button type="button" class="chip" data-v="Quarto família">Quarto família</button><button type="button" class="chip" data-v="Vaga ciclista + quarto">Vaga ciclista + quarto</button></div></label>
-    <div class="row"><label class="fld">Check-in<input type="date" id="f-ini"></label>
-    <label class="fld">Check-out<input type="date" id="f-fim"></label>
-    <label class="fld">Hóspedes<input type="number" id="f-qtd" min="1" max="60" value="2" inputmode="numeric"></label></div>
-    <div class="checks"><label class="check"><input type="checkbox" value="Café da manhã"> Café da manhã</label><label class="check"><input type="checkbox" value="Chegada tardia"> Chegada tardia</label><label class="check"><input type="checkbox" value="Guardar bicicleta"> Guardar bicicleta</label><label class="check"><input type="checkbox" value="Marmita para a trilha"> Marmita para a trilha</label></div>
-<label class="fld">Seu nome<input type="text" id="f-nome" placeholder="Como podemos te chamar?" autocomplete="name"></label>
-<div class="summary"><h3>Resumo do pedido</h3><div id="summary"></div></div>
-<a class="send" id="send" href="https://wa.me/5519994481401" target="_blank" rel="noopener">Enviar para Pousada Recanto da Prata no WhatsApp →</a>
-<p style="font-size:12.5px;opacity:.7;margin-top:12px;text-align:center">Demonstração: nada é cobrado aqui. Disponibilidade e valores reais são confirmados direto com o negócio.</p>
+ <p class="kicker">Demonstração funcional</p>
+ <h2>Reserve direto com a casa</h2>
+ <p class="sub">Datas, camas e chegada. Ao enviar, o resumo abre no WhatsApp da pousada — nada é cobrado aqui.</p>
+ <form id="form" novalidate>
+ <fieldset><legend>Tipo de quarto</legend>
+  <div class="chips" id="tipos">
+   <button type="button" class="chip" data-v="Quarto 1–2 camas" aria-pressed="false">1–2 camas</button>
+   <button type="button" class="chip" data-v="Quarto 3–4 camas" aria-pressed="false">3–4 camas</button>
+   <button type="button" class="chip" data-v="Grupo / várias camas" aria-pressed="false">Grupo / várias camas</button>
+  </div>
+ </fieldset>
+ <div class="row">
+  <label class="fld"><span>Check-in</span><input type="date" id="ini"></label>
+  <label class="fld"><span>Check-out</span><input type="date" id="fim"></label>
+ </div>
+ <p class="hint" id="data-hint" aria-live="polite"></p>
+ <div class="row row3">
+  <label class="fld"><span>Hóspedes</span><input type="number" id="hosp" min="1" max="60" value="2" inputmode="numeric"></label>
+  <label class="fld"><span>Camas necessárias</span><input type="number" id="camas" min="1" max="60" value="2" inputmode="numeric"></label>
+  <label class="fld"><span>Chegada prevista</span><input type="time" id="chegada"></label>
+ </div>
+ <fieldset><legend>Como você vem</legend>
+  <div class="chips" id="vem">
+   <button type="button" class="chip" data-v="A pé (peregrino)" aria-pressed="false">A pé</button>
+   <button type="button" class="chip" data-v="De bicicleta" aria-pressed="false">De bicicleta</button>
+   <button type="button" class="chip" data-v="Grupo com van de apoio" aria-pressed="false">Grupo com van</button>
+   <button type="button" class="chip" data-v="De carro" aria-pressed="false">De carro</button>
+  </div>
+ </fieldset>
+ <div class="row">
+  <label class="fld"><span>Bicicletas (se houver)</span><input type="number" id="bikes" min="0" max="60" value="0" inputmode="numeric"></label>
+  <label class="fld"><span>Seu nome</span><input type="text" id="nome" autocomplete="name" placeholder="Quem faz a reserva?"></label>
+ </div>
+ <div class="checks">
+  <label class="check"><input type="checkbox" value="Interesse na área de massagem/recuperação (consultar)"> Massagem/recuperação — consultar</label>
+  <label class="check"><input type="checkbox" value="Chegada tardia (combinar)"> Chegada tardia — combinar</label>
+  <label class="check"><input type="checkbox" value="Perguntar sobre café da manhã (consultar)"> Café da manhã — consultar</label>
+  <label class="check"><input type="checkbox" value="Perguntar sobre jantar (consultar)"> Jantar — consultar</label>
+ </div>
+ <label class="fld"><span>Observações</span><textarea id="obs" rows="2" maxlength="300" placeholder="Nome do grupo, cidade de origem, necessidades…"></textarea></label>
+ <div class="summary" aria-live="polite"><h3>Resumo da reserva</h3><div id="summary"></div></div>
+ <p class="err" id="err" role="alert"></p>
+ <a class="send" id="send" href="https://wa.me/5519994481401" target="_blank" rel="noopener">Enviar reserva no WhatsApp →</a>
+ <p class="fine">Demonstração: disponibilidade e tarifas reais são confirmadas direto com a pousada. Café, jantar e onde guardar a bike constam como “consultar” por não estarem confirmados nas publicações lidas.</p>
+ </form>
 </div></section>
 <section>
-<p class="kicker reveal">Como funcionaria</p><h2 class="reveal">Três passos, zero fricção</h2>
-<div class="steps">
-<div class="step reveal"><i></i><p><b>Cliente escolhe</b> no site — datas, itens ou medidas, do celular, em menos de um minuto.</p></div>
-<div class="step reveal"><i></i><p><b>Pedido chega organizado</b> no WhatsApp de Pousada Recanto da Prata ((19) 99448-1401), com tudo que a equipe precisa para responder.</p></div>
-<div class="step reveal"><i></i><p><b>Equipe confirma</b> disponibilidade e valor na mesma conversa — e o histórico fica salvo para a próxima vez.</p></div>
-</div>
+ <p class="kicker">Como funcionaria</p>
+ <h2>Três passos, sem comissão</h2>
+ <div class="steps">
+  <div class="step"><i></i><p><b>Peregrino escolhe</b> datas, camas e como vem — do celular, ainda planejando a rota.</p></div>
+  <div class="step"><i></i><p><b>Chega organizado</b> no WhatsApp da casa (19) 99448-1401, inclusive pedido de grupo inteiro.</p></div>
+  <div class="step"><i></i><p><b>Casa confirma</b> disponibilidade e tarifa na mesma conversa — relação direta, sem plataforma no meio.</p></div>
+ </div>
 </section>
-<section><div class="sale reveal">
-<p class="tag">Conceito Yang Tech · à venda</p>
-<h2>Gostou? Esse site pode ser de Pousada Recanto da Prata.</h2>
-<p>Conceito criado pela Yang Tech para demonstração. Com cores, fotos e textos reais do negócio, domínio próprio e o sistema de reservas diretas + calendário de quartos funcionando de verdade.</p>
-<a href="https://wa.me/5519999148596?text=Ol%C3%A1%20Tup%C3%A3%21%20Vi%20o%20conceito%20pousada-recanto-da-prata%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com Tupã · +55 19 99914-8596</a>
+<section><div class="sale">
+ <p class="tag">Conceito Yang Tech · à venda</p>
+ <h2>Esse site pode ser da Recanto da Prata.</h2>
+ <p>Com fotos, quartos e tarifas reais da casa, domínio próprio e a reserva direta funcionando de verdade — para a próxima onda de peregrinos chegar já organizada.</p>
+ <a href="https://wa.me/5519999148596?text=Ol%C3%A1%20Tup%C3%A3%21%20Vi%20o%20conceito%20pousada-recanto-da-prata%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com Tupã · +55 19 99914-8596</a>
+ <a class="remove" href="https://wa.me/5519999148596?text=Ol%C3%A1%2C%20sou%20da%20Pousada%20Recanto%20da%20Prata%20e%20quero%20que%20o%20conceito%20seja%20retirado%20do%20ar." target="_blank" rel="noopener">É da pousada e quer o conceito fora do ar? Toque aqui.</a>
 </div></section>
 </main>
-<footer>Conceito demonstrativo criado pela Yang Tech — não é o site oficial de Pousada Recanto da Prata. Dados públicos da ficha do negócio: Rua Helena Ferreira Brandão, 85 — Águas da Prata/SP · (19) 99448-1401 · sem site próprio na ficha (só rede social). Fotos do Unsplash, apenas ilustrativas: não retratam o local, produtos ou equipe reais. Itens, opções e a simulação são exemplos; disponibilidade e valores são confirmados direto com o negócio.</footer>
+<footer>Conceito demonstrativo criado pela Yang Tech — não é o site oficial da Pousada Recanto da Prata. Dados públicos: Rua Helena Ferreira Brandão, 85 — Águas da Prata/SP · (19) 99448-1401 · pousada credenciada ao Caminho da Fé, quartos de 1–4 camas com TV e ar-condicionado e área de massagem/recuperação conforme publicações da casa. Fotos do Unsplash, apenas ilustrativas. Nenhuma tarifa ou avaliação é afirmada nesta página.</footer>
+<nav class="sticky" aria-label="Ações rápidas"><a href="#demo">Reservar direto</a><a href="https://wa.me/5519994481401" target="_blank" rel="noopener">WhatsApp da pousada</a></nav>
 <script src="../vendor/gsap/gsap.min.js"></script>
 <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let chosen='';
-$$('.chips[data-single] .chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');chosen=c.dataset.v;update()});
-$$('.item').forEach(it=>{let n=0;const b=it.querySelector('b');it.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{n=Math.max(0,Math.min(99,n+ +btn.dataset.d));b.textContent=n;it.classList.toggle('sel',n>0);if(window.gsap)gsap.fromTo(b,{scale:1.5},{scale:1,duration:.35,ease:'back.out(2)'});update()})});
-$$('input,select,textarea').forEach(el=>el.addEventListener('input',update));
-function fmtDate(v){if(!v)return'';const[a,m,d]=v.split('-');return d+'/'+m+'/'+a}
-function collect(){
- const lines=[];const demo=document.body.dataset.demo;
- if(chosen)lines.push('• '+(demo==='orcamento'?'Ambiente: ':'Escolha: ')+chosen);
- const ini=$('#f-ini'),fim=$('#f-fim'),qtd=$('#f-qtd');
- if(ini&&ini.value)lines.push('• Data: '+fmtDate(ini.value)+(fim&&fim.value?(fim.type==='date'?' até '+fmtDate(fim.value)+' ('+Math.max(0,(new Date(fim.value)-new Date(ini.value))/864e5)+' noite(s))':' às '+fim.value):''));
- if(qtd)lines.push('• Quantidade/pessoas: '+qtd.value);
- const larg=$('#f-larg'),alt=$('#f-alt'),acab=$('#f-acab');
- if(larg&&(larg.value||alt.value))lines.push('• Medidas aprox.: '+(larg.value||'?')+' m × '+(alt.value||'?')+' m');
- if(acab)lines.push('• Acabamento: '+acab.value);
- const ocas=$('#f-ocas');if(ocas)lines.push('• Ocasião: '+ocas.value);
- const msg=$('#f-msg');if(msg&&msg.value.trim())lines.push('• Cartão: "'+msg.value.trim()+'"');
- $$('.item.sel').forEach(it=>lines.push('• '+it.querySelector('span').textContent+' × '+it.querySelector('b').textContent));
- const ex=$$('.check input:checked').map(i=>i.value);if(ex.length)lines.push('• Extras: '+ex.join(', '));
- const nome=$('#f-nome');if(nome&&nome.value.trim())lines.push('• Nome: '+nome.value.trim());
- return lines;
-}
-function update(){const l=collect();$('#summary').innerHTML=l.length?l.map(x=>'<div>'+x+'</div>').join(''):'<div class="muted">Suas escolhas aparecem aqui…</div>';
- $('#send').href='https://wa.me/'+document.body.dataset.wa+'?text='+encodeURIComponent('Olá, '+document.body.dataset.name+'! Vim pelo site-conceito e quero:\n'+(l.join('\n')||'(a definir)')+'\nPodem me confirmar disponibilidade e valores?');}
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var tipo="",vem="";
+function single(id,fn){$$(id+" .chip").forEach(function(c){c.addEventListener("click",function(){$$(id+" .chip").forEach(function(x){x.setAttribute("aria-pressed","false")});c.setAttribute("aria-pressed","true");fn(c.dataset.v);update();});});}
+function setTipo(v){tipo=v;
+ $$("#tipos .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.v===v?"true":"false")});
+ $$("#rooms button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.room===v?"true":"false")});}
+single("#tipos",setTipo);
+single("#vem",function(v){vem=v});
+$$("#rooms button").forEach(function(b){b.addEventListener("click",function(){setTipo(b.dataset.room);update();document.getElementById("demo").scrollIntoView({behavior:"smooth"});});});
+var ini=$("#ini"),fim=$("#fim"),hint=$("#data-hint"),hoje=new Date();
+hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());
+ini.min=fim.min=hoje.toISOString().slice(0,10);
+function fmt(v){var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function noites(){if(!ini.value||!fim.value)return null;return Math.round((new Date(fim.value)-new Date(ini.value))/864e5);}
+function aviso(){var n=noites();
+ if(ini.value&&fim.value&&n<1){hint.textContent="O check-out precisa ser depois do check-in.";hint.className="hint warn";return;}
+ if(n>=1){hint.textContent=n+" noite(s) — a casa confirma disponibilidade e tarifa.";hint.className="hint";return;}
+ hint.textContent="";hint.className="hint";}
+function lines(){var l=[],n=noites();
+ if(tipo)l.push("Quarto: "+tipo);
+ if(ini.value)l.push("Check-in: "+fmt(ini.value)+($("#chegada").value?" · chegada prevista "+$("#chegada").value:""));
+ if(fim.value)l.push("Check-out: "+fmt(fim.value)+(n>=1?" ("+n+" noite(s))":""));
+ l.push("Hóspedes: "+Math.max(1,+$("#hosp").value||1)+" · camas necessárias: "+Math.max(1,+$("#camas").value||1));
+ if(vem)l.push("Como vem: "+vem);
+ if(+$("#bikes").value>0)l.push("Bicicletas: "+$("#bikes").value+" (confirmar onde guardar)");
+ var ex=$$(".check input:checked").map(function(i){return i.value});
+ if(ex.length)l.push("Consultar: "+ex.join("; "));
+ if($("#obs").value.trim())l.push("Observações: "+$("#obs").value.trim());
+ if($("#nome").value.trim())l.push("Nome: "+$("#nome").value.trim());
+ return l;}
+function update(){aviso();var l=lines(),box=$("#summary");box.textContent="";
+ if(!tipo&&!ini.value){var m=document.createElement("div");m.className="muted";m.textContent="Suas escolhas aparecem aqui…";box.appendChild(m);}
+ var ul=document.createElement("ul");
+ l.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
+ box.appendChild(ul);
+ $("#send").href="https://wa.me/5519994481401?text="+encodeURIComponent("Olá, Pousada Recanto da Prata! Vim pelo site-conceito e quero reservar:\n"+l.join("\n")+"\nPodem confirmar disponibilidade e tarifa?");}
+$$("input,textarea").forEach(function(el){el.addEventListener("input",update);el.addEventListener("change",update);});
+$("#send").addEventListener("click",function(e){var falta=[],n=noites();
+ if(!tipo)falta.push("escolha o tipo de quarto");
+ if(!ini.value||!fim.value)falta.push("escolha check-in e check-out");
+ else if(n<1)falta.push("check-out depois do check-in");
+ if(!$("#nome").value.trim())falta.push("informe seu nome");
+ var err=$("#err");
+ if(falta.length){e.preventDefault();err.textContent="Falta só: "+falta.join("; ")+".";err.classList.add("show");err.scrollIntoView({behavior:"smooth",block:"center"});}
+ else err.classList.remove("show");});
 update();
-if(window.gsap){gsap.registerPlugin(ScrollTrigger);
- gsap.from('.hero .reveal',{y:44,opacity:0,duration:1,stagger:.12,ease:'power3.out'});
- gsap.to('.hero-img img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}});
- $$('.card,section .reveal').forEach(el=>gsap.from(el,{y:36,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
- gsap.to('.marquee-track',{xPercent:-50,duration:22,ease:'none',repeat:-1});
-}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from(".hero > *",{y:32,opacity:0,duration:.9,stagger:.09,ease:"power3.out"});
+ $$("section").forEach(function(s){gsap.from(s,{y:28,opacity:0,duration:.8,ease:"power2.out",scrollTrigger:{trigger:s,start:"top 90%"}});});}
+})();
 </script>
-<script id="yt-mobile-v2-js">(function(){var m=matchMedia('(max-width:700px)');document.querySelectorAll('img').forEach(function(im,i){if(i>0){im.loading='lazy'}im.decoding='async';if(!im.alt)im.alt=''});if(!m.matches)return;if(document.querySelector('.yt-sticky-cta'))return;var links=[].slice.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'));var wa=links[0];var bar=document.createElement('div');bar.className='yt-sticky-cta';bar.setAttribute('aria-label','Ações rápidas');var top=document.createElement('a');top.href='#';top.textContent='↑ Topo';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};bar.appendChild(top);if(wa){var a=document.createElement('a');a.href=wa.href;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';bar.appendChild(a)}document.body.appendChild(bar)})();</script></body></html>
+</body></html>
