@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pet Mania — Site Conceito</title>
+<meta name="description" content="Site conceito da Pet Mania — banho e tosa, com agenda e controle de estoque.">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding-bottom:190px}img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
+body{background:#fff6ea;color:#173f3a;font-family:ui-rounded,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.logo{font-size:24px;font-weight:900}.logo span{color:#ff7a59}
+nav a{color:#173f3a;text-decoration:none;font-weight:700;font-size:13px;margin-left:14px}
+.hero{padding:10px 20px 24px;position:relative}
+.blob{position:absolute;width:220px;height:220px;background:#ffd9a0;border-radius:58% 42% 55% 45%/50% 58% 42% 50%;right:-70px;top:-40px;z-index:-1}
+.kicker{color:#0e7c74;font-weight:900;letter-spacing:.16em;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(42px,12vw,84px);line-height:1.02;margin:10px 0;font-weight:900}
+h1 em{color:#ff7a59;font-style:normal}
+.hero p{font-size:16px;line-height:1.6;color:#3d5a55;max-width:540px}
+.cta{display:inline-block;background:#0e7c74;color:#fff;font-weight:800;padding:15px 24px;border-radius:999px;text-decoration:none;margin:8px 8px 0 0}
+.cta.ghost{background:#fff;color:#173f3a;border:2px solid #173f3a22}
+.hero-img{border-radius:32px;height:54vw;min-height:250px;max-height:480px;width:100%;object-fit:cover;margin-top:22px}
+.marquee{overflow:hidden;background:#0e7c74;color:#fff;padding:11px 0;transform:rotate(-1.2deg);margin:24px -8px}
+.marquee-track{display:flex;white-space:nowrap;width:max-content;font-weight:900}
+.marquee-track span{padding-right:26px}
+section{padding:26px 20px;max-width:1100px;margin:auto}
+h2{font-size:clamp(30px,8vw,50px);margin:0 0 8px;font-weight:900}h2 em{color:#ff7a59;font-style:normal}
+.sub{color:#3d5a55;line-height:1.6;max-width:620px}
+.cards{display:grid;gap:14px;margin-top:20px}
+.card{background:#fff;border-radius:26px;padding:24px;box-shadow:0 10px 30px #173f3a14;transition:.3s}
+.card:hover{transform:translateY(-5px) rotate(-.5deg)}
+.card .ico{font-size:34px}.card h3{margin:8px 0 6px;font-size:21px}.card p{color:#3d5a55;line-height:1.6;margin:0;font-size:14.5px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gallery img{border-radius:24px;height:44vw;max-height:320px;width:100%;object-fit:cover}
+.system{background:#fff;border-radius:30px;padding:24px;box-shadow:0 16px 44px #173f3a1c}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{border:2px solid #0e7c7433;background:#fff;color:#173f3a;font-weight:800;padding:11px 18px;border-radius:999px}
+.tab.on{background:#0e7c74;color:#fff}
+label{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0e7c74;display:block;margin-top:14px}
+input,select{width:100%;padding:13px;border:2px solid #173f3a1f;border-radius:14px;margin-top:6px;font-size:15px;background:#fffdf8}
+.confirm{width:100%;background:#ff7a59;color:#fff;border:0;padding:16px;border-radius:999px;font-weight:900;margin-top:18px}
+.agenda{list-style:none;padding:0;margin:16px 0 0}.agenda li{background:#e9f6f3;border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+.stock-row{display:flex;align-items:center;gap:12px;background:#fffdf8;border:2px solid #173f3a14;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.stock-row b{flex:1;font-size:14.5px}.stock-row small{display:block;color:#3d5a55;font-weight:400}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#0e7c74;color:#fff;font-size:18px;font-weight:900}
+.low{color:#d64533;font-weight:900}
+footer{padding:30px 20px;color:#3d5a55;font-size:13px;line-height:1.7}footer a{color:#0e7c74}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}}
+
+#yangCard{position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#111;color:#fff;border:1px solid #ffffff2a;border-radius:18px;padding:16px 44px 16px 16px;box-shadow:0 18px 50px #0008;transition:transform .45s cubic-bezier(.2,.9,.3,1);font-family:system-ui,sans-serif}
+#yangClose{position:absolute;top:8px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:20px;cursor:pointer}
+.yc-k{font-size:10px;letter-spacing:.18em;color:#ffb020;margin:0 0 4px;font-weight:800}
+.yc-t{font-size:16px;font-weight:800;margin:0;line-height:1.25}
+.yc-s{font-size:12.5px;opacity:.75;margin:6px 0 12px;line-height:1.45}
+.yc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.yc-wa{background:#22c55e;color:#062b14;font-weight:800;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:13px}
+.yc-mail{border:1px solid #ffffff44;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:13px}
+@media(min-width:760px){#yangCard{left:auto;right:20px;bottom:20px;width:360px}}
+.concept{background:#ffb020;color:#111;text-align:center;font:700 11px/1.4 system-ui;letter-spacing:.08em;padding:8px 14px;text-transform:uppercase}
+.figcap{font-size:10.5px;opacity:.65;margin-top:6px;letter-spacing:.04em}
+</style>
+</head><body>
+<div class="concept">Site conceito · demonstração Yang Tech · não é o site oficial</div>
+
+<header><div class="logo">Pet <span>Mania</span></div><nav><a href="#servicos">Serviços</a><a href="#sistema">Agenda</a><a href="#contato">Contato</a></nav></header>
+<div class="hero hero-in"><div class="blob"></div><p class="kicker">Banho · Tosa · Cuidado</p>
+<h1>Seu pet limpo, cheiroso e <em>feliz.</em></h1>
+<p>Banho e tosa com carinho na Pet Mania — e uma agenda organizada para você não ficar esperando sem saber a hora de buscar.</p>
+<a class="cta" href="#sistema">Agendar banho</a><a class="cta ghost" href="tel:+553537159940">Ligar (35) 3715-9940</a>
+<img class="hero-img" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=1200&auto=format&fit=crop" alt="Cachorro em banho — foto ilustrativa" loading="lazy">
+<p class="figcap">Foto ilustrativa — Unsplash. Não é foto do local.</p></div>
+<div class="marquee"><div class="marquee-track"><span>Banho 🫧 Tosa ✂️ Hidratação 💧 Unhas 🐾 </span><span>Banho 🫧 Tosa ✂️ Hidratação 💧 Unhas 🐾 </span></div></div>
+<section id="servicos" class="reveal"><h2>Cuidado <em>completo</em></h2><p class="sub">Do banho rápido à tosa caprichada, com registro do que seu pet gosta — e do que ele não gosta.</p>
+<div class="cards">
+<div class="card"><div class="ico">🫧</div><h3>Banho</h3><p>Banho com produtos adequados ao tipo de pelagem, secagem completa e escovação.</p></div>
+<div class="card"><div class="ico">✂️</div><h3>Tosa</h3><p>Tosa higiênica ou na tesoura, no padrão da raça ou no estilo que você pedir.</p></div>
+<div class="card"><div class="ico">🐾</div><h3>Detalhes</h3><p>Corte de unhas, limpeza de ouvidos e aquele perfume final para voltar para casa.</p></div>
+</div></section>
+<section class="reveal"><div class="gallery"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1200&auto=format&fit=crop" alt="Cachorro sendo examinado — foto ilustrativa" loading="lazy"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200&auto=format&fit=crop" alt="Cachorros correndo — foto ilustrativa" loading="lazy"></div>
+<p class="figcap">Fotos ilustrativas — Unsplash.</p></section>
+<section id="sistema" class="reveal"><h2>Agenda + estoque, <em>num só lugar</em></h2>
+<p class="sub">Demonstração do sistema interno: agende o banho e veja como a loja controla o estoque de ração. Dados fictícios, só para demonstrar.</p>
+<div class="system"><div class="tabs"><button class="tab on" data-p="agenda">Agenda de banho</button><button class="tab" data-p="estoque">Estoque de ração</button></div>
+<div id="panel-agenda" class="sys-grid"><div>
+<label>Nome do pet</label><input id="pet" placeholder="Ex.: Thor">
+<label>Serviço</label><select id="psvc"><option>Banho</option><option>Banho + tosa higiênica</option><option>Banho + tosa na tesoura</option></select>
+<label>Horário</label><select id="ptime"><option>09:00</option><option>10:30</option><option>13:00</option><option>14:30</option><option>16:00</option></select>
+<button class="confirm" id="pconfirm">Agendar</button></div>
+<div><label>Agenda de hoje (demonstração)</label><ul class="agenda" id="agendaList">
+<li>🫧 <b>Luna</b> — Banho · 08:30</li><li>✂️ <b>Bob</b> — Banho + tosa · 10:00</li></ul></div></div>
+<div id="panel-estoque" style="display:none"><label>Estoque de ração (demonstração)</label><div id="stock"></div>
+<p class="sub" style="font-size:13px">Itens abaixo do mínimo aparecem em vermelho — na versão real, o sistema avisa para repor antes de faltar.</p></div>
+</div></section>
+<section id="contato" class="reveal"><h2>Vem <em>conhecer</em></h2>
+<p class="sub">Pet Mania<br>R. 15 Novembro 201 — Poços<br><a href="tel:+553537159940" style="color:#0e7c74;font-weight:800">(35) 3715-9940</a></p></section>
+<footer>Pet Mania · R. 15 Novembro 201 — Poços · (35) 3715-9940<br>Site conceito demonstrativo criado pela Yang Tech. Fotos ilustrativas do Unsplash; agenda e estoque são fictícios, apenas para demonstrar o sistema.</footer>
+
+
+<aside id="yangCard" aria-label="Proposta Yang Tech">
+  <button id="yangClose" aria-label="Fechar">×</button>
+  <p class="yc-k">YANG TECH · SITE + SISTEMA</p>
+  <p class="yc-t">Quer um site e um sistema assim para o seu negócio?</p>
+  <p class="yc-s">Este é um conceito demonstrativo. A versão final usa suas fotos, preços e rotina real.</p>
+  <div class="yc-btns">
+    <a class="yc-wa" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
+    <a class="yc-mail" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
+  </div>
+</aside>
+<script>document.getElementById('yangClose').onclick=()=>{const c=document.getElementById('yangCard');c.style.transform='translateY(140%)';setTimeout(()=>c.remove(),450)};</script>
+
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<script>
+if(window.gsap){gsap.registerPlugin(ScrollTrigger);
+gsap.from('.hero-in > *',{y:36,opacity:0,duration:.9,stagger:.1,ease:'power3.out'});
+gsap.from('.hero-img',{scale:1.12,opacity:.4,duration:1.4,ease:'power2.out'});
+document.querySelectorAll('.reveal').forEach(el=>gsap.from(el,{y:34,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+const mq=document.querySelector('.marquee-track'); if(mq) gsap.to(mq,{xPercent:-50,duration:18,repeat:-1,ease:'none'});
+}
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+document.getElementById('panel-agenda').style.display=t.dataset.p==='agenda'?'':'none';
+document.getElementById('panel-estoque').style.display=t.dataset.p==='estoque'?'':'none';});
+document.getElementById('pconfirm').onclick=()=>{const pet=document.getElementById('pet').value.trim()||'Seu pet';
+const li=document.createElement('li');li.innerHTML=`🫧 <b>${pet}</b> — ${document.getElementById('psvc').value} · ${document.getElementById('ptime').value} <span style="opacity:.6">(novo)</span>`;
+document.getElementById('agendaList').appendChild(li);if(window.gsap)gsap.from(li,{x:-20,opacity:0,duration:.5});};
+let stock=[{n:'Ração cães adultos 15kg',q:8,min:5},{n:'Ração gatos castrados 10kg',q:3,min:5},{n:'Ração filhotes 3kg',q:12,min:4}];
+function renderStock(){document.getElementById('stock').innerHTML=stock.map((s,i)=>`<div class="stock-row"><b>${s.n}<small class="${s.q<s.min?'low':''}">${s.q<s.min?'⚠ abaixo do mínimo ('+s.min+')':'estoque ok'}</small></b><div class="qty"><button data-i="${i}" data-d="-1">−</button><span>${s.q}</span><button data-i="${i}" data-d="1">+</button></div></div>`).join('');
+document.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const s=stock[+b.dataset.i];s.q=Math.max(0,s.q+ +b.dataset.d);renderStock()});}
+renderStock();
+
+</script></body></html>

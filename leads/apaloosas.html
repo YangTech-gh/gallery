@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Churrascaria Apaloosas — Site Conceito</title>
+<meta name="description" content="Site conceito da Churrascaria Apaloosas — rodízio, com reservas, cardápio e pedidos.">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding-bottom:190px}img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
+body{background:#f7efe3;color:#2b1a12;font-family:Georgia,'Times New Roman',serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:3px double #a33f22}
+.logo{font-size:22px;letter-spacing:.06em}.logo span{color:#a33f22}
+nav a{color:#2b1a12;text-decoration:none;font:700 12px system-ui;letter-spacing:.12em;margin-left:14px;text-transform:uppercase}
+.hero{padding:28px 20px 10px;text-align:center}
+.kicker{color:#a33f22;font:900 11px system-ui;letter-spacing:.3em;text-transform:uppercase}
+h1{font-size:clamp(44px,13vw,96px);line-height:.98;margin:12px 0;font-weight:400}
+h1 em{color:#a33f22}
+.hero p{font:400 16px/1.65 system-ui;color:#5d4636;max-width:560px;margin:auto}
+.cta{display:inline-block;background:#a33f22;color:#fff7ea;font:800 14px system-ui;padding:15px 26px;border-radius:999px;text-decoration:none;margin:16px 6px 0}
+.cta.ghost{background:transparent;color:#2b1a12;border:2px solid #2b1a1233}
+.hero-img{border-radius:8px;height:56vw;min-height:260px;max-height:520px;width:100%;object-fit:cover;margin-top:26px}
+.marquee{overflow:hidden;background:#2b1a12;color:#f7efe3;padding:12px 0;margin:26px 0}
+.marquee-track{display:flex;white-space:nowrap;width:max-content;letter-spacing:.22em;text-transform:uppercase;font-size:14px}
+.marquee-track span{padding-right:28px}
+section{padding:26px 20px;max-width:1100px;margin:auto}
+h2{font-size:clamp(32px,9vw,54px);margin:0 0 8px;font-weight:400}h2 em{color:#a33f22}
+.sub{font:400 15px/1.65 system-ui;color:#5d4636;max-width:620px}
+.cards{display:grid;gap:14px;margin-top:20px}
+.card{background:#fffaf0;border:1px solid #a33f2233;border-radius:10px;padding:24px;transition:.3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px #2b1a121c}
+.card h3{margin:0 0 8px;font-size:24px;font-weight:400}.card p{font:400 14.5px/1.65 system-ui;color:#5d4636;margin:0}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gallery img{border-radius:8px;height:44vw;max-height:320px;width:100%;object-fit:cover}
+.system{background:#2b1a12;color:#f7efe3;border-radius:16px;padding:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:transparent;color:#f7efe3;border:1px solid #f7efe355;padding:11px 18px;border-radius:999px;font:800 13px system-ui}
+.tab.on{background:#e08a3c;color:#2b1a12;border-color:#e08a3c}
+.menu-item{display:flex;align-items:center;gap:12px;border-bottom:1px dashed #f7efe333;padding:14px 0}
+.menu-item b{flex:1;font-size:18px;font-weight:400}.menu-item small{display:block;font:400 12.5px system-ui;color:#d8c3ab;margin-top:3px}
+.add{background:#e08a3c;color:#2b1a12;border:0;font:900 13px system-ui;padding:11px 16px;border-radius:999px}
+.cart{font:400 14px/1.8 system-ui;margin-top:16px}
+label{font:800 11px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#e08a3c;display:block;margin-top:16px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #f7efe344;background:#1d110a;color:#fff;margin-top:6px;font-size:15px}
+.tables{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.table-btn{background:transparent;color:#f7efe3;border:1px solid #f7efe355;padding:12px 16px;border-radius:10px;font:800 13px system-ui}
+.table-btn.on{background:#e08a3c;color:#2b1a12}.table-btn:disabled{opacity:.3;text-decoration:line-through}
+.confirm{width:100%;background:#e08a3c;color:#2b1a12;border:0;padding:16px;border-radius:999px;font:900 15px system-ui;margin-top:18px}
+.result{display:none;margin-top:16px;border:1px dashed #e08a3c;border-radius:12px;padding:16px;font:400 14px/1.65 system-ui}
+footer{padding:30px 20px;border-top:3px double #a33f22;font:400 13px/1.7 system-ui;color:#5d4636}footer a{color:#a33f22}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}}
+
+#yangCard{position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#111;color:#fff;border:1px solid #ffffff2a;border-radius:18px;padding:16px 44px 16px 16px;box-shadow:0 18px 50px #0008;transition:transform .45s cubic-bezier(.2,.9,.3,1);font-family:system-ui,sans-serif}
+#yangClose{position:absolute;top:8px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:20px;cursor:pointer}
+.yc-k{font-size:10px;letter-spacing:.18em;color:#ffb020;margin:0 0 4px;font-weight:800}
+.yc-t{font-size:16px;font-weight:800;margin:0;line-height:1.25}
+.yc-s{font-size:12.5px;opacity:.75;margin:6px 0 12px;line-height:1.45}
+.yc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.yc-wa{background:#22c55e;color:#062b14;font-weight:800;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:13px}
+.yc-mail{border:1px solid #ffffff44;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:13px}
+@media(min-width:760px){#yangCard{left:auto;right:20px;bottom:20px;width:360px}}
+.concept{background:#ffb020;color:#111;text-align:center;font:700 11px/1.4 system-ui;letter-spacing:.08em;padding:8px 14px;text-transform:uppercase}
+.figcap{font-size:10.5px;opacity:.65;margin-top:6px;letter-spacing:.04em}
+</style>
+</head><body>
+<div class="concept">Site conceito · demonstração Yang Tech · não é o site oficial</div>
+
+<header><div class="logo">Churrascaria <span>Apaloosas</span></div><nav><a href="#rodizio">Rodízio</a><a href="#sistema">Reservar</a><a href="#contato">Contato</a></nav></header>
+<div class="hero hero-in"><p class="kicker">Rodízio · Águas da Prata</p>
+<h1>Brasa acesa,<br><em>mesa farta.</em></h1>
+<p>Rodízio de churrasco para reunir a família e os amigos sem pressa — corte chegando à mesa, no ponto que você pedir.</p>
+<a class="cta" href="#sistema">Reservar mesa</a><a class="cta ghost" href="tel:+551936334841">Ligar (19) 3633-4841</a>
+<img class="hero-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Carne assada na brasa — foto ilustrativa" loading="lazy">
+<p class="figcap">Foto ilustrativa — Unsplash. Não é foto do local.</p></div>
+<div class="marquee"><div class="marquee-track"><span>Rodízio 🔥 Cortes na brasa 🔥 Acompanhamentos 🔥 Família reunida 🔥 </span><span>Rodízio 🔥 Cortes na brasa 🔥 Acompanhamentos 🔥 Família reunida 🔥 </span></div></div>
+<section id="rodizio" class="reveal"><h2>O rodízio <em>Apaloosas</em></h2><p class="sub">Você senta, a brasa trabalha. Os cortes circulam e você escolhe o ponto.</p>
+<div class="cards">
+<div class="card"><h3>🥩 Cortes na brasa</h3><p>Carnes assadas no fogo e servidas à mesa, fatia a fatia, no seu ponto.</p></div>
+<div class="card"><h3>🥗 Acompanhamentos</h3><p>Buffet de acompanhamentos para montar o prato do seu jeito entre um corte e outro.</p></div>
+<div class="card"><h3>👨‍👩‍👧 Para reunir</h3><p>Mesas para a família e para o grupo de amigos — reserve e chegue sem esperar.</p></div>
+</div></section>
+<section class="reveal"><div class="gallery"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200&auto=format&fit=crop" alt="Espetinhos na grelha — foto ilustrativa" loading="lazy"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=1200&auto=format&fit=crop" alt="Bife na grelha — foto ilustrativa" loading="lazy"></div>
+<p class="figcap">Fotos ilustrativas — Unsplash.</p></section>
+<section id="sistema" class="reveal"><h2>Reservas, cardápio <em>e pedidos</em></h2>
+<p class="sub">Demonstração do sistema interno: monte um pedido pelo cardápio ou reserve sua mesa. Itens, mesas e horários fictícios, só para demonstrar.</p>
+<div class="system"><div class="tabs">
+<button class="tab on" data-p="menu">Cardápio / pedido</button><button class="tab" data-p="reserva">Reserva de mesa</button></div>
+<div id="panel-menu"><div id="menu"></div>
+<div class="cart" id="cart">Seu pedido demonstrativo está vazio.</div>
+<button class="confirm" id="sendOrder">Enviar pedido (demonstração)</button>
+<div class="result" id="orderResult"></div></div>
+<div id="panel-reserva" style="display:none"><div class="sys-grid"><div>
+<label>Nome</label><input id="rname" placeholder="Nome da reserva">
+<label>Pessoas</label><select id="rpeople"><option>2 pessoas</option><option>4 pessoas</option><option>6 pessoas</option><option>8+ pessoas</option></select>
+<label>Horário</label><select id="rtime"><option>12:00</option><option>13:00</option><option>19:00</option><option>20:00</option></select></div>
+<div><label>Mesa (demonstração)</label><div class="tables" id="tables"></div>
+<button class="confirm" id="rconfirm">Confirmar reserva</button>
+<div class="result" id="rresult"></div></div></div></div>
+</div></section>
+<section id="contato" class="reveal"><h2>Chega <em>mais</em></h2>
+<p class="sub">Churrascaria Apaloosas<br>Av. Gélsio Grespan 101 — Águas da Prata<br><a href="tel:+551936334841" style="color:#a33f22;font-weight:800">(19) 3633-4841</a></p></section>
+<footer>Churrascaria Apaloosas · Av. Gélsio Grespan 101 — Águas da Prata · (19) 3633-4841<br>Site conceito demonstrativo criado pela Yang Tech. Fotos ilustrativas do Unsplash; cardápio, mesas e pedidos são fictícios, apenas para demonstrar o sistema.</footer>
+
+
+<aside id="yangCard" aria-label="Proposta Yang Tech">
+  <button id="yangClose" aria-label="Fechar">×</button>
+  <p class="yc-k">YANG TECH · SITE + SISTEMA</p>
+  <p class="yc-t">Quer um site e um sistema assim para o seu negócio?</p>
+  <p class="yc-s">Este é um conceito demonstrativo. A versão final usa suas fotos, preços e rotina real.</p>
+  <div class="yc-btns">
+    <a class="yc-wa" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
+    <a class="yc-mail" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
+  </div>
+</aside>
+<script>document.getElementById('yangClose').onclick=()=>{const c=document.getElementById('yangCard');c.style.transform='translateY(140%)';setTimeout(()=>c.remove(),450)};</script>
+
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<script>
+if(window.gsap){gsap.registerPlugin(ScrollTrigger);
+gsap.from('.hero-in > *',{y:36,opacity:0,duration:.9,stagger:.1,ease:'power3.out'});
+gsap.from('.hero-img',{scale:1.12,opacity:.4,duration:1.4,ease:'power2.out'});
+document.querySelectorAll('.reveal').forEach(el=>gsap.from(el,{y:34,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+const mq=document.querySelector('.marquee-track'); if(mq) gsap.to(mq,{xPercent:-50,duration:18,repeat:-1,ease:'none'});
+}
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+document.getElementById('panel-menu').style.display=t.dataset.p==='menu'?'':'none';
+document.getElementById('panel-reserva').style.display=t.dataset.p==='reserva'?'':'none';});
+const menu=[{n:'Rodízio completo',d:'Cortes circulando à mesa + acompanhamentos'},{n:'Porção da casa',d:'Para compartilhar enquanto a brasa trabalha'},{n:'Sobremesa do dia',d:'Pergunte ao garçom a opção de hoje'},{n:'Bebida gelada',d:'Sucos, refrigerantes e cerveja'}];
+let cart={};
+function renderMenu(){document.getElementById('menu').innerHTML=menu.map((m,i)=>`<div class="menu-item"><b>${m.n}<small>${m.d}</small></b><button class="add" data-i="${i}">Adicionar${cart[i]?' ('+cart[i]+')':''}</button></div>`).join('');
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{cart[b.dataset.i]=(cart[b.dataset.i]||0)+1;renderMenu();renderCart()});}
+function renderCart(){const items=Object.entries(cart);document.getElementById('cart').innerHTML=items.length?'<b>Pedido demonstrativo:</b><br>'+items.map(([i,q])=>q+'× '+menu[i].n).join('<br>'):'Seu pedido demonstrativo está vazio.';}
+renderMenu();
+document.getElementById('sendOrder').onclick=()=>{const r=document.getElementById('orderResult');r.style.display='block';
+r.innerHTML=Object.keys(cart).length?'<b>Pedido demonstrativo enviado para a cozinha.</b><br><span style="opacity:.75">Na versão real, ele cai direto no sistema da casa, com mesa e horário.</span>':'Adicione ao menos um item do cardápio.';
+if(window.gsap)gsap.from(r,{y:14,opacity:0,duration:.5})};
+let table='';
+document.getElementById('tables').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button class="table-btn" ${n===3||n===6?'disabled':''} data-n="${n}">Mesa ${n}</button>`).join('');
+document.querySelectorAll('.table-btn:not(:disabled)').forEach(b=>b.onclick=()=>{document.querySelectorAll('.table-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');table=b.dataset.n});
+document.getElementById('rconfirm').onclick=()=>{const r=document.getElementById('rresult');const n=document.getElementById('rname').value.trim()||'Cliente';
+r.style.display='block';
+r.innerHTML=table?`<b>Reserva demonstrativa confirmada.</b><br>${n} · ${document.getElementById('rpeople').value} · mesa ${table} às ${document.getElementById('rtime').value}.<br><span style="opacity:.75">Na versão real, a confirmação chega no seu WhatsApp.</span>`:'Escolha uma mesa livre para continuar.';
+if(window.gsap)gsap.from(r,{y:14,opacity:0,duration:.5})};
+
+</script></body></html>

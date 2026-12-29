@@ -51,6 +51,7 @@ jobs:
           done
 
           cp -r gsap-modern-sites _deploy/gsap-modern-sites
+          cp -r leads _deploy/leads
 
           # Copy .nojekyll to disable Jekyll processing
           cp .nojekyll _deploy/.nojekyll 2>/dev/null || true

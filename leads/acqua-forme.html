@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Academia Acqua Forme — Site Conceito</title>
+<meta name="description" content="Site conceito da Academia Acqua Forme — piscina e pilates, com matrícula e grade de aulas.">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding-bottom:190px}img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
+body{background:linear-gradient(180deg,#04263b,#065a7a 55%,#0a7d96);color:#eaf7fb;font-family:system-ui,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.logo{font-size:21px;font-weight:900;letter-spacing:.04em}.logo span{color:#5eead4}
+nav a{color:#eaf7fb;text-decoration:none;font-weight:700;font-size:13px;margin-left:14px}
+.hero{padding:18px 20px 10px}
+.kicker{color:#5eead4;font-weight:900;letter-spacing:.22em;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(44px,13vw,92px);line-height:.98;margin:12px 0;font-weight:900}
+h1 em{font-style:normal;background:linear-gradient(90deg,#5eead4,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c4e6f0;line-height:1.65;max-width:540px;font-size:16px}
+.cta{display:inline-block;background:#5eead4;color:#04303f;font-weight:900;padding:15px 24px;border-radius:999px;text-decoration:none;margin:8px 8px 0 0}
+.cta.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff44}
+.hero-img{border-radius:28px;height:54vw;min-height:250px;max-height:500px;width:100%;object-fit:cover;margin-top:24px;box-shadow:0 24px 60px #0006}
+.marquee{overflow:hidden;border-block:1px solid #ffffff2a;padding:12px 0;margin:26px 0}
+.marquee-track{display:flex;white-space:nowrap;width:max-content;font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:14px}
+.marquee-track span{padding-right:28px}
+section{padding:26px 20px;max-width:1100px;margin:auto}
+h2{font-size:clamp(30px,8vw,52px);margin:0 0 8px;font-weight:900}h2 em{color:#5eead4;font-style:normal}
+.sub{color:#c4e6f0;line-height:1.65;max-width:620px}
+.cards{display:grid;gap:14px;margin-top:20px}
+.card{background:#ffffff12;border:1px solid #ffffff26;border-radius:24px;padding:24px;transition:.3s}
+.card:hover{transform:translateY(-5px);background:#ffffff1c}
+.card h3{margin:0 0 8px;font-size:22px}.card p{color:#c4e6f0;line-height:1.6;margin:0;font-size:14.5px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gallery img{border-radius:24px;height:44vw;max-height:320px;width:100%;object-fit:cover}
+.system{background:#03202f99;border:1px solid #5eead455;border-radius:28px;padding:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#ffffff10;color:#fff;border:1px solid #ffffff3a;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13px}
+.chip.on{background:#5eead4;color:#04303f}
+.class-row{display:flex;align-items:center;gap:12px;background:#ffffff0e;border:1px solid #ffffff22;border-radius:16px;padding:14px;margin-bottom:10px}
+.class-row b{flex:1}.class-row small{display:block;color:#9fd3e2;font-weight:400;margin-top:2px}
+.join{background:#5eead4;color:#04303f;border:0;font-weight:900;padding:11px 16px;border-radius:999px;font-size:13px}
+.join:disabled{background:#ffffff2a;color:#ffffff88}
+label{font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5eead4;display:block;margin-top:16px}
+input,select{width:100%;padding:13px;border-radius:14px;border:1px solid #ffffff33;background:#04263b;color:#fff;margin-top:6px;font-size:15px}
+.confirm{width:100%;background:#5eead4;color:#04303f;border:0;padding:16px;border-radius:999px;font-weight:900;margin-top:18px}
+.result{display:none;margin-top:16px;border:1px dashed #5eead4;border-radius:16px;padding:16px;line-height:1.6;font-size:14px}
+footer{padding:30px 20px;color:#9fd3e2;font-size:13px;line-height:1.7}footer a{color:#5eead4}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}.sys-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}}
+
+#yangCard{position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#111;color:#fff;border:1px solid #ffffff2a;border-radius:18px;padding:16px 44px 16px 16px;box-shadow:0 18px 50px #0008;transition:transform .45s cubic-bezier(.2,.9,.3,1);font-family:system-ui,sans-serif}
+#yangClose{position:absolute;top:8px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:20px;cursor:pointer}
+.yc-k{font-size:10px;letter-spacing:.18em;color:#ffb020;margin:0 0 4px;font-weight:800}
+.yc-t{font-size:16px;font-weight:800;margin:0;line-height:1.25}
+.yc-s{font-size:12.5px;opacity:.75;margin:6px 0 12px;line-height:1.45}
+.yc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.yc-wa{background:#22c55e;color:#062b14;font-weight:800;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:13px}
+.yc-mail{border:1px solid #ffffff44;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:13px}
+@media(min-width:760px){#yangCard{left:auto;right:20px;bottom:20px;width:360px}}
+.concept{background:#ffb020;color:#111;text-align:center;font:700 11px/1.4 system-ui;letter-spacing:.08em;padding:8px 14px;text-transform:uppercase}
+.figcap{font-size:10.5px;opacity:.65;margin-top:6px;letter-spacing:.04em}
+</style>
+</head><body>
+<div class="concept">Site conceito · demonstração Yang Tech · não é o site oficial</div>
+
+<header><div class="logo">Acqua <span>Forme</span></div><nav><a href="#modalidades">Modalidades</a><a href="#sistema">Aulas</a><a href="#contato">Contato</a></nav></header>
+<div class="hero hero-in"><p class="kicker">Piscina · Pilates · Movimento</p>
+<h1>Entre na água.<br><em>Saia em forma.</em></h1>
+<p>Na Academia Acqua Forme, piscina e pilates trabalham juntos: força, fôlego e mobilidade com baixo impacto nas articulações.</p>
+<a class="cta" href="#sistema">Ver grade de aulas</a><a class="cta ghost" href="tel:+5519971610922">Ligar (19) 97161-0922</a>
+<img class="hero-img" src="https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=1200&auto=format&fit=crop" alt="Raias de piscina — foto ilustrativa" loading="lazy">
+<p class="figcap">Foto ilustrativa — Unsplash. Não é foto do local.</p></div>
+<div class="marquee"><div class="marquee-track"><span>Natação ~ Hidroginástica ~ Pilates ~ Alongamento ~ </span><span>Natação ~ Hidroginástica ~ Pilates ~ Alongamento ~ </span></div></div>
+<section id="modalidades" class="reveal"><h2>Modalidades <em>da casa</em></h2><p class="sub">Água para o condicionamento, pilates para o controle do corpo.</p>
+<div class="cards">
+<div class="card"><h3>🏊 Piscina</h3><p>Natação e atividades aquáticas para fôlego, força e recuperação com baixo impacto.</p></div>
+<div class="card"><h3>🧘 Pilates</h3><p>Postura, core e mobilidade com acompanhamento próximo, no seu ritmo.</p></div>
+<div class="card"><h3>💧 Bem-estar</h3><p>Uma rotina de movimento que cabe na sua semana — e que o corpo agradece.</p></div>
+</div></section>
+<section class="reveal"><div class="gallery"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop" alt="Treino funcional — foto ilustrativa" loading="lazy"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop" alt="Exercício de pilates — foto ilustrativa" loading="lazy"></div>
+<p class="figcap">Fotos ilustrativas — Unsplash.</p></section>
+<section id="sistema" class="reveal"><h2>Matrícula + grade <em>de aulas</em></h2>
+<p class="sub">Demonstração do sistema interno: filtre a grade, reserve sua vaga e simule a matrícula. Horários e vagas fictícios, só para demonstrar.</p>
+<div class="system"><div class="sys-grid"><div>
+<div class="chips" id="filters"><button class="chip on" data-f="todas">Todas</button><button class="chip" data-f="Piscina">Piscina</button><button class="chip" data-f="Pilates">Pilates</button></div>
+<div id="classes"></div></div>
+<div><label>Matrícula (demonstração)</label>
+<label style="margin-top:8px">Nome</label><input id="mname" placeholder="Seu nome">
+<label>Modalidade de interesse</label><select id="mmod"><option>Piscina</option><option>Pilates</option><option>Piscina + Pilates</option></select>
+<button class="confirm" id="mconfirm">Solicitar matrícula</button>
+<div class="result" id="mresult"></div></div></div></div></section>
+<section id="contato" class="reveal"><h2>Vem <em>mergulhar</em></h2>
+<p class="sub">Academia Acqua Forme<br>Rua Santo Mazzi 410 — SJBV<br><a href="tel:+5519971610922" style="color:#5eead4;font-weight:800">(19) 97161-0922</a></p></section>
+<footer>Academia Acqua Forme · Rua Santo Mazzi 410 — SJBV · (19) 97161-0922<br>Site conceito demonstrativo criado pela Yang Tech. Fotos ilustrativas do Unsplash; grade, vagas e matrícula são fictícias, apenas para demonstrar o sistema.</footer>
+
+
+<aside id="yangCard" aria-label="Proposta Yang Tech">
+  <button id="yangClose" aria-label="Fechar">×</button>
+  <p class="yc-k">YANG TECH · SITE + SISTEMA</p>
+  <p class="yc-t">Quer um site e um sistema assim para o seu negócio?</p>
+  <p class="yc-s">Este é um conceito demonstrativo. A versão final usa suas fotos, preços e rotina real.</p>
+  <div class="yc-btns">
+    <a class="yc-wa" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
+    <a class="yc-mail" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
+  </div>
+</aside>
+<script>document.getElementById('yangClose').onclick=()=>{const c=document.getElementById('yangCard');c.style.transform='translateY(140%)';setTimeout(()=>c.remove(),450)};</script>
+
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<script>
+if(window.gsap){gsap.registerPlugin(ScrollTrigger);
+gsap.from('.hero-in > *',{y:36,opacity:0,duration:.9,stagger:.1,ease:'power3.out'});
+gsap.from('.hero-img',{scale:1.12,opacity:.4,duration:1.4,ease:'power2.out'});
+document.querySelectorAll('.reveal').forEach(el=>gsap.from(el,{y:34,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+const mq=document.querySelector('.marquee-track'); if(mq) gsap.to(mq,{xPercent:-50,duration:18,repeat:-1,ease:'none'});
+}
+
+let classes=[{n:'Natação adulto',m:'Piscina',t:'06:30',v:4},{n:'Hidroginástica',m:'Piscina',t:'08:00',v:2},{n:'Pilates solo',m:'Pilates',t:'09:00',v:5},{n:'Natação infantil',m:'Piscina',t:'16:00',v:0},{n:'Pilates aparelhos',m:'Pilates',t:'18:00',v:3},{n:'Hidroginástica',m:'Piscina',t:'19:00',v:6}];
+let filter='todas';
+function renderClasses(){document.getElementById('classes').innerHTML=classes.map((c,i)=>filter!=='todas'&&c.m!==filter?'':`<div class="class-row"><b>${c.n}<small>${c.m} · ${c.t} · ${c.v>0?c.v+' vagas':'lotado'}</small></b><button class="join" data-i="${i}" ${c.v===0?'disabled':''}>${c.v===0?'Lotado':'Reservar'}</button></div>`).join('');
+document.querySelectorAll('.join:not(:disabled)').forEach(b=>b.onclick=()=>{classes[+b.dataset.i].v--;renderClasses()});}
+renderClasses();
+document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');filter=c.dataset.f;renderClasses()});
+document.getElementById('mconfirm').onclick=()=>{const r=document.getElementById('mresult');const n=document.getElementById('mname').value.trim()||'Aluno(a)';
+r.style.display='block';r.innerHTML=`<b>Pré-matrícula demonstrativa registrada.</b><br>${n} · ${document.getElementById('mmod').value}<br><span style="opacity:.75">Na versão real, a academia confirmaria pelo WhatsApp e o aluno já entra na grade.</span>`;
+if(window.gsap)gsap.from(r,{y:14,opacity:0,duration:.5})};
+
+</script></body></html>
