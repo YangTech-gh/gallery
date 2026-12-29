@@ -1,680 +1,486 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#221610">
-<meta name="description" content="Conceito navegável de site para odontologia criado pela Yang Tech. Não é o site oficial da clínica.">
-<meta property="og:title" content="Mais Sorriso — conceito de site Yang Tech">
-<meta property="og:description" content="Proposta visual e interativa criada pela Yang Tech. Ainda não é o site oficial.">
-<meta property="og:type" content="website">
-<title>Mais Sorriso — Conceito Yang Tech</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23221610'/%3E%3Cpath d='M14 24c6 14 30 14 36 0' fill='none' stroke='%23E9C39A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Mais Sorriso Odontologia — conceito Yang Tech</title>
+<meta name="description" content="Conceito navegável de site para a Mais Sorriso Odontologia (São João da Boa Vista/SP), criado pela Yang Tech. Ainda não é o site oficial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" href="maissorriso-assets/0%20(1).jpeg" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--porcelain:#F5EEE3;--paper:#FBF7EE;--ink:#221610;--ink2:#5C4636;--clay:#9C421C;--sand:#E7D9C2;--line:rgba(34,22,16,.22);--line2:rgba(34,22,16,.45);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Archivo',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{background:var(--porcelain);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:var(--clay);color:#fff}:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
-.wrap{width:min(1320px,100% - 36px);margin-inline:auto}
-.kicker{font-size:.68rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--clay)}
-.strip{background:var(--ink);color:#F1E4CF;font-size:.78rem}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:9px 0}
-.strip b{letter-spacing:.22em;text-transform:uppercase;font-size:.66rem;color:#E9C39A}
-.strip a{text-decoration:underline;text-underline-offset:3px;font-weight:600;white-space:nowrap}
-header{position:sticky;top:0;z-index:60;background:var(--porcelain);border-bottom:1px solid var(--line2)}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
-.brand{display:flex;align-items:baseline;gap:12px}
-.brand .name{font-family:var(--serif);font-size:1.65rem;font-weight:600;line-height:1;white-space:nowrap}
-.brand .name em{color:var(--clay)}
-.brand small{font-size:.62rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2)}
-nav.main{display:none;gap:26px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-nav.main a{padding:6px 0;border-bottom:1px solid transparent}
-nav.main a:hover{border-color:var(--clay);color:var(--clay)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border:1px solid var(--ink);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s}
-.btn.solid{background:var(--ink);color:var(--paper)}
-.btn.solid:hover{background:var(--clay);border-color:var(--clay)}
-.btn.ghost:hover{background:var(--ink);color:var(--paper)}
-.btn.light{border-color:#E9C39A;color:#F5EEE3}
-.btn.light:hover{background:#E9C39A;color:var(--ink)}
-.mast .btn{display:none}
-#burger{min-width:48px;min-height:48px;font-size:1.3rem;line-height:1}
-#menu{display:none;border-top:1px solid var(--line);padding:8px 0 18px}
-#menu.open{display:block}
-#menu a{display:flex;justify-content:space-between;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.5rem}
-#menu a small{font-family:var(--sans);font-size:.65rem;letter-spacing:.24em;color:var(--clay);font-weight:700}
-@media(min-width:960px){nav.main{display:flex}#burger,#menu{display:none!important}.mast .btn{display:inline-flex}}
-.hero{padding:26px 0 0}
-.cover-meta{display:flex;justify-content:space-between;gap:14px;font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2);padding-bottom:14px}
-.cover{display:grid}
-.cover h1{font-family:var(--serif);font-weight:500;line-height:.88;font-size:clamp(4.2rem,17vw,11.5rem);position:relative;z-index:2}
-.cover h1 .hl{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
-.cover h1 .l2{font-style:italic;color:var(--clay);margin-left:.55em}
-.cover h1 .amp{font-size:.42em;font-style:italic;color:var(--ink2);vertical-align:.55em}
-.plate{position:relative;margin-top:-.4rem;z-index:1}
-.plate .arch{overflow:hidden;border-radius:999px 999px 0 0}
-.plate img{width:100%;height:clamp(340px,62vw,620px);object-fit:cover;object-position:62% 30%}
-.plate figcaption{display:flex;justify-content:space-between;gap:14px;padding-top:10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);border-top:1px solid var(--line2);margin-top:12px}
-.cover-side{padding:26px 0 34px;display:grid;gap:20px;align-content:start}
-.cover-side p.lede{font-family:var(--serif);font-size:clamp(1.45rem,5.4vw,2rem);line-height:1.28;font-weight:500;max-width:26ch}
-.cover-side p.lede em{color:var(--clay)}
-.cover-side .sub{color:var(--ink2);max-width:52ch}
-.cover-cta{display:flex;flex-wrap:wrap;gap:12px}
-.note{font-size:.85rem;color:var(--ink2);border-left:2px solid var(--clay);padding-left:14px;max-width:60ch}
-.index{border-top:1px solid var(--line2)}
-.index a{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line);font-weight:600}
-.index a small{color:var(--clay);font-weight:700;letter-spacing:.18em}
-.index a span:last-child{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--ink2)}
-.index a:hover{color:var(--clay)}
-@media(min-width:960px){
- .cover{grid-template-columns:1.15fr .85fr;align-items:end}
- .cover h1{grid-column:1/3}
- .plate{grid-column:2;margin-top:-7rem}
- .cover-side{grid-column:1;grid-row:2;padding:0 8% 8px 0}
- .index{grid-column:1/3;margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:44px}
+:root{--pine:#0d241c;--pine2:#123128;--ivory:#f4efe3;--ivory2:#e9e0cb;--lime:#c9e265;--ink:#14231d;--mut:#5c6a60;--line:#d8cdb2;--serif:"Instrument Serif",Georgia,serif;--sans:"Archivo",system-ui,sans-serif;--mono:"Space Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:140px}
+::selection{background:var(--lime)}:focus-visible{outline:3px solid #7a9a1e;outline-offset:3px}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+.wrap{width:min(1300px,100% - 40px);margin-inline:auto}
+.kicker{font:700 11px/1.6 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+h1,h2,h3{margin:0;line-height:.95;letter-spacing:-.02em}
+h2{font:900 clamp(2.5rem,8vw,5.4rem)/.95 var(--sans);text-transform:uppercase}
+h2 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.lede{font-size:clamp(1.05rem,2.4vw,1.28rem);color:var(--mut);max-width:54ch}
+section{padding:clamp(76px,11vw,144px) 0}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(36px,6vw,64px)}
+.sec-head .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px}
+.sec-num{font:700 12px var(--mono);letter-spacing:.14em;white-space:nowrap}
+figcaption{font:400 11.5px/1.55 var(--mono);padding-top:10px}
+.concept{background:#000;color:#e8e2d2;font-size:13.5px;padding:10px 0}
+.concept .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between}
+.concept b{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.concept a{font-weight:800;text-underline-offset:3px}
+header{position:sticky;top:0;z-index:50;background:rgba(13,36,28,.96);color:var(--ivory);backdrop-filter:blur(10px)}
+.hd{display:flex;align-items:center;gap:14px;padding:14px 0}
+.brand{text-decoration:none;line-height:1;margin-right:auto;display:flex;align-items:baseline;gap:10px}
+.brand strong{font:900 1.35rem var(--sans);text-transform:uppercase;letter-spacing:-.02em}
+.brand em{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--lime)}
+.brand span{display:none}
+nav.main{display:none;gap:26px}nav.main a{text-decoration:none;font-weight:700;font-size:14.5px}nav.main a:hover{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:12px 24px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--pine)}
+.btn.ghost-l{border-color:rgba(244,239,227,.55);color:var(--ivory)}
+.btn.dark{background:var(--pine);border-color:var(--pine);color:var(--ivory)}
+.burger{width:48px;height:48px;border:1px solid rgba(244,239,227,.4);border-radius:50%;display:grid;place-content:center;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:var(--ivory)}
+.mobile-nav{display:none;padding:8px 0 20px}
+.mobile-nav.open{display:grid}
+.mobile-nav a{padding:14px 0;border-top:1px solid rgba(244,239,227,.18);text-decoration:none;font:900 1.4rem var(--sans);text-transform:uppercase}
+.mobile-nav a em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--lime)}
+/* CAPA */
+.cover{background:var(--pine);color:var(--ivory);padding:clamp(40px,7vw,80px) 0 clamp(56px,8vw,96px);position:relative;overflow:hidden}
+.cover-meta{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(244,239,227,.25);padding-bottom:14px;font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#b9c8ba;margin-bottom:clamp(28px,5vw,52px)}
+h1{font:900 clamp(4.2rem,17vw,13rem)/.86 var(--sans);text-transform:uppercase;letter-spacing:-.03em}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}h1 .line>span{display:block}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--lime);letter-spacing:-.01em}
+.cover-grid{display:grid;gap:36px;margin-top:clamp(28px,5vw,48px)}
+.cover-copy{display:grid;gap:22px;align-content:start}
+.cover-copy .lede{color:#c4d2c2}
+.cover-actions{display:flex;flex-wrap:wrap;gap:12px}
+.cover-facts{display:grid;border-top:1px solid rgba(244,239,227,.25)}
+.cover-facts div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(244,239,227,.25);font-size:14.5px}
+.cover-facts b{font:700 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lime);padding-top:3px;white-space:nowrap}
+.cover-fig{margin:0;position:relative}
+.cover-fig .arch{overflow:hidden;border-radius:999px 999px 8px 8px}
+.cover-fig img{width:100%;height:114%;object-fit:cover;aspect-ratio:4/5}
+.cover-fig figcaption{color:#a9bda9;display:flex;justify-content:space-between;gap:14px}
+.cover-badge{position:absolute;right:6px;top:26px;width:104px;height:104px;border-radius:50%;background:var(--lime);color:var(--pine);display:grid;place-items:center;text-align:center;font:700 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:12px;transform:rotate(9deg)}
+.index-strip{border-bottom:2px solid var(--ink)}
+.index-strip .wrap{display:grid}
+.index-strip a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:800}
+.index-strip a:first-child{border-top:0}
+.index-strip a span:first-child{font:700 11px var(--mono);color:var(--mut)}
+.index-strip a:hover{color:#4c6b12}
+/* tratamentos — índice editorial expansível */
+.treat-layout{display:grid;gap:32px}
+.treat-preview{display:none}
+.t-row{border-top:1px solid var(--line)}
+.t-row:last-child{border-bottom:1px solid var(--line)}
+.t-head{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:baseline;text-align:left;padding:20px 0;min-height:64px}
+.t-head .n{font:700 12px var(--mono);color:var(--mut)}
+.t-head .t{font:900 clamp(1.5rem,5vw,2.6rem)/1 var(--sans);text-transform:uppercase;letter-spacing:-.02em}
+.t-head .t em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none}
+.t-head .plus{font-size:22px;color:#4c6b12;transition:transform .3s}
+.t-row.open .plus{transform:rotate(45deg)}
+.t-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)}
+.t-row.open .t-body{grid-template-rows:1fr}
+.t-body>div{overflow:hidden}
+.t-inner{display:grid;gap:18px;padding:4px 0 28px 58px}
+.t-inner p{margin:0;color:var(--mut);max-width:56ch}
+.t-inner figure{margin:0}.t-inner img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.t-inner figcaption{color:var(--mut)}
+.t-tags{display:flex;flex-wrap:wrap;gap:8px}
+.t-tags span{font:700 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+/* seletor */
+.selector{background:var(--pine);color:var(--ivory)}
+.selector h2 em{color:var(--lime)}.selector .sec-head .row{border-color:var(--ivory)}.selector .lede{color:#c4d2c2}
+.goal-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.goal-chip{border:1.5px solid rgba(244,239,227,.5);color:var(--ivory);border-radius:999px;padding:13px 22px;font-weight:700;min-height:52px}
+.goal-chip[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--pine)}
+.goal-panel{border-top:1px solid rgba(244,239,227,.3);padding-top:30px;display:grid;gap:14px;max-width:820px}
+.goal-panel h3{font:900 clamp(1.9rem,5.5vw,3.2rem)/1 var(--sans);text-transform:uppercase}
+.goal-panel h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--lime)}
+.goal-panel p{margin:0;color:#c4d2c2;max-width:58ch}
+.fine{font-size:13.5px;color:var(--mut)}.selector .fine{color:#93a894}
+/* clínica */
+.about-grid{display:grid;gap:36px}
+.about-copy p{color:var(--mut);max-width:56ch}
+.pullquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.15;margin:28px 0}
+.principles{display:grid}
+.principle{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:24px 0;border-top:1px solid var(--line)}
+.principle .n{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:#4c6b12}
+.principle h3{font:800 1.3rem var(--sans);margin-bottom:6px}
+.principle p{margin:0;color:var(--mut)}
+.about-fig{margin:0}.about-fig .frame{overflow:hidden;border-radius:8px}
+.about-fig img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about-fig figcaption{color:var(--mut);display:flex;justify-content:space-between;gap:14px}
+/* jornada */
+.journey-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
+.journey-track::-webkit-scrollbar{display:none}
+.j-card{flex:0 0 min(82vw,380px);scroll-snap-align:start;border-top:3px solid var(--pine);padding-top:22px}
+.j-card .n{font-family:var(--serif);font-style:italic;font-size:3rem;color:#4c6b12;line-height:1}
+.j-card h3{font:900 1.6rem var(--sans);text-transform:uppercase;margin:12px 0 8px}
+.j-card p{color:var(--mut);margin:0}
+.journey-nav{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+.journey-nav .count{font:700 12px var(--mono);letter-spacing:.14em}
+/* galeria */
+.gal-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.gal-filter{border:1.5px solid var(--ink);border-radius:999px;padding:11px 20px;font-weight:800;min-height:48px}
+.gal-filter[aria-pressed="true"]{background:var(--pine);color:var(--ivory)}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gal-item{padding:0;text-align:left}
+.gal-item .frame{overflow:hidden;border-radius:6px}
+.gal-item img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.gal-item:hover img{transform:scale(1.04)}
+.gal-item figcaption{color:var(--mut)}.gal-item figcaption b{display:block;color:var(--ink);font:800 15px var(--sans)}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(8,20,15,.96);color:var(--ivory);display:none;place-items:center;padding:20px}
+.lightbox.open{display:grid}
+.lightbox figure{margin:0;max-width:min(960px,100%)}
+.lightbox img{width:100%;max-height:74vh;object-fit:contain;border-radius:6px}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.lb-btn{width:50px;height:50px;border:1px solid rgba(244,239,227,.5);border-radius:50%;color:var(--ivory);font-size:18px}
+/* faq */
+.faq-item{border-top:1px solid var(--line)}.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;gap:18px;align-items:center;text-align:left;padding:22px 0;font:800 clamp(1.15rem,3.4vw,1.5rem) var(--sans);min-height:56px}
+.faq-q .plus{color:#4c6b12;transition:transform .3s;flex:0 0 auto}.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}.faq-a>div{overflow:hidden}
+.faq-a p{margin:0 0 24px;color:var(--mut);max-width:64ch}
+/* contato + venda */
+.contact{background:var(--lime);color:var(--pine)}
+.contact .sec-head .row{border-color:var(--pine)}
+.contact h2 em{color:var(--pine)}
+.contact-grid{display:grid;gap:36px}
+.contact-big{font:900 clamp(2.2rem,7vw,4.2rem)/1 var(--sans);text-transform:uppercase;margin:0}
+.contact-big a{text-decoration-thickness:3px;text-underline-offset:6px}
+.contact-list div{padding:18px 0;border-top:1px solid rgba(13,36,28,.35);display:grid;gap:4px}
+.contact-list b{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.contact-list a{font-weight:800}
+.sell{background:#000;color:#f0ead8}
+.sell h2 em{color:var(--lime)}.sell .sec-head .row{border-color:#f0ead8}.sell .lede{color:#bdb49c}
+.sell-list{list-style:none;margin:0;padding:0;display:grid}
+.sell-list li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid rgba(240,234,216,.22);color:#d8d0ba;max-width:760px}
+.sell-list li b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.5rem;color:var(--lime)}
+footer{background:var(--pine);color:#b9c8ba;padding:56px 0 40px;font-size:14.5px}
+.foot{display:grid;gap:28px}
+.foot .big{font:900 clamp(2.6rem,9vw,6rem)/.9 var(--sans);text-transform:uppercase;color:var(--ivory)}
+.foot .big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--lime)}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 24px}.foot nav a{text-decoration:none;font-weight:700;color:var(--ivory)}
+.sale{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#000;color:#f0ead8;border:1px solid rgba(201,226,101,.5);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.sale p{margin:0;flex:1 1 200px;font-size:14.5px}.sale p b{display:block;font:700 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.sale .btn{min-height:48px;padding:10px 20px}
+.sale-close{width:44px;height:44px;border:1px solid rgba(240,234,216,.4);border-radius:50%;color:#f0ead8;font-size:18px;flex:0 0 auto}
+@media(min-width:900px){
+ nav.main{display:flex}.burger{display:none}.brand span{display:block;font:700 9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#93a894}
+ .cover-grid{grid-template-columns:1.15fr .85fr;gap:72px;align-items:start}
+ .cover-fig{margin-top:-120px}
+ .index-strip .wrap{grid-template-columns:repeat(3,1fr);column-gap:48px}
+ .index-strip a{border-top:0}
+ .treat-layout{grid-template-columns:1fr 420px;gap:64px;align-items:start}
+ .treat-preview{display:block;position:sticky;top:110px;margin:0}
+ .treat-preview .frame{overflow:hidden;border-radius:8px}
+ .treat-preview img{width:100%;aspect-ratio:4/5;object-fit:cover}
+ .treat-preview figcaption{color:var(--mut)}
+ .t-inner{grid-template-columns:1fr}.t-inner figure{display:none}
+ .about-grid{grid-template-columns:1.1fr .9fr;gap:72px;align-items:start}
+ .about-fig{margin-top:72px}
+ .gal-grid{grid-template-columns:repeat(4,1fr)}
+ .gal-item:nth-child(2){margin-top:48px}.gal-item:nth-child(4){margin-top:48px}
+ .contact-grid{grid-template-columns:1.1fr .9fr;gap:72px}
+ .sale{left:auto;right:24px;bottom:24px;max-width:560px}body{padding-bottom:110px}
 }
-.marquee{border-block:1px solid var(--line2);overflow:hidden;padding:14px 0;background:var(--paper);margin-top:44px}
-.mq-track{display:flex;width:max-content;will-change:transform}
-.mq-track span{font-family:var(--serif);font-style:italic;font-size:1.5rem;padding:0 26px;white-space:nowrap}
-.mq-track i{color:var(--clay);font-style:normal}
-section{padding:clamp(64px,10vw,120px) 0}
-.sec-head{display:grid;gap:14px;margin-bottom:clamp(34px,6vw,60px)}
-.sec-head .no{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--clay)}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,9vw,5.2rem);line-height:.98}
-h2 em{color:var(--clay)}
-.sec-head p{color:var(--ink2);max-width:56ch}
-@media(min-width:960px){.sec-head{grid-template-columns:110px 1.2fr .8fr;align-items:end}.sec-head p{padding-bottom:10px}}
-.treat{display:grid;gap:28px}
-.svc-list{border-top:1px solid var(--line2)}
-.svc-btn{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:baseline;width:100%;text-align:left;padding:17px 4px;border-bottom:1px solid var(--line);min-height:56px;transition:padding-left .3s,color .3s}
-.svc-btn small{font-size:.68rem;font-weight:700;letter-spacing:.2em;color:var(--ink2)}
-.svc-btn strong{font-family:var(--serif);font-size:clamp(1.45rem,5.6vw,2.1rem);font-weight:500;line-height:1.05}
-.svc-btn .arr{font-family:var(--serif);font-style:italic;color:var(--clay);opacity:0;transition:opacity .3s}
-.svc-btn:hover{padding-left:12px}
-.svc-btn.active{color:var(--clay);padding-left:12px}
-.svc-btn.active .arr{opacity:1}
-.svc-media{overflow:hidden}
-.svc-media img{width:100%;height:clamp(260px,58vw,440px);object-fit:cover}
-.svc-media figcaption{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding-top:10px;display:flex;justify-content:space-between;gap:12px}
-.svc-body{padding-top:22px;display:grid;gap:16px}
-.svc-body h3{font-family:var(--serif);font-size:clamp(2rem,7vw,3rem);font-weight:500;line-height:1}
-.svc-body .desc{color:var(--ink2);max-width:54ch}
-.svc-points{list-style:none;border-top:1px solid var(--line)}
-.svc-points li{display:flex;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);font-weight:500}
-.svc-points li::before{content:"—";color:var(--clay)}
-.svc-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.svc-meta small{display:block;font-size:.64rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--clay);margin-bottom:4px}
-.svc-meta b{font-family:var(--serif);font-size:1.25rem;font-weight:600}
-@media(min-width:960px){.treat{grid-template-columns:.92fr 1.08fr;gap:64px}.svc-panel{position:sticky;top:104px}}
-.rota{background:var(--ink);color:#F3E9D7}
-.rota .kicker{color:#E9C39A}.rota h2 em{color:#E9C39A}.rota .sec-head p{color:rgba(243,233,215,.72)}.rota .sec-head .no{color:#E9C39A}
-.goals{border-top:1px solid rgba(243,233,215,.35)}
-.goal{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:baseline;text-align:left;width:100%;padding:18px 4px;border-bottom:1px solid rgba(243,233,215,.22);min-height:60px;transition:padding-left .3s}
-.goal small{font-size:.68rem;font-weight:700;letter-spacing:.2em;color:#E9C39A}
-.goal strong{font-family:var(--serif);font-size:clamp(1.4rem,5.4vw,2rem);font-weight:500;line-height:1.05;display:block}
-.goal span.sub{font-size:.88rem;color:rgba(243,233,215,.66)}
-.goal .dot{width:14px;height:14px;border:1px solid #E9C39A;border-radius:50%;align-self:center}
-.goal:hover{padding-left:12px}
-.goal[aria-pressed="true"]{padding-left:12px;color:#E9C39A}
-.goal[aria-pressed="true"] .dot{background:#E9C39A}
-.route{margin-top:34px;background:var(--paper);color:var(--ink);padding:clamp(24px,6vw,44px);position:relative}
-.route::before{content:"Sua rota sugerida";position:absolute;top:-11px;left:22px;background:var(--clay);color:#fff;font-size:.64rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding:4px 12px}
-.route h3{font-family:var(--serif);font-size:clamp(1.9rem,6.6vw,2.8rem);font-weight:500;line-height:1.02;margin:8px 0 10px}
-.route>p{color:var(--ink2);max-width:52ch}
-.route ol{list-style:none;margin-top:22px;border-top:1px solid var(--line2)}
-.route li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line)}
-.route li b.num{font-family:var(--serif);font-style:italic;font-size:1.7rem;color:var(--clay);line-height:1}
-.route li strong{display:block}
-.route li span{color:var(--ink2);font-size:.92rem}
-.route .foot{margin-top:24px;display:grid;gap:16px}
-.route .fine{font-size:.8rem;color:var(--ink2)}
-@media(min-width:960px){.rota-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}.route{margin-top:0;position:sticky;top:104px}}
-.about-grid{display:grid;gap:34px;margin-bottom:56px}
-.about-grid .lede{font-family:var(--serif);font-size:clamp(1.5rem,5.6vw,2.15rem);line-height:1.3;font-weight:500;max-width:30ch}
-.about-grid .lede em{color:var(--clay)}
-.about-grid p.body{color:var(--ink2);max-width:54ch;margin-top:18px}
-.about-img img{width:100%;height:clamp(280px,60vw,480px);object-fit:cover}
-.about-img figcaption{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding-top:10px;display:flex;justify-content:space-between;gap:12px}
-@media(min-width:960px){.about-grid{grid-template-columns:1.1fr .9fr;align-items:end}}
-.prins{display:grid;border-top:1px solid var(--line2)}
-.prin{display:grid;gap:8px;padding:28px 2px;border-bottom:1px solid var(--line);align-content:start}
-.prin .n{font-family:var(--serif);font-style:italic;font-size:2.6rem;color:var(--clay);line-height:1}
-.prin h3{font-family:var(--serif);font-size:1.8rem;font-weight:500}
-.prin p{color:var(--ink2);max-width:46ch}
-@media(min-width:860px){.prins{grid-template-columns:repeat(3,1fr)}.prin{padding-right:34px}.prin+.prin{border-left:1px solid var(--line);padding-left:34px}}
-.journey{background:var(--sand)}
-.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.chapter{scroll-snap-align:start;flex:0 0 min(82vw,400px);background:var(--paper);padding:30px 28px 36px;display:grid;gap:14px;align-content:start;min-height:340px}
-.chapter .n{font-family:var(--serif);font-style:italic;font-size:4.6rem;line-height:.9;color:var(--clay)}
-.chapter h3{font-family:var(--serif);font-size:1.9rem;font-weight:500;line-height:1.05}
-.chapter p{color:var(--ink2)}
-.chapter .tag{margin-top:auto;font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--clay);border-top:1px solid var(--line);padding-top:14px}
-.rail-nav{display:flex;align-items:center;gap:18px}
-.rail-nav button{min-width:52px;min-height:52px;border:1px solid var(--ink);font-size:1.15rem}
-.rail-nav button:hover{background:var(--ink);color:var(--paper)}
-.rail-bar{flex:1;height:1px;background:var(--line2);position:relative}
-.rail-fill{position:absolute;inset:0 auto 0 0;width:20%;background:var(--clay);transition:width .4s}
-.rail-count{font-family:var(--serif);font-style:italic;font-size:1.2rem;white-space:nowrap}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.filters button{min-height:46px;padding:10px 20px;border:1px solid var(--line2);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.filters button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.g-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.g-item{position:relative;overflow:hidden;text-align:left;padding:0}
-.g-item img{width:100%;height:100%;min-height:190px;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
-.g-item:hover img{transform:scale(1.05)}
-.g-item figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(34,22,16,.88);color:#F5EEE3;padding:12px 14px;font-family:var(--serif);font-size:1.15rem;line-height:1.15}
-.g-item figcaption small{display:block;font-family:var(--sans);font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#E9C39A;margin-bottom:3px}
-.g-item.tall{grid-row:span 2}.g-item.tall img{min-height:394px}
-.g-item.wide{grid-column:span 2}.g-item.wide img{min-height:230px}
-.g-item.hide{display:none}
-@media(min-width:860px){.g-grid{grid-template-columns:repeat(4,1fr);gap:18px}.g-item img{min-height:250px}.g-item.tall img{min-height:518px}.g-item.wide img{min-height:250px}}
-.faq{border-top:1px solid var(--line2)}
-.faq-item{border-bottom:1px solid var(--line)}
-.faq-q{display:flex;justify-content:space-between;gap:20px;align-items:baseline;width:100%;text-align:left;padding:22px 2px;min-height:60px;font-family:var(--serif);font-size:clamp(1.35rem,5vw,1.8rem);font-weight:500}
-.faq-q i{font-style:normal;color:var(--clay);font-size:1.5rem;transition:transform .35s}
-.faq-item.open .faq-q i{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.16,1,.3,1)}
-.faq-a p{padding:0 2px 24px;color:var(--ink2);max-width:62ch}
-.sale{background:var(--ink);color:#F3E9D7;padding:clamp(72px,11vw,130px) 0 0;overflow:hidden}
-.sale .kicker{color:#E9C39A}
-.sale h2{font-size:clamp(3rem,12vw,7.5rem)}
-.sale h2 em{color:#E9C39A}
-.sale .lede{color:rgba(243,233,215,.78);max-width:56ch;margin-top:22px;font-size:1.05rem}
-.sale-list{list-style:none;margin:38px 0;border-top:1px solid rgba(243,233,215,.35)}
-.sale-list li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:17px 2px;border-bottom:1px solid rgba(243,233,215,.22);font-weight:500}
-.sale-list li b{font-family:var(--serif);font-style:italic;color:#E9C39A;font-size:1.25rem}
-.sale-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.sale-contact{font-size:.92rem;color:rgba(243,233,215,.78)}
-.sale-contact a{text-decoration:underline;text-underline-offset:3px}
-.giant{font-family:var(--serif);font-style:italic;font-size:clamp(4.6rem,17vw,15rem);line-height:.82;color:transparent;-webkit-text-stroke:1px rgba(233,195,154,.5);white-space:nowrap;margin-top:64px;transform:translateY(.18em)}
-footer{background:var(--ink);color:rgba(243,233,215,.7);font-size:.85rem;border-top:1px solid rgba(243,233,215,.25);padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
-footer a{text-decoration:underline;text-underline-offset:3px}
-.sell{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:80;background:var(--paper);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--clay);padding:20px;max-width:420px}
-.sell .x{position:absolute;top:4px;right:4px;min-width:44px;min-height:44px;font-size:1.05rem}
-.sell b{font-family:var(--serif);font-size:1.45rem;font-weight:600;display:block;padding-right:36px;line-height:1.1}
-.sell p{font-size:.88rem;color:var(--ink2);margin:8px 0 14px}
-.sell .row{display:flex;gap:10px;flex-wrap:wrap}
-.sell .row .btn{min-height:46px;padding:10px 16px}
-@media(min-width:760px){.sell{left:auto;right:26px;bottom:26px}}
-dialog#lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,980px);width:100%}
-dialog#lightbox::backdrop{background:rgba(20,12,8,.92)}
-.lb-box{background:var(--paper);padding:14px}
-.lb-box img{width:100%;max-height:74vh;object-fit:contain;background:var(--ink)}
-.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px}
-.lb-bar p{font-size:.85rem;color:var(--ink2)}
-.lb-bar .btns{display:flex;gap:8px}
-.lb-bar button{min-width:48px;min-height:48px;border:1px solid var(--ink);font-size:1rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
-</head>
-<body>
-<div class="strip"><div class="wrap">
-<span><b>Conceito Yang Tech</b>&nbsp; Proposta visual navegável — ainda não é o site oficial da clínica e não agenda consultas.</span>
-<a href="#yang">Quero um site assim →</a>
-</div></div>
-<header><div class="wrap mast">
-<a class="brand" href="#inicio"><span class="name">Mais <em>Sorriso</em></span><small>Odontologia · Conceito</small></a>
-<nav class="main" aria-label="Principal">
-<a href="#tratamentos">Tratamentos</a><a href="#descubra">Descubra</a><a href="#sobre">A clínica</a><a href="#jornada">Jornada</a><a href="#galeria">Galeria</a><a href="#faq">Dúvidas</a>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style></head>
+<body id="inicio">
+<div class="concept"><div class="wrap"><span><b>Conceito Yang Tech</b> · proposta navegável — ainda não é o site oficial da clínica e não agenda consultas por aqui.</span><a href="#yang">Quero um site assim →</a></div></div>
+<header><div class="wrap">
+<div class="hd">
+<a class="brand" href="#inicio"><strong>Mais</strong><em>sorriso</em><span>Odontologia · Conceito</span></a>
+<nav class="main" aria-label="Navegação principal"><a href="#tratamentos">Tratamentos</a><a href="#descubra">Descubra</a><a href="#sobre">A clínica</a><a href="#galeria">Galeria</a><a href="#faq">Dúvidas</a></nav>
+<a class="btn lime" href="#contato">Agendar avaliação</a>
+<button class="burger" id="burger" aria-expanded="false" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Menu">
+<a href="#tratamentos">Tratamentos</a><a href="#descubra">Descubra <em>sua rota</em></a><a href="#sobre">A clínica</a><a href="#jornada">Jornada</a><a href="#galeria">Galeria</a><a href="#faq">Dúvidas</a><a href="#yang">Quero <em>este site</em></a>
 </nav>
-<a class="btn solid" href="#yang">Quero este site</a>
-<button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">☰</button>
+</div></header>
+<main>
+<section class="cover">
+<div class="wrap">
+<div class="cover-meta"><span>Odontologia estética &amp; humanizada</span><span>São João da Boa Vista · SP</span><span>Edição conceito · Yang Tech</span></div>
+<h1><span class="line"><span>O sorriso</span></span><span class="line"><span>que você</span></span><span class="line"><span><em>merece</em> mostrar.</span></span></h1>
+<div class="cover-grid">
+<div class="cover-copy">
+<p class="lede">Cuidado que se vê no espelho — sem pressa, sem exagero, sem promessa milagrosa. Tratamentos completos, com escuta atenta e técnica cuidadosa, para você sorrir sem pensar duas vezes.</p>
+<div class="cover-actions"><a class="btn lime" href="#tratamentos">Explorar tratamentos ↓</a><a class="btn ghost-l" href="#descubra">O que você quer melhorar?</a></div>
+<div class="cover-facts">
+<div><b>Onde</b><span>R. Ademar de Barros, 73 — Centro</span></div>
+<div><b>Horário</b><span>Seg–Sex 8h–18h · Sáb 8h–12h</span></div>
+<div><b>Contato</b><span>(19) 99162-1512</span></div>
 </div>
-<div class="wrap"><nav id="menu" aria-label="Menu">
-<a href="#tratamentos">Tratamentos <small>01</small></a>
-<a href="#descubra">O que você quer melhorar? <small>02</small></a>
-<a href="#sobre">A clínica <small>03</small></a>
-<a href="#jornada">Jornada <small>04</small></a>
-<a href="#galeria">Galeria <small>05</small></a>
-<a href="#faq">Dúvidas <small>06</small></a>
-<a href="#yang">Quero este site <small>Yang Tech</small></a>
-</nav></div>
-</header>
-<main id="inicio">
-<div class="hero"><div class="wrap">
-<div class="cover-meta"><span>Odontologia estética &amp; humanizada</span><span>Edição conceito · Yang Tech</span></div>
-<div class="cover">
-<h1><span class="hl">O sorriso</span><span class="hl l2">que você</span><span class="hl">merece <span class="amp">mostrar.</span></span></h1>
-<figure class="plate" data-reveal>
-<div class="arch"><img id="heroImg" src="maissorriso-assets/0%20(1).jpeg" width="1376" height="768" fetchpriority="high" alt="Mulher sorrindo de perfil em ambiente claro (imagem ilustrativa do conceito)"></div>
-<figcaption><span>Capa · imagem ilustrativa</span><span>Não é paciente nem equipe</span></figcaption>
-</figure>
-<div class="cover-side">
-<p class="lede">Cuidado que se vê no espelho — <em>sem pressa, sem exagero,</em> sem promessa milagrosa.</p>
-<p class="sub">Um conceito de presença digital pensado para transformar cuidado em confiança: tratamentos explicados com clareza, estética sem exagero e uma jornada simples — do primeiro clique à avaliação.</p>
-<div class="cover-cta">
-<a class="btn solid" href="#tratamentos">Explorar tratamentos ↓</a>
-<a class="btn ghost" href="#descubra">O que você quer melhorar?</a>
+<p class="fine" style="color:#93a894">Imagens ilustrativas de conceito. Nenhum resultado, preço ou depoimento é prometido nesta proposta.</p>
 </div>
-<p class="note">Imagens ilustrativas de conceito. Nenhum resultado, preço ou depoimento é prometido nesta proposta.</p>
-</div>
-<nav class="index" aria-label="Índice da página">
-<a href="#tratamentos"><small>01</small> Tratamentos <span>escolha um caminho</span></a>
-<a href="#descubra"><small>02</small> Descubra <span>sua rota sugerida</span></a>
-<a href="#sobre"><small>03</small> A clínica <span>técnica &amp; presença</span></a>
-<a href="#jornada"><small>04</small> Jornada <span>cinco capítulos</span></a>
-<a href="#galeria"><small>05</small> Galeria <span>ambiente &amp; detalhe</span></a>
-<a href="#faq"><small>06</small> Dúvidas <span>sem letra miúda</span></a>
-</nav>
-</div>
-</div></div>
-<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+<figure class="cover-fig"><div class="arch"><img id="coverImg" src="maissorriso-assets/0%20(1).jpeg" width="1376" height="768" fetchpriority="high" alt="Mulher sorrindo de perfil em ambiente claro (imagem ilustrativa do conceito)"></div>
+<span class="cover-badge">Capa · imagem ilustrativa</span>
+<figcaption><span>Capa · ilustrativa</span><span>Não é paciente nem equipe</span></figcaption></figure>
+</div></div></section>
+
+<nav class="index-strip" aria-label="Índice da página"><div class="wrap">
+<a href="#tratamentos"><span>01</span><span>Tratamentos — escolha um caminho</span></a>
+<a href="#descubra"><span>02</span><span>Descubra sua rota sugerida</span></a>
+<a href="#sobre"><span>03</span><span>A clínica — técnica &amp; presença</span></a>
+<a href="#jornada"><span>04</span><span>Jornada — cinco capítulos</span></a>
+<a href="#galeria"><span>05</span><span>Galeria — ambiente &amp; detalhe</span></a>
+<a href="#faq"><span>06</span><span>Dúvidas — sem letra miúda</span></a>
+</div></nav>
+
 <section id="tratamentos"><div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="no">Nº 01</span>
-<div><p class="kicker">Explorador de tratamentos</p><h2>Escolha um caminho.<br><em>Veja como funciona.</em></h2></div>
-<p>Toque em cada tratamento para explorar a proposta de conteúdo da página. Indicação, prazos e valores reais só podem ser definidos após avaliação clínica.</p>
-</div>
-<div class="treat">
-<div class="svc-list" id="svcList" role="tablist" aria-label="Tratamentos"></div>
-<div class="svc-panel" data-reveal>
-<figure class="svc-media"><img id="svcImg" src="maissorriso-assets/0%20(3).jpeg" width="1376" height="768" alt="">
-<figcaption><span id="svcTag"></span><span>Imagem ilustrativa</span></figcaption></figure>
-<div class="svc-body" id="svcBody">
-<h3 id="svcTitle"></h3>
-<p class="desc" id="svcDesc"></p>
-<ul class="svc-points" id="svcPoints"></ul>
-<div class="svc-meta">
-<div><small>Primeiro passo</small><b id="svcStep"></b></div>
-<div><small>Planejamento</small><b id="svcPlan"></b></div>
-</div>
-<p class="note">Transparência: sem promessa de resultado. Cada caso é avaliado presencialmente.</p>
-</div>
-</div>
-</div>
-</div></section>
-<section class="rota" id="descubra"><div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="no">Nº 02</span>
-<div><p class="kicker">Seletor guiado</p><h2>O que você quer<br><em>melhorar hoje?</em></h2></div>
-<p>Uma experiência interativa para o visitante se reconhecer no site — e chegar à conversa já sabendo por onde começar.</p>
-</div>
-<div class="rota-grid">
-<div class="goals" id="goals" role="group" aria-label="Objetivos"></div>
-<aside class="route" aria-live="polite">
-<h3 id="resTitle">Comece pela escuta</h3>
-<p id="resText">Selecione um objetivo e veja quais tratamentos costumam entrar na conversa inicial.</p>
-<ol id="resList"></ol>
-<div class="foot">
-<a class="btn solid" href="#yang">Quero essa experiência no meu site →</a>
+<div class="sec-head reveal"><div class="row"><span class="kicker">Nº 01 · Explorador de tratamentos</span><span class="sec-num">toque para abrir</span></div>
+<h2>Escolha um caminho. <em>Veja como funciona.</em></h2>
+<p class="lede">Clareamento, ortodontia, implantes e estética dental num único endereço, no coração do Centro. Indicação, prazos e valores reais só após avaliação clínica.</p></div>
+<div class="treat-layout">
+<div id="treatList"></div>
+<figure class="treat-preview"><div class="frame"><img id="treatImg" src="maissorriso-assets/0%20(1).jpeg" width="1376" height="768" alt="Imagem ilustrativa do tratamento selecionado"></div>
+<figcaption><span id="treatCap">Estética do sorriso</span> · imagem ilustrativa, não é paciente nem equipe.</figcaption></figure>
+</div></div></section>
+
+<section class="selector" id="descubra"><div class="wrap">
+<div class="sec-head reveal"><div class="row"><span class="kicker" style="color:var(--lime)">Nº 02 · Seletor guiado</span><span class="sec-num">um toque</span></div>
+<h2>O que você quer <em>melhorar hoje?</em></h2>
+<p class="lede">Chegue à conversa já sabendo por onde começar. Selecione um objetivo e veja quais tratamentos costumam entrar na conversa inicial.</p></div>
+<div class="goal-chips" id="goalChips" role="group" aria-label="Seu objetivo"></div>
+<div class="goal-panel" aria-live="polite">
+<p class="kicker" style="color:var(--lime)" id="goalKicker">Comece pela escuta</p>
+<h3 id="goalTitle">Selecione um <em>objetivo</em></h3>
+<p id="goalText">A sugestão aparece aqui — e a avaliação presencial confirma o que faz sentido para o seu caso.</p>
+<div><a class="btn lime" href="#contato">Conversar sobre isso →</a></div>
 <p class="fine">Orientação apenas ilustrativa deste conceito. Não substitui diagnóstico nem avaliação presencial com profissional habilitado.</p>
-</div>
-</aside>
-</div>
-</div></section>
+</div></div></section>
+
 <section id="sobre"><div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="no">Nº 03</span>
-<div><p class="kicker">A clínica — texto de conceito</p><h2>Técnica precisa.<br><em>Presença acolhedora.</em></h2></div>
-<p>Estética natural: planejamento individual, tecnologia e escuta — sem pressa e sem promessas milagrosas.</p>
-</div>
+<div class="sec-head reveal"><div class="row"><span class="kicker">Nº 03 · A clínica</span><span class="sec-num">texto de conceito</span></div>
+<h2>Técnica precisa. <em>Presença acolhedora.</em></h2></div>
 <div class="about-grid">
-<div data-reveal>
-<p class="lede">Nesta proposta, a história da clínica seria contada <em>sem números inventados</em> e sem depoimentos fictícios.</p>
-<p class="body">Com princípios claros, fotografia real do espaço e a equipe apresentada pelo nome — quando o conteúdo oficial for fornecido. O que você lê aqui é a estrutura editorial do site, pronta para receber a verdade da clínica.</p>
-</div>
-<figure class="about-img" data-reveal>
-<img src="maissorriso-assets/0%20(7).jpeg" width="1376" height="768" loading="lazy" decoding="async" alt="Ambiente clínico organizado (imagem ilustrativa do conceito)">
-<figcaption><span>Ambiente · ilustrativa</span><span>Foto real entra na versão final</span></figcaption>
-</figure>
-</div>
-<div class="prins">
-<article class="prin" data-reveal><span class="n">01</span><h3>Escuta antes da técnica</h3><p>Entender rotina, receios e expectativas antes de propor qualquer tratamento.</p></article>
-<article class="prin" data-reveal><span class="n">02</span><h3>Estética com naturalidade</h3><p>Proporção, função e saúde caminhando juntas — nunca um sorriso “de catálogo”.</p></article>
-<article class="prin" data-reveal><span class="n">03</span><h3>Transparência em cada etapa</h3><p>Alternativas, limites e cuidados explicados em linguagem simples.</p></article>
-</div>
+<div class="about-copy reveal">
+<p>A Mais Sorriso Odontologia nasceu para ser um endereço de confiança para toda a família no Centro de São João da Boa Vista: um espaço onde cada tratamento é explicado com calma, sem pressa e sem surpresas.</p>
+<p class="pullquote">“Cada sorriso tem sua própria história — nosso trabalho é cuidar dela com atenção.”</p>
+<p>Nesta proposta, a história da clínica é contada sem números inventados e sem depoimentos fictícios: princípios claros, fotografia real do espaço e equipe apresentada pelo nome — quando o conteúdo oficial for fornecido.</p>
+<div class="principles">
+<article class="principle"><span class="n">01</span><div><h3>Escuta antes da técnica</h3><p>Entender rotina, receios e expectativas antes de propor qualquer tratamento.</p></div></article>
+<article class="principle"><span class="n">02</span><div><h3>Estética com naturalidade</h3><p>Proporção, função e saúde caminhando juntas — nunca um sorriso “de catálogo”.</p></div></article>
+<article class="principle"><span class="n">03</span><div><h3>Transparência em cada etapa</h3><p>Alternativas, limites e cuidados explicados em linguagem simples, com planejamento individual.</p></div></article>
+</div></div>
+<figure class="about-fig reveal"><div class="frame"><img src="maissorriso-assets/0%20(7).jpeg" width="1376" height="768" loading="lazy" decoding="async" alt="Ambiente clínico organizado (imagem ilustrativa do conceito)"></div>
+<figcaption><span>Ambiente · ilustrativa</span><span>Foto real entra na versão final</span></figcaption></figure>
+</div></div></section>
+
+<section id="jornada" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div class="row"><span class="kicker">Nº 04 · Jornada do paciente</span><span class="sec-num">cinco capítulos</span></div>
+<h2>Da primeira conversa <em>ao novo sorriso.</em></h2>
+<p class="lede">Arraste, role ou avance pelas setas: é assim que o site guiaria o visitante, sem fricção.</p></div>
+<div class="journey-track" id="journeyTrack"></div>
+<div class="journey-nav"><button class="btn dark" id="jPrev" aria-label="Capítulo anterior">←</button><span class="count" id="jCount">01 / 05</span><button class="btn dark" id="jNext">Próximo capítulo →</button></div>
 </div></section>
 
-<section class="journey" id="jornada"><div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="no">Nº 04</span>
-<div><p class="kicker">Jornada do paciente</p><h2>Da primeira conversa<br><em>ao novo sorriso.</em></h2></div>
-<p>Cinco capítulos. Arraste, role ou avance pelas setas para ver como o site guiaria o visitante sem fricção.</p>
-</div>
-<div class="rail" id="rail" tabindex="0" aria-label="Etapas da jornada"></div>
-<div class="rail-nav">
-<button id="railPrev" aria-label="Capítulo anterior">←</button>
-<div class="rail-bar"><div class="rail-fill" id="railFill"></div></div>
-<span class="rail-count" id="railCount">01 / 05</span>
-<button id="railNext" aria-label="Próximo capítulo">→</button>
-</div>
-</div></section>
-
-<section id="galeria"><div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="no">Nº 05</span>
-<div><p class="kicker">Galeria do conceito</p><h2>Ambiente, detalhe<br><em>e sorriso.</em></h2></div>
-<p>Filtre por tema e toque para ampliar. As imagens são ilustrativas desta proposta; as de banco (Unsplash) estão identificadas como tal e não mostram pacientes nem a equipe. No site final, entram fotos reais e autorizadas da clínica.</p>
-</div>
-<div class="filters" id="filters" role="group" aria-label="Filtrar galeria">
-<button data-f="all" class="active">Tudo</button>
-<button data-f="sorriso">Sorrisos</button>
-<button data-f="clinica">Clínica</button>
-<button data-f="detalhe">Detalhes</button>
-</div>
-<div class="g-grid" id="gGrid"></div>
+<section id="galeria" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div class="row"><span class="kicker">Nº 05 · Galeria do conceito</span><span class="sec-num">toque para ampliar</span></div>
+<h2>Ambiente, detalhe <em>e sorriso.</em></h2>
+<p class="lede">Imagens ilustrativas desta proposta; as de banco (Unsplash) estão identificadas e não mostram pacientes nem equipe. No site final, fotos reais e autorizadas da clínica.</p></div>
+<div class="gal-filters" id="galFilters" role="group" aria-label="Filtrar galeria"></div>
+<div class="gal-grid" id="galGrid"></div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="no">Nº 06</span>
-<div><p class="kicker">Perguntas frequentes</p><h2>Dúvidas,<br><em>sem letra miúda.</em></h2></div>
-<p>Respostas-modelo para o conceito. No site oficial, cada resposta deve ser validada pela equipe responsável.</p>
-</div>
-<div class="faq" id="faqList"></div>
-</div></section>
+<div class="sec-head reveal"><div class="row"><span class="kicker">Nº 06 · Perguntas frequentes</span><span class="sec-num">sem letra miúda</span></div>
+<h2>Dúvidas, <em>sem letra miúda.</em></h2>
+<p class="lede">Respostas-modelo para o conceito. No site oficial, cada resposta é validada pela equipe responsável.</p></div>
+<div id="faqList"></div></div></section>
 
-<section class="sale" id="yang"><div class="wrap">
-<p class="kicker">Yang Tech · Site à venda</p>
-<h2 data-reveal>Gostou deste conceito?<br><em>Ele pode ser seu.</em></h2>
-<p class="lede">Esta página é uma proposta criada pela Yang Tech e ainda não pertence à clínica. Podemos adaptar identidade, textos, fotos reais, agendamento e canais oficiais — e publicar a versão final no seu domínio.</p>
-<ul class="sale-list">
-<li><b>a.</b><span>Design exclusivo, rápido e pensado primeiro para o celular</span></li>
-<li><b>b.</b><span>Conteúdo honesto: sem estatísticas ou depoimentos inventados</span></li>
-<li><b>c.</b><span>Botões de WhatsApp, mapa, agendamento e SEO local na versão final</span></li>
+<section class="contact" id="contato"><div class="wrap">
+<div class="sec-head reveal"><div class="row"><span class="kicker">Fale com a gente</span><span class="sec-num">contato de referência</span></div>
+<h2>Vamos cuidar <em>do seu sorriso</em></h2></div>
+<div class="contact-grid">
+<div class="reveal"><p class="contact-big">Agende pelo <a href="tel:+5519991621512">(19) 99162-1512</a></p>
+<p style="max-width:52ch">Telefone e endereço de referência pública da clínica, a confirmar antes da publicação oficial. Confirme o canal oficial antes de enviar dados pessoais.</p>
+<div class="cover-actions" style="margin-top:20px">
+<a class="btn dark" href="https://wa.me/5519991621512?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Mais%20Sorriso." target="_blank" rel="noreferrer">WhatsApp da clínica</a>
+<a class="btn" href="tel:+5519991621512">Ligar agora</a></div></div>
+<div class="contact-list reveal">
+<div><b>Endereço</b><span>R. Ademar de Barros, 73 — Centro<br>São João da Boa Vista, SP — 13870-080</span><a href="https://www.google.com/maps/search/?api=1&query=R.+Ademar+de+Barros%2C+73+-+Centro%2C+S%C3%A3o+Jo%C3%A3o+da+Boa+Vista%2FSP" target="_blank" rel="noreferrer">Ver no Google Maps →</a></div>
+<div><b>Telefone / WhatsApp</b><a href="tel:+5519991621512">(19) 99162-1512</a></div>
+<div><b>Horário</b><span>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 12h</span></div>
+</div></div></div></section>
+
+<section class="sell" id="yang"><div class="wrap">
+<div class="sec-head reveal"><div class="row"><span class="kicker" style="color:var(--lime)">Yang Tech · site à venda</span><span class="sec-num">conceito</span></div>
+<h2>Gostou deste conceito? <em>Ele pode ser seu.</em></h2>
+<p class="lede">Proposta criada pela Yang Tech, ainda sem vínculo oficial com a clínica. Adaptamos identidade, textos, fotos reais, agendamento e canais oficiais — e publicamos no seu domínio.</p></div>
+<ul class="sell-list reveal">
+<li><b>a.</b><span>Design exclusivo, rápido e pensado primeiro para o celular — como esta página.</span></li>
+<li><b>b.</b><span>Conteúdo honesto: sem estatísticas, depoimentos ou resultados inventados.</span></li>
+<li><b>c.</b><span>WhatsApp, mapa, agendamento e SEO local na versão final, com seus dados reais.</span></li>
 </ul>
-<div class="sale-cta">
-<a class="btn light" target="_blank" rel="noopener" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20Mais%20Sorriso%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim.">Comprar / adaptar este site →</a>
-<a class="btn light" href="mailto:earth.tupa@gmail.com?subject=Conceito%20Mais%20Sorriso%20—%20Yang%20Tech">Enviar e-mail</a>
-<p class="sale-contact">WhatsApp <a href="https://wa.me/5519999148596" target="_blank" rel="noopener">+55 19 99914-8596</a><br><a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></p>
-</div>
-<div class="giant" aria-hidden="true">mais sorriso</div>
-</div></section>
+<div class="cover-actions" style="margin-top:32px">
+<a class="btn lime" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20Mais%20Sorriso%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim." target="_blank" rel="noreferrer">Comprar / adaptar — WhatsApp +55 19 99914-8596</a>
+<a class="btn ghost-l" href="mailto:earth.tupa@gmail.com?subject=Conceito%20Mais%20Sorriso%20—%20Yang%20Tech">Enviar e-mail</a>
+</div></div></section>
 </main>
-
-<footer><div class="wrap">
-<span>Mais Sorriso · conceito visual sem vínculo oficial publicado.</span>
-<span>Imagens ilustrativas · Página não indexada (noindex)</span>
-<span>Feito pela <a href="#yang">Yang Tech</a> · <a href="index.html">Galeria</a></span>
+<footer><div class="wrap foot">
+<p class="big">Mais <em>sorriso</em></p>
+<nav aria-label="Rodapé"><a href="#tratamentos">Tratamentos</a><a href="#sobre">A clínica</a><a href="#galeria">Galeria</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a><a href="index.html">Galeria Yang Tech</a></nav>
+<p>Mais Sorriso · conceito visual sem vínculo oficial publicado. R. Ademar de Barros, 73 — Centro, São João da Boa Vista/SP · (19) 99162-1512 (referência, a confirmar).<br>Imagens ilustrativas identificadas · página não indexada (noindex) · feito pela Yang Tech.</p>
 </div></footer>
 
-<aside class="sell" id="sellCard" aria-label="Proposta Yang Tech" hidden>
-<button class="x" id="sellClose" aria-label="Fechar">×</button>
-<b>Este site está à venda</b>
-<p>Conceito Yang Tech — adapte para a sua clínica, com suas fotos, horários e WhatsApp.</p>
-<div class="row">
-<a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20Mais%20Sorriso%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim.">Quero este site</a>
-<a class="btn ghost" href="mailto:earth.tupa@gmail.com?subject=Conceito%20Mais%20Sorriso%20—%20Yang%20Tech">E-mail</a>
-</div>
-</aside>
+<aside class="sale" id="venda" aria-label="Este site está à venda">
+<p><b>Este site está à venda</b>Conceito Yang Tech — adapte para sua clínica, com suas fotos, horários e WhatsApp.</p>
+<a class="btn lime" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20Mais%20Sorriso%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim." target="_blank" rel="noreferrer">Quero este site</a>
+<button class="sale-close" id="saleClose" aria-label="Fechar aviso de venda">×</button></aside>
 
-<dialog id="lightbox" aria-label="Imagem ampliada">
-<div class="lb-box">
-<img id="lbImg" src="" alt="">
-<div class="lb-bar">
-<p id="lbCap"></p>
-<div class="btns">
-<button id="lbPrev" aria-label="Anterior">←</button>
-<button id="lbNext" aria-label="Próxima">→</button>
-<button id="lbClose" aria-label="Fechar">×</button>
-</div>
-</div>
-<p id="lbCount" style="font-size:.75rem;letter-spacing:.2em;color:var(--ink2);padding-top:8px"></p>
-</div>
-</dialog>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+<figure><img id="lbImg" src="" alt="">
+<div class="lb-bar"><span id="lbCap"></span>
+<span><button class="lb-btn" id="lbPrev" aria-label="Imagem anterior">←</button>
+<button class="lb-btn" id="lbNext" aria-label="Próxima imagem">→</button>
+<button class="lb-btn" id="lbClose" aria-label="Fechar">×</button></span></div></figure></div>
 
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script src="vendor/gsap/Flip.min.js"></script>
 <script>
-(function(){
-"use strict";
-var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var A=function(n){return 'maissorriso-assets/0%20('+n+').jpeg'};
-var hasGsap=typeof gsap!=='undefined';
-if(hasGsap&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
-if(hasGsap&&typeof Flip!=='undefined')gsap.registerPlugin(Flip);
+(function(){"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var hasGsap=typeof gsap!=="undefined";
+if(hasGsap&&typeof ScrollTrigger!=="undefined")gsap.registerPlugin(ScrollTrigger);
+if(hasGsap&&typeof Flip!=="undefined")gsap.registerPlugin(Flip);
+var A=function(n){return "maissorriso-assets/0%20("+n+").jpeg"};
 
 /* menu */
-var burger=$('#burger'),menu=$('#menu');
-burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'×':'☰';});
-menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');burger.textContent='☰';burger.setAttribute('aria-expanded','false');}});
+var burger=$("#burger"),mobileNav=$("#mobileNav");
+burger.addEventListener("click",function(){var open=mobileNav.classList.toggle("open");burger.setAttribute("aria-expanded",open);});
+mobileNav.addEventListener("click",function(e){if(e.target.closest("a")){mobileNav.classList.remove("open");burger.setAttribute("aria-expanded","false");}});
 
-/* marquee */
-var words=['Clareamento','Implantes','Ortodontia','Lentes & Facetas','Harmonização','Prevenção'];
-var seq=words.map(function(w){return '<span>'+w+' <i>·</i></span>'}).join('');
-$('#mq').innerHTML=seq+seq+seq+seq;
-if(hasGsap&&!reduced){
- gsap.to('#mq',{xPercent:-50,duration:36,ease:'none',repeat:-1});
- /* cover reveal */
- gsap.from('.cover h1 .hl',{yPercent:110,duration:1.15,ease:'power4.out',stagger:.13,delay:.1});
- gsap.from('.plate .arch',{clipPath:'inset(100% 0 0 0)',duration:1.3,ease:'power4.inOut',delay:.35});
- gsap.from('#heroImg',{scale:1.18,duration:1.6,ease:'power3.out',delay:.35});
- gsap.from('.cover-side > *',{y:26,opacity:0,duration:.9,ease:'power3.out',stagger:.09,delay:.7});
- gsap.to('#heroImg',{yPercent:7,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- gsap.to('.giant',{xPercent:-6,ease:'none',scrollTrigger:{trigger:'.sale',start:'top bottom',end:'bottom top',scrub:true}});
- $$('[data-reveal]').forEach(function(el){
-  gsap.from(el,{y:36,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
- });
-}
+/* tratamentos reais */
+var TREATS=[
+{name:"Estética do <em>sorriso</em>",plain:"Estética do sorriso",tag:"Lentes · Facetas · Design",img:3,alt:"Sorriso amplo em close (imagem ilustrativa)",text:"Facetas, lentes e restaurações que respeitam a harmonia natural do seu sorriso — estética sem exagero, planejada dente a dente.",tags:["Lentes de contato dental","Facetas de porcelana","Restaurações estéticas"]},
+{name:"Clareamento",plain:"Clareamento",tag:"Cor · Brilho · Naturalidade",img:1,alt:"Mulher sorrindo de perfil (imagem ilustrativa)",text:"Técnicas de consultório e caseiras para um branco natural, respeitando a sensibilidade de cada dente, com fórmulas personalizadas.",tags:["Consultório","Caseiro supervisionado","Sensibilidade respeitada"]},
+{name:"Implantes",plain:"Implantes",tag:"Função · Planejamento",img:5,alt:"Planejamento digital de implante em tela (imagem ilustrativa)",text:"Reposição de dentes perdidos com planejamento cuidadoso, do diagnóstico à reabilitação final, para voltar a mastigar e sorrir com confiança.",tags:["Planejamento digital","Próteses sobre implantes","Reabilitação"]},
+{name:"Ortodontia",plain:"Ortodontia",tag:"Alinhamento · Mordida",img:8,alt:"Atendimento odontológico em detalhe (imagem ilustrativa)",text:"Aparelhos fixos e alinhadores, com acompanhamento próximo em cada etapa do movimento dos dentes.",tags:["Alinhadores transparentes","Aparelhos estéticos","Acompanhamento próximo"]},
+{name:"Harmonização <em>facial</em>",plain:"Harmonização facial",tag:"Equilíbrio · Sutileza",img:2,alt:"Aplicação facial em ambiente clínico (imagem ilustrativa)",text:"Procedimentos faciais com olhar conservador: realçar proporções, nunca transformar o rosto em outro.",tags:["Planejamento facial","Olhar conservador","Naturalidade"]},
+{name:"Prevenção &amp; <em>limpeza</em>",plain:"Prevenção e limpeza",tag:"Saúde · Rotina",img:7,alt:"Ambiente clínico organizado (imagem ilustrativa)",text:"Profilaxia periódica para manter a saúde bucal em dia e evitar problemas maiores — o cuidado que sustenta todos os outros.",tags:["Limpeza profunda","Aplicação de flúor","Revisões periódicas"]},
+{name:"Próteses",plain:"Próteses dentárias",tag:"Mastigação · Estética",img:4,alt:"Detalhe de trabalho protético (imagem ilustrativa)",text:"Próteses fixas e removíveis para devolver função mastigatória e estética do sorriso, com ajuste fino e acompanhamento.",tags:["Fixas e removíveis","Sobre implantes","Ajuste e manutenção"]},
+{name:"Odontopediatria",plain:"Odontopediatria",tag:"Infantil · Prevenção",img:6,alt:"Atendimento infantil acolhedor (imagem ilustrativa)",text:"Cuidado dental para crianças em ambiente lúdico e acolhedor, prevenindo desde cedo e criando uma relação boa com o dentista.",tags:["Atendimento humanizado","Foco na prevenção","Ambiente lúdico"]},
+{name:"Periodontia &amp; <em>urgência</em>",plain:"Periodontia e urgência",tag:"Gengiva · Dor",img:8,alt:"Atendimento odontológico em detalhe (imagem ilustrativa)",text:"Tratamento de gengivite e periodontite com raspagem, alisamento e acompanhamento — e atendimento rápido para dores e fraturas que não podem esperar.",tags:["Gengiva saudável","Controle rigoroso","Urgências"]}];
+var treatList=$("#treatList");
+treatList.innerHTML=TREATS.map(function(t,i){
+return '<div class="t-row'+(i===0?" open":"")+'"><button class="t-head" aria-expanded="'+(i===0)+'" data-i="'+i+'"><span class="n">0'+(i+1)+'</span><span class="t">'+t.name+'</span><span class="plus" aria-hidden="true">+</span></button>'
++'<div class="t-body"><div><div class="t-inner"><p class="kicker" style="color:#4c6b12">'+t.tag+'</p><p>'+t.text+'</p>'
++'<figure><img src="'+A(t.img)+'" alt="'+t.alt+'" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa — não é paciente nem equipe.</figcaption></figure>'
++'<div class="t-tags">'+t.tags.map(function(x){return "<span>"+x+"</span>"}).join("")+'</div>'
++'<p class="fine">Primeiro passo: avaliação e planejamento. Transparência: sem promessa de resultado — cada caso é avaliado presencialmente.</p>'
++"</div></div></div></div>"}).join("");
+function setTreat(i){
+$$(".t-row",treatList).forEach(function(r,j){r.classList.toggle("open",j===i);$(".t-head",r).setAttribute("aria-expanded",j===i);});
+var t=TREATS[i],img=$("#treatImg");
+img.src=A(t.img);img.alt=t.alt;$("#treatCap").textContent=t.plain;
+if(hasGsap&&!reduced)gsap.fromTo(img,{opacity:.25,scale:1.06},{opacity:1,scale:1,duration:.7,ease:"power3.out"});}
+treatList.addEventListener("click",function(e){var h=e.target.closest(".t-head");if(h)setTreat(+h.dataset.i)});
 
-/* treatments */
-var services=[
- {name:'Estética do sorriso',tag:'Lentes · Facetas · Design',img:3,alt:'Sorriso amplo em close (imagem ilustrativa)',
-  desc:'Proporção, cor e forma pensadas para o seu rosto — não para um molde. O conceito mostraria simulação, materiais e cuidados antes de qualquer decisão.',
-  points:['Estudo de proporção facial','Escolha de cor natural','Mock-up antes do definitivo'],step:'Avaliação + fotos',plan:'Individual, por etapas'},
- {name:'Clareamento',tag:'Cor · Brilho · Naturalidade',img:1,alt:'Mulher sorrindo de perfil (imagem ilustrativa)',
-  desc:'Protocolos de clareamento explicados com clareza: o que esperar, o que evitar e como manter. Sem promessa de tom exato — cada esmalte responde de um jeito.',
-  points:['Avaliação de sensibilidade','Protocolo orientado','Manutenção guiada'],step:'Avaliação clínica',plan:'Conforme o caso'},
- {name:'Implantes',tag:'Função · Planejamento digital',img:5,alt:'Planejamento digital de implante em tela (imagem ilustrativa)',
-  desc:'Reabilitação planejada digitalmente, com etapas, exames e tempos de cicatrização explicados antes do início. A página final traria a equipe e os protocolos reais.',
-  points:['Planejamento por imagem','Etapas explicadas','Acompanhamento pós'],step:'Exames + avaliação',plan:'Por fases'},
- {name:'Ortodontia',tag:'Alinhamento · Mordida',img:8,alt:'Atendimento odontológico em detalhe (imagem ilustrativa)',
-  desc:'Alinhar dentes e mordida com acompanhamento próximo. O conceito compara caminhos (fixo e alinhadores) sem vender prazo garantido.',
-  points:['Estudo da mordida','Opções comparadas','Revisões programadas'],step:'Documentação ortodôntica',plan:'Revisões periódicas'},
- {name:'Harmonização facial',tag:'Equilíbrio · Sutileza',img:2,alt:'Aplicação facial em ambiente clínico (imagem ilustrativa)',
-  desc:'Procedimentos faciais com critério e parcimônia, integrados ao sorriso. Indicação e limites sempre definidos em avaliação presencial.',
-  points:['Análise facial completa','Sutileza como regra','Cuidados pós explicados'],step:'Avaliação facial',plan:'Conservador'},
- {name:'Prevenção & limpeza',tag:'Saúde · Rotina · Longevidade',img:7,alt:'Ambiente clínico organizado (imagem ilustrativa)',
-  desc:'A base de tudo: limpeza, revisão e orientação de rotina para manter saúde e estética por mais tempo — e detectar cedo o que precisa de atenção.',
-  points:['Profilaxia completa','Revisão periódica','Orientação de rotina'],step:'Consulta de revisão',plan:'Preventivo'}
-];
-var svcList=$('#svcList'),svcCur=-1;
-services.forEach(function(s,i){
- var b=document.createElement('button');b.className='svc-btn';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');
- b.innerHTML='<small>0'+(i+1)+'</small><strong>'+s.name+'</strong><span class="arr">ler →</span>';
- b.addEventListener('click',function(){selectSvc(i)});
- svcList.appendChild(b);
-});
-function selectSvc(i){
- if(i===svcCur)return;svcCur=i;var s=services[i];
- $$('.svc-btn').forEach(function(b,j){b.classList.toggle('active',j===i);b.setAttribute('aria-selected',j===i)});
- var im=$('#svcImg');im.src=A(s.img);im.alt=s.alt;
- $('#svcTag').textContent=s.tag;$('#svcTitle').textContent=s.name;$('#svcDesc').textContent=s.desc;
- $('#svcPoints').innerHTML=s.points.map(function(p){return '<li>'+p+'</li>'}).join('');
- $('#svcStep').textContent=s.step;$('#svcPlan').textContent=s.plan;
- if(hasGsap&&!reduced){
-  gsap.fromTo(im,{clipPath:'inset(0 0 100% 0)',scale:1.08},{clipPath:'inset(0 0 0% 0)',scale:1,duration:.85,ease:'power4.out'});
-  gsap.from('#svcBody > *',{y:18,opacity:0,duration:.65,ease:'power3.out',stagger:.06});
- }
-}
-selectSvc(0);
-svcList.addEventListener('keydown',function(e){
- if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();
- var n=(svcCur+(e.key==='ArrowDown'?1:-1)+services.length)%services.length;
- selectSvc(n);$$('.svc-btn')[n].focus();
-});
+/* seletor */
+var GOALS=[
+["Sorriso mais branco","Clareamento <em>natural</em>","Técnicas de consultório e caseiras respeitando a sensibilidade — a avaliação define a fórmula e o ritmo para o seu caso."],
+["Dentes alinhados","Ortodontia <em>sob medida</em>","Alinhadores transparentes ou aparelhos estéticos, com acompanhamento próximo de cada etapa do movimento."],
+["Repor um dente","Implantes <em>planejados</em>","Do diagnóstico à reabilitação final: função e estética devolvidas com planejamento cuidadoso."],
+["Estética completa","Lentes &amp; <em>facetas</em>","Design do sorriso que respeita sua harmonia natural — proporção, função e saúde juntas."],
+["Dor ou urgência","Atendimento <em>rápido</em>","Dores intensas e fraturas não esperam: a conversa inicial prioriza alívio e diagnóstico da causa."],
+["Cuidar e prevenir","Limpeza &amp; <em>revisão</em>","Profilaxia periódica e olhar atento para a gengiva — a base de qualquer sorriso saudável."]];
+var goalChips=$("#goalChips");
+goalChips.innerHTML=GOALS.map(function(g,i){return '<button class="goal-chip" aria-pressed="false" data-i="'+i+'">'+g[0]+'</button>'}).join("");
+goalChips.addEventListener("click",function(e){var b=e.target.closest(".goal-chip");if(!b)return;var i=+b.dataset.i;
+$$(".goal-chip",goalChips).forEach(function(c,j){c.setAttribute("aria-pressed",j===i)});
+$("#goalKicker").textContent="Rota sugerida · "+GOALS[i][0];
+$("#goalTitle").innerHTML=GOALS[i][1];$("#goalText").textContent=GOALS[i][2];
+if(hasGsap&&!reduced)gsap.fromTo(".goal-panel > *",{y:20,opacity:0},{y:0,opacity:1,duration:.55,stagger:.06,ease:"power3.out"});});
 
-/* goals */
-var goals=[
- {t:'Dentes mais claros',s:'Cor apagada ou manchas no dia a dia',title:'Rota do brilho natural',
-  text:'Começar entendendo a causa da cor e a sensibilidade do esmalte.',
-  rec:[['Clareamento orientado','Protocolo definido após avaliação.'],['Limpeza prévia','Remove pigmentos superficiais e tártaro.'],['Manutenção','Hábitos e revisões para preservar o resultado.']]},
- {t:'Sorriso mais harmônico',s:'Formato, tamanho ou proporção',title:'Rota do design do sorriso',
-  text:'Estudar rosto, lábios e proporção antes de falar em material.',
-  rec:[['Estudo estético','Fotos e análise de proporção.'],['Lentes ou facetas','Somente se indicadas para o caso.'],['Mock-up','Pré-visualização antes do definitivo.']]},
- {t:'Repor um dente',s:'Falha no sorriso ou na mastigação',title:'Rota da reabilitação',
-  text:'Recuperar função e estética com planejamento por etapas.',
-  rec:[['Avaliação + exames','Imagem para planejar com segurança.'],['Implante ou prótese','Alternativas comparadas com transparência.'],['Acompanhamento','Cicatrização e revisões programadas.']]},
- {t:'Alinhar os dentes',s:'Apinhamento, espaços ou mordida',title:'Rota do alinhamento',
-  text:'Corrigir posição e mordida com acompanhamento próximo.',
-  rec:[['Documentação ortodôntica','Base para o plano de movimento.'],['Aparelho ou alinhadores','Escolha conforme rotina e caso.'],['Contenção','Etapa essencial para manter o resultado.']]},
- {t:'Rosto em equilíbrio',s:'Lábios, contorno e expressão',title:'Rota da harmonização sutil',
-  text:'Olhar o conjunto — sorriso e face — com parcimônia.',
-  rec:[['Análise facial','Proporções e limites definidos juntos.'],['Procedimento indicado','Somente o necessário, sem exagero.'],['Cuidados pós','Orientações claras de recuperação.']]},
- {t:'Só manter a saúde',s:'Revisão, limpeza e prevenção',title:'Rota da prevenção',
-  text:'O caminho mais simples — e o que sustenta todos os outros.',
-  rec:[['Limpeza completa','Profilaxia e polimento.'],['Revisão clínica','Detecção precoce de problemas.'],['Rotina em casa','Orientação prática e personalizada.']]}
-];
-var goalsEl=$('#goals');
-goals.forEach(function(g,i){
- var b=document.createElement('button');b.className='goal';b.setAttribute('aria-pressed','false');
- b.innerHTML='<small>0'+(i+1)+'</small><span><strong>'+g.t+'</strong><span class="sub">'+g.s+'</span></span><span class="dot"></span>';
- b.addEventListener('click',function(){
-  $$('.goal').forEach(function(x,j){x.setAttribute('aria-pressed',j===i)});
-  $('#resTitle').textContent=g.title;$('#resText').textContent=g.text;
-  $('#resList').innerHTML=g.rec.map(function(r,j){
-   return '<li><b class="num">0'+(j+1)+'</b><span><strong>'+r[0]+'</strong><span>'+r[1]+'</span></span></li>'}).join('');
-  if(hasGsap&&!reduced){
-   gsap.from('.route h3, .route > p',{y:14,opacity:0,duration:.55,ease:'power3.out',stagger:.07});
-   gsap.from('#resList li',{x:24,opacity:0,duration:.6,ease:'power3.out',stagger:.09});
-  }
- });
- goalsEl.appendChild(b);
-});
-goalsEl.children[0].click();
+/* jornada */
+var JOURNEY=[["Primeira conversa","Você conta o que incomoda e o que deseja. Escuta antes de qualquer proposta."],
+["Avaliação","Exame completo e, quando necessário, imagens — tudo explicado em linguagem simples."],
+["Plano claro","Opções, tempos e investimento apresentados antes de qualquer decisão. Sem surpresas."],
+["Tratamento","Execução no seu ritmo, com acompanhamento próximo em cada etapa."],
+["Manutenção","Revisões e limpeza periódicas para o resultado durar — e a saúde ficar em dia."]];
+var track=$("#journeyTrack");
+track.innerHTML=JOURNEY.map(function(j,i){return '<article class="j-card"><span class="n">'+(i+1)+'</span><h3>'+j[0]+'</h3><p>'+j[1]+'</p></article>'}).join("");
+var jIdx=0;
+function goJourney(i){jIdx=Math.max(0,Math.min(JOURNEY.length-1,i));
+track.scrollTo({left:track.children[jIdx].offsetLeft-20,behavior:reduced?"auto":"smooth"});
+$("#jCount").textContent="0"+(jIdx+1)+" / 05";}
+$("#jNext").addEventListener("click",function(){goJourney(jIdx+1)});
+$("#jPrev").addEventListener("click",function(){goJourney(jIdx-1)});
+track.addEventListener("scroll",function(){var best=0,bd=1e9;
+$$(".j-card",track).forEach(function(c,i){var d=Math.abs(c.offsetLeft-20-track.scrollLeft);if(d<bd){bd=d;best=i}});
+jIdx=best;$("#jCount").textContent="0"+(best+1)+" / 05";},{passive:true});
 
-/* journey rail */
-var steps=[
- ['Escuta & avaliação','A conversa inicial entende objetivos, histórico e receios. Nada é proposto antes de examinar e ouvir.','Começo sem pressa'],
- ['Exames & estudo','Imagens e registros orientam o plano. Você vê o que a equipe vê — em linguagem simples.','Ver para decidir'],
- ['Plano transparente','Alternativas, etapas, cuidados e investimento apresentados por escrito, sem surpresa.','Sem letra miúda'],
- ['Tratamento por etapas','Cada fase com orientação prévia e acompanhamento próximo, no seu ritmo.','Cuidado contínuo'],
- ['Manutenção do sorriso','Revisões e prevenção para proteger saúde, função e estética ao longo do tempo.','Resultado protegido']
-];
-var rail=$('#rail');
-rail.innerHTML=steps.map(function(s,i){
- return '<article class="chapter"><span class="n">0'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="tag">'+s[2]+'</span></article>'}).join('');
-function railGo(d){
- var card=rail.querySelector('.chapter');
- var w=card?card.offsetWidth+18:320;
- rail.scrollBy({left:d*w,behavior:reduced?'auto':'smooth'});
-}
-$('#railPrev').addEventListener('click',function(){railGo(-1)});
-$('#railNext').addEventListener('click',function(){railGo(1)});
-var railRaf=0;
-rail.addEventListener('scroll',function(){
- if(railRaf)return;
- railRaf=requestAnimationFrame(function(){
-  railRaf=0;
-  var max=rail.scrollWidth-rail.clientWidth;
-  var p=max>0?rail.scrollLeft/max:0;
-  $('#railFill').style.width=(20+p*80)+'%';
-  var idx=Math.min(steps.length-1,Math.round(p*(steps.length-1)));
-  $('#railCount').textContent='0'+(idx+1)+' / 0'+steps.length;
- });
-},{passive:true});
-if(hasGsap&&!reduced&&typeof ScrollTrigger!=='undefined'){
- gsap.from('.chapter',{y:44,opacity:0,duration:.9,ease:'power3.out',stagger:.1,
-  scrollTrigger:{trigger:'#rail',start:'top 85%'}});
-}
+/* galeria */
+var U=function(id){return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1200&q=82"};
+var GAL=[
+{src:A(1),cat:"sorrisos",t:"Sorriso de perfil",s:"conceito"},
+{src:A(3),cat:"sorrisos",t:"Sorriso em close",s:"conceito"},
+{src:A(7),cat:"clinica",t:"Ambiente clínico",s:"conceito"},
+{src:A(5),cat:"detalhes",t:"Planejamento digital",s:"conceito"},
+{src:A(8),cat:"detalhes",t:"Atendimento em detalhe",s:"conceito"},
+{src:A(2),cat:"clinica",t:"Cuidado facial",s:"conceito"},
+{src:U("photo-1588776814546-1ffcf47267a5"),cat:"clinica",t:"Consultório claro",s:"banco Unsplash",stock:true},
+{src:U("photo-1494790108377-be9c29b29330"),cat:"sorrisos",t:"Retrato sorrindo",s:"banco Unsplash",stock:true}];
+var FILTERS=[["tudo","Tudo"],["sorrisos","Sorrisos"],["clinica","Clínica"],["detalhes","Detalhes"]];
+var galFilters=$("#galFilters"),galGrid=$("#galGrid"),visible=GAL.slice();
+galFilters.innerHTML=FILTERS.map(function(f,i){return '<button class="gal-filter" aria-pressed="'+(i===0)+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("");
+function renderGal(){
+galGrid.innerHTML=visible.map(function(g,i){
+return '<button class="gal-item" data-i="'+i+'" aria-label="Ampliar: '+g.t+'"><figure style="margin:0"><span class="frame" style="display:block"><img src="'+g.src+'" alt="'+g.t+' (imagem ilustrativa'+(g.stock?" de banco, não é paciente nem equipe":" do conceito")+')" width="1376" height="768" loading="lazy" decoding="async"></span><figcaption><small>'+g.s+" · ilustrativa</small><b>"+g.t+"</b></figcaption></figure></button>"}).join("");
+if(hasGsap&&!reduced)gsap.fromTo(".gal-item",{y:26,opacity:0},{y:0,opacity:1,duration:.6,stagger:.06,ease:"power3.out"});}
+galFilters.addEventListener("click",function(e){var b=e.target.closest(".gal-filter");if(!b)return;
+$$(".gal-filter",galFilters).forEach(function(c){c.setAttribute("aria-pressed",c===b)});
+var f=b.dataset.f;visible=f==="tudo"?GAL.slice():GAL.filter(function(g){return g.cat===f});renderGal();});
+renderGal();
 
-/* gallery */
-var gallery=[
- {img:1,cat:'sorriso',cls:'tall',t:'Perfil & luz',s:'Sorriso'},
- {img:5,cat:'clinica',cls:'wide',t:'Planejamento digital',s:'Clínica'},
- {img:6,cat:'detalhe',cls:'',t:'Detalhe laboratorial',s:'Detalhe'},
- {img:3,cat:'sorriso',cls:'',t:'Sorriso aberto',s:'Sorriso'},
- {img:7,cat:'clinica',cls:'wide',t:'Ambiente clínico',s:'Clínica'},
- {img:2,cat:'detalhe',cls:'',t:'Harmonização',s:'Detalhe'},
- {img:8,cat:'clinica',cls:'',t:'Atendimento em detalhe',s:'Clínica'},
- {src:'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=82',cat:'clinica',cls:'wide',t:'Ambiente clínico',s:'Clínica',stock:true},
- {src:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=82',cat:'sorriso',cls:'tall',t:'Sorriso aberto',s:'Sorriso',stock:true},
- {src:'https://images.unsplash.com/photo-1609840112855-9ab5ad8f66e4?auto=format&fit=crop&w=900&q=82',cat:'detalhe',cls:'',t:'Prevenção no dia a dia',s:'Detalhe',stock:true}
-];
-var gGrid=$('#gGrid');
-gallery.forEach(function(g,i){
- var b=document.createElement('button');b.className='g-item '+g.cls;b.dataset.cat=g.cat;
- var src=g.src||A(g.img);
- var srcset=g.stock?' srcset="'+g.src.replace(/w=\d+/,'w=480')+' 480w, '+g.src.replace(/w=\d+/,'w=800')+' 800w" sizes="(max-width:640px) 92vw, 420px"':'';
- b.innerHTML='<img src="'+src+'"'+srcset+' alt="'+g.t+' (imagem ilustrativa'+(g.stock?' de banco, não é paciente nem equipe':'')+')" width="1376" height="768" loading="lazy" decoding="async">'
-  +'<figcaption><small>'+g.s+' · '+(g.stock?'banco Unsplash · ':'')+'ilustrativa</small>'+g.t+'</figcaption>';
- b.addEventListener('click',function(){openLb(i)});
- gGrid.appendChild(b);
-});
-$('#filters').addEventListener('click',function(e){
- var btn=e.target.closest('button');if(!btn)return;
- $$('#filters button').forEach(function(b){b.classList.toggle('active',b===btn)});
- var items=$$('.g-item');
- var apply=function(){items.forEach(function(it){it.classList.toggle('hide',btn.dataset.f!=='all'&&it.dataset.cat!==btn.dataset.f)})};
- if(hasGsap&&!reduced&&typeof Flip!=='undefined'){
-  var state=Flip.getState(items.filter(function(it){return !it.classList.contains('hide')}));
-  apply();
-  Flip.from(state,{duration:.7,ease:'power3.inOut',absolute:true,
-   onEnter:function(els){return gsap.fromTo(els,{opacity:0,scale:.94},{opacity:1,scale:1,duration:.5})},
-   onLeave:function(els){return gsap.to(els,{opacity:0,scale:.94,duration:.35})}});
- }else apply();
-});
-var lbCur=0,lb=$('#lightbox');
-function renderLb(){
- var g=gallery[lbCur];
- $('#lbImg').src=g.src||A(g.img);
- $('#lbImg').alt=g.t+' (imagem ilustrativa'+(g.stock?' de banco':'')+')';
- $('#lbCap').textContent=g.t+' — imagem ilustrativa'+(g.stock?' de banco (Unsplash), não é paciente nem equipe':'')+' do conceito';
- $('#lbCount').textContent=(lbCur+1)+' / '+gallery.length;
-}
-function openLb(i){lbCur=i;renderLb();if(!lb.open)lb.showModal();}
-$('#lbClose').addEventListener('click',function(){lb.close()});
-$('#lbPrev').addEventListener('click',function(){lbCur=(lbCur-1+gallery.length)%gallery.length;renderLb()});
-$('#lbNext').addEventListener('click',function(){lbCur=(lbCur+1)%gallery.length;renderLb()});
-lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
-document.addEventListener('keydown',function(e){
- if(!lb.open)return;
- if(e.key==='ArrowLeft')$('#lbPrev').click();
- if(e.key==='ArrowRight')$('#lbNext').click();
-});
+/* lightbox */
+var lb=$("#lightbox"),lbIdx=0;
+function showLb(i){lbIdx=(i+visible.length)%visible.length;var g=visible[lbIdx];
+$("#lbImg").src=g.src;$("#lbImg").alt=g.t+" (imagem ilustrativa)";
+$("#lbCap").textContent=g.t+" — imagem ilustrativa"+(g.stock?" de banco (Unsplash), não é paciente nem equipe":" do conceito");
+lb.classList.add("open");document.body.style.overflow="hidden";}
+function closeLb(){lb.classList.remove("open");document.body.style.overflow="";}
+galGrid.addEventListener("click",function(e){var it=e.target.closest(".gal-item");if(it)showLb(+it.dataset.i)});
+$("#lbClose").addEventListener("click",closeLb);
+$("#lbNext").addEventListener("click",function(){showLb(lbIdx+1)});
+$("#lbPrev").addEventListener("click",function(){showLb(lbIdx-1)});
+lb.addEventListener("click",function(e){if(e.target===lb)closeLb()});
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;
+if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")showLb(lbIdx+1);if(e.key==="ArrowLeft")showLb(lbIdx-1);});
 
 /* faq */
-var faqs=[
- ['Este é o site oficial da clínica?','Não. Esta é uma proposta visual criada pela Yang Tech para apresentar como o site poderia ser. Ela não agenda consultas, não publica preços e não representa oficialmente a clínica.'],
- ['As fotos são de pacientes reais?','Não. As imagens desta página são ilustrativas do conceito — as de banco (Unsplash) estão identificadas. Na versão final, entram fotos reais do espaço e da equipe, sempre com autorização.'],
- ['Os tratamentos servem para qualquer pessoa?','Não necessariamente. Cada caso exige avaliação clínica presencial. As descrições aqui são educativas e não prometem resultados, prazos ou valores.'],
- ['Como funciona para comprar este site?','Fale com a Yang Tech pelo WhatsApp +55 19 99914-8596 ou pelo e-mail earth.tupa@gmail.com. Adaptamos identidade, textos, fotos, canais oficiais e publicamos no seu domínio.'],
- ['Posso mudar cores, textos e seções?','Sim. O conceito é um ponto de partida: identidade visual, serviços, equipe, convênios, mapa e agendamento entram conforme a realidade da sua clínica.']
-];
-var faqList=$('#faqList');
-faqs.forEach(function(f,i){
- var d=document.createElement('div');d.className='faq-item'+(i?'':' open');
- d.innerHTML='<button class="faq-q" aria-expanded="'+(!i)+'">'+f[0]+'<i>+</i></button><div class="faq-a"><p>'+f[1]+'</p></div>';
- var q=d.querySelector('.faq-q'),a=d.querySelector('.faq-a');
- if(!i)requestAnimationFrame(function(){a.style.maxHeight=a.scrollHeight+'px'});
- q.addEventListener('click',function(){
-  var open=d.classList.contains('open');
-  $$('.faq-item').forEach(function(x){x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight='0px';x.querySelector('.faq-q').setAttribute('aria-expanded','false')});
-  if(!open){d.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';q.setAttribute('aria-expanded','true');}
- });
- faqList.appendChild(d);
-});
+var FAQS=[
+["Como agendo uma avaliação?","Pelo telefone/WhatsApp de referência (19) 99162-1512, de segunda a sexta das 8h às 18h e sábado das 8h às 12h. Este conceito não agenda por aqui — confirme o canal oficial."],
+["Clareamento enfraquece os dentes?","Com técnica e acompanhamento, o clareamento é seguro. A avaliação define fórmula e ritmo respeitando a sensibilidade de cada dente."],
+["Implante dói? Quanto tempo leva?","O planejamento é individual: tempos, etapas e cuidados são apresentados antes da decisão, com acompanhamento do diagnóstico à reabilitação final."],
+["Vocês atendem crianças?","Sim — odontopediatria em ambiente lúdico e acolhedor, com foco em prevenção desde cedo."],
+["Quais são os valores?","Não exibimos valores neste conceito porque não temos essa informação confirmada. Na versão oficial, só entram dados reais da clínica, após avaliação."],
+["As fotos são de pacientes reais?","Não. São imagens ilustrativas do conceito — as de banco (Unsplash) estão identificadas. Na versão final, fotos reais e autorizadas da clínica e da equipe."],
+["Este é o site oficial?","Ainda não. Proposta navegável da Yang Tech, sem vínculo oficial publicado. Endereço, telefone e horários são de referência, a confirmar."]];
+$("#faqList").innerHTML=FAQS.map(function(f,i){return '<div class="faq-item'+(i===0?" open":"")+'"><button class="faq-q" aria-expanded="'+(i===0)+'"><span>'+f[0]+'</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><div><p>'+f[1]+'</p></div></div></div>'}).join("");
+$("#faqList").addEventListener("click",function(e){var q=e.target.closest(".faq-q");if(!q)return;
+var item=q.parentElement,was=item.classList.contains("open");
+$$(".faq-item").forEach(function(it){it.classList.remove("open");$(".faq-q",it).setAttribute("aria-expanded","false")});
+if(!was){item.classList.add("open");q.setAttribute("aria-expanded","true");}});
 
-/* floating sale card */
-var sellOff=false;try{sellOff=!!sessionStorage.getItem('yt-sell-mais')}catch(e){}
-if(!sellOff){
- var card=$('#sellCard');
- var show=function(){
-  card.hidden=false;
-  if(hasGsap&&!reduced)gsap.from(card,{y:60,opacity:0,duration:.8,ease:'power3.out'});
- };
- if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){
-   es.forEach(function(en){if(en.isIntersecting){show();io.disconnect();}});
-  },{threshold:.15});
-  io.observe($('#tratamentos'));
- }else setTimeout(show,1600);
- $('#sellClose').addEventListener('click',function(){
-  card.hidden=true;
-  try{sessionStorage.setItem('yt-sell-mais','1')}catch(e){}
- });
-}
+$("#saleClose").addEventListener("click",function(){$("#venda").hidden=true;document.body.style.paddingBottom="0"});
+
+/* GSAP */
+if(hasGsap&&typeof ScrollTrigger!=="undefined"&&!reduced){
+gsap.from("h1 .line>span",{yPercent:112,duration:1.05,stagger:.12,ease:"power4.out",delay:.1});
+gsap.from(".cover-copy > *",{y:28,opacity:0,duration:.9,stagger:.1,ease:"power3.out",delay:.5});
+gsap.from(".cover-fig",{y:80,opacity:0,duration:1.1,delay:.35,ease:"power3.out"});
+gsap.to("#coverImg",{yPercent:-9,ease:"none",scrollTrigger:{trigger:".cover",start:"top top",end:"bottom top",scrub:true}});
+gsap.to(".cover-badge",{rotate:-8,ease:"none",scrollTrigger:{trigger:".cover",start:"top top",end:"bottom top",scrub:true}});
+$$(".reveal").forEach(function(el){gsap.from(el,{y:44,opacity:0,duration:.95,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});});
+gsap.from(".sale",{y:90,opacity:0,duration:.8,delay:1.2,ease:"power3.out"});}
 })();
-</script>
-</body>
-</html>
+</script></body></html>

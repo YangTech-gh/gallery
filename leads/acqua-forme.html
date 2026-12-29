@@ -1,204 +1,133 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Academia Acqua Forme — Site Conceito | Yang Tech</title>
-<meta name="description" content="Site conceito da Academia Acqua Forme (SJBV): piscina, pilates, grade de aulas e matrícula online — demonstração interativa.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding-bottom:96px;background:#03222f;color:#eaf7fb;font-family:Sora,system-ui,sans-serif;overflow-x:hidden}
-img{max-width:100%;display:block}button{font:inherit;cursor:pointer}a{color:inherit}
-.concept{background:#5eead4;color:#04303f;text-align:center;font-size:12px;font-weight:800;letter-spacing:.06em;padding:8px 14px}
-header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#03222fcc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff1f}
-.logo{font-weight:800;font-size:20px}.logo span{color:#5eead4}.logo small{display:block;font-size:9px;letter-spacing:.34em;color:#9fd8e4;font-weight:600}
-nav a{text-decoration:none;font-weight:600;font-size:13px;margin-left:16px;color:#c4e6f0}nav a:hover{color:#5eead4}
-@media(max-width:640px){nav a:not(.nav-cta){display:none}}
-.nav-cta{background:#5eead4;color:#04303f!important;padding:9px 16px;border-radius:999px;font-weight:800}
-.hero{position:relative;padding:44px 20px 0;max-width:1120px;margin:auto}
-#bubbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
-.kicker{color:#5eead4;font-weight:800;letter-spacing:.26em;font-size:11px;text-transform:uppercase}
-h1{font-size:clamp(46px,12.5vw,96px);line-height:.98;margin:14px 0;font-weight:800;letter-spacing:-.02em}
-h1 em{font-family:Fraunces,serif;font-style:italic;font-weight:600;background:linear-gradient(92deg,#5eead4,#7dd3fc 60%,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#c4e6f0;line-height:1.7;max-width:560px;font-size:16px;position:relative}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;position:relative}
-.badge{border:1px solid #5eead455;background:#5eead414;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
-.badge b{color:#5eead4}
-.cta{display:inline-block;background:linear-gradient(92deg,#5eead4,#38bdf8);color:#04303f;font-weight:800;padding:16px 26px;border-radius:999px;text-decoration:none;margin:14px 8px 0 0;box-shadow:0 14px 34px #0ea5b755;transition:transform .25s}
-.cta:hover{transform:translateY(-3px)}.cta.ghost{background:#ffffff10;color:#fff;border:1px solid #ffffff40;box-shadow:none}
-.ph{margin:0;position:relative;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}
-.ph figcaption{position:absolute;left:12px;bottom:10px;background:#03222fb8;color:#c4e6f0;font-size:10px;letter-spacing:.08em;padding:4px 9px;border-radius:999px}
-.hero-img{border-radius:36px 36px 120px 36px;height:58vw;min-height:260px;max-height:520px;margin-top:30px;box-shadow:0 30px 70px #0008}
-.waves{display:block;width:100%;height:90px;margin-top:-46px;position:relative;z-index:2}
-.marquee{overflow:hidden;padding:14px 0;border-block:1px solid #ffffff22}
-.track{display:flex;width:max-content;white-space:nowrap;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:#9fd8e4}
-.track span{padding-right:34px}.track b{color:#5eead4}
-section{padding:44px 20px;max-width:1120px;margin:auto}
-h2{font-size:clamp(32px,8vw,54px);margin:0 0 10px;font-weight:800;letter-spacing:-.02em}h2 em{font-family:Fraunces,serif;font-style:italic;color:#5eead4;font-weight:600}
-.sub{color:#c4e6f0;line-height:1.7;max-width:640px}
-.cards{display:grid;gap:14px;margin-top:24px}@media(min-width:760px){.cards{grid-template-columns:1fr 1fr 1fr}}
-.card{background:linear-gradient(160deg,#ffffff14,#ffffff06);border:1px solid #ffffff24;border-radius:28px;padding:26px;transition:transform .3s,border-color .3s}
-.card:hover{transform:translateY(-6px);border-color:#5eead488}
-.card .ico{font-size:30px}.card h3{margin:12px 0 8px;font-size:21px}.card p{color:#c4e6f0;line-height:1.65;margin:0;font-size:14.5px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.gallery .ph{border-radius:26px;height:46vw;max-height:330px}.gallery .ph:first-child{grid-column:1/-1;height:52vw;max-height:400px}
-.system{background:linear-gradient(165deg,#04303f,#065a7a);border:1px solid #5eead455;border-radius:34px;padding:26px;box-shadow:0 30px 70px #0006}
-.demo-tag{display:inline-block;background:#fbbf24;color:#3a2a00;font-size:11px;font-weight:800;letter-spacing:.1em;padding:5px 12px;border-radius:999px;text-transform:uppercase}
-.tabs,.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.tab,.chip{background:#ffffff10;color:#fff;border:1px solid #ffffff38;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:.25s}
-.tab.on,.chip.on{background:#5eead4;color:#04303f;border-color:#5eead4}
-.aula{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff0d;border:1px solid #ffffff20;border-radius:18px;padding:15px 18px;margin-top:10px}
-.aula b{font-size:16px}.aula small{display:block;color:#9fd8e4;margin-top:3px}
-.aula .hora{font-weight:800;color:#5eead4;font-size:18px;white-space:nowrap}
-.aula button{background:#5eead4;border:0;color:#04303f;font-weight:800;border-radius:999px;padding:9px 16px;white-space:nowrap}
-.aula button.sel{background:#fbbf24}
-.steps{display:flex;gap:8px;margin:22px 0 6px}.step-dot{flex:1;height:6px;border-radius:99px;background:#ffffff26}.step-dot.on{background:#5eead4}
-.panel label{display:block;font-weight:700;margin:16px 0 8px;font-size:14px}
-.panel input{width:100%;padding:15px 18px;border-radius:16px;border:1px solid #ffffff38;background:#03222f;color:#fff;font:inherit}
-.panel input:focus{outline:2px solid #5eead4}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.btn{background:#5eead4;color:#04303f;border:0;font-weight:800;padding:15px 24px;border-radius:999px;text-decoration:none;display:inline-block}
-.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff44}
-.summary{background:#03222f;border:1px dashed #5eead477;border-radius:18px;padding:18px;line-height:1.7;color:#c4e6f0;margin-top:16px}
-.summary b{color:#5eead4}
-.sale{background:linear-gradient(120deg,#5eead4,#38bdf8);color:#04303f;border-radius:34px;padding:30px}
-.sale h2{color:#04303f}.sale p{line-height:1.7;max-width:620px}
-.sale .btn{background:#04303f;color:#5eead4}
-footer{padding:30px 20px 10px;text-align:center;color:#9fd8e4;font-size:13px;line-height:1.8}
-.float-sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;gap:12px;background:#eaf7fbf2;color:#04303f;border-radius:20px;padding:12px 14px;box-shadow:0 18px 44px #000a}
-.float-sale p{margin:0;font-size:12.5px;line-height:1.45;flex:1}.float-sale a{background:#16a34a;color:#fff;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px;font-size:13px;white-space:nowrap}
-.float-sale button{background:none;border:0;font-size:18px;color:#065a7a;padding:4px}
-@media(min-width:760px){.float-sale{left:auto;right:20px;max-width:430px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Academia Acqua Forme — Site Conceito | Yang Tech</title><meta name="description" content="Site conceito criado pela Yang Tech para demonstração. Fotos ilustrativas."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Sora:wght@400;600;800&display=swap" rel="stylesheet"><style>
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Sora,sans-serif;background:#062a3a;color:#eaf6f8;overflow-x:hidden;padding-bottom:76px}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}
+.concept{background:#eaf6f8;color:#062a3a;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:9px 12px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.logo{font-weight:800;font-size:24px;letter-spacing:.06em;line-height:.95}.logo small{display:block;font-size:10px;letter-spacing:.34em;color:#35c4d8;font-weight:800}
+nav .links{display:none;gap:26px;font-size:13px;font-weight:700}
+.hero{position:relative;padding:26px 20px 0}
+.lanes{position:absolute;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(90deg,transparent 0 78px,#35c4d8 78px 80px)}
+.k{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#35c4d8;position:relative}
+h1{font-size:clamp(52px,15vw,124px);font-weight:800;line-height:.94;letter-spacing:-.03em;margin:16px 0;position:relative}
+h1 em{font-family:Fraunces,serif;font-style:italic;font-weight:600;color:#35c4d8;letter-spacing:0}
+.lead{font-size:17px;line-height:1.6;color:#b9d6de;max-width:38ch;position:relative}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;font-weight:700;margin:20px 0;position:relative}
+.meta span{border-left:3px solid #35c4d8;padding-left:10px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;background:#35c4d8;color:#062a3a;font-weight:800;border-radius:999px;position:relative}
+.btn.ghost{background:transparent;color:#eaf6f8;border:1.5px solid #3d6a7a;margin-left:8px}
+.ph{position:relative;overflow:hidden}.ph figcaption{position:absolute;left:0;bottom:0;background:#062a3a;color:#eaf6f8;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px}
+.hero-ph{height:54svh;min-height:360px;margin-top:34px;border-radius:180px 180px 24px 24px}
+.wave{display:block;width:100%;height:54px;margin-top:-1px}
+.mq{overflow:hidden;padding:14px 0;border-bottom:1px solid #17455a}.mq-track{display:flex;width:max-content;font-weight:800;font-size:15px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:#7fb6c4}.mq-track span{padding-right:30px}
+section{padding:62px 20px}h2{font-size:clamp(38px,11vw,72px);font-weight:800;line-height:.98;letter-spacing:-.02em;margin:12px 0 16px}
+h2 em{font-family:Fraunces,serif;font-style:italic;font-weight:600;color:#35c4d8}
+.sub{color:#b9d6de;line-height:1.65;max-width:54ch}
+.mod{display:grid;gap:34px;margin-top:34px}
+.mod article{position:relative;padding-left:22px;border-left:2px solid #17455a}
+.mod .no{position:absolute;left:-13px;top:0;width:24px;height:24px;border-radius:50%;background:#35c4d8;color:#062a3a;font-size:12px;font-weight:800;display:grid;place-items:center}
+.mod h3{font-size:30px;margin-bottom:8px}.mod p{color:#b9d6de;line-height:1.6;max-width:44ch}
+.mod .ph{height:210px;border-radius:20px;margin-top:16px}
+.demo{background:#eaf6f8;color:#062a3a;border-radius:36px 36px 0 0}.demo .k{color:#0a7d94}.demo h2 em{color:#0a7d94}.demo .sub{color:#3c5a66}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 8px}
+.tab{min-height:56px;border:2px solid #062a3a;border-radius:999px;background:transparent;font:inherit;font-weight:800;font-size:16px;cursor:pointer;color:#062a3a}
+.tab[aria-selected=true]{background:#062a3a;color:#eaf6f8}
+fieldset{border:0;padding:0;margin:22px 0 0}legend{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:11px;color:#0a7d94}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{min-height:50px;padding:0 18px;border:2px solid #062a3a;border-radius:999px;background:transparent;font:inherit;font-weight:800;cursor:pointer;color:#062a3a}
+.chip[aria-pressed=true]{background:#35c4d8;border-color:#35c4d8}
+.classes{display:grid;gap:0;margin-top:24px}
+.cls{display:grid;grid-template-columns:74px 1fr auto;gap:14px;align-items:center;padding:18px 0;border-top:1.5px solid #c3dde4}
+.cls time{font-weight:800;font-size:19px}.cls b{display:block;font-size:16px}.cls small{color:#5b7a86;font-weight:600}
+.book{min-height:50px;padding:0 18px;border-radius:999px;border:2px solid #062a3a;background:transparent;font:inherit;font-weight:800;cursor:pointer;color:#062a3a}
+.book[aria-pressed=true]{background:#062a3a;color:#35c4d8}
+.booked{margin-top:22px;background:#062a3a;color:#eaf6f8;border-radius:20px;padding:20px;line-height:1.6;font-weight:600}
+.booked b{color:#35c4d8}
+.wiz{margin-top:10px}.step{display:none}.step.on{display:block}
+.wiz .bar{display:flex;gap:8px;margin:26px 0 6px}.wiz .bar i{height:6px;flex:1;border-radius:99px;background:#c3dde4}.wiz .bar i.on{background:#0a7d94}
+input{width:100%;min-height:58px;border:0;border-bottom:2.5px solid #062a3a;background:transparent;font:inherit;font-size:19px;font-weight:700;padding:8px 2px;outline:none;color:#062a3a}
+.wiz-nav{display:flex;gap:10px;margin-top:28px}
+.wiz-nav button,.wiz-nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:999px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-align:center;padding:8px 14px}
+.next{background:#062a3a;color:#eaf6f8;border:2px solid #062a3a}.back{background:transparent;color:#062a3a;border:2px solid #062a3a;flex:.6!important}
+.next[aria-disabled=true]{opacity:.35;pointer-events:none}
+.sale{background:#35c4d8;color:#062a3a}.sale .k{color:#062a3a}.sale h2 em{color:#062a3a}.sale p{line-height:1.65;font-weight:600;max-width:54ch}
+.btn-sale{display:inline-flex;align-items:center;min-height:60px;margin-top:24px;padding:10px 26px;background:#062a3a;color:#eaf6f8;font-weight:800;border-radius:999px}
+.fine{font-size:12px;margin-top:20px;opacity:.75}
+footer{padding:28px 20px;font-size:13px;color:#7fb6c4;line-height:1.7}
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.2fr;gap:8px;z-index:50}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:#eaf6f8;color:#062a3a;font-weight:800;font-size:14px;text-align:center;padding:6px 10px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.dock .dock-y{background:#35c4d8}
+@media(min-width:860px){nav .links{display:flex}.hero,section{padding-left:5vw;padding-right:5vw}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:end}.hero-ph{margin-top:0;height:64svh}.mod{grid-template-columns:repeat(3,1fr)}.demo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px}.dock{left:auto;right:24px;width:540px}}
 </style></head><body>
-<div class="concept">SITE CONCEITO · criado pela Yang Tech para demonstração — não é o site oficial da academia</div>
-<header><div class="logo">ACQUA<span>FORME</span><small>PISCINA · PILATES</small></div>
-<nav><a href="#modalidades">Modalidades</a><a href="#grade">Grade de aulas</a><a href="#matricula">Matrícula</a><a class="nav-cta" href="tel:+5519971610922">Ligar</a></nav></header>
-<div class="hero"><canvas id="bubbles" aria-hidden="true"></canvas>
-<p class="kicker reveal">Academia Acqua Forme · SJBV</p>
-<h1 class="reveal">Mergulhe no seu <em>ritmo.</em></h1>
-<p class="reveal">Piscina e pilates num só lugar — com grade de aulas no celular, reserva de vaga e matrícula em poucos passos. Role e teste a demonstração do sistema.</p>
-<div class="badges reveal"><span class="badge">★ <b>4.9</b> · 35 avaliações</span><span class="badge">Rua Santo Mazzi 410 — SJBV</span><span class="badge">(19) 97161-0922</span></div>
-<div class="reveal"><a class="cta" href="#grade">Ver grade de aulas</a><a class="cta ghost" href="#matricula">Fazer matrícula</a></div>
-<figure class="ph hero-img reveal"><img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Piscina com raias de natação — foto ilustrativa" fetchpriority="high" decoding="async"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
-</div>
-<svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path class="wave1" fill="#065a7a" opacity=".55" d="M0,50 C240,95 480,5 720,50 C960,95 1200,5 1440,50 L1440,90 L0,90 Z"/><path class="wave2" fill="#0a7d96" opacity=".5" d="M0,65 C240,20 480,100 720,65 C960,30 1200,100 1440,65 L1440,90 L0,90 Z"/></svg>
-<div class="marquee" aria-hidden="true"><div class="track" id="track"><span>Natação <b>·</b></span><span>Hidroginástica <b>·</b></span><span>Pilates <b>·</b></span><span>Reserva online <b>·</b></span><span>Matrícula digital <b>·</b></span></div></div>
-<section id="modalidades"><h2 class="reveal">Água, corpo e <em>respiração</em></h2>
-<p class="sub reveal">Modalidades para todas as idades — do primeiro mergulho ao fortalecimento no pilates. Valores e horários reais: confirme direto com a academia.</p>
-<div class="cards">
-<article class="card reveal"><div class="ico">🏊</div><h3>Natação</h3><p>Técnica, fôlego e condicionamento nas raias — turmas por nível, com reserva de vaga pelo celular.</p></article>
-<article class="card reveal"><div class="ico">💧</div><h3>Hidroginástica</h3><p>Impacto baixo, energia alta: exercício completo na água, gentil com articulações.</p></article>
-<article class="card reveal"><div class="ico">🧘</div><h3>Pilates</h3><p>Postura, core e mobilidade com acompanhamento próximo, em turmas reduzidas.</p></article>
-</div>
-<div class="gallery">
-<figure class="ph reveal"><img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Piscina azul vista de cima — foto ilustrativa" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
-<figure class="ph reveal"><img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Alongamento e mobilidade — foto ilustrativa" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
-<figure class="ph reveal"><img src="https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Treino de pilates — foto ilustrativa" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
+<div class="concept">Site conceito · criado pela Yang Tech para demonstração — não é o site oficial da academia</div>
+<nav><a class="logo" href="#">ACQUA FORME<small>Piscina · Pilates</small></a><div class="links"><a href="#modalidades">Modalidades</a><a href="#grade">Grade de aulas</a><a href="#matricula">Matrícula</a><a href="tel:+5519971610922">Ligar</a></div></nav>
+<header class="hero"><div class="lanes"></div><div class="hero-grid"><div><p class="k">Academia Acqua Forme · SJBV</p>
+<h1>Mergulhe no<br>seu <em>ritmo.</em></h1>
+<p class="lead">Piscina e pilates num só lugar — com grade de aulas no celular, reserva de vaga e matrícula em poucos passos. Role e teste a demonstração do sistema.</p>
+<div class="meta"><span>Avaliação pública 4,9 · 35 avaliações</span><span>Rua Santo Mazzi 410 — SJBV</span><span>(19) 97161-0922</span></div>
+<a class="btn" href="#grade">Ver grade de aulas</a><a class="btn ghost" href="#matricula">Fazer matrícula</a></div>
+<figure class="ph hero-ph"><img data-p="-6" src="https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=1200&auto=format&fit=crop" alt="Piscina com raias — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure></div></header>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 120 0 240 30 T 480 30 T 720 30 T 960 30 T 1200 30 T 1440 30 V60 H0 Z" fill="#35c4d8" opacity=".25"/></svg>
+<div class="mq" aria-hidden="true"><div class="mq-track"><span>Natação · Hidroginástica · Pilates · Reserva online · Matrícula digital ·&nbsp;</span><span>Natação · Hidroginástica · Pilates · Reserva online · Matrícula digital ·&nbsp;</span></div></div>
+<section id="modalidades"><p class="k" data-r>Modalidades</p><h2 data-r>Água, corpo e<br><em>respiração</em></h2><p class="sub" data-r>Modalidades para todas as idades — do primeiro mergulho ao fortalecimento no pilates. Valores e horários reais: confirme direto com a academia.</p>
+<div class="mod">
+<article data-r><span class="no">1</span><h3>Natação</h3><p>Técnica, fôlego e condicionamento nas raias — turmas por nível, com reserva de vaga pelo celular.</p><figure class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?q=80&w=800&auto=format&fit=crop" alt="Natação — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure></article>
+<article data-r><span class="no">2</span><h3>Hidroginástica</h3><p>Impacto baixo, energia alta: exercício completo na água, gentil com articulações.</p><figure class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=800&auto=format&fit=crop" alt="Piscina — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure></article>
+<article data-r><span class="no">3</span><h3>Pilates</h3><p>Postura, core e mobilidade com acompanhamento próximo, em turmas reduzidas.</p><figure class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=800&auto=format&fit=crop" alt="Pilates — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure></article></div></section>
+<section class="demo" id="grade"><p class="k">Demonstração interativa</p><h2>Grade de <em>aulas</em></h2><p class="sub">Escolha a modalidade e o dia para ver as turmas e reservar uma vaga. Grade ilustrativa da demonstração — os horários reais são confirmados pela academia.</p>
+<div class="tabs" role="tablist"><button class="tab" id="tab-piscina" role="tab" aria-selected="true">Piscina</button><button class="tab" id="tab-pilates" role="tab" aria-selected="false">Pilates</button></div>
+<fieldset><legend>Dia</legend><div class="chips" id="days"></div></fieldset>
+<div class="classes" id="classes"></div>
+<div class="booked" id="booked">Nenhuma vaga reservada ainda — toque em <b>Reservar</b> numa turma acima.</div></section>
+<section class="demo" id="matricula" style="border-radius:0;padding-top:10px"><p class="k">Demonstração interativa</p><h2>Matrícula em<br><em>3 passos</em></h2>
+<div class="wiz"><div class="bar"><i class="on"></i><i></i><i></i></div>
+<div class="step on" data-step="0"><fieldset><legend>1 · Qual é o seu objetivo?</legend><div class="chips" id="wiz-objetivo"></div></fieldset>
+<div class="wiz-nav"><button class="next" data-next aria-disabled="true">Continuar</button></div></div>
+<div class="step" data-step="1"><fieldset><legend>2 · Qual modalidade você quer?</legend><div class="chips" id="wiz-modalidade"></div></fieldset>
+<div class="wiz-nav"><button class="back" data-back>Voltar</button><button class="next" data-next aria-disabled="true">Continuar</button></div></div>
+<div class="step" data-step="2"><fieldset><legend>3 · Seu nome</legend><input id="wiz-nome" placeholder="Ex.: Maria Silva" autocomplete="name"></fieldset>
+<div class="wiz-nav"><button class="back" data-back>Voltar</button><a class="next" id="wiz-send" aria-disabled="true" target="_blank" rel="noopener">Enviar matrícula no WhatsApp</a></div>
+<p style="margin-top:16px"><button id="wiz-reset" style="background:none;border:0;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;color:#062a3a">Refazer demonstração</button></p></div>
 </div></section>
-<section id="grade"><div class="system reveal">
-<span class="demo-tag">Demonstração interativa</span>
-<h2 style="margin-top:14px">Grade de <em>aulas</em></h2>
-<p class="sub">Escolha a modalidade e o dia para ver as turmas e reservar uma vaga. Grade ilustrativa da demonstração — os horários reais são confirmados pela academia.</p>
-<div class="tabs" aria-label="Modalidade">
-<button class="tab on" data-mod="piscina">🏊 Piscina</button><button class="tab" data-mod="pilates">🧘 Pilates</button></div>
-<div class="chips" id="dias" aria-label="Dia da semana"></div>
-<div id="aulas" aria-live="polite"></div>
-<div class="summary" id="reservaResumo">Nenhuma vaga reservada ainda — toque em <b>Reservar</b> numa turma acima.</div>
-</div></section>
-<section id="matricula"><div class="system reveal">
-<span class="demo-tag">Demonstração interativa</span>
-<h2 style="margin-top:14px">Matrícula em <em>3 passos</em></h2>
-<div class="steps"><div class="step-dot on"></div><div class="step-dot"></div><div class="step-dot"></div></div>
-<div class="panel" id="panel"></div>
-</div></section>
-<section><div class="sale reveal">
-<p class="kicker" style="color:#065a7a">Yang Tech · site + sistema</p>
-<h2>Quer um site assim para a sua academia?</h2>
-<p>Este é um <b>site conceito</b> criado pela <b>Yang Tech</b>: página moderna, grade de aulas com reserva, matrícula digital e contato direto no WhatsApp — tudo no celular do aluno. Fale com a gente e peça o seu.</p>
-<a class="btn" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20Acqua%20Forme%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
-</div></section>
-<footer>Academia Acqua Forme · Rua Santo Mazzi 410 — SJBV · <a href="tel:+5519971610922">(19) 97161-0922</a><br>
-★ 4.9 · 35 avaliações · Fotos ilustrativas do Unsplash · Site conceito Yang Tech</footer>
-<div class="float-sale" id="floatSale"><p><b>Site conceito Yang Tech.</b> Quer grade de aulas + matrícula online no seu negócio?</p>
-<a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20Acqua%20Forme%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp</a>
-<button id="closeSale" aria-label="Fechar aviso">✕</button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<section class="sale" data-r><p class="k">Yang Tech · site + sistema</p><h2>Quer um site assim<br>para o seu negócio?</h2><p>Este é um site conceito criado pela Yang Tech: página moderna, grade de aulas com reserva, matrícula digital e contato direto no WhatsApp — tudo no celular do aluno. Fale com a gente e peça o seu.</p><a class="btn-sale" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20Acqua%20Forme%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a><p class="fine">Conceito demonstrativo criado pela Yang Tech — não é o site oficial. Fotos ilustrativas de banco livre (Unsplash), não são do local. Preços e horários a confirmar com o negócio.</p></section>
+<footer>Academia Acqua Forme · Rua Santo Mazzi 410 — SJBV · (19) 97161-0922<br>Avaliação pública 4,9 · 35 avaliações · Fotos ilustrativas do Unsplash · Site conceito Yang Tech</footer>
+<div class="dock"><a href="#matricula">Fazer matrícula</a><a class="dock-y" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20Acqua%20Forme%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Quero este site · Yang Tech</a></div>
 <script>
-"use strict";
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DIAS=["Seg","Ter","Qua","Qui","Sex","Sáb"];
-const GRADE={
- piscina:[["07:00","Hidroginástica","Turma mista · piscina principal"],["09:00","Natação infantil","Nível iniciante"],["17:30","Natação adulto","Nível intermediário"],["19:00","Hidroginástica","Turma mista · piscina principal"]],
- pilates:[["08:00","Pilates solo","Postura e core"],["10:00","Pilates aparelhos","Turma reduzida"],["18:00","Pilates solo","Mobilidade e força"],["19:30","Pilates aparelhos","Turma reduzida"]]
-};
-let mod="piscina",dia=0,reserva=null;
-const diasEl=document.getElementById("dias"),aulasEl=document.getElementById("aulas"),resumo=document.getElementById("reservaResumo");
-DIAS.forEach((d,i)=>{const b=document.createElement("button");b.className="chip"+(i===0?" on":"");b.textContent=d;
- b.onclick=()=>{dia=i;[...diasEl.children].forEach((c,j)=>c.classList.toggle("on",j===i));renderAulas();};diasEl.appendChild(b);});
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{mod=t.dataset.mod;
- document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));renderAulas();});
-function renderAulas(){
- aulasEl.innerHTML="";
- GRADE[mod].forEach(([hora,nome,det],i)=>{
-  const vagas=3+((dia*2+i*3)%7);
-  const div=document.createElement("div");div.className="aula";
-  const sel=reserva&&reserva.mod===mod&&reserva.dia===dia&&reserva.hora===hora;
-  div.innerHTML=`<div><b>${nome}</b><small>${det} · ${vagas} vagas (demo)</small></div><span class="hora">${hora}</span>`;
-  const btn=document.createElement("button");btn.textContent=sel?"Reservado ✓":"Reservar";btn.className=sel?"sel":"";
-  btn.onclick=()=>{reserva={mod,dia,hora,nome};
-   resumo.innerHTML=`Vaga reservada na demonstração: <b>${nome}</b>, ${DIAS[dia]} às <b>${hora}</b>. No sistema real, a academia confirma na hora e o aluno recebe lembrete.`;
-   renderAulas();};
-  div.appendChild(btn);aulasEl.appendChild(div);
- });
- if(window.gsap&&!reduced)gsap.from(".aula",{y:16,opacity:0,stagger:.06,duration:.45,ease:"power2.out",clearProps:"all"});
-}
-renderAulas();
-const panel=document.getElementById("panel"),dots=document.querySelectorAll(".step-dot");
-let step=0;const form={objetivo:"",modalidade:"",nome:""};
-const OBJETIVOS=["Saúde e bem-estar","Aprender a nadar","Condicionamento","Reabilitação / baixo impacto"];
-const MODS=["Natação","Hidroginástica","Pilates","Piscina + Pilates"];
-function chipsHTML(list,key){return `<div class="chips">${list.map(o=>`<button class="chip${form[key]===o?" on":""}" data-k="${key}" data-v="${o}">${o}</button>`).join("")}</div>`;}
-function renderStep(){
- dots.forEach((d,i)=>d.classList.toggle("on",i<=step));
- if(step===0)panel.innerHTML=`<label>1 · Qual é o seu objetivo?</label>${chipsHTML(OBJETIVOS,"objetivo")}
-  <div class="row"><button class="btn" id="next" ${form.objetivo?"":"disabled style=opacity:.45"}>Continuar →</button></div>`;
- else if(step===1)panel.innerHTML=`<label>2 · Qual modalidade você quer?</label>${chipsHTML(MODS,"modalidade")}
-  <div class="row"><button class="btn ghost" id="back">← Voltar</button><button class="btn" id="next" ${form.modalidade?"":"disabled style=opacity:.45"}>Continuar →</button></div>`;
- else if(step===2)panel.innerHTML=`<label for="nome">3 · Seu nome</label><input id="nome" placeholder="Ex.: Maria Silva" value="${form.nome.replace(/"/g,"&quot;")}" autocomplete="name">
-  <div class="summary">Resumo: <b>${form.modalidade}</b> · objetivo: <b>${form.objetivo}</b>${reserva?` · aula reservada: <b>${reserva.nome} ${DIAS[reserva.dia]} ${reserva.hora}</b>`:""}. Valores sob consulta com a academia.</div>
-  <div class="row"><button class="btn ghost" id="back">← Voltar</button><button class="btn" id="send">Enviar matrícula no WhatsApp</button></div>`;
- else panel.innerHTML=`<div class="summary">✅ <b>Pronto, ${form.nome.split(" ")[0]}!</b> Na demonstração, sua matrícula de <b>${form.modalidade}</b> foi montada. No sistema real ela cai direto no WhatsApp da academia para confirmação.</div>
-  <div class="row"><button class="btn ghost" id="again">Refazer demonstração</button></div>`;
- panel.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{form[c.dataset.k]=c.dataset.v;renderStep();});
- const next=document.getElementById("next"),back=document.getElementById("back");
- if(next)next.onclick=()=>{step++;renderStep();};
- if(back)back.onclick=()=>{step--;renderStep();};
- const send=document.getElementById("send");
- if(send)send.onclick=()=>{form.nome=document.getElementById("nome").value.trim();
-  if(!form.nome){document.getElementById("nome").focus();return;}
-  const txt=encodeURIComponent(`Olá! Sou ${form.nome} e quero me matricular em ${form.modalidade} (objetivo: ${form.objetivo})${reserva?`. Reservei ${reserva.nome} ${DIAS[reserva.dia]} às ${reserva.hora} no site.`:""}`);
-  window.open(`https://wa.me/5519971610922?text=${txt}`,"_blank","noopener");step=3;renderStep();};
- const again=document.getElementById("again");if(again)again.onclick=()=>{step=0;renderStep();};
- if(window.gsap&&!reduced)gsap.from(panel,{y:14,opacity:0,duration:.4,ease:"power2.out",clearProps:"all"});
-}
-renderStep();
-document.getElementById("closeSale").onclick=()=>document.getElementById("floatSale").remove();
-if(!reduced&&window.gsap){
- gsap.registerPlugin(ScrollTrigger);
- gsap.utils.toArray(".reveal").forEach(el=>gsap.from(el,{y:36,opacity:0,duration:.9,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:{trigger:el,start:"top 88%"}}));
- gsap.to(".wave1",{x:-60,duration:5,yoyo:true,repeat:-1,ease:"sine.inOut"});
- gsap.to(".wave2",{x:60,duration:6,yoyo:true,repeat:-1,ease:"sine.inOut"});
- const track=document.getElementById("track");track.innerHTML+=track.innerHTML;
- gsap.to(track,{xPercent:-50,duration:22,repeat:-1,ease:"none"});
- const cv=document.getElementById("bubbles"),ctx=cv.getContext("2d");let W,H,bs=[];
- function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
-  bs=Array.from({length:36},()=>({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*4,s:.25+Math.random()*.7}));}
- size();addEventListener("resize",size);
- (function loop(){ctx.clearRect(0,0,W,H);ctx.fillStyle="#a5f3fc";
-  bs.forEach(b=>{b.y-=b.s;if(b.y<-8){b.y=H+8;b.x=Math.random()*W;}
-   ctx.globalAlpha=.25+Math.sin(b.y*.02)*.15;ctx.beginPath();ctx.arc(b.x+Math.sin(b.y*.03)*6,b.y,b.r,0,7);ctx.fill();});
-  requestAnimationFrame(loop);})();
-}
-</script></body></html>
+const GRADE={piscina:[['06:30','Natação · adulto','Raias por nível'],['08:00','Hidroginástica','Turma da manhã'],['16:30','Natação · infantil','Turmas por idade'],['18:30','Natação · adulto','Raias por nível'],['19:30','Hidroginástica','Turma da noite']],
+pilates:[['07:00','Pilates','Turma reduzida'],['09:00','Pilates','Turma reduzida'],['17:30','Pilates','Turma reduzida'],['19:00','Pilates','Turma reduzida']]};
+let area='piscina',dia='Segunda';const reserved=new Set();
+const daysEl=document.getElementById('days');
+['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'].forEach(d=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=d;b.setAttribute('aria-pressed',d===dia);
+b.onclick=()=>{dia=d;daysEl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderClasses()};daysEl.appendChild(b)});
+function renderClasses(){const el=document.getElementById('classes');el.innerHTML='';
+GRADE[area].forEach(([hora,nome,nota])=>{const id=area+'|'+dia+'|'+hora;const row=document.createElement('div');row.className='cls';
+row.innerHTML='<time>'+hora+'</time><div><b>'+nome+'</b><small>'+dia+' · '+nota+' (demo)</small></div>';
+const b=document.createElement('button');b.className='book';const on=reserved.has(id);
+b.textContent=on?'Reservada':'Reservar';b.setAttribute('aria-pressed',on);
+b.onclick=()=>{on?reserved.delete(id):reserved.add(id);renderClasses()};
+row.appendChild(b);el.appendChild(row)});
+const booked=document.getElementById('booked');
+booked.innerHTML=reserved.size?'<b>'+reserved.size+(reserved.size>1?' vagas reservadas':' vaga reservada')+'</b> na demonstração: '+[...reserved].map(r=>{const[a,d,h]=r.split('|');return d+' às '+h+' ('+(a==='piscina'?'Piscina':'Pilates')+')'}).join(' · ')+'. Na versão real, a academia confirma no seu WhatsApp.'
+:'Nenhuma vaga reservada ainda — toque em <b>Reservar</b> numa turma acima.'}
+function setArea(a){area=a;document.getElementById('tab-piscina').setAttribute('aria-selected',a==='piscina');document.getElementById('tab-pilates').setAttribute('aria-selected',a==='pilates');renderClasses()}
+document.getElementById('tab-piscina').onclick=()=>setArea('piscina');
+document.getElementById('tab-pilates').onclick=()=>setArea('pilates');
+renderClasses();
+const W={};let step=0;
+function wizChips(id,key,opts){const el=document.getElementById(id);
+opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o;b.setAttribute('aria-pressed','false');
+b.onclick=()=>{W[key]=o;el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));syncWiz()};el.appendChild(b)})}
+wizChips('wiz-objetivo','objetivo',['Aprender a nadar','Condicionamento','Saúde e mobilidade','Para meu filho(a)']);
+wizChips('wiz-modalidade','modalidade',['Natação','Hidroginástica','Pilates','Ainda não sei']);
+function showStep(n){step=n;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
+document.querySelectorAll('.wiz .bar i').forEach((b,i)=>b.classList.toggle('on',i<=n));syncWiz()}
+function syncWiz(){const nome=document.getElementById('wiz-nome').value.trim();
+document.querySelectorAll('[data-next]').forEach((b,i)=>b.setAttribute('aria-disabled',!(i===0?W.objetivo:W.modalidade)));
+const send=document.getElementById('wiz-send');const ok=W.objetivo&&W.modalidade&&nome;
+send.setAttribute('aria-disabled',!ok);
+if(ok)send.href='https://wa.me/5519971610922?text='+encodeURIComponent('Olá! Sou '+nome+' e quero me matricular na Acqua Forme. Objetivo: '+W.objetivo+'. Modalidade: '+W.modalidade+'. (Pedido pelo site conceito Yang Tech)')}
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>showStep(step+1));
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showStep(step-1));
+document.getElementById('wiz-nome').addEventListener('input',syncWiz);
+document.getElementById('wiz-reset').onclick=()=>{delete W.objetivo;delete W.modalidade;document.getElementById('wiz-nome').value='';
+document.querySelectorAll('.wiz .chip').forEach(c=>c.setAttribute('aria-pressed','false'));showStep(0)};
+syncWiz();
+</script><script src="../vendor/gsap/gsap.min.js"></script><script src="../vendor/gsap/ScrollTrigger.min.js"></script><script>if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('[data-r]').forEach(e=>gsap.from(e,{y:36,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));gsap.utils.toArray('[data-p]').forEach(e=>gsap.to(e,{yPercent:parseFloat(e.dataset.p),ease:'none',scrollTrigger:{trigger:e.parentElement,start:'top bottom',end:'bottom top',scrub:1}}));document.querySelectorAll('.mq-track').forEach(t=>gsap.to(t,{xPercent:-50,duration:22,ease:'none',repeat:-1}))}</script></body></html>

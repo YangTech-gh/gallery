@@ -1,706 +1,334 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#14122e">
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Loja Colchões Dream Sleep — conceito Yang Tech</title>
-<meta name="description" content="Conceito demonstrativo de site, catálogo de colchões, estoque e entrega para a Loja Colchões Dream Sleep, Poços.">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Conceito demonstrativo Yang Tech para a Dream Sleep, Poços: guia de conforto, catálogo, estoque e entrega. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#14122e;--bg2:#1d1a42;--surface:#232052;--glass:rgba(255,255,255,.07);
- --ink:#f3f0ff;--muted:#b6b1dd;--line:rgba(196,188,255,.22);
- --accent:#b8a7ff;--accent2:#ffd98a;--onaccent:#221c4d;--mint:#9fe8d4;
- --bar:34px;--r:30px;--display:'Fraunces',Georgia,serif;--body:'Quicksand',system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 88px)}
-body{margin:0;font-family:var(--body);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;
- background:
-  radial-gradient(900px 520px at 85% -5%,rgba(124,93,250,.42),transparent 62%),
-  radial-gradient(760px 480px at -10% 22%,rgba(64,52,160,.5),transparent 60%),
-  radial-gradient(700px 520px at 110% 78%,rgba(255,217,138,.13),transparent 60%),
-  linear-gradient(180deg,var(--bg),var(--bg2) 55%,#100e26)}
-a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
-:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1160px,100% - 36px);margin-inline:auto}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#stars i{position:absolute;border-radius:50%;background:#fff;opacity:.5}
-.concept{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:90;background:#0b0a1c;color:#efeaff;font:700 10.5px/1.25 system-ui;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 12px}
-.concept b{color:var(--accent2)}
-header{position:sticky;top:var(--bar);z-index:80;background:rgba(20,18,46,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0}
-.logo{text-decoration:none;line-height:1}
-.logo strong{font-family:var(--display);font-size:23px;font-weight:700}
-.logo strong span{color:var(--accent2);font-style:italic}
-.logo small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:5px}
-.nav nav{display:none;gap:26px;font-size:14px;font-weight:700}
-.nav nav a{text-decoration:none;opacity:.88}
-.nav nav a:hover{opacity:1;color:var(--accent2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,var(--accent),#8f7bff);color:var(--onaccent);font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;min-height:54px;transition:transform .25s,box-shadow .25s;box-shadow:0 14px 34px rgba(124,93,250,.35)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(124,93,250,.45)}
-.btn.ghost{background:var(--glass);color:var(--ink);border-color:var(--line);box-shadow:none;backdrop-filter:blur(8px)}
-.btn.small{padding:11px 18px;min-height:46px;font-size:14px}
-.btn[disabled]{opacity:.42;pointer-events:none;box-shadow:none}
-main,footer{position:relative;z-index:1}
-/* HERO */
-.hero{padding:calc(var(--bar) + 36px) 0 34px;position:relative}
-.moon{position:absolute;width:120px;height:120px;border-radius:50%;right:-26px;top:calc(var(--bar) + 6px);
- background:radial-gradient(circle at 36% 34%,#fff7dd,#ffd98a 55%,#e8b26a);
- box-shadow:0 0 70px 18px rgba(255,217,138,.35);opacity:.92}
-.moon::after{content:"";position:absolute;inset:14px 38px auto auto;width:20px;height:20px;border-radius:50%;background:rgba(210,160,80,.35);box-shadow:-34px 38px 0 -4px rgba(210,160,80,.3),6px 62px 0 -7px rgba(210,160,80,.28)}
-.hero-grid{display:grid;gap:34px;position:relative}
-.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--accent2);display:flex;align-items:center;gap:12px;margin:0}
-.eyebrow::before{content:"☾";font-size:17px;letter-spacing:0}
-h1{font-family:var(--display);font-size:clamp(48px,13vw,102px);line-height:.98;font-weight:700;letter-spacing:-.015em;margin:18px 0}
-h1 em{font-style:italic;color:var(--accent);font-weight:500}
-h1 .gold{color:var(--accent2);font-style:italic;font-weight:500}
-.lead{font-size:17.5px;line-height:1.7;color:var(--muted);max-width:560px;margin:0}
-.cta{display:flex;flex-wrap:wrap;gap:11px;margin:27px 0 18px}
-.addr{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--muted)}
-.addr b{color:var(--ink)}
-.breath{display:flex;align-items:center;gap:14px;margin-top:28px;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px 18px;backdrop-filter:blur(10px);max-width:520px}
-.breath .orb{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e6deff,var(--accent));box-shadow:0 0 26px rgba(184,167,255,.65)}
-.breath b{display:block;font-size:15px}
-.breath span{font-size:13.5px;color:var(--muted);line-height:1.55}
-.fig{margin:0;position:relative;overflow:hidden;background:#2a2560}
-.fig img{width:100%;height:100%;object-fit:cover}
-.fig figcaption{position:absolute;left:14px;bottom:14px;background:rgba(13,11,36,.74);color:#fff;padding:8px 13px;border-radius:999px;font-size:11px;font-weight:600;backdrop-filter:blur(8px);max-width:calc(100% - 28px)}
-.hero-fig{border-radius:999px 999px 34px 34px;border:1px solid var(--line);box-shadow:0 34px 80px rgba(5,4,24,.55)}
-.hero-fig img{height:min(64vh,560px);min-height:360px}
-.hero-badge{position:absolute;left:-4px;top:16%;background:rgba(35,32,82,.88);border:1px solid var(--line);border-radius:999px;padding:11px 17px;font-weight:700;font-size:13.5px;backdrop-filter:blur(10px);box-shadow:0 16px 40px rgba(5,4,24,.4)}
-.hero-badge b{color:var(--accent2)}
-.cloud{position:absolute;border-radius:999px;background:rgba(230,222,255,.14);filter:blur(18px);pointer-events:none}
-/* marquee */
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;background:rgba(255,255,255,.03)}
-.marquee-track{display:flex;width:max-content;white-space:nowrap;font-family:var(--display);font-style:italic;font-size:clamp(21px,5.4vw,34px);color:var(--muted)}
-.marquee-track span{padding-right:30px}
-.marquee-track b{color:var(--accent2);font-style:normal;font-family:var(--body);font-size:.62em;vertical-align:.35em}
-/* sections */
-section{padding:60px 0}
-.sec-head{display:grid;gap:12px;margin-bottom:26px}
-.sec-num{font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--accent2)}
-h2{font-family:var(--display);font-size:clamp(36px,9.5vw,66px);line-height:1.02;font-weight:700;margin:4px 0;letter-spacing:-.01em}
-h2 em{font-style:italic;color:var(--accent);font-weight:500}
-.sub{color:var(--muted);line-height:1.72;max-width:660px;margin:0;font-size:16px}
-.notice{display:flex;gap:12px;background:rgba(255,217,138,.1);border:1px solid rgba(255,217,138,.42);border-radius:22px;padding:17px 19px;font-size:14.5px;line-height:1.65;margin-bottom:22px}
-.notice b{color:var(--accent2)}
-/* quiz + filters */
-.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:22px;backdrop-filter:blur(12px)}
-.panel h3{font-family:var(--display);font-size:25px;margin:0 0 6px}
-.panel .sub{font-size:15px}
-.quiz-grid{display:grid;gap:20px;margin-top:18px}
-.flabel{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);border-radius:999px;padding:12px 18px;cursor:pointer;font-weight:700;font-size:14.5px;min-height:48px;transition:.22s}
-.chip:hover{border-color:var(--accent);transform:translateY(-1px)}
-.chip.on{background:linear-gradient(135deg,var(--accent),#8f7bff);color:var(--onaccent);border-color:transparent;box-shadow:0 10px 26px rgba(124,93,250,.4)}
-.quiz-result{display:none;margin-top:20px;background:rgba(159,232,212,.1);border:1px solid rgba(159,232,212,.45);border-radius:20px;padding:18px;line-height:1.65;font-size:15.5px}
-.quiz-result.show{display:block}
-.quiz-result b{color:var(--mint)}
-.filters{display:grid;gap:20px;margin-bottom:8px}
-.resultline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 2px 18px;font-size:14px;font-weight:700;color:var(--muted)}
-.resultline button{background:none;border:0;border-bottom:2px solid var(--accent2);font-weight:700;cursor:pointer;padding:4px 0;color:var(--ink)}
-/* catalog */
-.grid{display:grid;gap:17px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
-.card:hover{transform:translateY(-6px);border-color:rgba(184,167,255,.55)}
-.card .fig{border-radius:0}
-.card .fig img{height:205px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.card:hover .fig img{transform:scale(1.06)}
-.card-body{padding:21px;display:flex;flex-direction:column;flex:1}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.tag{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(184,167,255,.16);color:var(--accent);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.firm{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--line)}
-.firm-macio{color:var(--mint)}.firm-medio{color:var(--accent)}.firm-firme{color:var(--accent2)}
-.card h3{font-family:var(--display);margin:0 0 8px;font-size:25px}
-.card h3 .ex{color:var(--muted);font-size:15px;font-family:var(--body);font-weight:600}
-.feat{color:var(--muted);line-height:1.65;margin:0;font-size:15px}
-.sizes-label{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:17px 0 8px}
-.sizechips{display:flex;flex-wrap:wrap;gap:7px}
-.sizechip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:700;font-size:13px;min-height:40px;transition:.2s}
-.sizechip.on{background:var(--accent2);color:#3a2a05;border-color:var(--accent2)}
-.stockrow{display:grid;gap:7px;margin:17px 0 4px;font-size:13.5px;color:var(--muted)}
-.stockrow b{color:var(--ink)}
-.stockbar{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
-.stockbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--accent));transition:width .6s}
-.stockrow.low b{color:var(--accent2)}
-.stockrow.out b{color:#ff9d9d}
-.price{margin:14px 0 18px;font-weight:700;font-size:15px}
-.price small{font-weight:600;color:var(--muted)}
-.card .btn{margin-top:auto;width:100%}
-.empty{display:none;text-align:center;border:1.5px dashed var(--line);border-radius:var(--r);padding:46px 22px;color:var(--muted)}
-.empty.show{display:block}
-.empty b{color:var(--ink);font-family:var(--display);font-size:24px;display:block;margin-bottom:8px}
-/* firmness guide */
-.guide{display:grid;gap:24px;align-items:center}
-.guide-fig{border-radius:34px;border:1px solid var(--line)}
-.guide-fig img{height:320px}
-input[type=range]{width:100%;accent-color:var(--accent);height:44px;cursor:pointer}
-.scale-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.firm-readout{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:19px;margin-top:14px;line-height:1.65}
-.firm-readout b{font-family:var(--display);font-size:23px;color:var(--accent2)}
-/* stock / delivery */
-.system{background:linear-gradient(160deg,rgba(124,93,250,.2),rgba(255,255,255,.05));border:1px solid var(--line);border-radius:36px;padding:28px 20px;position:relative;overflow:hidden;backdrop-filter:blur(12px)}
-.order-grid{display:grid;gap:18px;margin-top:20px}
-.subpanel{background:rgba(13,11,36,.42);border:1px solid var(--line);border-radius:24px;padding:20px}
-.subpanel h3{font-family:var(--display);font-size:23px;margin:0 0 14px}
-.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
-.item:last-child{border-bottom:0}
-.item b{display:block;font-size:15.5px}
-.item .muted{color:var(--muted);font-size:13px;line-height:1.5}
-.qty{display:flex;align-items:center;gap:8px;flex:none}
-.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:18px;cursor:pointer;line-height:1}
-.qty button:hover{border-color:var(--accent)}
-.qty b{min-width:20px;text-align:center}
-input[type=text]{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);font:inherit;background:rgba(255,255,255,.06);color:var(--ink);min-height:54px}
-input[type=text]::placeholder{color:var(--muted)}
-.field{margin-top:18px}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.summary div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center}
-.summary b{font-family:var(--display);font-size:25px;display:block;color:var(--accent2)}
-.summary span{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.timeline{display:none;margin-top:20px}
-.timeline.show{display:block}
-.tl-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.tl-step{text-align:center;font-size:11.5px;font-weight:700;color:var(--muted)}
-.tl-step i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.14);margin-bottom:9px;overflow:hidden;position:relative}
-.tl-step i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--mint),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .9s ease}
-.tl-step.done{color:var(--ink)}
-.tl-step.done i::after{transform:scaleX(1)}
-.confirm{display:none;background:rgba(159,232,212,.1);border:1px solid rgba(159,232,212,.45);border-radius:20px;padding:18px;line-height:1.65;font-size:15px;margin-top:16px}
-.confirm.show{display:block}
-.confirm b.code{font-family:var(--display);font-size:22px;color:var(--mint)}
-.confirm .btn{margin-top:14px}
-/* contact */
-.contact{background:linear-gradient(150deg,rgba(124,93,250,.24),rgba(255,255,255,.05));border:1px solid var(--line);border-radius:36px;padding:30px 23px;position:relative;overflow:hidden}
-.contact::after{content:"☾";position:absolute;right:6px;bottom:-64px;font-size:190px;color:rgba(255,217,138,.13);pointer-events:none;line-height:1}
-.contact>*{position:relative;z-index:1}
-.contact a.big{font-family:var(--display);font-size:clamp(31px,8.5vw,54px);font-weight:700;text-decoration:none;display:block;margin:12px 0;letter-spacing:-.01em}
-footer{padding:34px 0 215px;color:var(--muted);font-size:13.5px;line-height:1.75;border-top:1px solid var(--line)}
-footer b{color:var(--ink)}
-/* sale + toast */
-.sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:95;background:#100e28;color:#fff;border:1px solid rgba(184,167,255,.4);border-radius:24px;padding:18px 48px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.sale .k{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2)}
-.sale b{display:block;font-size:17px;margin-top:5px}
-.sale p{margin:6px 0 13px;color:#c6c1e8;font-size:13.5px;line-height:1.55}
-.sale .links{display:flex;flex-wrap:wrap;gap:8px}
-.sale a{background:var(--accent2);color:#3a2a05;text-decoration:none;font-weight:700;padding:11px 15px;border-radius:999px;font-size:13.5px}
-.sale a.alt{background:transparent;color:#fff;border:1px solid #5a5490}
-.sale .x{position:absolute;right:9px;top:9px;width:36px;height:36px;border-radius:50%;border:0;background:#29255c;color:#fff;font-size:19px;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:200px;transform:translate(-50%,16px);background:#efeaff;color:#221c4d;padding:14px 20px;border-radius:999px;z-index:100;opacity:0;pointer-events:none;transition:.35s;font-weight:700;font-size:14px;max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.4)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.js:not(.rm) .reveal{opacity:0}
-@media(min-width:760px){
- .nav nav{display:flex}
- .hero{padding-top:calc(var(--bar) + 58px)}
- .hero-grid{grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
- .moon{width:150px;height:150px;right:4%}
- .grid.c2{grid-template-columns:repeat(2,1fr)}
- .quiz-grid{grid-template-columns:1fr 1fr}
- .filters{grid-template-columns:1fr 1fr}
- .guide{grid-template-columns:1fr 1fr;gap:44px}
- .order-grid{grid-template-columns:1.05fr .95fr}
- .system{padding:46px}
- .sale{left:auto;width:400px;right:20px;bottom:20px}
- footer{padding-bottom:155px}
- .toast{bottom:195px}
-}
-@media(min-width:1024px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
-
-@media(max-width:560px){
- .concept{font-size:8.5px;letter-spacing:.04em;padding-inline:6px;white-space:nowrap}
- .logo strong{font-size:19px}
- header .btn.small{padding:9px 12px;font-size:12.5px}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{transition:none!important;animation:none!important}
- .js .reveal{opacity:1!important}
- .card:hover,.chip:hover{transform:none}
-}
-</style>
-</head>
-<body>
-<div id="stars" aria-hidden="true"></div>
-<div class="concept">Conceito demonstrativo · <b>&nbsp;Yang Tech&nbsp;</b> · não é o site oficial</div>
-<header><div class="wrap nav">
-<a class="logo" href="#topo"><strong>Dream <span>Sleep</span></strong><small>Colchões · Poços</small></a>
-<nav aria-label="Seções"><a href="#catalogo">Catálogo</a><a href="#conforto">Conforto</a><a href="#pedido">Estoque e entrega</a><a href="#contato">Contato</a></nav>
-<a class="btn small" href="https://wa.me/5535997481665" target="_blank" rel="noopener">(35) 99748-1665</a>
-</div></header>
-
-<main id="topo">
-<div class="wrap hero"><div class="moon" aria-hidden="true"></div>
-<div class="hero-grid">
-<div>
-<p class="eyebrow anim">Loja Colchões Dream Sleep · Poços</p>
-<h1 class="anim">Durma como<br>quem <em>sonha</em><br><span class="gold">alto.</span></h1>
-<p class="lead anim">Escolha o colchão pela firmeza e pelo tamanho, reserve no estoque demonstrativo e agende a janela de entrega — tudo pelo celular, sem pressa e sem sair da cama.</p>
-<div class="cta anim"><a class="btn" href="#catalogo">Ver catálogo (demo)</a><a class="btn ghost" href="#conforto">Descobrir meu conforto</a></div>
-<p class="addr anim"><b>R Rio Grande do Sul 1182 Lj02</b> · Poços · <a href="https://wa.me/5535997481665" target="_blank" rel="noopener">(35) 99748-1665</a></p>
-<div class="breath anim"><span class="orb" aria-hidden="true"></span>
-<p style="margin:0"><b>Respire… e escolha com calma</b><span>Esta é uma demonstração interativa: filtros, estoque e entrega são simulados. Nada é enviado.</span></p></div>
+:root{--night:#12141f;--night2:#1a1d2c;--cream:#f3ecdd;--mut:#a9a58f;--amber:#e0a458;--line:#2c2f42;--mint:#9fc5a8}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font:400 16px/1.6 Manrope,sans-serif;overflow-x:hidden}
+a{color:inherit}button{font:inherit;cursor:pointer}img{display:block;max-width:100%}
+.concept{background:var(--amber);color:#12141f;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:9px 18px;display:flex;justify-content:space-between;gap:10px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:18px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.logo{font:600 26px Newsreader,serif}.logo em{color:var(--amber)}
+.logo small{display:block;font:700 11px Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+nav{display:flex;gap:16px;font-size:13px;font-weight:700}nav a{text-decoration:none}
+.hero{padding:44px 18px 0;position:relative}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.moon{position:absolute;right:-34px;top:26px;width:150px;height:150px;border-radius:50%;background:var(--cream);opacity:.92}
+.moon:after{content:"";position:absolute;left:-34px;top:8px;width:132px;height:132px;border-radius:50%;background:var(--night)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);position:relative}
+h1{font:400 clamp(58px,16.5vw,146px)/.98 Newsreader,serif;margin:14px 0 20px;position:relative}
+h1 em{color:var(--amber)}
+.lede{font-size:18px;color:#d9d2bd;max-width:40ch;position:relative}
+.cta{display:inline-block;background:var(--cream);color:var(--night);font-weight:800;text-decoration:none;padding:17px 24px;border-radius:999px;margin-top:24px;position:relative}
+.cta.line{background:transparent;color:var(--cream);border:1px solid var(--line);margin-left:8px}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mut);position:relative}
+.hero-meta b{color:var(--cream)}
+.hero-photo{margin:34px -18px 0;height:56svh;min-height:350px;position:relative;overflow:hidden}
+.hero-photo img{width:100%;height:112%;object-fit:cover;filter:brightness(.88) saturate(.9)}
+.sleep-tag{position:absolute;left:16px;bottom:16px;background:rgba(18,20,31,.88);padding:14px 18px;max-width:calc(100% - 32px)}
+.sleep-tag b{font:italic 400 22px Newsreader,serif;display:block}
+.sleep-tag span{font-size:13px;color:var(--mut)}
+figcaption{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:7px}
+.words{overflow:hidden;border-block:1px solid var(--line);margin-top:42px;display:flex}
+.words div{display:flex;flex:none;gap:30px;padding:13px 30px 13px 0;font:italic 400 23px Newsreader,serif;white-space:nowrap;color:#d9d2bd}
+.words span:after{content:" ·";color:var(--amber)}
+section{padding:64px 18px}.sec-head{display:grid;gap:14px;margin-bottom:32px}
+.num{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--amber)}
+h2{font:400 clamp(42px,11.5vw,80px)/1.02 Newsreader,serif}h2 em{color:var(--amber)}
+.sec-head p{color:var(--mut);max-width:50ch}
+.quiz-q{font:italic 400 26px Newsreader,serif;margin:30px 0 14px}
+.opts{display:grid;gap:0;border-top:1px solid var(--line)}
+.opt{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--cream);
+padding:19px 6px;font-size:18px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:60px}
+.opt .ring{width:22px;height:22px;border:1px solid var(--mut);border-radius:50%;flex:none;margin-left:16px}
+.opt[aria-pressed=true]{color:var(--amber)}
+.opt[aria-pressed=true] .ring{background:var(--amber);border-color:var(--amber);box-shadow:inset 0 0 0 4px var(--night)}
+.quiz-go{width:100%;margin-top:28px;background:var(--amber);color:var(--night);border:0;border-radius:999px;padding:18px;font-weight:800;min-height:56px}
+.quiz-result{margin-top:24px;border-left:3px solid var(--amber);padding:6px 0 6px 20px;font-size:18px;max-width:56ch}
+.quiz-result:empty{display:none}
+.disclaimer{border:1px solid var(--line);border-left:4px solid var(--amber);padding:18px;margin-bottom:28px;background:var(--night2);font-size:15px}
+.filters{display:grid;gap:18px;margin-bottom:6px}
+.filters .lab{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:12px 17px;min-height:48px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--cream);color:var(--night);border-color:var(--cream)}
+.count-row{display:flex;justify-content:space-between;align-items:center;margin:20px 0 4px;font-size:14px;color:var(--mut)}
+.count-row button{background:none;border:0;border-bottom:2px solid var(--amber);color:var(--amber);font-weight:700;padding:4px 0}
+.catalog{display:grid;gap:0}
+.prod{display:grid;gap:14px;padding:30px 0;border-bottom:1px solid var(--line)}
+.prod figure{overflow:hidden}.prod img{width:100%;height:250px;object-fit:cover}
+.prod .firm{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+.prod h3{font:400 34px Newsreader,serif;margin:4px 0}
+.prod h3 i{font-size:20px;color:var(--mut)}
+.prod p{color:var(--mut);max-width:46ch}
+.prod .lab{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:block;margin:14px 0 9px}
+.stock{font-size:14px;color:var(--mut);margin-top:14px}.stock b{color:var(--cream);font-size:17px}
+.stock.out{color:#e08a7a}
+.price{font-weight:700;margin-top:6px}.price small{display:block;font-weight:400;color:var(--mut)}
+.reserve{width:100%;margin-top:16px;background:transparent;border:1px solid var(--cream);color:var(--cream);
+border-radius:999px;padding:16px;font-weight:800;min-height:54px}
+.reserve:hover{background:var(--cream);color:var(--night)}
+.reserve:disabled{opacity:.35;cursor:not-allowed}
+.empty{border:1px dashed var(--line);padding:36px 20px;text-align:center;color:var(--mut)}
+.empty button{margin-top:14px;background:none;border:0;border-bottom:2px solid var(--amber);color:var(--amber);font-weight:700}
+.scale-sec{background:var(--cream);color:var(--night)}
+.scale-sec .num{color:#a86a1d}.scale-sec h2 em{color:#a86a1d}.scale-sec .sec-head p{color:#5d5947}
+.scale-read{display:grid;gap:8px;margin-bottom:26px}
+.scale-read b{font:italic 400 clamp(34px,9vw,54px)/1.05 Newsreader,serif}
+.scale-read p{color:#5d5947;max-width:52ch}
+input[type=range]{width:100%;accent-color:#a86a1d;height:44px}
+.scale-labels{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5d5947}
+.scale-val{font:600 20px Newsreader,serif;margin-top:10px}
+.order{background:var(--night2)}
+.cart-line{display:flex;justify-content:space-between;gap:14px;align-items:center;border-top:1px solid var(--line);padding:16px 0}
+.cart-line small{display:block;color:var(--mut)}
+.cart-line button{background:none;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:10px 15px;font-weight:700}
+.totals{display:flex;gap:34px;flex-wrap:wrap;margin:26px 0;border-block:1px solid var(--line);padding:20px 0}
+.totals div b{font:400 40px Newsreader,serif;display:block}.totals span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+form{display:grid;gap:18px}form label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
+form input,form select{width:100%;padding:15px;border:1px solid var(--line);background:var(--night);color:var(--cream);font:inherit;border-radius:0;min-height:52px}
+.checkout{background:var(--amber);color:var(--night);border:0;border-radius:999px;padding:18px;font-weight:800;min-height:56px;width:100%}
+.confirm{color:var(--mint);font-weight:600;min-height:24px}
+.timeline{display:flex;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.timeline div{flex:1;padding:16px 10px 0 0;color:var(--mut);font-size:13px;font-weight:700}
+.timeline div:before{content:"";display:block;width:12px;height:12px;border-radius:50%;border:2px solid var(--mut);margin-bottom:9px;background:var(--night2)}
+.timeline div.on{color:var(--cream)}.timeline div.on:before{background:var(--amber);border-color:var(--amber)}
+.contact .big{font:400 clamp(38px,10.5vw,74px)/1.05 Newsreader,serif;margin:16px 0}
+.contact a.btn{display:inline-block;background:var(--cream);color:var(--night);font-weight:800;text-decoration:none;padding:17px 24px;border-radius:999px;margin:10px 8px 0 0}
+.contact a.btn.line{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.sale{background:var(--amber);color:var(--night);padding:64px 18px}.sale .kicker{color:#6e4510}
+.sale h2 em{color:#6e4510}.sale p{max-width:50ch;margin:16px 0 24px;font-weight:600}
+.sale a{display:inline-block;background:var(--night);color:var(--cream);font-weight:800;text-decoration:none;padding:17px 24px;border-radius:999px}
+.sale .mail{display:block;background:none;color:var(--night);padding:0;margin-top:16px;font-weight:400}
+footer{padding:28px 18px 112px;font-size:13px;color:var(--mut);display:grid;gap:10px}
+.fab{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--cream);color:var(--night);text-align:center;font-weight:800;text-decoration:none;padding:17px;border-radius:999px;z-index:20;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+[hidden]{display:none!important}
+@media(min-width:840px){header,.hero,section,.sale{padding-left:5vw;padding-right:5vw}.hero-photo{margin-inline:-5vw;height:72svh}
+.sec-head{grid-template-columns:1.2fr .8fr;align-items:end}.moon{right:6vw;width:210px;height:210px}
+.moon:after{width:186px;height:186px;left:-46px}
+.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px}
+.filters{grid-template-columns:1fr 1fr}
+.prod{grid-template-columns:380px 1fr;gap:44px;align-items:center}
+.prod:nth-child(even) figure{order:2}.prod img{height:300px}
+.order-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:start}
+.fab{left:auto;right:22px;width:320px}footer{padding-inline:5vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="concept"><span>Conceito demonstrativo · Yang Tech</span><span>Não é o oficial</span></div>
+<header><div class="logo">Dream <em>Sleep</em><small>Colchões · Poços</small></div>
+<nav><a href="#conforto">Conforto</a><a href="#catalogo">Catálogo</a><a href="#pedido">Estoque e entrega</a><a href="#contato">Contato</a></nav></header>
+<div class="hero">
+<canvas id="stars" aria-hidden="true"></canvas><div class="moon" aria-hidden="true"></div>
+<p class="kicker">Loja Colchões Dream Sleep · Poços</p>
+<h1>Durma como<br>quem<br><em>sonha alto.</em></h1>
+<p class="lede">Escolha o colchão pela firmeza e pelo tamanho, reserve no estoque demonstrativo e agende a janela de entrega — tudo pelo celular, sem pressa e sem sair da cama.</p>
+<a class="cta" href="#catalogo">Ver catálogo (demo)</a><a class="cta line" href="#conforto">Descobrir meu conforto</a>
+<div class="hero-meta"><span><b>R Rio Grande do Sul 1182 Lj02</b> · Poços</span><span>(35) 99748-1665</span><span><i>Respire… e escolha com calma</i></span></div>
+<figure class="hero-photo"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=1440&auto=format&fit=crop" alt="Quarto com cama arrumada, foto ilustrativa">
+<div class="sleep-tag"><b>Firmeza sob medida</b><span>Demonstração interativa: filtros, estoque e entrega simulados. Nada é enviado.</span></div></figure>
+<figcaption>Foto ilustrativa · Unsplash — não retrata a loja</figcaption>
 </div>
-<div style="position:relative" class="anim">
-<div class="cloud" style="width:240px;height:70px;left:-30px;bottom:36px" aria-hidden="true"></div>
-<figure class="fig hero-fig"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 540px" alt="Quarto sereno com cama arrumada e luz suave (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não retrata a loja</figcaption></figure>
-<div class="hero-badge">☾ Firmeza <b>sob medida</b> (demo)</div>
-</div>
+<div class="words" aria-hidden="true"><div><span>Solteiro</span><span>Casal</span><span>Queen</span><span>King</span><span>Macio</span><span>Firme</span></div></div>
+<section id="conforto">
+<div class="sec-head"><div><p class="num">01 — GUIA DE CONFORTO · DEMO</p><h2>Qual conforto combina<br>com o <em>seu sono?</em></h2></div>
+<p>Responda duas perguntas e a demonstração aplica o filtro de firmeza ideal no catálogo abaixo.</p></div>
+<div class="quiz-grid"><div>
+<p class="quiz-q" id="lbl-pos">Você dorme mais…</p>
+<div class="opts" id="quiz-pos" role="group" aria-labelledby="lbl-pos"></div>
+</div><div>
+<p class="quiz-q" id="lbl-sens">Você prefere a sensação de…</p>
+<div class="opts" id="quiz-sens" role="group" aria-labelledby="lbl-sens"></div>
 </div></div>
-
-<div class="marquee" aria-hidden="true"><div class="marquee-track">
-<span>Solteiro <b>☾</b></span><span>Casal <b>☾</b></span><span>Queen <b>☾</b></span><span>King <b>☾</b></span><span>Macio <b>☾</b></span><span>Firme <b>☾</b></span><span>Solteiro <b>☾</b></span><span>Casal <b>☾</b></span><span>Queen <b>☾</b></span><span>King <b>☾</b></span><span>Macio <b>☾</b></span><span>Firme <b>☾</b></span>
-</div></div>
-
-<section id="conforto"><div class="wrap">
-<div class="panel reveal">
-<span class="sec-num">01 — GUIA DE CONFORTO · DEMO</span>
-<h3 style="font-size:clamp(28px,7vw,42px);margin-top:8px">Qual conforto combina com o seu sono?</h3>
-<p class="sub">Responda duas perguntas e a demonstração aplica o filtro de firmeza ideal no catálogo abaixo.</p>
-<div class="quiz-grid">
-<div><span class="flabel" id="lbl-pos">Você dorme mais…</span>
-<div class="chips" id="quiz-pos" role="group" aria-labelledby="lbl-pos">
-<button type="button" class="chip" data-v="lado" aria-pressed="false">De lado</button>
-<button type="button" class="chip" data-v="costas" aria-pressed="false">De costas</button>
-<button type="button" class="chip" data-v="brucos" aria-pressed="false">De bruços</button>
-<button type="button" class="chip" data-v="mexe" aria-pressed="false">Me mexo muito</button></div></div>
-<div><span class="flabel" id="lbl-sens">Você prefere a sensação de…</span>
-<div class="chips" id="quiz-sens" role="group" aria-labelledby="lbl-sens">
-<button type="button" class="chip" data-v="abraco" aria-pressed="false">Um abraço macio</button>
-<button type="button" class="chip" data-v="equilibrio" aria-pressed="false">Equilíbrio</button>
-<button type="button" class="chip" data-v="suporte" aria-pressed="false">Suporte firme</button></div></div>
+<button class="quiz-go" id="quizGo">Ver minha recomendação (demo)</button>
+<p class="quiz-result" id="quizResult" role="status"></p>
+</section>
+<section id="catalogo" style="padding-top:0">
+<div class="sec-head"><div><p class="num">02 — CATÁLOGO</p><h2>Escolha pela<br>firmeza <em>e tamanho</em></h2></div>
+<p>Filtre, escolha o tamanho em cada colchão de exemplo e reserve no pedido. O estoque demonstrativo diminui em tempo real — igualzinho ao sistema real faria.</p></div>
+<div class="disclaimer"><b>Produtos demonstrativos.</b> Os 8 colchões abaixo, nomes, firmezas, tamanhos, estoques e fotos são exemplos fictícios para mostrar o catálogo. Não são produtos reais e não exibem preços reais — modelos, valores e disponibilidade de verdade: fale com a Dream Sleep pelo <a href="tel:+5535997481665">(35) 99748-1665</a>.</div>
+<div class="filters">
+<div><span class="lab" id="lbl-firmeza">Firmeza</span><div class="chips" id="f-firm" role="group" aria-labelledby="lbl-firmeza"></div></div>
+<div><span class="lab" id="lbl-tamanho">Tamanho</span><div class="chips" id="f-size" role="group" aria-labelledby="lbl-tamanho"></div></div>
 </div>
-<div class="cta" style="margin-bottom:0"><button type="button" class="btn" id="quizGo">Ver minha recomendação (demo)</button></div>
-<div class="quiz-result" id="quizResult" aria-live="polite"></div>
-</div></div></section>
-
-<section id="catalogo" style="padding-top:6px"><div class="wrap">
-<div class="sec-head reveal"><span class="sec-num">02 — CATÁLOGO</span>
-<h2>Escolha pela<br><em>firmeza e tamanho</em></h2>
-<p class="sub">Filtre, escolha o tamanho em cada colchão de exemplo e reserve no pedido. O estoque demonstrativo diminui em tempo real — igualzinho ao sistema real faria.</p></div>
-<div class="notice reveal"><span aria-hidden="true">☾</span><p style="margin:0"><b>Produtos demonstrativos.</b> Os 8 colchões abaixo, nomes, firmezas, tamanhos, estoques e fotos são exemplos fictícios para mostrar o catálogo. Não são produtos reais e não exibem preços reais — modelos, valores e disponibilidade de verdade: fale com a Dream Sleep pelo <a href="https://wa.me/5535997481665" target="_blank" rel="noopener">(35) 99748-1665</a>.</p></div>
-
-<div class="panel filters reveal" role="group" aria-label="Filtros do catálogo demonstrativo">
-<div><span class="flabel" id="lbl-firmeza">Firmeza</span><div class="chips" id="f-firm" role="group" aria-labelledby="lbl-firmeza">
-<button type="button" class="chip on" data-v="all" aria-pressed="true">Todas</button>
-<button type="button" class="chip" data-v="macio" aria-pressed="false">Macio</button>
-<button type="button" class="chip" data-v="medio" aria-pressed="false">Médio</button>
-<button type="button" class="chip" data-v="firme" aria-pressed="false">Firme</button></div></div>
-<div><span class="flabel" id="lbl-tamanho">Tamanho</span><div class="chips" id="f-size" role="group" aria-labelledby="lbl-tamanho">
-<button type="button" class="chip on" data-v="all" aria-pressed="true">Todos</button>
-<button type="button" class="chip" data-v="solteiro" aria-pressed="false">Solteiro</button>
-<button type="button" class="chip" data-v="casal" aria-pressed="false">Casal</button>
-<button type="button" class="chip" data-v="queen" aria-pressed="false">Queen</button>
-<button type="button" class="chip" data-v="king" aria-pressed="false">King</button></div></div>
-</div>
-<div class="resultline"><span id="resultCount" aria-live="polite">8 colchões de exemplo</span><button type="button" id="resetFilters">Limpar filtros</button></div>
-
-<div class="grid c2 c4" id="catalog"><article class="card product reveal" data-firm="macio" data-sizes="solteiro,casal,queen" data-stock="5" data-initial="5" data-name="Colchão Nuvem">
-<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Cama arrumada com roupa de cama clara (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
-<div class="card-body"><div class="card-top"><span class="tag">Exemplo A</span><span class="firm firm-macio">Macio</span></div>
-<h3>Colchão Nuvem <span class="ex">(exemplo)</span></h3><p class="feat">Toque macio que abraça, para quem dorme de lado.</p>
-<p class="sizes-label">Tamanho (demo)</p><div class="sizechips"><button type="button" class="sizechip on" data-size="solteiro" aria-pressed="true">Solteiro</button><button type="button" class="sizechip" data-size="casal" aria-pressed="false">Casal</button><button type="button" class="sizechip" data-size="queen" aria-pressed="false">Queen</button></div>
-<div class="stockrow"><span class="stocktxt">Estoque demonstrativo: <b>5</b> un.</span><span class="stockbar"><i style="width:60%"></i></span></div>
-<p class="price">Preço: consultar na loja<br><small>Produto demonstrativo — sem preço real.</small></p>
-<button type="button" class="btn small reserve">Reservar no pedido (demo)</button></div></article>
-<article class="card product reveal" data-firm="macio" data-sizes="casal,queen,king" data-stock="3" data-initial="3" data-name="Colchão Abraço">
-<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Cama com travesseiros brancos em quarto claro (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
-<div class="card-body"><div class="card-top"><span class="tag">Exemplo B</span><span class="firm firm-macio">Macio</span></div>
-<h3>Colchão Abraço <span class="ex">(exemplo)</span></h3><p class="feat">Camada superior acolhedora e sensação de nuvem.</p>
-<p class="sizes-label">Tamanho (demo)</p><div class="sizechips"><button type="button" class="sizechip on" data-size="casal" aria-pressed="true">Casal</button><button type="button" class="sizechip" data-size="queen" aria-pressed="false">Queen</button><button type="button" class="sizechip" data-size="king" aria-pressed="false">King</button></div>
-<div class="stockrow"><span class="stocktxt">Estoque demonstrativo: <b>3</b> un.</span><span class="stockbar"><i style="width:36%"></i></span></div>
-<p class="price">Preço: consultar na loja<br><small>Produto demonstrativo — sem preço real.</small></p>
-<button type="button" class="btn small reserve">Reservar no pedido (demo)</button></div></article>
-<article class="card product reveal" data-firm="medio" data-sizes="solteiro,casal,queen,king" data-stock="6" data-initial="6" data-name="Colchão Equilíbrio">
-<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Quarto de hotel com cama queen (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
-<div class="card-body"><div class="card-top"><span class="tag">Exemplo C</span><span class="firm firm-medio">Médio</span></div>
-<h3>Colchão Equilíbrio <span class="ex">(exemplo)</span></h3><p class="feat">Nem mole, nem duro: o meio-termo para a maioria.</p>
-<p class="sizes-label">Tamanho (demo)</p><div class="sizechips"><button type="button" class="sizechip on" data-size="solteiro" aria-pressed="true">Solteiro</button><button type="button" class="sizechip" data-size="casal" aria-pressed="false">Casal</button><button type="button" class="sizechip" data-size="queen" aria-pressed="false">Queen</button><button type="button" class="sizechip" data-size="king" aria-pressed="false">King</button></div>
-<div class="stockrow"><span class="stocktxt">Estoque demonstrativo: <b>6</b> un.</span><span class="stockbar"><i style="width:72%"></i></span></div>
-<p class="price">Preço: consultar na loja<br><small>Produto demonstrativo — sem preço real.</small></p>
-<button type="button" class="btn small reserve">Reservar no pedido (demo)</button></div></article>
-<article class="card product reveal" data-firm="firme" data-sizes="casal,queen" data-stock="4" data-initial="4" data-name="Colchão Suporte">
-<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Quarto aconchegante com cama de casal (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
-<div class="card-body"><div class="card-top"><span class="tag">Exemplo D</span><span class="firm firm-firme">Firme</span></div>
-<h3>Colchão Suporte <span class="ex">(exemplo)</span></h3><p class="feat">Base firme para quem prefere dormir de costas.</p>
-<p class="sizes-label">Tamanho (demo)</p><div class="sizechips"><button type="button" class="sizechip on" data-size="casal" aria-pressed="true">Casal</button><button type="button" class="sizechip" data-size="queen" aria-pressed="false">Queen</button></div>
-<div class="stockrow"><span class="stocktxt">Estoque demonstrativo: <b>4</b> un.</span><span class="stockbar"><i style="width:48%"></i></span></div>
-<p class="price">Preço: consultar na loja<br><small>Produto demonstrativo — sem preço real.</small></p>
-<button type="button" class="btn small reserve">Reservar no pedido (demo)</button></div></article>
-<article class="card product reveal" data-firm="firme" data-sizes="solteiro,casal" data-stock="2" data-initial="2" data-name="Colchão Postura">
-<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Quarto em tons escuros com cama arrumada (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
-<div class="card-body"><div class="card-top"><span class="tag">Exemplo E</span><span class="firm firm-firme">Firme</span></div>
-<h3>Colchão Postura <span class="ex">(exemplo)</span></h3><p class="feat">Suporte firme e superfície estável noite toda.</p>
-<p class="sizes-label">Tamanho (demo)</p><div class="sizechips"><button type="button" class="sizechip on" data-size="solteiro" aria-pressed="true">Solteiro</button><button type="button" class="sizechip" data-size="casal" aria-pressed="false">Casal</button></div>
-<div class="stockrow"><span class="stocktxt">Estoque demonstrativo: <b>2</b> un.</span><span class="stockbar"><i style="width:24%"></i></span></div>
-<p class="price">Preço: consultar na loja<br><small>Produto demonstrativo — sem preço real.</small></p>
-<button type="button" class="btn small reserve">Reservar no pedido (demo)</button></div></article>
-<article class="card product reveal" data-firm="medio" data-sizes="queen,king" data-stock="3" data-initial="3" data-name="Colchão Sonho">
-<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Cama king em quarto amplo e claro (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
-<div class="card-body"><div class="card-top"><span class="tag">Exemplo F</span><span class="firm firm-medio">Médio</span></div>
-<h3>Colchão Sonho <span class="ex">(exemplo)</span></h3><p class="feat">Conforto médio em tamanho grande, para espalhar.</p>
-<p class="sizes-label">Tamanho (demo)</p><div class="sizechips"><button type="button" class="sizechip on" data-size="queen" aria-pressed="true">Queen</button><button type="button" class="sizechip" data-size="king" aria-pressed="false">King</button></div>
-<div class="stockrow"><span class="stocktxt">Estoque demonstrativo: <b>3</b> un.</span><span class="stockbar"><i style="width:36%"></i></span></div>
-<p class="price">Preço: consultar na loja<br><small>Produto demonstrativo — sem preço real.</small></p>
-<button type="button" class="btn small reserve">Reservar no pedido (demo)</button></div></article>
-<article class="card product reveal" data-firm="macio" data-sizes="solteiro,casal" data-stock="7" data-initial="7" data-name="Colchão Brisa">
-<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Cama branca com almofadas macias (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
-<div class="card-body"><div class="card-top"><span class="tag">Exemplo G</span><span class="firm firm-macio">Macio</span></div>
-<h3>Colchão Brisa <span class="ex">(exemplo)</span></h3><p class="feat">Macio e leve, ótimo para quartos de hóspedes.</p>
-<p class="sizes-label">Tamanho (demo)</p><div class="sizechips"><button type="button" class="sizechip on" data-size="solteiro" aria-pressed="true">Solteiro</button><button type="button" class="sizechip" data-size="casal" aria-pressed="false">Casal</button></div>
-<div class="stockrow"><span class="stocktxt">Estoque demonstrativo: <b>7</b> un.</span><span class="stockbar"><i style="width:84%"></i></span></div>
-<p class="price">Preço: consultar na loja<br><small>Produto demonstrativo — sem preço real.</small></p>
-<button type="button" class="btn small reserve">Reservar no pedido (demo)</button></div></article>
-<article class="card product reveal" data-firm="firme" data-sizes="queen,king" data-stock="1" data-initial="1" data-name="Colchão Base">
-<figure class="fig"><img class="" src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Cama queen com cabeceira estofada (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
-<div class="card-body"><div class="card-top"><span class="tag">Exemplo H</span><span class="firm firm-firme">Firme</span></div>
-<h3>Colchão Base <span class="ex">(exemplo)</span></h3><p class="feat">Firmeza máxima da linha demonstrativa.</p>
-<p class="sizes-label">Tamanho (demo)</p><div class="sizechips"><button type="button" class="sizechip on" data-size="queen" aria-pressed="true">Queen</button><button type="button" class="sizechip" data-size="king" aria-pressed="false">King</button></div>
-<div class="stockrow"><span class="stocktxt">Estoque demonstrativo: <b>1</b> un.</span><span class="stockbar"><i style="width:12%"></i></span></div>
-<p class="price">Preço: consultar na loja<br><small>Produto demonstrativo — sem preço real.</small></p>
-<button type="button" class="btn small reserve">Reservar no pedido (demo)</button></div></article>
-</div>
-<div class="empty" id="empty"><b>Nenhum exemplo nessa combinação</b>Experimente outra firmeza ou tamanho.<br><br><button type="button" class="btn small ghost" id="emptyReset">Limpar filtros</button></div>
-</div></section>
-
-<section style="padding-top:6px"><div class="wrap guide">
-<div class="reveal"><span class="sec-num">ESCALA DE FIRMEZA · DEMO</span>
-<h2>Do abraço<br>ao <em>suporte total</em></h2>
-<p class="sub">Arraste e sinta a diferença: a escala mostra, de forma ilustrativa, para quem cada nível de firmeza costuma funcionar melhor.</p>
-<div style="margin-top:22px">
-<label class="flabel" for="firmRange">Firmeza ilustrativa: <span id="firmVal">5</span>/10</label>
-<input type="range" id="firmRange" min="1" max="10" step="1" value="5" aria-describedby="firmReadout">
+<div class="count-row"><span id="resultCount" role="status">8 colchões de exemplo</span><button id="resetFilters">Limpar filtros</button></div>
+<div class="catalog" id="catalog"></div>
+<div class="empty" id="empty" hidden><p><b>Nenhum exemplo nessa combinação</b><br>Experimente outra firmeza ou tamanho.</p><button id="emptyReset">Limpar filtros</button></div>
+</section>
+<section class="scale-sec">
+<div class="sec-head"><div><p class="num">ESCALA DE FIRMEZA · DEMO</p><h2>Do abraço<br>ao <em>suporte total</em></h2></div>
+<p>Arraste e sinta a diferença: a escala mostra, de forma ilustrativa, para quem cada nível de firmeza costuma funcionar melhor.</p></div>
+<div class="scale-read"><b id="firmReadout"></b><p id="firmText"></p></div>
+<label for="firmRange" style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase">Firmeza ilustrativa: <span id="firmVal">5</span>/10</label>
+<input type="range" id="firmRange" min="1" max="10" step="1" value="5">
 <div class="scale-labels"><span>Macio</span><span>Médio</span><span>Firme</span></div>
-<div class="firm-readout" id="firmReadout" aria-live="polite"></div>
-</div></div>
-<figure class="fig guide-fig reveal"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=800&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=800&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=1200&auto=format&fit=crop 1200w" sizes="(max-width:760px) 92vw, 560px" alt="Quarto elegante com cama ampla e iluminação quente (foto ilustrativa)" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
-</div></section>
-
-<section id="pedido" style="padding-top:6px"><div class="wrap">
-<div class="system reveal">
-<span class="sec-num">03 — ESTOQUE E ENTREGA · DEMONSTRAÇÃO</span>
-<h2>Reserve hoje,<br><em>durma bem amanhã</em></h2>
-<p class="sub">Painel de exemplo da loja: itens reservados baixam o estoque demonstrativo na hora. Escolha o dia e a janela de entrega e confirme a simulação.</p>
-<div class="order-grid">
-<div class="subpanel"><h3>Seu pedido simulado</h3>
-<div id="cart"><div class="item"><span class="muted">Nenhum item ainda — reserve um colchão de exemplo no catálogo acima.</span></div></div>
-<div class="summary" aria-label="Resumo do pedido simulado">
+</section>
+<section class="order" id="pedido">
+<div class="sec-head"><div><p class="num">03 — ESTOQUE E ENTREGA · DEMONSTRAÇÃO</p><h2>Reserve hoje,<br><em>durma bem amanhã</em></h2></div>
+<p>Painel de exemplo da loja: itens reservados baixam o estoque demonstrativo na hora. Escolha o dia e a janela de entrega e confirme a simulação.</p></div>
+<div class="order-grid"><div>
+<h3 style="font:italic 400 26px Newsreader,serif;margin-bottom:8px">Seu pedido simulado</h3>
+<div id="cart"><p style="color:var(--mut)">Nenhum item ainda — reserve um colchão de exemplo no catálogo acima.</p></div>
+<div class="totals">
 <div><b id="sumItems">0</b><span>Itens</span></div>
 <div><b id="sumUnits">0</b><span>Unidades</span></div>
 <div><b id="sumStock">31</b><span>Estoque demo</span></div>
 </div>
-<p class="sub" style="font-size:13px">Estoque demonstrativo total dos 8 exemplos. Ao reservar, ele diminui; ao remover, volta.</p>
-</div>
-<div class="subpanel"><h3>Entrega simulada</h3>
-<span class="flabel" id="lbl-dia">Dia (exemplo)</span>
-<div class="chips" id="del-day" role="group" aria-labelledby="lbl-dia"></div>
-<div class="field"><span class="flabel" id="lbl-janela">Janela de entrega (exemplo)</span>
-<div class="chips" id="del-slot" role="group" aria-labelledby="lbl-janela">
-<button type="button" class="chip on" data-v="Manhã" aria-pressed="true">Manhã</button>
-<button type="button" class="chip" data-v="Tarde" aria-pressed="false">Tarde</button>
-<button type="button" class="chip" data-v="Noite" aria-pressed="false">Noite</button></div></div>
-<div class="field"><label class="flabel" for="del-hood">Bairro em Poços (exemplo, opcional)</label>
-<input type="text" id="del-hood" placeholder="Ex.: Centro" autocomplete="off"></div>
-<div class="cta" style="margin-bottom:0"><button type="button" class="btn" id="checkout">Confirmar pedido (simulação)</button></div>
-<p class="sub" style="font-size:13px;margin-top:12px">Simulação: nenhum pedido real é feito e nenhum dado sai desta página.</p>
-<div class="timeline" id="timeline" aria-label="Etapas do pedido simulado">
-<div class="tl-steps">
-<div class="tl-step" data-step="0"><i></i>Pedido recebido</div>
-<div class="tl-step" data-step="1"><i></i>Separação no estoque</div>
-<div class="tl-step" data-step="2"><i></i>Saiu para entrega</div>
-</div></div>
-<div class="confirm" id="confirm" aria-live="polite"></div>
-</div>
-</div>
-</div></div></section>
-
-<section id="contato" style="padding-top:6px"><div class="wrap">
-<div class="contact reveal"><span class="eyebrow">Contato real</span>
-<a class="big" href="https://wa.me/5535997481665" target="_blank" rel="noopener">(35) 99748-1665</a>
-<p class="sub">Loja Colchões Dream Sleep<br>R Rio Grande do Sul 1182 Lj02, Poços</p>
-<div class="cta"><a class="btn" href="https://wa.me/5535997481665" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=R+Rio+Grande+do+Sul+1182+Lj02%2C+Po%C3%A7os" target="_blank" rel="noopener">Como chegar</a></div>
-</div></div></section>
-</main>
-
-<footer><div class="wrap"><b>Loja Colchões Dream Sleep</b> · R Rio Grande do Sul 1182 Lj02, Poços · (35) 99748-1665<br>
-Site-conceito criado pela Yang Tech para demonstração. Catálogo, colchões, firmezas, tamanhos, estoques, pedidos e entregas são exemplos fictícios, sem preços reais. Fotos: Unsplash, apenas ilustrativas — não retratam produtos, a loja, a equipe ou clientes reais.</div></footer>
-
-<aside class="sale" aria-label="Proposta Yang Tech"><button type="button" class="x" aria-label="Fechar proposta">×</button>
-<span class="k">Yang Tech · Conceito</span><b>Gostou deste conceito?</b>
+<p style="color:var(--mut);font-size:14px">Estoque demonstrativo total dos 8 exemplos. Ao reservar, ele diminui; ao remover, volta.</p>
+<div class="timeline" id="timeline">
+<div>Pedido recebido</div><div>Separação no estoque</div><div>Saiu para entrega</div></div>
+</div><div>
+<h3 style="font:italic 400 26px Newsreader,serif;margin-bottom:18px">Entrega simulada</h3>
+<form id="delForm">
+<div><label for="del-day">Dia (exemplo)</label><input type="date" id="del-day"></div>
+<div><label id="lbl-janela">Janela de entrega (exemplo)</label>
+<div class="chips" id="del-slot" role="group" aria-labelledby="lbl-janela"></div></div>
+<div><label for="del-hood">Bairro em Poços (exemplo, opcional)</label>
+<input type="text" id="del-hood" placeholder="Seu bairro" autocomplete="off"></div>
+<button class="checkout" id="checkout" type="submit">Confirmar pedido (simulação)</button>
+<p class="confirm" id="confirm" role="status"></p>
+<p style="color:var(--mut);font-size:14px">Simulação: nenhum pedido real é feito e nenhum dado sai desta página.</p>
+</form></div></div></section>
+<section class="contact" id="contato">
+<p class="kicker">Contato real</p>
+<p class="big">(35) 99748-1665<br>Loja Colchões Dream Sleep</p>
+<p>R Rio Grande do Sul 1182 Lj02, Poços</p>
+<a class="btn" href="https://wa.me/5535997481665" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<a class="btn line" href="https://www.google.com/maps/search/?api=1&query=R+Rio+Grande+do+Sul+1182+Lj02%2C+Po%C3%A7os" target="_blank" rel="noopener">Como chegar</a>
+</section>
+<section class="sale">
+<p class="kicker">Yang Tech · Conceito</p><h2>Gostou deste <em>conceito?</em></h2>
 <p>Transformamos esta demonstração no site + catálogo + estoque e entrega reais da sua loja.</p>
-<div class="links"><a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20dream-sleep%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a><a class="alt" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></div></aside>
-<div class="toast" role="status" aria-live="polite"></div>
-
-<script src="../vendor/gsap/gsap.min.js"></script>
-<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20dream-sleep%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
+<a class="mail" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></section>
+<footer><span>Loja Colchões Dream Sleep · R Rio Grande do Sul 1182 Lj02, Poços · (35) 99748-1665</span>
+<span>Site-conceito criado pela Yang Tech para demonstração — não é o site oficial. Catálogo, colchões, firmezas, tamanhos, estoques, pedidos e entregas são exemplos fictícios, sem preços reais. Fotos: Unsplash, apenas ilustrativas — não retratam produtos, a loja, a equipe ou clientes reais.</span></footer>
+<a class="fab" href="#conforto">Descobrir meu conforto</a>
+<script src="../vendor/gsap/gsap.min.js"></script><script src="../vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
-(function(){
-"use strict";
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var hasGsap=typeof gsap!=='undefined';
-if(hasGsap&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
-if(!hasGsap)document.documentElement.classList.add('rm');
-var toastEl=document.querySelector('.toast'),toastT;
-function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},3400);}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-
-/* ---------- stars ---------- */
-var starBox=document.getElementById('stars'),stars=[];
-for(var i=0;i<70;i++){
- var s=document.createElement('i'),sz=(Math.random()*2.2+1).toFixed(1);
- s.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;opacity:'+(Math.random()*.6+.15);
- starBox.appendChild(s);stars.push(s);
-}
-
-/* ---------- motion ---------- */
-if(hasGsap&&!RM){
- gsap.from('.hero .anim',{y:46,opacity:0,duration:1.1,stagger:.12,ease:'power3.out'});
- gsap.from('.hero-fig',{clipPath:'inset(100% 0 0 0)',duration:1.25,ease:'power4.out',delay:.15});
- gsap.to('.hero-fig img',{yPercent:7,scale:1.07,ease:'none',scrollTrigger:{trigger:'.hero-fig',start:'top bottom',end:'bottom top',scrub:true}});
- gsap.to('.moon',{y:16,duration:3.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
- gsap.to('.hero-badge',{y:-12,rotate:-1.5,duration:2.8,yoyo:true,repeat:-1,ease:'sine.inOut'});
- gsap.to('.breath .orb',{scale:1.28,duration:2.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
- gsap.to('.cloud',{x:36,duration:6,yoyo:true,repeat:-1,ease:'sine.inOut'});
- stars.forEach(function(s){
-   gsap.to(s,{opacity:.08,duration:Math.random()*2+1.2,yoyo:true,repeat:-1,ease:'sine.inOut',delay:Math.random()*2});
- });
- gsap.to('.marquee-track',{xPercent:-50,duration:30,repeat:-1,ease:'none'});
- gsap.utils.toArray('.reveal').forEach(function(el){
-   gsap.fromTo(el,{opacity:0,y:36},{opacity:1,y:0,duration:1,ease:'power3.out',
-     scrollTrigger:{trigger:el,start:'top 90%',once:true}});
- });
- if(matchMedia('(pointer:fine)').matches){
-   document.querySelectorAll('.card').forEach(function(card){
-     card.addEventListener('pointermove',function(e){
-       var r=card.getBoundingClientRect();
-       gsap.to(card,{rotateY:((e.clientX-r.left)/r.width-.5)*5,rotateX:-((e.clientY-r.top)/r.height-.5)*5,transformPerspective:900,duration:.4});
-     });
-     card.addEventListener('pointerleave',function(){gsap.to(card,{rotateX:0,rotateY:0,duration:.5,ease:'power3.out'})});
-   });
- }
-}else{
- document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1});
-}
-var sale=document.querySelector('.sale');
-if(hasGsap&&!RM)gsap.from(sale,{y:70,opacity:0,duration:.8,delay:1.1,ease:'power3.out'});
-sale.querySelector('.x').addEventListener('click',function(){
- if(hasGsap&&!RM)gsap.to(sale,{y:40,opacity:0,duration:.35,onComplete:function(){sale.remove()}});
- else sale.remove();
-});
-
-/* ---------- chip groups ---------- */
-function chipGroup(id,onPick){
- var g=document.getElementById(id);if(!g)return;
- g.addEventListener('click',function(e){
-  var b=e.target.closest('.chip');if(!b)return;
-  g.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false')});
-  b.classList.add('on');b.setAttribute('aria-pressed','true');
-  if(onPick)onPick(b.dataset.v);
- });
-}
-function chipValue(id){var el=document.querySelector('#'+id+' .chip.on');return el?el.dataset.v:null;}
-function setChip(id,v){
- document.querySelectorAll('#'+id+' .chip').forEach(function(c){
-   var on=c.dataset.v===v;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');
- });
-}
-
-/* ---------- catalog filters ---------- */
-var products=Array.prototype.slice.call(document.querySelectorAll('.product'));
-var state={firm:'all',size:'all'};
-function applyFilters(animate){
- var visible=products.filter(function(c){
-  if(state.firm!=='all'&&c.dataset.firm!==state.firm)return false;
-  if(state.size!=='all'&&c.dataset.sizes.split(',').indexOf(state.size)===-1)return false;
-  return true;
- });
- products.forEach(function(c){c.style.display=visible.indexOf(c)===-1?'none':''});
- document.getElementById('resultCount').textContent=
-   visible.length+(visible.length===1?' colchão de exemplo':' colchões de exemplo');
- document.getElementById('empty').classList.toggle('show',visible.length===0);
- if(animate&&hasGsap&&!RM&&visible.length)
-   gsap.fromTo(visible,{y:24,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.55,stagger:.06,ease:'power2.out',overwrite:true});
-}
-chipGroup('f-firm',function(v){state.firm=v;applyFilters(true)});
-chipGroup('f-size',function(v){state.size=v;
- if(v!=='all')products.forEach(function(card){
-   if(card.dataset.sizes.split(',').indexOf(v)===-1)return;
-   card.querySelectorAll('.sizechip').forEach(function(c){
-     var on=c.dataset.size===v;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');
-   });
- });
- applyFilters(true)});
-function resetFilters(){
- state={firm:'all',size:'all'};setChip('f-firm','all');setChip('f-size','all');
- applyFilters(true);toast('Filtros limpos — 8 exemplos de volta');
-}
-document.getElementById('resetFilters').addEventListener('click',resetFilters);
-document.getElementById('emptyReset').addEventListener('click',resetFilters);
-
-/* ---------- comfort quiz ---------- */
-chipGroup('quiz-pos');chipGroup('quiz-sens');
-var REC={
- macio:{label:'Macio',text:'Você tende a gostar de um colchão <b>macio</b>: ele abraça ombros e quadris e alivia pontos de pressão.'},
- medio:{label:'Médio',text:'Você tende a gostar de um colchão <b>médio</b>: equilíbrio entre acolhimento e suporte para mudar de posição.'},
- firme:{label:'Firme',text:'Você tende a gostar de um colchão <b>firme</b>: suporte estável que mantém a coluna alinhada a noite toda.'}
-};
-document.getElementById('quizGo').addEventListener('click',function(){
- var pos=chipValue('quiz-pos'),sens=chipValue('quiz-sens');
- if(!pos||!sens)return toast('Responda as duas perguntas para ver a recomendação');
- var score={macio:0,medio:0,firme:0};
- if(pos==='lado')score.macio+=2;
- if(pos==='costas')score.firme+=2;
- if(pos==='brucos')score.firme+=2;
- if(pos==='mexe')score.medio+=2;
- if(sens==='abraco')score.macio+=2;
- if(sens==='equilibrio')score.medio+=2;
- if(sens==='suporte')score.firme+=2;
- var best=Object.keys(score).sort(function(a,b){return score[b]-score[a]})[0];
- var box=document.getElementById('quizResult');
- box.innerHTML='☾ <b>Recomendação demonstrativa: firmeza '+REC[best].label+'.</b><br>'+REC[best].text+
-  '<br><span style="opacity:.85">Aplicamos esse filtro no catálogo abaixo — é só escolher o tamanho e reservar (demo).</span>';
- box.classList.add('show');
- if(hasGsap&&!RM)gsap.from(box,{y:16,opacity:0,duration:.55,ease:'power3.out'});
- state.firm=best;setChip('f-firm',best);applyFilters(false);
- setTimeout(function(){document.getElementById('catalogo').scrollIntoView({behavior:RM?'auto':'smooth'})},RM?60:650);
-});
-
-/* ---------- firmness guide ---------- */
-var GUIDE=[
- [2,'Nuvem','Bem macio: abraça o corpo. Costuma agradar quem dorme de lado e gosta de sensação de afundar de leve.'],
- [4,'Acolhedor','Macio com um toque de suporte. Bom para quem alterna entre lado e costas.'],
- [6,'Equilíbrio','Médio: nem mole, nem duro. O ponto de partida mais seguro para a maioria das pessoas.'],
- [8,'Suporte','Firme: superfície estável. Costuma agradar quem dorme de costas ou de bruços.'],
- [10,'Base sólida','Bem firme: suporte máximo e pouquíssimo afundamento, para quem prefere cama dura.']
-];
-var range=document.getElementById('firmRange');
-function renderGuide(){
- var v=+range.value;
- document.getElementById('firmVal').textContent=v;
- var g=GUIDE.filter(function(x){return v<=x[0]})[0]||GUIDE[GUIDE.length-1];
- document.getElementById('firmReadout').innerHTML='<b>'+g[1]+'</b> · '+v+'/10<br>'+g[2]+
-  '<br><span style="color:var(--muted);font-size:13.5px">Escala ilustrativa da demonstração — na loja, o ideal é deitar e testar.</span>';
-}
-range.addEventListener('input',renderGuide);renderGuide();
-
-/* ---------- stock + cart + delivery ---------- */
-var SIZE_LABEL={solteiro:'Solteiro',casal:'Casal',queen:'Queen',king:'King'};
-var cart={}; /* key: nome|tamanho -> {name,size,qty,card} */
-function cardStock(card){return +card.dataset.stock;}
-function setCardStock(card,v){
- card.dataset.stock=v;
- var row=card.querySelector('.stockrow');
- row.querySelector('.stocktxt').innerHTML='Estoque demonstrativo: <b>'+v+'</b> un.'+(v===0?' — esgotado (demo)':v<=2?' — últimas unidades (demo)':'');
- row.querySelector('.stockbar i').style.width=Math.round(v/+card.dataset.initial*100)+'%';
- row.classList.toggle('low',v>0&&v<=2);
- row.classList.toggle('out',v===0);
- var btn=card.querySelector('.reserve');
- btn.disabled=v===0;
- btn.textContent=v===0?'Esgotado no estoque demo':'Reservar no pedido (demo)';
-}
-products.forEach(function(card){
- setCardStock(card,cardStock(card));
- card.querySelectorAll('.sizechip').forEach(function(ch){
-  ch.addEventListener('click',function(){
-   card.querySelectorAll('.sizechip').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false')});
-   ch.classList.add('on');ch.setAttribute('aria-pressed','true');
-  });
- });
- card.querySelector('.reserve').addEventListener('click',function(){
-  if(cardStock(card)<=0)return toast('Estoque demonstrativo esgotado neste exemplo');
-  var size=card.querySelector('.sizechip.on').dataset.size;
-  var key=card.dataset.name+'|'+size;
-  if(!cart[key])cart[key]={name:card.dataset.name,size:size,qty:0,card:card};
-  cart[key].qty++;
-  setCardStock(card,cardStock(card)-1);
-  renderCart(key);
-  toast(card.dataset.name+' ('+SIZE_LABEL[size]+') reservado no estoque demo');
- });
-});
-function totalStock(){return products.reduce(function(a,c){return a+cardStock(c)},0);}
-function renderCart(animateKey){
- var keys=Object.keys(cart).filter(function(k){return cart[k].qty>0});
- var box=document.getElementById('cart');
- if(!keys.length){
-  box.innerHTML='<div class="item"><span class="muted">Nenhum item ainda — reserve um colchão de exemplo no catálogo acima.</span></div>';
- }else{
-  box.innerHTML='';
-  keys.forEach(function(k){
-   var it=cart[k],row=document.createElement('div');row.className='item';
-   row.innerHTML='<span><b>'+esc(it.name)+' (exemplo)</b><span class="muted">Tamanho '+SIZE_LABEL[it.size]+' · reservado no estoque demo</span></span>'+
-    '<span class="qty"><button type="button" data-act="dec" data-key="'+esc(k)+'" aria-label="Diminuir quantidade">−</button><b>'+it.qty+'</b>'+
-    '<button type="button" data-act="inc" data-key="'+esc(k)+'" aria-label="Aumentar quantidade">+</button></span>';
-   box.appendChild(row);
-   if(animateKey===k&&hasGsap&&!RM)gsap.from(row,{x:-22,opacity:0,duration:.45,ease:'power2.out'});
-  });
- }
- var units=keys.reduce(function(a,k){return a+cart[k].qty},0);
- document.getElementById('sumItems').textContent=keys.length;
- document.getElementById('sumUnits').textContent=units;
- document.getElementById('sumStock').textContent=totalStock();
-}
-document.getElementById('cart').addEventListener('click',function(e){
- var b=e.target.closest('button[data-act]');if(!b)return;
- var it=cart[b.dataset.key];if(!it)return;
- if(b.dataset.act==='inc'){
-  if(cardStock(it.card)<=0)return toast('Sem mais unidades no estoque demonstrativo');
-  it.qty++;setCardStock(it.card,cardStock(it.card)-1);
- }else{
-  it.qty--;setCardStock(it.card,cardStock(it.card)+1);
-  if(it.qty<=0)delete cart[b.dataset.key];
- }
- renderCart();
-});
-
-/* delivery days: next 4 days */
-var dayBox=document.getElementById('del-day');
-for(var d=1;d<=4;d++){
- var dt=new Date();dt.setDate(dt.getDate()+d);
- var label=dt.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','');
- var full=dt.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
- var btn=document.createElement('button');
- btn.type='button';btn.className='chip'+(d===1?' on':'');btn.dataset.v=full;
- btn.setAttribute('aria-pressed',d===1?'true':'false');btn.textContent=label;
- dayBox.appendChild(btn);
-}
-chipGroup('del-day');chipGroup('del-slot');
-var orderSeq=0;
-document.getElementById('checkout').addEventListener('click',function(){
- var keys=Object.keys(cart).filter(function(k){return cart[k].qty>0});
- if(!keys.length)return toast('Reserve um colchão de exemplo primeiro');
- var units=keys.reduce(function(a,k){return a+cart[k].qty},0);
- var day=chipValue('del-day'),slot=chipValue('del-slot');
- var hood=document.getElementById('del-hood').value.trim();
- orderSeq++;
- var code='DEMO-'+String(2000+orderSeq);
- var lines=keys.map(function(k){var it=cart[k];return it.qty+'× '+it.name+' (exemplo, '+SIZE_LABEL[it.size]+')'}).join('<br>');
- var confirm=document.getElementById('confirm');
- var waText=encodeURIComponent('Olá! Quero informações de verdade sobre colchões na Dream Sleep.');
- confirm.innerHTML='<b class="code">Pedido simulado '+code+'</b><br>'+lines+
-  '<br>Entrega simulada: '+esc(day)+' · período da '+esc(slot.toLowerCase())+(hood?' · bairro '+esc(hood)+' (exemplo)':'')+
-  '<br><span style="opacity:.85">'+units+' unidade(s) reservada(s) no estoque demonstrativo. Isto é uma simulação — nenhum pedido real foi feito.</span><br>'+
-  '<a class="btn small" href="https://wa.me/5535997481665?text='+waText+'" target="_blank" rel="noopener">Comprar de verdade no WhatsApp</a>';
- confirm.classList.add('show');
- var tl=document.getElementById('timeline');tl.classList.add('show');
- var steps=tl.querySelectorAll('.tl-step');
- steps.forEach(function(s){s.classList.remove('done')});
- steps.forEach(function(s,i){
-   setTimeout(function(){s.classList.add('done')},RM?0:350*(i+1));
- });
- if(hasGsap&&!RM)gsap.from(confirm,{y:16,opacity:0,duration:.55,ease:'power3.out'});
- toast('Pedido simulado confirmado · entrega '+slot.toLowerCase());
- cart={};renderCart();
-});
-renderCart();
-applyFilters(false);
-})();
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=id=>`https://images.unsplash.com/${id}?q=80&w=1200&auto=format&fit=crop`;
+const SIZE={solteiro:"Solteiro",casal:"Casal",queen:"Queen",king:"King"};
+const FIRM={macio:"Macio",medio:"Médio",firme:"Firme"};
+const PRODS=[
+{ref:"Exemplo A",firm:"macio",name:"Colchão Nuvem",desc:"Toque macio que abraça, para quem dorme de lado.",sizes:["solteiro","casal","queen"],stock:5,img:"photo-1631049307264-da0ec9d70304"},
+{ref:"Exemplo B",firm:"macio",name:"Colchão Abraço",desc:"Camada superior acolhedora e sensação de nuvem.",sizes:["casal","queen","king"],stock:3,img:"photo-1505693416388-ac5ce068fe85"},
+{ref:"Exemplo C",firm:"medio",name:"Colchão Equilíbrio",desc:"Nem mole, nem duro: o meio-termo para a maioria.",sizes:["solteiro","casal","queen","king"],stock:6,img:"photo-1522771739844-6a9f6d5f14af"},
+{ref:"Exemplo D",firm:"firme",name:"Colchão Suporte",desc:"Base firme para quem prefere dormir de costas.",sizes:["casal","queen"],stock:4,img:"photo-1540518614846-7eded433c457"},
+{ref:"Exemplo E",firm:"firme",name:"Colchão Postura",desc:"Suporte firme e superfície estável noite toda.",sizes:["solteiro","casal"],stock:2,img:"photo-1616594039964-ae9021a400a0"},
+{ref:"Exemplo F",firm:"medio",name:"Colchão Sonho",desc:"Conforto médio em tamanho grande, para espalhar.",sizes:["queen","king"],stock:3,img:"photo-1590490360182-c33d57733427"},
+{ref:"Exemplo G",firm:"macio",name:"Colchão Brisa",desc:"Macio e leve, ótimo para quartos de hóspedes.",sizes:["solteiro","casal"],stock:7,img:"photo-1541781774459-bb2af2f05b55"},
+{ref:"Exemplo H",firm:"firme",name:"Colchão Base",desc:"Firmeza máxima da linha demonstrativa.",sizes:["queen","king"],stock:1,img:"photo-1566665797739-1674de7a421a"}];
+const state={firm:"all",size:"all"};const cart={};const chosenSize={};
+PRODS.forEach(p=>chosenSize[p.ref]=p.sizes[0]);
+function chipGroup(el,opts,get,set){el.innerHTML="";opts.forEach(([v,l])=>{const b=document.createElement("button");
+b.className="chip";b.textContent=l;b.setAttribute("aria-pressed",get()===v);
+b.onclick=()=>{set(v);chipGroup(el,opts,get,set);renderCatalog()};el.append(b);});}
+function renderFilters(){
+chipGroup($("#f-firm"),[["all","Todas"],["macio","Macio"],["medio","Médio"],["firme","Firme"]],()=>state.firm,v=>state.firm=v);
+chipGroup($("#f-size"),[["all","Todos"],...Object.entries(SIZE)],()=>state.size,v=>state.size=v);}
+function renderCatalog(){
+const list=PRODS.filter(p=>(state.firm==="all"||p.firm===state.firm)&&(state.size==="all"||p.sizes.includes(state.size)));
+$("#resultCount").textContent=list.length+(list.length===1?" colchão de exemplo":" colchões de exemplo");
+$("#empty").hidden=list.length>0;
+const c=$("#catalog");c.innerHTML="";
+list.forEach(p=>{const a=document.createElement("article");a.className="prod";
+a.innerHTML=`<figure><img loading="lazy" src="${U(p.img)}" alt="${p.name}, foto ilustrativa">
+<figcaption>Foto ilustrativa · Unsplash — não é o produto real</figcaption></figure>
+<div><span class="firm">${p.ref} · ${FIRM[p.firm]}</span>
+<h3>${p.name} <i>(exemplo)</i></h3><p>${p.desc}</p>
+<span class="lab">Tamanho (demo)</span><div class="chips"></div>
+<p class="stock${p.stock?"":" out"}">${p.stock?`Estoque demonstrativo: <b>${p.stock}</b> un.`:"Estoque demonstrativo esgotado neste exemplo."}</p>
+<p class="price">Preço: consultar na loja<small>Produto demonstrativo — sem preço real.</small></p>
+<button class="reserve" ${p.stock?"":"disabled"}>${p.stock?"Reservar no pedido (demo)":"Sem estoque na simulação"}</button></div>`;
+const chips=a.querySelector(".chips");
+p.sizes.forEach(s=>{const b=document.createElement("button");b.className="chip";b.textContent=SIZE[s];
+b.setAttribute("aria-pressed",chosenSize[p.ref]===s);
+b.onclick=()=>{chosenSize[p.ref]=s;[...chips.children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===SIZE[s]));};
+chips.append(b);});
+a.querySelector(".reserve").onclick=e=>{if(p.stock<1)return;p.stock--;
+const key=p.ref+"|"+chosenSize[p.ref];
+cart[key]=cart[key]||{prod:p,size:chosenSize[p.ref],qty:0};cart[key].qty++;
+e.target.textContent="Reservado ✓";renderCatalog();renderCart();
+setTimeout(()=>{const btn=[...document.querySelectorAll(".reserve")].find(x=>x.textContent==="Reservado ✓");
+if(btn&&!btn.disabled)btn.textContent="Reservar no pedido (demo)";},1600);};
+c.append(a);});
+if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+gsap.from("#catalog .prod",{y:30,opacity:0,duration:.7,stagger:.05,ease:"power3.out",overwrite:true});}
+function resetFilters(){state.firm="all";state.size="all";renderFilters();renderCatalog();}
+$("#resetFilters").onclick=resetFilters;$("#emptyReset").onclick=resetFilters;
+function renderCart(){const entries=Object.values(cart);const box=$("#cart");box.innerHTML="";
+if(!entries.length)box.innerHTML="<p style='color:var(--mut)'>Nenhum item ainda — reserve um colchão de exemplo no catálogo acima.</p>";
+entries.forEach(it=>{const d=document.createElement("div");d.className="cart-line";
+const s=document.createElement("span");s.innerHTML=`<b>${it.prod.name}</b> · ${SIZE[it.size]}<small>${it.prod.ref} · ${FIRM[it.prod.firm]} · × ${it.qty} (demo)</small>`;
+const b=document.createElement("button");b.textContent="Remover";
+b.onclick=()=>{it.prod.stock+=it.qty;delete cart[it.prod.ref+"|"+it.size];renderCatalog();renderCart();};
+d.append(s,b);box.append(d);});
+$("#sumItems").textContent=entries.length;
+$("#sumUnits").textContent=entries.reduce((n,i)=>n+i.qty,0);
+$("#sumStock").textContent=PRODS.reduce((n,p)=>n+p.stock,0);}
+/* quiz */
+let qPos=null,qSens=null;
+function quizGroup(el,opts,set){opts.forEach(([v,l])=>{const b=document.createElement("button");
+b.className="opt";b.setAttribute("aria-pressed","false");
+b.innerHTML=`<span>${l}</span><span class="ring"></span>`;
+b.onclick=()=>{set(v);[...el.children].forEach(x=>x.setAttribute("aria-pressed",x===b));};
+el.append(b);});}
+quizGroup($("#quiz-pos"),[["lado","De lado"],["costas","De costas"],["brucos","De bruços"],["mexe","Me mexo muito"]],v=>qPos=v);
+quizGroup($("#quiz-sens"),[["macio","Um abraço macio"],["medio","Equilíbrio"],["firme","Suporte firme"]],v=>qSens=v);
+const REC={macio:"Você tende a gostar de um colchão <b>macio</b>: ele abraça ombros e quadris e alivia pontos de pressão.",
+medio:"Você tende a gostar de um colchão <b>médio</b>: equilíbrio entre acolhimento e suporte para mudar de posição.",
+firme:"Você tende a gostar de um colchão <b>firme</b>: suporte estável que mantém a coluna alinhada a noite toda."};
+$("#quizGo").onclick=()=>{
+if(!qPos||!qSens){$("#quizResult").textContent="Responda as duas perguntas para ver a recomendação da demonstração.";return}
+const score={macio:0,medio:0,firme:0};
+score[{lado:"macio",costas:"firme",brucos:"medio",mexe:"medio"}[qPos]]++;
+score[qSens]+=2;
+const best=Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0];
+state.firm=best;renderFilters();renderCatalog();
+$("#quizResult").innerHTML=REC[best]+" Já filtramos o catálogo abaixo para você comparar os exemplos.";
+document.querySelector("#catalogo").scrollIntoView({behavior:"smooth"});};
+/* escala */
+const GUIDE=[[2,"Nuvem","Bem macio: abraça o corpo. Costuma agradar quem dorme de lado e gosta de sensação de afundar de leve."],
+[4,"Acolhedor","Macio com um toque de suporte. Bom para quem alterna entre lado e costas."],
+[6,"Equilíbrio","Médio: nem mole, nem duro. O ponto de partida mais seguro para a maioria das pessoas."],
+[8,"Suporte","Firme: superfície estável. Costuma agradar quem dorme de costas ou de bruços."],
+[10,"Base sólida","Bem firme: suporte máximo e pouquíssimo afundamento, para quem prefere cama dura."]];
+function scale(){const v=+$("#firmRange").value;$("#firmVal").textContent=v;
+const g=GUIDE.find(x=>v<=x[0]);$("#firmReadout").textContent=g[1];$("#firmText").textContent=g[2];}
+$("#firmRange").addEventListener("input",scale);scale();
+/* entrega */
+let slot="Manhã";
+["Manhã","Tarde","Noite"].forEach(s=>{const b=document.createElement("button");
+b.type="button";b.className="chip";b.textContent=s;b.setAttribute("aria-pressed",s===slot);
+b.onclick=()=>{slot=s;$$("#del-slot .chip").forEach(c=>c.setAttribute("aria-pressed",c.textContent===s));};
+$("#del-slot").append(b);});
+{const d=new Date();d.setDate(d.getDate()+1);$("#del-day").min=d.toISOString().slice(0,10);$("#del-day").value=d.toISOString().slice(0,10);}
+$("#delForm").addEventListener("submit",e=>{e.preventDefault();
+const entries=Object.values(cart);
+if(!entries.length){$("#confirm").textContent="Reserve um colchão de exemplo no catálogo para confirmar a simulação.";return}
+const date=$("#del-day").value?new Date($("#del-day").value+"T12:00").toLocaleDateString("pt-BR"):"data a combinar";
+const hood=$("#del-hood").value.trim();
+$("#confirm").textContent=`Pedido simulado confirmado: ${entries.reduce((n,i)=>n+i.qty,0)} unidade(s), entrega ${date} (${slot.toLowerCase()})${hood?" em "+hood:""}. Nenhum pedido real foi feito.`;
+const steps=$$("#timeline div");steps.forEach(s=>s.classList.remove("on"));
+steps.forEach((s,i)=>setTimeout(()=>s.classList.add("on"),i*650));});
+renderFilters();renderCatalog();renderCart();
+/* estrelas */
+{const cv=$("#stars"),ctx=cv.getContext("2d");
+function draw(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;ctx.clearRect(0,0,cv.width,cv.height);
+for(let i=0;i<110;i++){ctx.globalAlpha=.25+Math.random()*.75;ctx.fillStyle="#f3ecdd";
+ctx.beginPath();ctx.arc(Math.random()*cv.width,Math.random()*cv.height,Math.random()*1.4+.3,0,7);ctx.fill();}}
+draw();addEventListener("resize",draw);}
+if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+gsap.registerPlugin(ScrollTrigger);
+gsap.from("h1",{y:56,opacity:0,duration:1.2,ease:"power3.out"});
+gsap.to(".moon",{y:70,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+gsap.to(".hero-photo img",{yPercent:-9,ease:"none",scrollTrigger:{trigger:".hero-photo",start:"top bottom",end:"bottom top",scrub:true}});
+const w=document.querySelector(".words div");w.parentNode.append(w.cloneNode(true));
+gsap.to(".words div",{xPercent:-100,duration:26,ease:"none",repeat:-1});
+$$("section .sec-head, .opt, .scale-read").forEach(el=>
+gsap.from(el,{y:36,opacity:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%"}}));}
+</script></body></html>

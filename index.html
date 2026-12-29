@@ -1,648 +1,468 @@
-<!doctype html>
-<html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yang Tech — Sites que prendem a atenção</title>
-<meta name="description" content="Conceitos premium de sites para clínicas. Veja pronto antes de pagar.">
-<meta name="theme-color" content="#050505">
+<meta name="description" content="Conceito completo do site da sua clínica antes de pagar qualquer coisa: 7 propostas navegáveis, pacotes com preço claro e WhatsApp em tudo. Yang Tech, Poços de Caldas / São João da Boa Vista.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316130e'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-style='italic' fill='%23f4efe6' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" fetchpriority="high" imagesrcset="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=960&q=75&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1440&q=80&auto=format&fit=crop 1440w, https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1920&q=80&auto=format&fit=crop 1920w" imagesizes="100vw">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,900;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050505;--ink:#f2ede1;--muted:#a49d8f;--line:rgba(242,237,225,.16);--gold:#c8a15c;--acid:#c5ff32;--pad:clamp(20px,4.5vw,72px)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
-a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-::selection{background:var(--acid);color:#000}
-.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
-@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
-#progress{position:fixed;top:0;left:0;height:2px;background:var(--acid);width:0;z-index:120}
-header{position:fixed;inset:0 0 auto;z-index:100;mix-blend-mode:difference}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad)}
-.brand{font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.34em}.brand i{color:var(--acid);font-style:normal}
-.nav nav{display:flex;gap:34px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
-.nav nav a{opacity:.75}.nav nav a:hover{opacity:1;color:var(--acid)}
-.nav .cta{border:1px solid var(--ink);border-radius:99px;padding:11px 20px;opacity:1}
-.menu{display:none;background:none;border:0;color:var(--ink);font-size:24px;cursor:pointer;min-width:48px;min-height:48px}
-.mnav{position:fixed;inset:0;z-index:99;background:rgba(5,5,5,.97);backdrop-filter:blur(16px);display:none;flex-direction:column;justify-content:center;padding:0 var(--pad);gap:8px}
-.mnav.open{display:flex}.mnav a{font-size:clamp(38px,11vw,58px);font-weight:830;letter-spacing:-.04em;text-transform:uppercase;line-height:1.15}
-.mnav a:hover{color:var(--acid)}
-.shell{width:min(1500px,100%);margin:auto;padding:0 var(--pad)}
-.kicker{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.kicker::before{content:"— "}
-.serif{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;text-transform:none}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:16px 30px;border-radius:99px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;transition:.35s cubic-bezier(.22,1,.36,1)}
-.btn.solid{background:var(--ink);color:#050505}.btn.solid:hover{background:var(--acid);transform:translateY(-3px)}
-.btn.line{border:1px solid rgba(242,237,225,.4)}.btn.line:hover{border-color:var(--acid);color:var(--acid);transform:translateY(-3px)}
-/* HERO */
-/* interactive hero */
-.hero{perspective:1200px}
-#glow{position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(197,255,50,.16),rgba(200,161,92,.10) 38%,transparent 68%);filter:blur(10px);transform:translate(-50%,-50%);left:72%;top:38%;transition:opacity .4s}
-.hero-orb{position:absolute;border:1px solid rgba(242,237,225,.22);border-radius:50%;pointer-events:none;z-index:1;animation:orbFloat 9s ease-in-out infinite}
-.orb1{width:340px;height:340px;right:6%;top:12%}.orb2{width:150px;height:150px;right:24%;top:52%;border-color:rgba(197,255,50,.35);animation-delay:-4s}
-@keyframes orbFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(8deg)}}
-.floats{position:absolute;right:clamp(18px,4vw,64px);top:19%;z-index:3;width:min(300px,26vw);display:grid;gap:16px}
-.fcard{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(242,237,225,.28);background:rgba(10,10,9,.55);backdrop-filter:blur(14px);box-shadow:0 30px 70px rgba(0,0,0,.55);transform-style:preserve-3d;will-change:transform;transition:border-color .3s}
-.fcard:hover{border-color:var(--acid)}
-.fcard img{height:118px;width:100%;object-fit:cover;filter:saturate(.9)}
-.fcard span{display:flex;justify-content:space-between;padding:12px 15px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}
-.fcard span b{color:var(--acid)}
-.fcard:nth-child(2){margin-left:52px}.fcard:nth-child(3){margin-left:18px}
-.rot{display:inline-block;min-width:9ch;color:var(--acid);font-weight:800}
-.scrollcue{position:absolute;left:var(--pad);bottom:96px;z-index:3;display:flex;align-items:center;gap:12px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.scrollcue i{display:block;width:1px;height:52px;background:linear-gradient(var(--acid),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes cue{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
-.btn.magnetic{will-change:transform}
-@media(max-width:1180px){.floats{display:none}.scrollcue{display:none}}
-@media(prefers-reduced-motion:reduce){.hero-orb,.scrollcue i{animation:none}#glow{display:none}}
-
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.hero-bg{position:absolute;inset:0}.hero-bg img{width:100%;height:115%;object-fit:cover;object-position:72% 20%;filter:saturate(.82) contrast(1.05)}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.78) 42%,rgba(5,5,5,.18) 78%,rgba(5,5,5,.35)),linear-gradient(0deg,var(--bg) 2%,transparent 42%),linear-gradient(180deg,rgba(5,5,5,.55),transparent 30%)}
-.hero-in{position:relative;z-index:2;padding:150px var(--pad) 0;width:min(1500px,100%);margin:auto}
-.hero h1{font-size:clamp(58px,10.5vw,168px);line-height:.88;letter-spacing:-.045em;font-weight:850;text-transform:uppercase;margin:26px 0 30px}
-.hero h1 .row{display:block;overflow:hidden}.hero h1 .row span{display:inline-block}
-.hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.hero h1 .serif{color:var(--gold);font-size:.92em}
-.hero-sub{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--line);padding:28px 0 34px}
-.hero-sub p{max-width:520px;font-size:clamp(16px,1.7vw,20px);color:#d9d3c4}.hero-sub p strong{color:#fff}
-.hero-sub .ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero-meta{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:14px 48px;padding:18px var(--pad);border-top:1px solid var(--line);font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:rgba(5,5,5,.55);backdrop-filter:blur(12px)}
-.hero-meta b{color:var(--acid);font-weight:700}
-.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:20px 0;background:#080807}
-.marquee-track{display:inline-flex;gap:0;animation:mq 30s linear infinite;font-size:clamp(28px,4vw,54px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase}
-.marquee-track span{padding-right:44px}.marquee-track .serif{color:var(--gold)}.marquee-track i{color:var(--acid);font-style:normal}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:clamp(90px,13vw,180px) 0}
-h2{font-size:clamp(44px,7vw,104px);line-height:.94;letter-spacing:-.04em;font-weight:830;text-transform:uppercase;margin:24px 0 26px}
-h2 .serif{color:var(--gold)}
-.lead{color:var(--muted);font-size:clamp(16px,1.8vw,20px);max-width:640px}
-.manifesto p.big{font-size:clamp(30px,4.6vw,66px);line-height:1.12;letter-spacing:-.03em;font-weight:650;max-width:1180px}
-.manifesto p.big .dim{color:#57534a}.manifesto p.big .serif{color:var(--gold)}
-/* CONCEPTS asymmetric */
-.concepts{background:#080807;border-block:1px solid var(--line)}
-.cgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,44px);margin-top:70px}
-.case{position:relative;display:block}
-.case .ph{position:relative;overflow:hidden;border-radius:4px;background:#111}
-.case .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:transform 1s cubic-bezier(.22,1,.36,1),filter .6s}
-.case:hover .ph img{transform:scale(1.045);filter:saturate(1.05)}
-.case .badge{position:absolute;top:16px;left:16px;z-index:2;background:rgba(5,5,5,.72);backdrop-filter:blur(10px);border:1px solid rgba(242,237,225,.35);border-radius:99px;padding:8px 14px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}
-.case .badge b{color:var(--acid)}
-.case .meta{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:20px 2px 0;border-top:0}
-.case .no{font:700 11px ui-monospace,Menlo,monospace;color:var(--gold);letter-spacing:.2em}
-.case h3{font-size:clamp(26px,3vw,42px);letter-spacing:-.03em;line-height:1.02;margin:6px 0 8px}
-.case p{color:var(--muted);font-size:15px;max-width:480px}
-.case .go{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--acid)}
-.c1{grid-column:1/8}.c1 .ph{aspect-ratio:16/10}
-.c2{grid-column:8/13;margin-top:120px}.c2 .ph{aspect-ratio:4/5}
-.c3{grid-column:1/6}.c3 .ph{aspect-ratio:4/5}
-.c4{grid-column:6/13;margin-top:90px}.c4 .ph{aspect-ratio:16/10}
-.c5{grid-column:1/8}.c5 .ph{aspect-ratio:16/10}
-.c6{grid-column:8/13;margin-top:110px}.c6 .ph{aspect-ratio:4/5}
-.c7{grid-column:3/11}.c7 .ph{aspect-ratio:21/10}
-.note{margin-top:70px;border:1px solid var(--line);border-radius:4px;padding:26px 30px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
-.note strong{color:var(--ink)}.note a{color:var(--acid)}
-/* services rows */
-.rows{margin-top:60px;border-top:1px solid var(--line)}
-.row-item{display:grid;grid-template-columns:90px 1fr 1.1fr 60px;gap:28px;align-items:center;padding:38px 8px;border-bottom:1px solid var(--line);transition:.35s}
-.row-item:hover{background:rgba(242,237,225,.035);padding-left:22px}
-.row-item .n{font:700 12px ui-monospace,Menlo,monospace;color:var(--gold);letter-spacing:.2em}
-.row-item h3{font-size:clamp(28px,3.6vw,52px);letter-spacing:-.035em;line-height:1;text-transform:uppercase}
-.row-item p{color:var(--muted);font-size:15.5px;max-width:520px}
-.row-item .arr{font-size:30px;color:var(--acid);text-align:right}
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border:1px solid var(--line)}
-.step{padding:36px 30px 44px;border-right:1px solid var(--line)}.step:last-child{border-right:0}
-.step .n{font-size:64px;font-weight:850;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--gold);line-height:1}
-.step h3{font-size:21px;margin:26px 0 10px}.step p{color:var(--muted);font-size:14.5px}
-/* packages */
-.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px;align-items:stretch}
-.pack{border:1px solid var(--line);border-radius:6px;padding:40px 34px;display:flex;flex-direction:column;background:#0a0a09}
-.pack.hot{background:var(--ink);color:#0a0a08;border-color:var(--ink);transform:translateY(-16px)}
-.pack .tag{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-.pack.hot .tag{color:#7a5a1e}
-.pack .price{font-size:clamp(38px,4vw,56px);font-weight:850;letter-spacing:-.04em;margin:22px 0 6px;line-height:1}
-.pack .price small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-family:ui-monospace,Menlo,monospace;margin-bottom:10px}
-.pack.hot .price small{color:#6b665a}
-.pack .for{color:var(--muted);margin-bottom:28px}.pack.hot .for{color:#55503f}
-.pack ul{list-style:none;display:grid;gap:13px;flex:1;margin-bottom:36px;font-size:15px}
-.pack li{padding-left:26px;position:relative}.pack li::before{content:"→";position:absolute;left:0;color:var(--acid);font-weight:800}
-.pack.hot li::before{color:#7a5a1e}
-.pack .btn{justify-content:center}.pack.hot .btn.solid{background:#0a0a08;color:var(--ink)}
-.fine{margin-top:24px;color:var(--muted);font-size:14px}
-/* faq final footer */
-.faq{max-width:920px;margin-top:50px}
-details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;padding:28px 4px;font-size:clamp(18px,2.2vw,24px);font-weight:650;letter-spacing:-.02em;min-height:44px}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--gold);font-size:28px;line-height:1}
-details[open] summary::after{content:"–"}details p{color:var(--muted);padding:0 4px 30px;max-width:740px;font-size:16px}
-.final{position:relative;overflow:hidden;text-align:left;border-top:1px solid var(--line)}
-.final-bg{position:absolute;inset:0}.final-bg img{width:100%;height:120%;object-fit:cover;object-position:center 25%;opacity:.5;filter:saturate(.7)}
-.final-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.96),rgba(5,5,5,.55)),linear-gradient(0deg,var(--bg),transparent 50%)}
-.final .shell{position:relative;z-index:2}
-.final h2{font-size:clamp(52px,9vw,136px)}
-footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:13.5px}
-.foot{display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between}.foot a:hover{color:var(--acid)}
-.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:95;background:var(--acid);color:#0a0f00;border-radius:99px;padding:17px 26px;font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 18px 44px rgba(0,0,0,.55);transition:.3s}
-.wa:hover{transform:translateY(-3px)}
-.reveal{opacity:0;transform:translateY(36px)}
-.no-js .reveal,.reduced .reveal{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.marquee-track,.grain{animation:none}html{scroll-behavior:auto}}
-@media(max-width:980px){
- .nav nav{display:none}.menu{display:block}
- .cgrid{grid-template-columns:1fr}.case{grid-column:1/-1!important;margin-top:0!important}
- .c1 .ph,.c4 .ph,.c5 .ph,.c7 .ph{aspect-ratio:4/3}.c2 .ph,.c3 .ph,.c6 .ph{aspect-ratio:4/3}
- .row-item{grid-template-columns:52px 1fr;gap:14px}.row-item p{grid-column:2}.row-item .arr{display:none}
- .steps{grid-template-columns:1fr 1fr}.step{border-bottom:1px solid var(--line)}
- .packs{grid-template-columns:1fr}.pack.hot{transform:none}
- .hero-bg img{object-position:62% 15%}
+:root{--paper:#f4efe6;--paper2:#ece4d4;--ink:#16130e;--red:#d9481f;--olive:#565e33;--mut:#5c5546}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+::selection{background:var(--red);color:var(--paper)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.mono{font-family:"Space Mono",monospace}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+#progress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:80}
+header{border-bottom:3px solid var(--ink);position:relative;z-index:50;background:var(--paper)}
+.mast{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0 12px}
+.logo{font-weight:900;letter-spacing:-.03em;font-size:26px;text-decoration:none;line-height:1}
+.logo i{font-family:Fraunces,serif;font-style:italic;font-weight:600;color:var(--red)}
+.logo small{display:block;font-family:"Space Mono",monospace;font-weight:400;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+nav.main{display:none;gap:26px;font-family:"Space Mono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+nav.main a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+nav.main a:hover{border-color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:14px 22px;border:2px solid var(--ink);font-size:15px;transition:transform .25s,background .25s,color .25s}
+.btn:hover{background:var(--red);border-color:var(--red);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--red)}
+#menuBtn{background:none;border:2px solid var(--ink);width:46px;height:46px;font-size:20px;cursor:pointer}
+#mnav{display:none;border-top:1px solid var(--ink);padding:10px 0 18px}
+#mnav.open{display:block}
+#mnav a{display:block;padding:12px 2px;font-family:Fraunces,serif;font-size:28px;text-decoration:none;border-bottom:1px dotted #b7ad97}
+.dateline{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);padding:7px 0;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hero{padding:44px 0 0;position:relative}
+.kicker{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:38px;height:2px;background:var(--red)}
+h1{font-size:clamp(52px,14.5vw,168px);line-height:.92;letter-spacing:-.035em;font-weight:900;margin:18px 0 8px}
+h1 .row{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .row>span{display:inline-block;will-change:transform}
+h1 .prendem{color:var(--red);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+h1 .atencao{font-family:Fraunces,serif;font-style:italic;font-weight:600;letter-spacing:-.02em;margin-left:.55em}
+.hero-grid{display:grid;gap:34px;margin-top:30px}
+.lede{font-size:clamp(19px,2.4vw,24px);line-height:1.45;max-width:34ch}
+.lede b{background:linear-gradient(transparent 62%,#f2c14e 62%);font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.hero-note{font-family:"Space Mono",monospace;font-size:12px;color:var(--mut);margin-top:16px;letter-spacing:.04em}
+.hero-photos{position:relative;min-height:340px}
+.ph{position:absolute;overflow:hidden;border:2px solid var(--ink)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.05)}
+.ph figcaption{position:absolute;left:0;bottom:0;background:var(--paper);border-top:2px solid var(--ink);border-right:2px solid var(--ink);font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px}
+.ph.a{width:78%;aspect-ratio:4/3;right:0;top:0;box-shadow:10px 10px 0 var(--olive)}
+.ph.b{width:52%;aspect-ratio:3/4;left:0;bottom:0;box-shadow:-8px 8px 0 var(--red)}
+.stamp{position:absolute;z-index:3;right:6%;bottom:16%;width:118px;height:118px;border:3px double var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-12deg);background:rgba(244,239,230,.85);padding:12px}
+.marquee{margin-top:56px;border-block:3px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;padding:12px 0}
+.mq-track{display:flex;width:max-content;will-change:transform}
+.mq-track span{font-family:Fraunces,serif;font-style:italic;font-size:24px;padding:0 18px;white-space:nowrap}
+.mq-track b{color:var(--red);font-family:Archivo,sans-serif;font-style:normal}
+section{padding:76px 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;border-top:3px solid var(--ink);padding-top:16px;margin-bottom:40px;flex-wrap:wrap}
+.sec-no{font-family:"Space Mono",monospace;color:var(--red);font-weight:700}
+h2{font-size:clamp(38px,7vw,76px);line-height:.98;letter-spacing:-.03em;font-weight:900}
+h2 em{font-family:Fraunces,serif;font-style:italic;font-weight:600}
+.sec-sub{max-width:52ch;color:var(--mut);margin-left:auto}
+.manifesto{padding:64px 0 8px}
+.manifesto p.big{font-family:Fraunces,serif;font-size:clamp(28px,5.2vw,54px);line-height:1.18;max-width:20ch;margin-left:8%}
+.manifesto .dim{color:#9a917c}
+.manifesto .hl{color:var(--red);font-style:italic}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--ink);margin-top:56px}
+.fact{padding:22px 18px 22px 0;border-bottom:1px solid #c9bfa8}
+.fact b{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-.03em;display:block;line-height:1}
+.fact span{font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters button{font-family:"Space Mono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;background:transparent;border:2px solid var(--ink);padding:9px 16px;cursor:pointer;transition:.2s}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.filters button:hover{border-color:var(--red);color:var(--red)}
+.filters button[aria-pressed="true"]:hover{color:var(--paper)}
+.count{font-family:"Space Mono",monospace;font-size:12px;color:var(--mut);margin-bottom:30px}
+.case{display:grid;gap:18px;padding:38px 0;border-top:2px solid var(--ink);position:relative}
+.case .imgbox{overflow:hidden;border:2px solid var(--ink);position:relative;display:block}
+.case .imgbox img{width:100%;height:100%;object-fit:cover;filter:saturate(.8);transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.case:hover .imgbox img{transform:scale(1.06)}
+.case .tag{position:absolute;top:12px;left:-2px;background:var(--red);color:#fff;font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px}
+.case .cap{position:absolute;right:0;bottom:0;background:var(--paper);font-family:"Space Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+.case .no{font-family:"Space Mono",monospace;color:var(--red);font-weight:700;font-size:14px}
+.case h3{font-size:clamp(34px,6vw,58px);line-height:1;letter-spacing:-.03em;font-weight:900;margin:6px 0}
+.case h3 em{font-family:Fraunces,serif;font-style:italic;font-weight:600}
+.case .where{font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.case p{max-width:46ch;margin-top:12px;color:#3d382c}
+.case .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+.case .open{font-weight:900;font-size:18px;border-bottom:3px solid var(--red);padding-bottom:2px;text-decoration:none}
+.case .wa{font-family:"Space Mono",monospace;font-size:13px;text-decoration:none;border:2px solid var(--olive);color:var(--olive);padding:9px 14px;font-weight:700}
+.case .wa:hover{background:var(--olive);color:var(--paper)}
+.transp{border:2px dashed var(--olive);padding:20px 22px;margin-top:10px;font-size:15px;background:var(--paper2)}
+.transp b{color:var(--olive)}
+.ledger{border-top:3px solid var(--ink)}
+.led{display:grid;grid-template-columns:64px 1fr;gap:8px 18px;padding:30px 0;border-bottom:1px solid #c9bfa8;position:relative;transition:background .3s,padding-left .3s}
+.led:hover{background:var(--paper2);padding-left:14px}
+.led .n{font-family:Fraunces,serif;font-style:italic;font-size:34px;color:var(--red);line-height:1}
+.led h3{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;line-height:1.05}
+.led p{color:#3d382c;max-width:58ch;grid-column:2}
+.led .arrow{position:absolute;right:4px;top:30px;font-size:26px;transition:transform .3s}
+.led:hover .arrow{transform:translate(4px,-4px);color:var(--red)}
+.steps{display:grid;border-left:3px solid var(--ink);margin-left:8px}
+.step{padding:8px 0 42px 30px;position:relative}
+.step::before{content:"";position:absolute;left:-11px;top:14px;width:19px;height:19px;background:var(--paper);border:3px solid var(--red);border-radius:50%}
+.step .n{font-family:"Space Mono",monospace;color:var(--red);font-weight:700}
+.step h3{font-family:Fraunces,serif;font-size:clamp(28px,4.5vw,42px);font-weight:600;line-height:1.05;margin:4px 0 8px}
+.step p{color:#3d382c;max-width:48ch}
+.packs{display:grid;gap:26px}
+.pack{border:3px solid var(--ink);padding:32px 28px;background:var(--paper);position:relative}
+.pack .pname{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.16em;font-size:13px}
+.pack .price{font-size:clamp(44px,8vw,68px);font-weight:900;letter-spacing:-.035em;line-height:1;margin:14px 0 4px}
+.pack .price small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--mut);display:block;font-family:"Space Mono",monospace}
+.pack .pitch{font-family:Fraunces,serif;font-style:italic;font-size:21px;margin-bottom:20px}
+.pack ul{list-style:none;border-top:1px solid #c9bfa8}
+.pack li{padding:11px 0 11px 26px;border-bottom:1px dotted #c9bfa8;position:relative}
+.pack li::before{content:"—";position:absolute;left:0;color:var(--red);font-weight:900}
+.pack .btn{margin-top:26px;width:100%;justify-content:center}
+.pack.pro{background:var(--ink);color:var(--paper);box-shadow:12px 12px 0 var(--red)}
+.pack.pro li{border-color:#3a352a}.pack.pro ul{border-color:#3a352a}
+.pack.pro .price small{color:#b7ad97}
+.pack .flag{position:absolute;top:-16px;right:22px;background:var(--red);color:#fff;font-family:"Space Mono",monospace;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;transform:rotate(2deg)}
+.calc{margin-top:44px;border:3px solid var(--ink);background:var(--paper2);padding:30px 28px;display:grid;gap:24px}
+.calc h3{font-family:Fraunces,serif;font-size:clamp(28px,4.5vw,40px);font-weight:600;line-height:1.05}
+.calc .opts{display:flex;flex-wrap:wrap;gap:10px}
+.calc .opts button{font-family:"Space Mono",monospace;border:2px solid var(--ink);background:transparent;padding:11px 16px;cursor:pointer;font-size:14px}
+.calc .opts button[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
+.calc .total{font-size:clamp(38px,7vw,60px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.calc .total small{display:block;font-family:"Space Mono",monospace;font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.pack-note{font-family:"Space Mono",monospace;font-size:13px;color:var(--mut);margin-top:22px}
+.faq{border-top:3px solid var(--ink)}
+.qa{border-bottom:1px solid #c9bfa8}
+.qa button{width:100%;background:none;border:0;cursor:pointer;text-align:left;display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:26px 2px;font-family:Fraunces,serif;font-size:clamp(22px,3.6vw,32px);font-weight:600;color:var(--ink)}
+.qa button .plus{font-family:Archivo,sans-serif;color:var(--red);font-weight:900;transition:transform .35s;flex:none}
+.qa.open button .plus{transform:rotate(45deg)}
+.qa .ans{overflow:hidden;height:0}
+.qa .ans p{padding:0 2px 28px;max-width:62ch;color:#3d382c}
+.final{background:var(--red);color:#fff;padding:84px 0 110px;position:relative;overflow:hidden}
+.final h2{font-size:clamp(46px,10vw,120px)}
+.final h2 em{color:var(--ink)}
+.final p{max-width:46ch;font-size:20px;margin:24px 0 34px}
+.final .btn{background:var(--ink);border-color:var(--ink);color:var(--paper);font-size:18px;padding:18px 30px}
+.final .btn:hover{background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.final .mail{color:#fff;font-family:"Space Mono",monospace;margin-left:18px}
+footer{background:var(--ink);color:var(--paper);padding:52px 0 130px}
+.foot{display:grid;gap:28px}
+.foot .big{font-size:clamp(40px,8vw,84px);font-weight:900;letter-spacing:-.03em;line-height:.95}
+.foot .big i{font-family:Fraunces,serif;font-style:italic;color:var(--red);font-weight:600}
+.foot a{color:var(--paper)}
+.foot .cols{display:flex;flex-wrap:wrap;gap:14px 34px;font-family:"Space Mono",monospace;font-size:13px}
+.foot .legal{color:#9a917c;font-size:13px;border-top:1px solid #3a352a;padding-top:20px}
+.sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:var(--ink);color:var(--paper);border:2px solid var(--paper);box-shadow:0 14px 40px rgba(22,19,14,.45);display:flex;align-items:center;gap:14px;padding:12px 14px;transform:translateY(140%)}
+.sale .txt{flex:1;min-width:0}
+.sale .txt b{display:block;font-family:Fraunces,serif;font-style:italic;font-size:19px;line-height:1.1}
+.sale .txt span{font-family:"Space Mono",monospace;font-size:11px;color:#b7ad97;letter-spacing:.05em}
+.sale a{background:#25d366;color:#0b2e18;font-weight:900;text-decoration:none;padding:13px 18px;white-space:nowrap}
+.sale a:hover{background:var(--paper)}
+.sale .x{background:none;border:0;color:#b7ad97;font-size:18px;cursor:pointer;padding:6px}
+.reveal{opacity:0}
+.reduced .reveal{opacity:1}
+@media(min-width:820px){
+ nav.main{display:flex}#menuBtn{display:none}
+ .hero-grid{grid-template-columns:1.05fr .95fr;align-items:start}
+ .hero-photos{min-height:520px}
+ .facts{grid-template-columns:repeat(4,1fr)}
+ .case{grid-template-columns:1.15fr .85fr;align-items:center;gap:48px}
+ .case.flip{grid-template-columns:.85fr 1.15fr}
+ .case.flip .imgbox{order:2}
+ .case .imgbox{aspect-ratio:4/3}
+ .case.narrow .imgbox{width:82%}
+ .case.flip.narrow .imgbox{margin-left:auto}
+ .steps{grid-template-columns:repeat(4,1fr);border-left:0;border-top:3px solid var(--ink);margin-left:0}
+ .step{padding:34px 26px 0 0}
+ .step::before{left:0;top:-11px}
+ .packs{grid-template-columns:1fr 1.12fr 1fr;align-items:start}
+ .pack.pro{margin-top:-26px;padding-top:44px;padding-bottom:44px}
+ .pack.plat{margin-top:44px}
+ .calc{grid-template-columns:1.2fr .8fr;align-items:center}
+ .sale{left:auto;right:22px;bottom:22px;width:430px}
+ footer{padding-bottom:64px}
 }
-@media(max-width:560px){.steps{grid-template-columns:1fr}.wa{left:20px;text-align:center}.hero h1{font-size:clamp(52px,15vw,72px)}}
-
-/* ===== RICH LAYER v3 ===== */
-.hero-switch{position:absolute;right:var(--pad);bottom:118px;z-index:4;display:flex;gap:8px;align-items:center}
-.hero-switch span{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-.hsw{border:1px solid rgba(242,237,225,.35);background:rgba(5,5,5,.55);backdrop-filter:blur(10px);color:var(--ink);border-radius:99px;padding:10px 16px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.3s;min-height:44px}
-.hsw:hover,.hsw.on{background:var(--acid);color:#0a0f00;border-color:var(--acid)}
-#heroImg{transition:opacity .45s ease}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#070706}
-.stat{padding:44px var(--pad) 40px;border-right:1px solid var(--line);position:relative;overflow:hidden}
-.stat:last-child{border-right:0}.stat::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,var(--gold),var(--acid));transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
-.stat.in::after{transform:scaleX(1)}
-.stat .num{font-size:clamp(48px,6vw,88px);font-weight:850;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.stat .num b{color:var(--acid);-webkit-text-stroke:0;font-weight:850}
-.stat p{margin-top:12px;color:var(--muted);font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
-/* explorer */
-.explorer{margin-top:56px;border:1px solid var(--line);border-radius:8px;padding:22px;background:rgba(242,237,225,.025);backdrop-filter:blur(8px)}
-.exp-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{border:1px solid rgba(242,237,225,.32);background:transparent;color:var(--ink);border-radius:99px;padding:12px 19px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:.3s;min-height:46px}
-.chip:hover{border-color:var(--acid);color:var(--acid)}.chip.on{background:var(--ink);color:#050505;border-color:var(--ink)}
-.exp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.search{background:#0c0c0b;border:1px solid rgba(242,237,225,.28);border-radius:99px;color:var(--ink);padding:13px 20px;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.06em;min-height:46px;width:210px;outline:none}
-.search:focus{border-color:var(--acid)}
-.spotlight{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-.spotlight strong{color:var(--ink);font-size:clamp(20px,2.6vw,32px);letter-spacing:-.03em}
-.spotlight .cnt{margin-left:auto;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.case{transition:opacity .45s,transform .45s}.case.hide{display:none}
-.case .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none}
-.case:hover .ph::after{transform:translateX(120%)}
-.cgrid.uniform{grid-template-columns:repeat(3,1fr)}
-.cgrid.uniform .case{grid-column:auto!important;margin-top:0!important}
-.cgrid.uniform .case .ph{aspect-ratio:4/3!important}
-.empty{display:none;margin-top:36px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:34px;text-align:center}
-.empty.show{display:block}
-/* gallery */
-.gallery{padding-top:0;overflow:hidden}
-.gal-head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
-.gal-btns{display:flex;gap:10px}.gal-btn{width:56px;height:56px;border-radius:50%;border:1px solid rgba(242,237,225,.35);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:.3s}
-.gal-btn:hover{background:var(--acid);color:#000;border-color:var(--acid)}
-.gal-track{display:flex;gap:18px;overflow-x:auto;padding:54px var(--pad) 26px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.gal-track::-webkit-scrollbar{display:none}.gal-track.drag{cursor:grabbing;scroll-snap-type:none}
-.gal-item{flex:0 0 min(520px,82vw);scroll-snap-align:start;position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
-.gal-item:nth-child(even){flex-basis:min(380px,72vw);margin-top:56px}
-.gal-item img{width:100%;height:420px;object-fit:cover;filter:saturate(.88);pointer-events:none;transform:scale(1.08)}
-.gal-item figcaption{position:absolute;inset:auto 0 0;padding:44px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.88));display:flex;justify-content:space-between;gap:14px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}
-.gal-item figcaption b{color:var(--acid)}
-.gal-prog{height:2px;background:var(--line);margin:6px var(--pad) 0}.gal-prog i{display:block;height:100%;width:12%;background:var(--acid);transition:width .2s}
-/* services expand */
-.row-item{cursor:pointer}.row-item .more{grid-column:2/4;display:none;flex-wrap:wrap;gap:9px;padding-bottom:6px}
-.row-item.open .more{display:flex}.row-item .arr{transition:transform .4s}.row-item.open .arr{transform:rotate(45deg)}
-.tagchip{border:1px solid rgba(200,161,92,.55);color:#e6cf9f;border-radius:99px;padding:8px 14px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
-/* timeline */
-#processo .steps{position:relative}
-.tl-line{position:absolute;top:-1px;left:0;height:2px;width:100%;background:rgba(242,237,225,.12);z-index:2}
-.tl-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--acid))}
-.step{position:relative;transition:background .4s}.step:hover{background:rgba(242,237,225,.035)}
-.step::before{content:"";position:absolute;top:-7px;left:30px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);z-index:3;transition:.4s}
-.step:hover::before{background:var(--acid);border-color:var(--acid);box-shadow:0 0 0 8px rgba(197,255,50,.14)}
-/* pack chooser */
-.chooser{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:48px;border:1px solid var(--line);border-radius:8px;padding:20px 22px;background:rgba(242,237,225,.025)}
-.chooser .lbl{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.chooser label{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14.5px;cursor:pointer;min-height:44px}
-.chooser input{accent-color:var(--acid);width:20px;height:20px}
-.chooser .sum{margin-left:auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.chooser .sum strong{font-size:19px;letter-spacing:-.02em}
-.pack{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .45s}
-.pack.sel{border-color:var(--acid);box-shadow:0 0 0 1px var(--acid),0 34px 80px rgba(0,0,0,.5);transform:translateY(-10px)}
-.pack.hot.sel{transform:translateY(-22px)}
-/* faq premium */
-details summary{transition:color .3s,padding-left .3s}details summary:hover{color:var(--acid);padding-left:12px}
-details .ans{overflow:hidden}details p{padding-bottom:30px}
-/* layered orbs sections */
-.orb-sec{position:absolute;border:1px solid rgba(242,237,225,.14);border-radius:50%;pointer-events:none;animation:orbFloat 11s ease-in-out infinite}
-.manifesto,.final{position:relative}
-@media(max-width:1180px){.hero-switch{display:none}}
-@media(max-width:980px){.stats{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid var(--line)}.cgrid.uniform{grid-template-columns:1fr 1fr}.chooser .sum{margin-left:0}.gal-item img{height:320px}}
-@media(max-width:560px){.cgrid.uniform{grid-template-columns:1fr}.search{width:100%}.exp-tools{width:100%}.stat{padding:32px 20px}}
-@media(prefers-reduced-motion:reduce){.orb-sec{animation:none}.case .ph::after{display:none}}
-
-/* ===== mobile + performance pass (360/390 audit) ===== */
-html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
-img{height:auto}
-h1,h2,h3,p,li{overflow-wrap:break-word}
-.manifesto{overflow:hidden;overflow:clip}
-.brand{display:inline-flex;align-items:center;min-height:44px}
-#galeria,#servicos,#processo,#pacotes,#faq,.final{content-visibility:auto;contain-intrinsic-size:auto 900px}
-@media(max-width:820px){
- .grain{display:none}
- #glow,.hero-orb,.orb-sec{display:none}
- .hero-bg img,.final-bg img{filter:none}
- .fcard,.hero-meta,.case .badge,.explorer,.mnav{backdrop-filter:none}
- .marquee-track{animation-duration:42s}
-}
-@media(max-width:640px){
- :root{--pad:20px}
- section{padding:72px 0}
- .nav{padding:14px var(--pad)}
- .mnav{gap:2px;padding-top:76px;justify-content:flex-start}
- .mnav a{display:flex;align-items:center;min-height:56px;font-size:clamp(34px,10.5vw,44px)}
- .hero-in{padding-top:112px}
- .hero h1{font-size:clamp(44px,14.5vw,64px);margin:20px 0 24px}
- .kicker{font-size:10px;letter-spacing:.22em;line-height:1.7}
- .hero-sub{padding:24px 0 28px;gap:22px}
- .hero-sub .ctas{width:100%}
- .hero-sub .btn,.final .btn{flex:1 1 100%;justify-content:center;padding:16px 20px;text-align:center}
- .hero-meta{gap:10px 22px;padding:16px var(--pad)}
- .marquee{padding:14px 0}.marquee-track{font-size:24px}.marquee-track span{padding-right:32px}
- h2{font-size:clamp(36px,11vw,54px)}
- .final h2{font-size:clamp(42px,12.5vw,64px)}
- .manifesto p.big{font-size:26px}
- .stat{padding:28px 18px}.stat .num{font-size:40px}
- .explorer{padding:16px}.search{font-size:16px}
- .case .meta{gap:12px}.case .meta>div{min-width:0}.case h3{font-size:26px}
- .row-item{padding:30px 2px}.row-item h3{font-size:27px}.row-item .more{grid-column:2}
- .pack{padding:32px 24px}.pack .btn{padding:16px 18px}
- .chooser{padding:18px}.chooser .sum{width:100%}.chooser .sum .btn{flex:1;justify-content:center}
- .gal-item{flex-basis:84vw}.gal-item:nth-child(even){flex-basis:76vw;margin-top:36px}
- .gal-item img{height:300px}
- .note{padding:22px}
- .foot a,.note a{display:inline-flex;align-items:center;min-height:44px}
- footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
- .wa{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;min-height:52px;padding:14px 20px}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
- .marquee-track,.grain,.hero-orb,.orb-sec,.scrollcue i{animation:none!important}
- .reveal{opacity:1!important;transform:none!important}
-}
-</style></head>
+@media(max-width:819px){.case .imgbox{aspect-ratio:16/11}.hero .btn{width:100%;justify-content:center}.final .mail{display:block;margin:18px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
 <body>
-<div class="grain" aria-hidden="true"></div><div id="progress"></div>
-<header><div class="nav">
-<a class="brand" href="#top">YANG<i>·</i>TECH</a>
-<nav><a href="#conceitos">Conceitos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#pacotes">Pacotes</a><a class="cta" href="https://wa.me/5519999148596?text=Quero%20um%20site%20Yang%20Tech" target="_blank" rel="noopener">Pedir meu site</a></nav>
-<button class="menu" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
-</div></header>
-<nav class="mnav" id="mnav"><a href="#conceitos">Conceitos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#pacotes">Pacotes</a><a href="https://wa.me/5519999148596" target="_blank" rel="noopener">WhatsApp ↗</a></nav>
-<main id="top">
-<section class="hero" style="padding:0">
- <div class="hero-bg"><img id="heroImg" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=960&q=75&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1440&q=80&auto=format&fit=crop 1440w, https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1920&q=80&auto=format&fit=crop 1920w" sizes="100vw" width="1920" height="1280" alt="Corredor de clínica genérico — imagem ilustrativa (Unsplash)" loading="eager" fetchpriority="high" decoding="async"></div>
- 
- <div id="glow" aria-hidden="true"></div><div class="hero-orb orb1" data-depth="18" aria-hidden="true"></div><div class="hero-orb orb2" data-depth="-28" aria-hidden="true"></div>
- <div class="floats" data-depth="12" aria-label="Conceitos em destaque">
-  <a class="fcard" href="lobo-mayer.html"><img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=600&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=480&q=75&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=720&q=75&auto=format&fit=crop 720w" sizes="300px" width="600" height="236" alt="Clínica genérica — imagem ilustrativa" loading="lazy" decoding="async"><span>Lobo Mayer <b>abrir ↗</b></span></a>
-  <a class="fcard" href="franz-maier.html"><img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=600&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=480&q=75&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=720&q=75&auto=format&fit=crop 720w" sizes="300px" width="600" height="236" alt="Saúde digital — imagem ilustrativa" loading="lazy" decoding="async"><span>Franz Maier <b>abrir ↗</b></span></a>
-  <a class="fcard" href="oral-harmony/index.html"><img src="https://images.unsplash.com/photo-1588776813677-77aaf5595b83?w=600&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1588776813677-77aaf5595b83?w=480&q=75&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1588776813677-77aaf5595b83?w=720&q=75&auto=format&fit=crop 720w" sizes="300px" width="600" height="236" alt="Odontologia genérica — imagem ilustrativa" loading="lazy" decoding="async"><span>Oral Harmony <b>abrir ↗</b></span></a>
+<div id="progress" aria-hidden="true"></div>
+<header>
+ <div class="wrap">
+  <div class="mast">
+   <a class="logo" href="index.html">YANG<i>·</i>TECH<small>Sites que prendem a atenção</small></a>
+   <nav class="main" aria-label="Principal">
+    <a href="#conceitos">Conceitos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#pacotes">Pacotes</a><a href="gsap-modern-sites/gsap-showcase.html">GSAP Lab</a>
+   </nav>
+   <a class="btn red" href="https://wa.me/5519999148596?text=Quero%20um%20site%20Yang%20Tech" style="display:none" id="mastCta">Pedir meu site</a>
+   <button id="menuBtn" aria-expanded="false" aria-label="Abrir menu">☰</button>
+  </div>
+  <nav id="mnav" aria-label="Menu móvel">
+   <a href="#conceitos">Conceitos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#pacotes">Pacotes</a><a href="gsap-modern-sites/gsap-showcase.html">GSAP Lab</a>
+   <a href="https://wa.me/5519999148596?text=Quero%20um%20site%20Yang%20Tech">WhatsApp ↗</a>
+  </nav>
+  <div class="dateline"><span>Design + engenharia</span><span>Poços de Caldas / SJBV</span><span>Ed. 2026</span></div>
  </div>
- <div class="scrollcue" aria-hidden="true"><i></i>role</div>
- <div class="hero-in" data-depth="6">
-  <span class="kicker">Design + engenharia · Poços de Caldas / SJBV</span>
-  <h1><span class="row"><span>Sites que</span></span><span class="row"><span class="outline">PRENDEM</span></span><span class="row"><span class="serif">a atenção.</span></span></h1>
-  <div class="hero-sub">
-   <p>Criamos o <strong>conceito completo da sua clínica antes de você pagar qualquer coisa</strong> — hero que prende, <span class="rot" id="rotWord">motion</span> que segura o olhar, especialidades claras e WhatsApp em tudo. Veja 7 propostas navegáveis e imagine a sua.</p>
-   <div class="ctas"><a class="btn solid magnetic" href="#conceitos">Ver os 7 conceitos ↓</a><a class="btn line magnetic" href="mailto:earth.tupa@gmail.com?subject=Quero%20um%20site%20Yang%20Tech">Pedir por e-mail</a></div>
+</header>
+
+<main>
+<div class="wrap hero">
+ <p class="kicker">Conceito pronto antes de você pagar</p>
+ <h1 aria-label="Sites que PRENDEM a atenção.">
+  <span class="row"><span>Sites que</span></span>
+  <span class="row"><span class="prendem">PRENDEM</span></span>
+  <span class="row"><span class="atencao">a atenção.</span></span>
+ </h1>
+ <div class="hero-grid">
+  <div>
+   <p class="lede">Criamos o <b>conceito completo da sua clínica antes de você pagar qualquer coisa</b> — hero que prende, motion que segura o olhar, especialidades claras e WhatsApp em tudo. Veja 7 propostas navegáveis e imagine a sua.</p>
+   <div class="hero-cta">
+    <a class="btn" href="#conceitos">Ver os 7 conceitos ↓</a>
+    <a class="btn ghost" href="mailto:earth.tupa@gmail.com?subject=Quero%20um%20site%20Yang%20Tech">Pedir por e-mail</a>
+   </div>
+   <p class="hero-note">07 conceitos navegáveis · sem compromisso · resposta em 1 dia útil · <a href="https://instagram.com/tupa.levi">@tupa.levi</a></p>
+  </div>
+  <div class="hero-photos">
+   <figure class="ph a"><img data-para src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1100&q=80&auto=format&fit=crop" alt="Consultório odontológico vazio — imagem ilustrativa de banco" fetchpriority="high"><figcaption>Ilustrativa · banco de imagem</figcaption></figure>
+   <figure class="ph b"><img data-para src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80&auto=format&fit=crop" alt="Corredor de clínica — imagem ilustrativa de banco"><figcaption>Ilustrativa · banco</figcaption></figure>
+   <div class="stamp" id="stamp">Conceito<br>grátis<br>p/ avaliar</div>
   </div>
  </div>
- <div class="hero-switch" aria-label="Trocar imagem do hero"><span>Hero</span>
-  <button class="hsw on" data-img="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1440&q=80&auto=format&fit=crop" data-alt="Corredor de clínica genérico — imagem ilustrativa (Unsplash)">Lobo</button>
-  <button class="hsw" data-img="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1440&q=80&auto=format&fit=crop" data-alt="Saúde digital — imagem ilustrativa">Franz</button>
-  <button class="hsw" data-img="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&q=80&auto=format&fit=crop" data-alt="Odontologia genérica — imagem ilustrativa">Oral</button></div>
- <div class="hero-meta"><span><b>07</b> conceitos navegáveis</span><span>Sem compromisso</span><span>Resposta em 1 dia útil</span><span>@tupa.levi</span></div>
-</section>
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
-
-<div class="stats" id="stats" aria-label="Resumo honesto da proposta">
- <div class="stat"><div class="num"><span data-count="7">0</span><b>.</b></div><p>conceitos navegáveis</p></div>
- <div class="stat"><div class="num"><span data-count="4">0</span><b>.</b></div><p>frentes de entrega</p></div>
- <div class="stat"><div class="num"><span data-count="4">0</span><b>.</b></div><p>etapas até publicar</p></div>
- <div class="stat"><div class="num"><span data-count="3">0</span><b>.</b></div><p>pacotes, preço claro</p></div>
 </div>
-<section class="manifesto"><div class="orb-sec" data-depth="22" style="width:420px;height:420px;right:-140px;top:-80px"></div><div class="orb-sec" data-depth="-16" style="width:170px;height:170px;right:16%;bottom:-40px;border-color:rgba(197,255,50,.3)"></div><div class="shell">
- <span class="kicker reveal">O problema</span>
- <p class="big reveal" style="margin-top:34px">Paciente pesquisa no Google às 22h. <span class="dim">Instagram não aparece. Site lento não convence.</span> Quem surge <span class="serif">bonito, rápido</span> e agenda em um toque — <span class="dim">fica com a consulta.</span></p>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+<div class="wrap manifesto">
+ <p class="kicker">O problema</p>
+ <p class="big reveal">Paciente pesquisa no Google às 22h. <span class="dim">Instagram não aparece. Site lento não convence.</span> Quem surge <span class="hl">bonito, rápido</span> e agenda em um toque — fica com a consulta.</p>
+ <div class="facts">
+  <div class="fact reveal"><b data-count="7">7</b><span>conceitos navegáveis</span></div>
+  <div class="fact reveal"><b data-count="4">4</b><span>frentes de entrega</span></div>
+  <div class="fact reveal"><b data-count="4">4</b><span>etapas até publicar</span></div>
+  <div class="fact reveal"><b data-count="3">3</b><span>pacotes, preço claro</span></div>
+ </div>
+</div>
+
+<section id="conceitos"><div class="wrap">
+ <div class="sec-head"><span class="sec-no">Nº 01</span><h2>Sete conceitos.<br><em>Prontos p/ aprovar.</em></h2>
+ <p class="sec-sub">Propostas completas a partir da identidade pública de cada clínica. Nenhuma é ainda o site oficial — você vê pronto, pede ajustes, só então fechamos.</p></div>
+ <div class="filters" role="group" aria-label="Filtrar conceitos">
+  <button data-f="todos" aria-pressed="true">Todos</button>
+  <button data-f="odonto" aria-pressed="false">Odontologia</button>
+  <button data-f="medicina" aria-pressed="false">Medicina</button>
+  <button data-f="infantil" aria-pressed="false">Infantil</button>
+ </div>
+ <p class="count" id="count">7 / 7 conceitos — toque para abrir a proposta completa</p>
+ <div id="cases"></div>
+ <div class="transp"><b>Transparência:</b> conceitos/propostas Yang Tech, ainda não contratados. Marcas e imagens pertencem às clínicas; as fotos desta página são ilustrativas de banco e não retratam as clínicas citadas. Representa uma delas? <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a> — publicamos ou retiramos.</div>
 </div></section>
 
-<section class="concepts" id="conceitos"><div class="shell">
- <span class="kicker reveal">Portfólio de propostas</span>
- <h2 class="reveal">Sete conceitos.<br><span class="serif">Prontos p/ aprovar.</span></h2>
- <p class="lead reveal">Propostas completas a partir da identidade pública de cada clínica. Nenhuma é ainda o site oficial — você vê pronto, pede ajustes, só então fechamos.</p>
- <div class="explorer reveal" id="explorer">
-  <div class="exp-top">
-   <div class="chips" role="tablist" aria-label="Filtrar conceitos">
-    <button class="chip on" data-filter="all">Todos</button>
-    <button class="chip" data-filter="odonto">Odontologia</button>
-    <button class="chip" data-filter="medicina">Medicina</button>
-    <button class="chip" data-filter="infantil">Infantil</button>
-   </div>
-   <div class="exp-tools">
-    <input class="search" id="caseSearch" type="search" placeholder="Buscar clínica / área…" aria-label="Buscar conceito">
-    <button class="chip" id="viewToggle" aria-pressed="false">Grade compacta</button>
-   </div>
-  </div>
-  <div class="spotlight"><span>Em foco</span><strong id="spotName">Sete propostas</strong><span id="spotDesc">Passe o mouse ou toque num conceito para pré-visualizar aqui. Clique para abrir a proposta completa.</span><span class="cnt" id="spotCount">7 / 7 conceitos</span></div>
- </div>
- <div class="cgrid" id="cgrid"></div>
- <div class="empty" id="caseEmpty">Nenhum conceito com esse termo. <button class="chip" id="clearFilter" style="margin-left:12px">Limpar filtro</button></div>
- <div class="note reveal"><span><strong>Transparência:</strong> conceitos/propostas Yang Tech, ainda não contratados. Marcas e imagens pertencem às clínicas.</span><span>Representa uma delas? <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a> — publicamos ou retiramos.</span></div>
-</div></section>
-
-<section class="gallery" id="galeria">
- <div class="shell gal-head">
-  <div><span class="kicker reveal">Galeria dos conceitos</span>
-  <h2 class="reveal">Arraste.<br><span class="serif">Sinta o padrão.</span></h2></div>
-  <div class="gal-btns"><button class="gal-btn" id="galPrev" aria-label="Anterior">←</button><button class="gal-btn" id="galNext" aria-label="Próximo">→</button></div>
- </div>
- <div class="gal-track" id="galTrack" aria-label="Galeria arrastável dos conceitos"></div>
- <div class="gal-prog"><i id="galProg"></i></div>
- <div class="shell"><p class="fine">Imagens das próprias propostas (conceitos, não sites oficiais). Arraste, use as setas ou role na horizontal.</p></div>
-</section>
-<section id="servicos"><div class="shell">
- <span class="kicker reveal">O que entregamos</span>
- <h2 class="reveal">Encontrável.<br>Convincente. <span class="serif">Convertível.</span></h2>
- <div class="rows">
-  <div class="row-item reveal"><span class="n">/ 01</span><h3>Google &amp; Maps</h3><p>SEO local, dados estruturados e página leve que abre rápido no celular — onde o paciente pesquisa.</p><span class="arr">↗</span></div>
-  <div class="row-item reveal"><span class="n">/ 02</span><h3>Design premium</h3><p>Especialidades, equipe e convênios com direção de arte e motion de clínica de alto padrão.</p><span class="arr">↗</span></div>
-  <div class="row-item reveal"><span class="n">/ 03</span><h3>WhatsApp direto</h3><p>Botão flutuante, formulário curto e chamada clara em cada seção. Do “gostei” ao “agendei”.</p><span class="arr">↗</span></div>
-  <div class="row-item reveal"><span class="n">/ 04</span><h3>Produto &amp; IA</h3><p>Agendamento online, integrações e agentes no WhatsApp quando a operação pede mais que um site.</p><span class="arr">↗</span></div>
+<section id="servicos" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><span class="sec-no">Nº 02</span><h2>Encontrável. Convincente.<br><em>Convertível.</em></h2></div>
+ <div class="ledger">
+  <article class="led reveal"><span class="n">01</span><h3>Google &amp; Maps</h3><p>SEO local, dados estruturados e página leve que abre rápido no celular — onde o paciente pesquisa.</p><span class="arrow">↗</span></article>
+  <article class="led reveal"><span class="n">02</span><h3>Design premium</h3><p>Especialidades, equipe e convênios com direção de arte e motion de clínica de alto padrão.</p><span class="arrow">↗</span></article>
+  <article class="led reveal"><span class="n">03</span><h3>WhatsApp direto</h3><p>Botão flutuante, formulário curto e chamada clara em cada seção. Do “gostei” ao “agendei”.</p><span class="arrow">↗</span></article>
+  <article class="led reveal"><span class="n">04</span><h3>Produto &amp; IA</h3><p>Agendamento online, integrações e agentes no WhatsApp quando a operação pede mais que um site. Veja o motion ao vivo no <a href="gsap-modern-sites/gsap-showcase.html"><b>GSAP Lab</b></a>.</p><span class="arrow">↗</span></article>
  </div>
 </div></section>
 
-<section id="processo" style="padding-top:0"><div class="shell">
- <span class="kicker reveal">Como funciona</span>
- <h2 class="reveal">Do conceito <span class="serif">ao ar.</span></h2>
- <div class="steps"><div class="tl-line" aria-hidden="true"><i id="tlFill"></i></div>
-  <div class="step reveal"><div class="n">01</div><h3>Você vê pronto</h3><p>Link navegável do conceito da sua clínica. Sem reunião longa, sem PowerPoint.</p></div>
-  <div class="step reveal"><div class="n">02</div><h3>Ajustamos juntos</h3><p>Fotos reais, equipe, convênios, horários e o WhatsApp oficial da recepção.</p></div>
-  <div class="step reveal"><div class="n">03</div><h3>Publicamos</h3><p>Domínio próprio, HTTPS, Maps e Search Console. Rápido, seguro e seu.</p></div>
-  <div class="step reveal"><div class="n">04</div><h3>Você agenda</h3><p>Campanhas e novas páginas quando precisar. Suporte com quem construiu.</p></div>
+<section id="processo" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><span class="sec-no">Nº 03</span><h2>Do conceito <em>ao ar.</em></h2></div>
+ <div class="steps">
+  <article class="step reveal"><span class="n">01</span><h3>Você vê pronto</h3><p>Link navegável do conceito da sua clínica. Sem reunião longa, sem PowerPoint.</p></article>
+  <article class="step reveal"><span class="n">02</span><h3>Ajustamos juntos</h3><p>Fotos reais, equipe, convênios, horários e o WhatsApp oficial da recepção.</p></article>
+  <article class="step reveal"><span class="n">03</span><h3>Publicamos</h3><p>Domínio próprio, HTTPS, Maps e Search Console. Rápido, seguro e seu.</p></article>
+  <article class="step reveal"><span class="n">04</span><h3>Você agenda</h3><p>Campanhas e novas páginas quando precisar. Suporte com quem construiu.</p></article>
  </div>
 </div></section>
 
-<section id="pacotes" style="background:#080807;border-block:1px solid var(--line)"><div class="shell">
- <span class="kicker reveal">Investimento</span>
- <h2 class="reveal">Pacotes claros.<br><span class="serif">Sem surpresa.</span></h2>
- <p class="lead reveal">Referência para clínicas e profissionais de saúde. Escopo fechado por escrito antes de começar — o conceito você já viu de graça.</p>
- <div class="chooser reveal" id="chooser">
-  <span class="lbl">Monte o seu</span>
-  <div class="chips">
-   <button class="chip" data-pack="0">Essencial</button>
-   <button class="chip on" data-pack="1">Clínica Pro</button>
-   <button class="chip" data-pack="2">Plataforma</button>
-  </div>
-  <label><input type="checkbox" id="maintToggle"> + manutenção a partir de R$ 149/mês</label>
-  <div class="sum"><strong id="packSum">Clínica Pro · a partir de R$ 5.900</strong>
-  <a class="btn solid" id="packWa" href="https://wa.me/5519999148596?text=Quero%20o%20Cl%C3%ADnica%20Pro" target="_blank" rel="noopener" style="min-height:50px;padding:13px 24px">Pedir este →</a></div>
- </div>
+<section id="pacotes" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><span class="sec-no">Nº 04</span><h2>Pacotes claros.<br><em>Sem surpresa.</em></h2>
+ <p class="sec-sub">Referência para clínicas e profissionais de saúde. Escopo fechado por escrito antes de começar — o conceito você já viu de graça. Valores sugeridos, a partir de.</p></div>
  <div class="packs">
-  <article class="pack reveal"><span class="tag">Essencial</span><div class="price"><small>a partir de</small>R$ 2.900</div><p class="for">Sair do zero com presença profissional.</p>
+  <article class="pack reveal">
+   <p class="pname">Essencial</p>
+   <p class="price"><small>a partir de</small>R$ 2.900</p>
+   <p class="pitch">Sair do zero com presença profissional.</p>
    <ul><li>Site premium de 1 página</li><li>WhatsApp + agendamento</li><li>Maps e SEO local</li><li>Domínio + HTTPS</li><li>1 rodada de ajustes</li></ul>
-   <a class="btn line" href="https://wa.me/5519999148596?text=Quero%20o%20Essencial" target="_blank" rel="noopener">Quero o Essencial</a></article>
-  <article class="pack hot reveal"><span class="tag">Clínica Pro — mais pedido</span><div class="price"><small>a partir de</small>R$ 5.900</div><p class="for">Captar paciente todo mês.</p>
+   <a class="btn ghost" href="https://wa.me/5519999148596?text=Quero%20o%20Essencial">Quero o Essencial</a>
+  </article>
+  <article class="pack pro reveal">
+   <span class="flag">Mais pedido</span>
+   <p class="pname">Clínica Pro</p>
+   <p class="price"><small>a partir de</small>R$ 5.900</p>
+   <p class="pitch">Captar paciente todo mês.</p>
    <ul><li>Tudo do Essencial</li><li>Páginas por especialidade</li><li>Motion e micro-interações</li><li>Conteúdo p/ Google · 3 artigos</li><li>Analytics + Search Console</li><li>3 rodadas de ajustes</li></ul>
-   <a class="btn solid" href="https://wa.me/5519999148596?text=Quero%20o%20Cl%C3%ADnica%20Pro" target="_blank" rel="noopener">Quero o Clínica Pro</a></article>
-  <article class="pack reveal"><span class="tag">Plataforma</span><div class="price"><small>sob</small>Proposta</div><p class="for">Produto digital sob medida.</p>
+   <a class="btn red" href="https://wa.me/5519999148596?text=Quero%20o%20Cl%C3%ADnica%20Pro">Quero o Clínica Pro</a>
+  </article>
+  <article class="pack plat reveal">
+   <p class="pname">Plataforma</p>
+   <p class="price"><small>sob</small>Proposta</p>
+   <p class="pitch">Produto digital sob medida.</p>
    <ul><li>Área do paciente</li><li>CRM, prontuário, pagamentos</li><li>Agentes de IA no WhatsApp</li><li>Design system + app web</li><li>Suporte contínuo</li></ul>
-   <a class="btn line" href="mailto:earth.tupa@gmail.com?subject=Projeto%20Plataforma">Descrever meu projeto</a></article>
+   <a class="btn ghost" href="mailto:earth.tupa@gmail.com?subject=Projeto%20Plataforma">Descrever meu projeto</a>
+  </article>
  </div>
- <p class="fine reveal">Parcelamento p/ clínicas da região no WhatsApp. Manutenção opcional a partir de R$ 149/mês.</p>
-</div></section>
-
-<section id="faq"><div class="shell">
- <span class="kicker reveal">Perguntas</span>
- <h2 class="reveal">Antes de <span class="serif">fechar.</span></h2>
- <div class="faq">
-  <details class="reveal"><summary>Fizeram o site da minha clínica sem eu pedir?</summary><p>É um conceito a partir de informações públicas, para avaliar sem compromisso. Não é o site oficial e só vira seu se aprovar. Quer que retiremos? Um e-mail resolve.</p></details>
-  <details class="reveal"><summary>Quanto tempo até publicar?</summary><p>Conceito aprovado e materiais em mãos: Essencial em poucos dias; Clínica Pro em 2–4 semanas.</p></details>
-  <details class="reveal"><summary>O site é meu?</summary><p>Seu — domínio, arquivos e contas no seu nome. Manutenção é opcional.</p></details>
-  <details class="reveal"><summary>Só clínicas?</summary><p>Saúde é a especialidade porque agendamento decide. O método vale p/ escritórios, luxo e produtos digitais.</p></details>
- </div>
-</div></section>
-
-<section class="final">
- <div class="final-bg"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1024&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1024&q=75&auto=format&fit=crop 1024w, https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1600&q=80&auto=format&fit=crop 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></div>
- <div class="shell">
-  <span class="kicker reveal">Próximo passo</span>
-  <h2 class="reveal">Quer ver o<br>conceito da<br><span class="serif">sua clínica?</span></h2>
-  <p class="lead reveal" style="color:#d9d3c4">Mande nome e Instagram. Em poucos dias, um link navegável — sem pagar nada para ver.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:40px" class="reveal">
-   <a class="btn solid" href="https://wa.me/5519999148596?text=Quero%20ver%20um%20conceito%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-   <a class="btn line" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
+ <div class="calc reveal" aria-label="Monte o seu pacote">
+  <div>
+   <h3>Monte o seu, <em style="color:var(--red)">sem letra miúda.</em></h3>
+   <p style="margin:12px 0 20px;color:#3d382c">Escolha a base e some a manutenção se quiser. O total é a referência sugerida — o fechamento é por escrito, no WhatsApp.</p>
+   <div class="opts" id="calcBase">
+    <button data-v="2900" data-name="Essencial" aria-pressed="true">Essencial · R$ 2.900</button>
+    <button data-v="5900" data-name="Clínica Pro" aria-pressed="false">Clínica Pro · R$ 5.900</button>
+   </div>
+   <div class="opts" id="calcMaint" style="margin-top:10px">
+    <button data-v="0" aria-pressed="true">Sem manutenção</button>
+    <button data-v="149" aria-pressed="false">+ manutenção · R$ 149/mês</button>
+   </div>
+  </div>
+  <div>
+   <p class="total"><small id="calcLabel">Essencial · investimento inicial</small><span id="calcTotal">R$ 2.900</span></p>
+   <p class="mono" id="calcMonthly" style="font-size:13px;color:var(--mut);margin:10px 0 20px">manutenção opcional a partir de R$ 149/mês</p>
+   <a class="btn red" id="calcCta" href="https://wa.me/5519999148596?text=Quero%20o%20Essencial">Pedir este →</a>
   </div>
  </div>
-</section>
+ <p class="pack-note">Parcelamento p/ clínicas da região no WhatsApp. Manutenção opcional a partir de R$ 149/mês.</p>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><span class="sec-no">Nº 05</span><h2>Antes de <em>fechar.</em></h2></div>
+ <div class="faq" id="faqList">
+  <div class="qa"><button aria-expanded="false">Fizeram o site da minha clínica sem eu pedir?<span class="plus">+</span></button><div class="ans"><p>É um conceito a partir de informações públicas, para avaliar sem compromisso. Não é o site oficial e só vira seu se aprovar. Quer que retiremos? Um e-mail resolve.</p></div></div>
+  <div class="qa"><button aria-expanded="false">Quanto tempo até publicar?<span class="plus">+</span></button><div class="ans"><p>Conceito aprovado e materiais em mãos: Essencial em poucos dias; Clínica Pro em 2–4 semanas.</p></div></div>
+  <div class="qa"><button aria-expanded="false">O site é meu?<span class="plus">+</span></button><div class="ans"><p>Seu — domínio, arquivos e contas no seu nome. Manutenção é opcional.</p></div></div>
+  <div class="qa"><button aria-expanded="false">Só clínicas?<span class="plus">+</span></button><div class="ans"><p>Saúde é a especialidade porque agendamento decide. O método vale p/ escritórios, luxo e produtos digitais.</p></div></div>
+ </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+ <p class="kicker" style="color:#fff">Próximo passo</p>
+ <h2>Quer ver o conceito<br>da <em>sua clínica?</em></h2>
+ <p>Mande nome e Instagram. Em poucos dias, um link navegável — sem pagar nada para ver.</p>
+ <a class="btn" data-magnet href="https://wa.me/5519999148596?text=Quero%20ver%20um%20conceito%20para%20minha%20cl%C3%ADnica">Chamar no WhatsApp ↗</a>
+ <a class="mail" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
+</div></section>
 </main>
-<footer><div class="shell foot">
- <span><strong style="color:var(--ink)">YANG·TECH</strong> — sites que prendem a atenção</span>
- <span><a href="#conceitos">Conceitos</a> · <a href="#pacotes">Pacotes</a> · <a href="https://instagram.com/tupa.levi" target="_blank" rel="noopener">@tupa.levi</a></span>
- <span><a href="https://wa.me/5519999148596" target="_blank" rel="noopener">+55 19 99914-8596</a> · <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></span>
- <span>© 2026 Yang Tech · Conceitos são propostas, não sites oficiais.</span>
+
+<footer><div class="wrap foot">
+ <p class="big">YANG<i>·</i>TECH</p>
+ <p style="color:#b7ad97;max-width:44ch">Sites que prendem a atenção — design + engenharia em Poços de Caldas / São João da Boa Vista.</p>
+ <div class="cols">
+  <a href="#conceitos">Conceitos</a><a href="#pacotes">Pacotes</a><a href="gsap-modern-sites/gsap-showcase.html">GSAP Lab</a>
+  <a href="licenca.html">Licença e Termos</a><a href="politica-de-cookies.html">Política de Cookies</a>
+  <a href="https://instagram.com/tupa.levi">@tupa.levi</a>
+  <a href="https://wa.me/5519999148596">+55 19 99914-8596</a>
+  <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
+ </div>
+ <p class="legal">© 2026 Yang Tech · Conceitos são propostas, não sites oficiais. Fotos desta página: banco de imagem, ilustrativas.</p>
 </div></footer>
-<a class="wa" href="https://wa.me/5519999148596" target="_blank" rel="noopener">WhatsApp ↗</a>
-<script defer src="vendor/gsap/gsap.min.js"></script>
-<script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+
+<aside class="sale" id="sale" aria-label="Pedir conceito pelo WhatsApp">
+ <div class="txt"><b>Conceito da sua clínica, grátis p/ ver.</b><span>WhatsApp +55 19 99914-8596 · resposta em 1 dia útil</span></div>
+ <a href="https://wa.me/5519999148596?text=Quero%20ver%20um%20conceito%20para%20minha%20cl%C3%ADnica">WhatsApp ↗</a>
+ <button class="x" id="saleX" aria-label="Fechar">✕</button>
+</aside>
+
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
-document.addEventListener("DOMContentLoaded",function(){
-const B="";
-const uns=(u,w)=>u.replace(/([?&])w=\d+/,"$1w="+w);
-const unsSet=u=>[480,800,1200].map(w=>uns(u,w)+" "+w+"w").join(", ");
-const CASES=[
- ["c1","lobo-mayer.html","https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1200&q=80&auto=format&fit=crop","Clínica Lobo Mayer","Poços de Caldas · Multiespecialidades","Ortopedia, otorrino, dermato, nutrologia e fono — vídeo da clínica e agendamento direto.","medicina"],
- ["c2","franz-maier.html","https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=1200&q=80&auto=format&fit=crop","Dr. Franz Maier","Poços de Caldas · Dor intervencionista","Autoridade médica e tratamentos minimamente invasivos, contato em um toque.","medicina"],
- ["c3","oral-harmony/index.html","https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=1200&q=80&auto=format&fit=crop","Oral Harmony","Odontologia estética","Direção editorial e motion para ticket alto — harmonização como marca premium.","odonto"],
- ["c4","maissorriso.html","https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=900&q=80&auto=format&fit=crop","Mais Sorriso","São João da Boa Vista · Odontologia","Tratamentos e chamada forte para avaliação. O sorriso como prova visual.","odonto"],
- ["c5","sanare.html","https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1400&q=80&auto=format&fit=crop","Clínica Sanare","São João da Boa Vista · Oftalmologia","Exames, cirurgias e equipe com a clareza de quem decide pela visão. (imagem ilustrativa)","medicina"],
- ["c6","gisele.html","https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1200&q=80&auto=format&fit=crop","Dra. Gisela Safady","Ginecologia e obstetrícia","Página pessoal premium para acompanhar a paciente em todas as fases. (imagem ilustrativa)","medicina"],
- ["c7","tea.html","https://images.unsplash.com/photo-1544776193-352d25ca82cd?w=1600&q=80&auto=format&fit=crop","Clínica TEA · Estímulos","São João da Boa Vista · Desenvolvimento infantil","Terapias explicadas com sensibilidade para famílias que buscam acolhimento. (imagem ilustrativa)","infantil"]
+(function(){
+"use strict";
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced)document.body.classList.add("reduced");
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var CASES=[
+ ["lobo-mayer.html","photo-1486406146926-c627a92ad1ab","Clínica <em>Lobo Mayer</em>","Poços de Caldas · Multiespecialidades","Ortopedia, otorrino, dermato, nutrologia e fono — vídeo da clínica e agendamento direto.","medicina","Fachada corporativa"],
+ ["franz-maier.html","photo-1497366216548-37526070297c","Dr. <em>Franz Maier</em>","Poços de Caldas · Dor intervencionista","Autoridade médica e tratamentos minimamente invasivos, contato em um toque.","medicina","Escritório amplo"],
+ ["oral-harmony/index.html","photo-1588776813677-77aaf5595b83","Oral <em>Harmony</em>","Odontologia estética","Direção editorial e motion para ticket alto — harmonização como marca premium.","odonto","Instrumentos odontológicos"],
+ ["maissorriso.html","photo-1555529669-e69e7aa0ba9a","Mais <em>Sorriso</em>","São João da Boa Vista · Odontologia","Tratamentos e chamada forte para avaliação. O sorriso como prova visual.","odonto","Interior comercial claro"],
+ ["sanare.html","photo-1524758631624-e2822e304c36","Clínica <em>Sanare</em>","São João da Boa Vista · Oftalmologia","Exames, cirurgias e equipe com a clareza de quem decide pela visão.","medicina","Sala de espera"],
+ ["gisele.html","photo-1497366811353-6870744d04b2","Dra. <em>Gisela Safady</em>","Ginecologia e obstetrícia","Página pessoal premium para acompanhar a paciente em todas as fases.","medicina","Interior acolhedor"],
+ ["tea.html","photo-1568992687947-868a62a9f521","Clínica TEA · <em>Estímulos</em>","São João da Boa Vista · Desenvolvimento infantil","Terapias explicadas com sensibilidade para famílias que buscam acolhimento.","infantil","Espaço de atendimento"]
 ];
-document.getElementById('cgrid').innerHTML=CASES.map((c,i)=>`
-<a class="case ${c[0]} reveal" href="${B}${c[1]}" data-cat="${c[6]}" data-name="${c[3]}" data-desc="${c[5]}" data-search="${(c[3]+' '+c[4]+' '+c[5]).toLowerCase()}">
- <div class="ph"><img src="${c[2].startsWith('http')?uns(c[2],800):B+c[2]}" srcset="${c[2].startsWith('http')?unsSet(c[2]):""}" sizes="(max-width:980px) 92vw,(max-width:1180px) 62vw,760px" width="1200" height="750" alt="Conceito — ${c[3]}" loading="lazy" decoding="async"><span class="badge">Conceito <b>· proposta</b></span></div>
- <div class="meta"><div><span class="no">0${i+1} — ${c[4]}</span><h3>${c[3]}</h3><p>${c[5]}</p></div><span class="go">Abrir ↗</span></div>
-</a>`).join('');
-const words=["Agendamento","WhatsApp","Google Maps","Motion","SEO local","Design premium"];
-const track=words.map((w,i)=>`<span>${i%2?`<span class="serif">${w}</span>`:w} <i>✦</i></span>`).join('');
-document.getElementById('mq').innerHTML=track+track;
-let progTick=false;addEventListener('scroll',()=>{if(progTick)return;progTick=true;requestAnimationFrame(()=>{progTick=false;document.getElementById('progress').style.width=(scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*100)+'%'})},{passive:true});
-const mnav=document.getElementById('mnav'),mb=document.getElementById('menuBtn');
-mb.addEventListener('click',()=>{const o=mnav.classList.toggle('open');mb.textContent=o?'✕':'☰';mb.setAttribute('aria-expanded',o)});
-mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mnav.classList.remove('open');mb.textContent='☰'}));
-setTimeout(()=>{if(!window.gsap)document.querySelectorAll('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'})},2500);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const smallScreen=matchMedia('(max-width:820px)').matches;
-if(reduced||!window.gsap){document.body.classList.add('reduced');document.querySelectorAll('.reveal').forEach(e=>e.style.opacity=1)}
-else{
- gsap.registerPlugin(ScrollTrigger);
- addEventListener('load',()=>ScrollTrigger.refresh());
- gsap.from('.hero h1 .row span',{yPercent:110,duration:1.15,stagger:.12,ease:'power4.out',delay:.15});
- gsap.from('.hero-sub,.hero-meta',{opacity:0,y:30,duration:1,stagger:.15,ease:'power3.out',delay:.7});
- if(!smallScreen)gsap.to('#heroImg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- gsap.utils.toArray('.reveal').forEach(el=>{
-   gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+var plain=function(h){return h.replace(/<[^>]+>/g,"")};
+$("#cases").innerHTML=CASES.map(function(c,i){
+ var img="https://images.unsplash.com/"+c[1]+"?w=1000&q=80&auto=format&fit=crop";
+ var wa="https://wa.me/5519999148596?text="+encodeURIComponent("Vi o conceito "+plain(c[2])+" e quero um site assim para minha clínica.");
+ return '<article class="case reveal'+(i%2?" flip":"")+(i%3===2?" narrow":"")+'" data-cat="'+c[5]+'">'
+ +'<a class="imgbox" href="'+c[0]+'" aria-label="Abrir conceito '+plain(c[2])+'"><img src="'+img+'" alt="'+c[6]+' — imagem ilustrativa de banco, não é a clínica" loading="lazy" decoding="async"><span class="tag">Conceito · proposta</span><span class="cap">Foto ilustrativa · banco</span></a>'
+ +'<div><span class="no">0'+(i+1)+' / 07</span><p class="where">'+c[3]+'</p><h3>'+c[2]+'</h3><p>'+c[4]+'</p>'
+ +'<div class="actions"><a class="open" href="'+c[0]+'">Abrir conceito ↗</a><a class="wa" href="'+wa+'">Quero algo assim</a></div></div></article>';
+}).join("");
+var words=["Agendamento","WhatsApp","Google Maps","Motion","SEO local","Design premium"];
+var seq=words.map(function(w){return "<span>"+w+" <b>✦</b></span>"}).join("");
+$("#mq").innerHTML=seq+seq+seq+seq;
+var mb=$("#menuBtn"),mn=$("#mnav");
+mb.addEventListener("click",function(){var o=mn.classList.toggle("open");mb.textContent=o?"✕":"☰";mb.setAttribute("aria-expanded",o)});
+$$("#mnav a").forEach(function(a){a.addEventListener("click",function(){mn.classList.remove("open");mb.textContent="☰"})});
+if(matchMedia("(min-width:820px)").matches)$("#mastCta").style.display="inline-flex";
+$$(".filters button").forEach(function(b){b.addEventListener("click",function(){
+ $$(".filters button").forEach(function(x){x.setAttribute("aria-pressed","false")});
+ b.setAttribute("aria-pressed","true");
+ var f=b.dataset.f,n=0;
+ $$(".case").forEach(function(c){var show=f==="todos"||c.dataset.cat===f;c.style.display=show?"":"none";if(show)n++});
+ $("#count").textContent=n+" / 7 conceitos — toque para abrir a proposta completa";
+ if(window.ScrollTrigger)ScrollTrigger.refresh();
+})});
+var base=2900,baseName="Essencial",maint=0;
+function fmt(v){return "R$ "+v.toLocaleString("pt-BR")}
+function calc(animate){
+ var el=$("#calcTotal");
+ if(window.gsap&&!reduced&&animate){var o={v:parseInt(el.dataset.v||base,10)};gsap.to(o,{v:base,duration:.6,ease:"power3.out",onUpdate:function(){el.textContent=fmt(Math.round(o.v))}})}
+ else el.textContent=fmt(base);
+ el.dataset.v=base;
+ $("#calcLabel").textContent=baseName+" · investimento inicial";
+ $("#calcMonthly").textContent=maint?(" + "+fmt(maint)+"/mês de manutenção (opcional, cancele quando quiser)"):"manutenção opcional a partir de R$ 149/mês";
+ $("#calcCta").href="https://wa.me/5519999148596?text="+encodeURIComponent("Quero o "+baseName+(maint?" com manutenção de R$ 149/mês":""));
+ $("#calcCta").textContent="Pedir o "+baseName+" →";
+}
+$$("#calcBase button").forEach(function(b){b.addEventListener("click",function(){$$("#calcBase button").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");base=+b.dataset.v;baseName=b.dataset.name;calc(true)})});
+$$("#calcMaint button").forEach(function(b){b.addEventListener("click",function(){$$("#calcMaint button").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");maint=+b.dataset.v;calc(false)})});
+calc(false);
+$$(".qa").forEach(function(qa){
+ var btn=$("button",qa),ans=$(".ans",qa);
+ btn.addEventListener("click",function(){
+  var open=qa.classList.toggle("open");btn.setAttribute("aria-expanded",open);
+  if(window.gsap&&!reduced)gsap.to(ans,{height:open?"auto":0,duration:.55,ease:"power3.inOut",onComplete:function(){if(window.ScrollTrigger)ScrollTrigger.refresh()}});
+  else ans.style.height=open?"auto":"0";
  });
- if(!smallScreen)gsap.utils.toArray('.case .ph img').forEach(img=>{
-   gsap.fromTo(img,{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:img.closest('.case'),start:'top bottom',end:'bottom top',scrub:true}});
+});
+var sale=$("#sale"),saleOff=false;
+$("#saleX").addEventListener("click",function(){saleOff=true;if(window.gsap)gsap.to(sale,{y:"140%",duration:.4});else sale.style.display="none"});
+addEventListener("scroll",function(){var h=document.documentElement;$("#progress").style.transform="scaleX("+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+")";
+ if(!saleOff&&window.gsap&&h.scrollTop>520&&!sale.dataset.on){sale.dataset.on=1;gsap.to(sale,{y:0,duration:.7,ease:"back.out(1.4)"})}
+},{passive:true});
+if(!window.gsap||reduced){$$(".reveal").forEach(function(e){e.style.opacity=1});sale.style.transform="none";return}
+gsap.registerPlugin(ScrollTrigger);
+gsap.from("h1 .row > span",{yPercent:115,duration:1.05,stagger:.13,ease:"power4.out",delay:.1});
+gsap.from(".hero .lede, .hero-cta, .hero-note",{y:26,opacity:0,duration:.9,stagger:.12,ease:"power3.out",delay:.55});
+gsap.from(".ph.a",{x:60,opacity:0,duration:1.1,ease:"power3.out",delay:.35});
+gsap.from(".ph.b",{x:-60,opacity:0,duration:1.1,ease:"power3.out",delay:.55});
+gsap.from("#stamp",{scale:2.2,opacity:0,rotate:8,duration:.55,ease:"power4.in",delay:1.15});
+gsap.to("#mq",{xPercent:-50,duration:26,ease:"none",repeat:-1});
+$$("[data-para]").forEach(function(img){gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:img.closest(".hero"),start:"top top",end:"bottom top",scrub:true}})});
+$$(".reveal").forEach(function(el){
+ gsap.fromTo(el,{y:44,opacity:0},{y:0,opacity:1,duration:.95,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+});
+$$("[data-count]").forEach(function(el){
+ var end=+el.dataset.count,o={v:0};
+ gsap.to(o,{v:end,duration:1.2,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%",once:true},onUpdate:function(){el.textContent=Math.round(o.v)}});
+});
+if(matchMedia("(pointer:fine)").matches){
+ $$("[data-magnet]").forEach(function(el){
+  var xTo=gsap.quickTo(el,"x",{duration:.4,ease:"power3"}),yTo=gsap.quickTo(el,"y",{duration:.4,ease:"power3"});
+  el.addEventListener("mousemove",function(e){var r=el.getBoundingClientRect();xTo((e.clientX-r.left-r.width/2)*.25);yTo((e.clientY-r.top-r.height/2)*.35)});
+  el.addEventListener("mouseleave",function(){xTo(0);yTo(0)});
  });
 }
-
-// interactive hero: parallax, glow, tilt, magnetic, rotating word
-(function(){
- const hero=document.querySelector('.hero'); if(!hero) return;
- const words=['motion','design','velocidade','autoridade','confiança']; let wi=0;
- const rw=document.getElementById('rotWord');
- if(rw && !reduced){ setInterval(()=>{ if(document.hidden)return; wi=(wi+1)%words.length;
-   if(window.gsap){ gsap.to(rw,{y:-8,opacity:0,duration:.28,onComplete:()=>{rw.textContent=words[wi];gsap.fromTo(rw,{y:10,opacity:0},{y:0,opacity:1,duration:.35})}}); }
-   else rw.textContent=words[wi];
- },2200); }
- if(reduced || matchMedia('(pointer:coarse)').matches) return;
- const glow=document.getElementById('glow');
- const layers=[...hero.querySelectorAll('[data-depth]')];
- let tx=0,ty=0,cx=0,cy=0;
- hero.addEventListener('pointermove',e=>{
-   const r=hero.getBoundingClientRect();
-   tx=(e.clientX-r.left)/r.width-.5; ty=(e.clientY-r.top)/r.height-.5;
-   if(glow){ glow.style.left=(e.clientX-r.left)+'px'; glow.style.top=(e.clientY-r.top)+'px'; }
- });
- (function loop(){ cx+=(tx-cx)*.06; cy+=(ty-cy)*.06;
-   layers.forEach(el=>{ const d=+el.dataset.depth||0;
-     el.style.transform=`translate3d(${cx*d}px,${cy*d}px,0)`; });
-   const img=document.getElementById('heroImg');
-   if(img) img.style.translate=`${cx*-18}px ${cy*-12}px`;
-   requestAnimationFrame(loop); })();
- document.querySelectorAll('.fcard').forEach(card=>{
-   card.addEventListener('pointermove',e=>{ const r=card.getBoundingClientRect();
-     const rx=((e.clientY-r.top)/r.height-.5)*-10, ry=((e.clientX-r.left)/r.width-.5)*12;
-     card.style.transform=`perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`; });
-   card.addEventListener('pointerleave',()=>card.style.transform='');
- });
- document.querySelectorAll('.magnetic').forEach(btn=>{
-   btn.addEventListener('pointermove',e=>{ const r=btn.getBoundingClientRect();
-     btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.32}px)`; });
-   btn.addEventListener('pointerleave',()=>btn.style.transform='');
- });
 })();
-
-// ===== RICH LAYER v3: explorer, gallery, counters, timeline, chooser, faq, hero switch =====
-(function(){
- const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
- // hero switcher (crossfade)
- const heroImg=$('#heroImg');
- $$('.hsw').forEach(btn=>btn.addEventListener('click',()=>{
-   $$('.hsw').forEach(b=>b.classList.toggle('on',b===btn));
-   if(!heroImg) return; heroImg.style.opacity=0;
-   setTimeout(()=>{heroImg.removeAttribute('srcset');heroImg.src=btn.dataset.img;heroImg.alt=btn.dataset.alt;
-     heroImg.onload=()=>heroImg.style.opacity=1; setTimeout(()=>heroImg.style.opacity=1,350);},240);
- }));
- // animated counters (honest counts only)
- const stats=$('#stats');
- if(stats){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect();
-   $$('#stats .stat').forEach((st,i)=>{ st.classList.add('in'); const el=st.querySelector('[data-count]'), end=+el.dataset.count;
-     if(reduced){el.textContent=String(end).padStart(2,'0');return;}
-     const t0=performance.now()+i*140;
-     (function tick(t){ const k=Math.min(1,Math.max(0,(t-t0)/1300)), ease=1-Math.pow(1-k,4);
-       el.textContent=String(Math.round(end*ease)).padStart(2,'0'); if(k<1) requestAnimationFrame(tick); })(performance.now());
-   }); }),{threshold:.35}); io.observe(stats); }
- // explorer filter/search/view/spotlight
- const grid=$('#cgrid'), cases=$$('.case'), search=$('#caseSearch'), empty=$('#caseEmpty');
- let filter='all';
- function applyFilter(){ const q=(search.value||'').trim().toLowerCase(); let shown=0;
-   cases.forEach(c=>{ const ok=(filter==='all'||c.dataset.cat===filter)&&(!q||c.dataset.search.includes(q));
-     c.classList.toggle('hide',!ok); if(ok){shown++;
-       if(window.gsap&&!reduced) gsap.fromTo(c,{opacity:0,y:26,scale:.985},{opacity:1,y:0,scale:1,duration:.55,ease:'power3.out'}); else c.style.opacity=1; }});
-   grid.classList.toggle('uniform',filter!=='all'||!!q||$('#viewToggle').getAttribute('aria-pressed')==='true');
-   $('#spotCount').textContent=shown+' / '+cases.length+' conceitos';
-   empty.classList.toggle('show',shown===0);
-   if(window.ScrollTrigger) ScrollTrigger.refresh(); }
- $$('#explorer [data-filter]').forEach(ch=>ch.addEventListener('click',()=>{
-   $$('#explorer [data-filter]').forEach(b=>b.classList.toggle('on',b===ch)); filter=ch.dataset.filter; applyFilter(); }));
- search.addEventListener('input',applyFilter);
- $('#viewToggle').addEventListener('click',e=>{ const on=e.currentTarget.getAttribute('aria-pressed')!=='true';
-   e.currentTarget.setAttribute('aria-pressed',on); e.currentTarget.textContent=on?'Editorial':'Grade compacta';
-   e.currentTarget.classList.toggle('on',on); applyFilter(); });
- $('#clearFilter').addEventListener('click',()=>{search.value='';filter='all';
-   $$('#explorer [data-filter]').forEach(b=>b.classList.toggle('on',b.dataset.filter==='all'));applyFilter();});
- cases.forEach(c=>{ const spot=()=>{$('#spotName').textContent=c.dataset.name;$('#spotDesc').textContent=c.dataset.desc;};
-   c.addEventListener('pointerenter',spot); c.addEventListener('focus',spot); });
- // concept tilt (fine pointer only)
- if(!reduced&&matchMedia('(pointer:fine)').matches) cases.forEach(c=>{
-   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
-     c.style.transform=`perspective(1000px) rotateX(${((e.clientY-r.top)/r.height-.5)*-2.4}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*2.8}deg)`;});
-   c.addEventListener('pointerleave',()=>c.style.transform=''); });
- // gallery build + drag + buttons + progress + inner parallax
- const GAL=[["https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=900&q=80&auto=format&fit=crop","Design editorial","stock ilustrativo"],["https://images.unsplash.com/photo-1559028012-481c04fa702d?w=900&q=80&auto=format&fit=crop","UX em processo","stock ilustrativo"],
- ["https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=900&q=80&auto=format&fit=crop","Clínica genérica","stock ilustrativo"],["https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=900&q=80&auto=format&fit=crop","Odontologia genérica","stock ilustrativo"],
- ["https://images.unsplash.com/photo-1547658719-da2b51169166?w=900&q=80&auto=format&fit=crop","Web design","stock ilustrativo"],["https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=900&q=80&auto=format&fit=crop","Saúde digital","stock ilustrativo"],
- ["https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=900&q=80&auto=format&fit=crop","Protótipo","stock ilustrativo"],["https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80&auto=format&fit=crop","Código","stock ilustrativo"],
- ["https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&q=80&auto=format&fit=crop","Identidade visual","stock ilustrativo"],["https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=80&auto=format&fit=crop","Engenharia","stock ilustrativo"]];
- const track=$('#galTrack');
- track.innerHTML=GAL.map(g=>`<figure class="gal-item"><img src="${uns(g[0],640)}" srcset="${unsSet(g[0])}" sizes="(max-width:640px) 84vw,520px" width="1040" height="840" alt="Galeria do conceito ${g[1]}" loading="lazy" decoding="async"><figcaption><span>${g[1]}</span><b>${g[2]} · proposta</b></figcaption></figure>`).join('');
- const prog=()=>{const max=track.scrollWidth-track.clientWidth;
-   $('#galProg').style.width=(12+88*(max?track.scrollLeft/max:0))+'%';
-   if(!reduced&&!smallScreen) $$('.gal-item img').forEach(img=>{const r=img.parentElement.getBoundingClientRect();
-     const k=(r.left+r.width/2-innerWidth/2)/innerWidth; img.style.transform=`scale(1.1) translateX(${k*-22}px)`;});};
- track.addEventListener('scroll',()=>requestAnimationFrame(prog),{passive:true}); prog();
- $('#galNext').addEventListener('click',()=>track.scrollBy({left:440,behavior:reduced?'auto':'smooth'}));
- $('#galPrev').addEventListener('click',()=>track.scrollBy({left:-440,behavior:reduced?'auto':'smooth'}));
- let down=false,sx=0,sl=0;
- track.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=track.scrollLeft;track.classList.add('drag');track.setPointerCapture(e.pointerId)});
- track.addEventListener('pointermove',e=>{if(down)track.scrollLeft=sl-(e.clientX-sx)});
- ['pointerup','pointercancel'].forEach(ev=>track.addEventListener(ev,()=>{down=false;track.classList.remove('drag')}));
- // services expandable detail chips
- const EXTRA=[["SEO local","Dados estruturados","Performance mobile"],["Direção de arte","Motion","Fotografia guiada"],
-  ["Botão flutuante","Formulário curto","Mensagem pré-preenchida"],["Agendamento online","CRM","Agentes de IA"]];
- $$('.row-item').forEach((row,i)=>{ row.setAttribute('role','button'); row.setAttribute('tabindex','0');
-   row.setAttribute('aria-expanded','false');
-   const more=document.createElement('div'); more.className='more';
-   more.innerHTML=(EXTRA[i]||[]).map(t=>`<span class="tagchip">${t}</span>`).join(''); row.appendChild(more);
-   const toggle=()=>{const open=row.classList.toggle('open');row.setAttribute('aria-expanded',open)};
-   row.addEventListener('click',toggle);
-   row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}}); });
- // timeline fill on scroll
- const fill=$('#tlFill'), stepsEl=$('#processo .steps');
- if(fill&&stepsEl){ if(window.gsap&&window.ScrollTrigger&&!reduced)
-   gsap.to(fill,{width:'100%',ease:'none',scrollTrigger:{trigger:stepsEl,start:'top 82%',end:'bottom 45%',scrub:true}});
-  else fill.style.width='100%'; }
- // package chooser -> highlight + honest summary + WhatsApp message
- const PACKS=[["Essencial","a partir de R$ 2.900"],["Clínica Pro","a partir de R$ 5.900"],["Plataforma","sob proposta"]];
- let packIdx=1;
- function syncPack(){ const maint=$('#maintToggle').checked;
-   $$('.pack').forEach((el,i)=>el.classList.toggle('sel',i===packIdx));
-   $('#packSum').textContent=PACKS[packIdx][0]+' · '+PACKS[packIdx][1]+(maint?' + manutenção a partir de R$ 149/mês':'');
-   $('#packWa').href='https://wa.me/5519999148596?text='+encodeURIComponent('Quero o pacote '+PACKS[packIdx][0]+' da Yang Tech'+(maint?' com manutenção':''));
-   $$('#chooser [data-pack]').forEach(b=>b.classList.toggle('on',+b.dataset.pack===packIdx)); }
- $$('#chooser [data-pack]').forEach(b=>b.addEventListener('click',()=>{packIdx=+b.dataset.pack;syncPack();
-   $$('.pack')[packIdx].scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});}));
- $('#maintToggle').addEventListener('change',syncPack); syncPack();
- // FAQ single-open animated accordion
- const faqs=$$('#faq details');
- faqs.forEach(d=>{ const p=d.querySelector('p'); if(!p)return;
-   const wrap=document.createElement('div'); wrap.className='ans'; p.parentNode.insertBefore(wrap,p); wrap.appendChild(p);
-   d.querySelector('summary').addEventListener('click',e=>{ if(reduced) return; e.preventDefault();
-     const opening=!d.open;
-     faqs.forEach(o=>{ if(o!==d&&o.open){ const w=o.querySelector('.ans');
-       if(window.gsap) gsap.to(w,{height:0,duration:.4,ease:'power3.inOut',onComplete:()=>{o.open=false;w.style.height=''}}); else o.open=false; }});
-     if(opening){ d.open=true; if(window.gsap) gsap.fromTo(wrap,{height:0},{height:'auto',duration:.55,ease:'power3.out'}); }
-     else if(window.gsap) gsap.to(wrap,{height:0,duration:.4,ease:'power3.inOut',onComplete:()=>{d.open=false;wrap.style.height=''}});
-     else d.open=false; }); });
- // layered parallax: manifesto orbs + final bg
- if(!reduced&&matchMedia('(pointer:fine)').matches){
-   const man=$('.manifesto');
-   man.addEventListener('pointermove',e=>{const r=man.getBoundingClientRect();
-     const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-     man.querySelectorAll('[data-depth]').forEach(el=>{const d=+el.dataset.depth;
-       el.style.translate=`${x*d}px ${y*d}px`;});});
- }
- if(window.gsap&&window.ScrollTrigger&&!reduced&&!smallScreen)
-   gsap.to('.final-bg img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'bottom top',scrub:true}});
-})();
-});
 </script>
-</body></html>
+</body>
+</html>

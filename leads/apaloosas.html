@@ -1,710 +1,179 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Churrascaria Apaloosas — Site Conceito Yang Tech</title>
-<meta name="description" content="Conceito demonstrativo de site e sistema para a Churrascaria Apaloosas, Águas da Prata: reserva de mesa e cardápio interativo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,800&family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#140d09;--bg2:#1d120b;--panel:#241610;--panel2:#2e1b10;
-  --cream:#f6ead8;--cream2:#e8d5b8;--muted:#c9ab8a;--faint:#9c7f63;
-  --ember:#ff6a26;--ember2:#ffb03a;--red:#c93b1d;--line:#ffffff1f;
-  --serif:'Fraunces',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;
-  --r:20px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);overflow-x:hidden;padding-bottom:196px}
-::selection{background:var(--ember);color:#1a0e05}
-img{display:block;max-width:100%}
-a{color:inherit}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--ember2);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1180px,100% - 36px);margin-inline:auto}
-
-/* ---------- concept banner ---------- */
-.concept{position:relative;z-index:80;background:linear-gradient(90deg,#ffb03a,#ff6a26);color:#241105;text-align:center;font:800 11px/1.45 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px}
-
-/* ---------- header ---------- */
-header{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
-.logo{font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:.01em;line-height:1;text-decoration:none}
-.logo span{color:var(--ember2);font-style:italic}
-.logo small{display:block;font:800 9px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.nav nav{display:none;gap:26px;font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase}
-.nav nav a{text-decoration:none;color:var(--cream2)}
-.nav nav a:hover{color:var(--ember2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:14px 24px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--ember2),var(--ember) 55%,var(--red));color:#fff7ea;font:900 14px var(--sans);letter-spacing:.02em;text-decoration:none;box-shadow:0 14px 34px #ff6a2638;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 20px 42px #ff6a264d}
-.btn.ghost{background:transparent;color:var(--cream);border:1px solid #f6ead855;box-shadow:none}
-.btn.small{min-height:44px;padding:10px 18px;font-size:13px}
-
-/* ---------- hero ---------- */
-.hero{position:relative;padding:52px 0 30px;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
-  radial-gradient(560px 380px at 85% -5%,#ff6a2633,transparent 65%),
-  radial-gradient(480px 420px at -10% 55%,#c93b1d26,transparent 65%),
-  repeating-linear-gradient(93deg,#0000 0 46px,#ffffff05 46px 47px),
-  linear-gradient(180deg,#1a100a,var(--bg))}
-#embers{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.ember-dot{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#ffd9a0,#ff6a26 60%,transparent 72%);opacity:0}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:900 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ember2)}
-.eyebrow::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,transparent,var(--ember))}
-h1{font-family:var(--serif);font-weight:900;font-size:clamp(52px,15vw,124px);line-height:.92;letter-spacing:-.015em;margin:18px 0 20px;text-transform:uppercase}
-h1 .line{display:block;overflow:hidden}
-h1 .line>span{display:block}
-h1 em{font-style:italic;font-weight:800;text-transform:none;background:linear-gradient(92deg,var(--ember2),var(--ember) 60%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:17px;line-height:1.7;color:var(--cream2);max-width:560px;margin:0}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#ffffff0a;font:700 12.5px var(--sans);color:var(--cream2)}
-.chip b{color:var(--ember2)}
-.hero-media{position:relative;margin-top:34px}
-.hero-media figure{margin:0;border-radius:26px;overflow:hidden;border:1px solid #ffb03a33;box-shadow:0 34px 80px #000a}
-.hero-media img{width:100%;height:min(118vw,560px);object-fit:cover}
-.hero-media figcaption{position:absolute;left:14px;bottom:14px;background:#140d09cc;backdrop-filter:blur(8px);border:1px solid var(--line);padding:8px 13px;border-radius:999px;font:700 11px var(--sans);letter-spacing:.06em}
-.hero-card{position:absolute;right:14px;top:14px;max-width:230px;background:#1d120bd9;backdrop-filter:blur(12px);border:1px solid #ffb03a40;border-radius:18px;padding:16px}
-.hero-card b{font-family:var(--serif);font-size:19px;line-height:1.15;display:block}
-.hero-card p{margin:7px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
-.figcap{font-size:11px;color:var(--faint);margin-top:8px;letter-spacing:.04em}
-
-/* ---------- marquee ---------- */
-.marquee{overflow:hidden;border-block:1px solid #ffb03a2e;background:#1a100a;padding:15px 0;margin:38px 0 0;transform:rotate(-.6deg) scale(1.02)}
-.marquee-track{display:flex;width:max-content;white-space:nowrap;font-family:var(--serif);font-weight:800;font-style:italic;font-size:21px;color:var(--cream2)}
-.marquee-track span{padding-right:14px}
-.marquee-track i{color:var(--ember);font-style:normal;padding-right:14px}
-
-/* ---------- sections ---------- */
-section{padding:58px 0 8px}
-h2{font-family:var(--serif);font-weight:900;font-size:clamp(36px,10vw,66px);line-height:.98;margin:14px 0 14px;letter-spacing:-.01em}
-h2 em{font-style:italic;color:var(--ember2)}
-.sub{color:var(--muted);font-size:16px;line-height:1.7;max-width:640px;margin:0}
-.grid{display:grid;gap:16px;margin-top:30px}
-.card{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:26px;overflow:hidden;transition:transform .35s,border-color .35s}
-.card:hover{transform:translateY(-5px);border-color:#ffb03a55}
-.card .num{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ember2)}
-.card h3{font-family:var(--serif);font-size:27px;margin:12px 0 10px;line-height:1.1}
-.card p{color:var(--muted);line-height:1.65;margin:0;font-size:15px}
-.card::after{content:"";position:absolute;right:-44px;bottom:-44px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#ff6a2626,transparent 70%)}
-
-/* gallery rail */
-.rail{display:flex;gap:14px;overflow-x:auto;padding:30px 18px 14px;margin-inline:-18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Churrascaria Apaloosas — Site Conceito Yang Tech</title><meta name="description" content="Site conceito criado pela Yang Tech para demonstração. Fotos ilustrativas."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,900;1,9..144,500&family=Archivo:wght@400;700;800;900&display=swap" rel="stylesheet"><style>
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Archivo,sans-serif;background:#17100b;color:#f3e7d3;overflow-x:hidden;padding-bottom:76px}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}
+.concept{background:#f3e7d3;color:#17100b;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:9px 12px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #3a2a1c}
+.logo{font-family:Fraunces,serif;font-size:24px;line-height:.95}.logo small{display:block;font-family:Archivo;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#e07840}
+nav .links{display:none;gap:26px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hero{padding:30px 20px 0}
+.k{font-size:11px;font-weight:900;letter-spacing:.26em;text-transform:uppercase;color:#e07840}
+h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(60px,17vw,150px);line-height:.9;margin:14px 0}
+h1 em{font-style:italic;font-weight:500;color:#e07840}
+.lead{font-size:17px;line-height:1.6;color:#d8c6ab;max-width:40ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;font-weight:800;margin:20px 0}
+.meta span{border-top:2px solid #e07840;padding-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;background:#e07840;color:#17100b;font-weight:900;border-radius:999px}
+.btn.ghost{background:transparent;color:#f3e7d3;border:1.5px solid #6b5138;margin-left:8px}
+.ph{position:relative;overflow:hidden}.ph figcaption{position:absolute;left:0;bottom:0;background:#17100b;color:#f3e7d3;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px}
+.hero-ph{height:56svh;min-height:380px;margin:34px -20px 0}
+.hero-note{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #3a2a1c;font-size:13px;font-weight:700;color:#d8c6ab}
+.hero-note b{color:#f3e7d3}
+section{padding:64px 20px}h2{font-family:Fraunces,serif;font-weight:900;font-size:clamp(40px,12vw,84px);line-height:.94;margin:12px 0 16px}
+h2 em{font-style:italic;font-weight:500;color:#e07840}
+.sub{color:#d8c6ab;line-height:1.65;max-width:54ch}
+.tempos{margin-top:30px}
+.tempos article{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:26px 0;border-top:1px solid #3a2a1c}
+.tempos .n{font-family:Fraunces,serif;font-style:italic;font-size:22px;color:#e07840}
+.tempos h3{font-family:Fraunces,serif;font-size:30px;margin-bottom:6px}.tempos p{color:#d8c6ab;line-height:1.6}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 10px;margin:0 -20px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.rail figure{flex:0 0 76%;margin:0;scroll-snap-align:start}
-.rail img{width:100%;height:340px;object-fit:cover;border-radius:22px;border:1px solid var(--line)}
-.rail figcaption{font-size:11px;color:var(--faint);margin-top:8px}
-.rail-hint{font:800 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
-
-/* ---------- system / demo ---------- */
-.system{margin-top:30px;background:linear-gradient(170deg,#2a180d,#1a100a 60%);border:1px solid #ffb03a38;border-radius:30px;padding:24px 18px;box-shadow:0 40px 90px #0009;position:relative;overflow:hidden}
-.system::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 100% 0%,#ff6a2622,transparent 65%);pointer-events:none}
-.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#140d09;border:1px solid var(--line);border-radius:999px;padding:6px}
-.tab{border:0;background:transparent;color:var(--muted);min-height:50px;border-radius:999px;font:900 14px var(--sans);transition:.25s}
-.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--ember2),var(--ember));color:#2a1204}
-.panel{position:relative;padding-top:24px}
-label.lab{display:block;font:900 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ember2);margin:22px 0 10px}
-label.lab:first-child{margin-top:0}
-input[type="text"],input[type="date"]{width:100%;min-height:54px;padding:14px 16px;border-radius:14px;border:1px solid #f6ead838;background:#140d09;color:var(--cream);font:600 16px var(--sans);color-scheme:dark}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid #f6ead83d;background:#ffffff08;color:var(--cream2);font:800 14px var(--sans);transition:.2s}
-.pill:hover{border-color:var(--ember2)}
-.pill.on{background:var(--cream);color:#2a1204;border-color:var(--cream)}
-.stepper{display:inline-flex;align-items:center;gap:4px;border:1px solid #f6ead838;border-radius:999px;padding:5px;background:#140d09}
-.stepper button{width:46px;height:46px;border-radius:50%;border:0;background:#ffffff12;color:var(--cream);font-size:22px;font-weight:900;line-height:1}
-.stepper output{min-width:118px;text-align:center;font:900 16px var(--sans)}
-.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.table-btn{min-height:66px;border-radius:16px;border:1px solid #f6ead838;background:#ffffff07;color:var(--cream);font:900 14px var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:.2s}
-.table-btn small{font:700 10.5px var(--sans);color:var(--muted);letter-spacing:.05em}
-.table-btn:hover:not(:disabled){border-color:var(--ember2);transform:translateY(-2px)}
-.table-btn.on{background:linear-gradient(150deg,var(--ember2),var(--ember));color:#2a1204;border-color:transparent}
-.table-btn.on small{color:#5b2c08}
-.table-btn:disabled{opacity:.32;cursor:not-allowed}
-.table-btn:disabled b{text-decoration:line-through}
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--muted)}
-.summary{margin-top:24px;border:1px dashed #ffb03a66;border-radius:18px;padding:18px;background:#140d0980}
-.summary h3{margin:0 0 10px;font-family:var(--serif);font-size:21px}
-.summary dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:14.5px}
-.summary dt{color:var(--faint);font-weight:700}
-.summary dd{margin:0;font-weight:800;text-align:right}
-.confirm{width:100%;margin-top:18px}
-.result{display:none;margin-top:18px;border-radius:18px;padding:20px;background:linear-gradient(150deg,#3a1e0c,#241207);border:1px solid #ffb03a70}
-.result.show{display:block}
-.result .code{font-family:var(--serif);font-size:32px;font-weight:900;color:var(--ember2);letter-spacing:.04em}
-.result p{color:var(--cream2);line-height:1.65;margin:8px 0 0;font-size:14.5px}
-.note{font-size:12.5px;color:var(--faint);line-height:1.6;margin-top:14px}
-
-/* menu */
-.menu-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-inline:-2px}
-.menu-tabs::-webkit-scrollbar{display:none}
-.menu-item{display:flex;align-items:center;gap:14px;padding:17px 2px;border-bottom:1px dashed #f6ead82b}
-.menu-item .info{flex:1;min-width:0}
-.menu-item b{font-family:var(--serif);font-size:20px;display:block;line-height:1.15}
-.menu-item small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:4px}
-.qty{display:inline-flex;align-items:center;gap:2px;border:1px solid #f6ead838;border-radius:999px;padding:4px;background:#140d09;flex:none}
-.qty button{width:42px;height:42px;border-radius:50%;border:0;background:#ffffff12;color:var(--cream);font-size:20px;font-weight:900}
-.qty button.add{background:linear-gradient(135deg,var(--ember2),var(--ember));color:#2a1204}
-.qty output{min-width:30px;text-align:center;font:900 15px var(--sans)}
-.selection{margin-top:22px;border:1px dashed #ffb03a66;border-radius:18px;padding:18px;background:#140d0980}
-.selection h3{margin:0 0 8px;font-family:var(--serif);font-size:21px}
-.selection ul{margin:0;padding:0;list-style:none}
-.selection li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #f6ead822;font-size:14.5px}
-.selection li:last-child{border:0}
-.selection .empty{color:var(--muted);font-size:14.5px;line-height:1.6}
-.sel-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-
-/* contact */
-.contact{margin-top:30px;border-radius:30px;overflow:hidden;border:1px solid var(--line);display:grid;background:var(--panel)}
-.contact figure{margin:0;position:relative}
-.contact img{width:100%;height:280px;object-fit:cover}
-.contact figcaption{position:absolute;left:14px;bottom:14px;background:#140d09cc;padding:8px 13px;border-radius:999px;font:700 11px var(--sans)}
-.contact-body{padding:28px 24px}
-.contact-body .big{font-family:var(--serif);font-weight:900;font-size:clamp(30px,8vw,46px);text-decoration:none;display:block;line-height:1.05;margin:12px 0}
-.contact-body p{color:var(--muted);line-height:1.7;margin:0 0 20px}
-footer{margin-top:64px;border-top:1px solid var(--line);padding:34px 0 10px;color:var(--faint);font-size:13px;line-height:1.75}
-footer b{color:var(--cream2)}
-
-/* ---------- sale card ---------- */
-.sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;background:#0e0a07f2;backdrop-filter:blur(14px);color:#fff;border:1px solid #ffb03a45;border-radius:22px;padding:17px 48px 17px 17px;box-shadow:0 26px 60px #000c}
-.sale .k{font:900 10px var(--sans);letter-spacing:.24em;color:var(--ember2);text-transform:uppercase;margin:0 0 5px}
-.sale b{font-size:16px;line-height:1.3;display:block}
-.sale p{margin:6px 0 13px;color:#d8c9b8;font-size:13px;line-height:1.55}
-.sale .links{display:flex;flex-wrap:wrap;gap:8px}
-.sale a{background:#22c55e;color:#052b14;font-weight:900;padding:12px 16px;border-radius:999px;text-decoration:none;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
-.sale a.alt{background:transparent;color:#fff;border:1px solid #ffffff55}
-.sale .x{position:absolute;top:9px;right:9px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:19px}
-.toast{position:fixed;left:50%;bottom:206px;transform:translate(-50%,16px);z-index:95;background:var(--cream);color:#2a1204;font:900 14px var(--sans);padding:14px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center;box-shadow:0 18px 44px #000a}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media(min-width:760px){
-  body{padding-bottom:40px}
-  .nav nav{display:flex}
-  .hero{padding-top:76px}
-  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
-  .hero-media{margin-top:0}
-  .hero-media img{height:600px}
-  .grid.c3{grid-template-columns:repeat(3,1fr)}
-  .rail figure{flex-basis:38%}
-  .rail img{height:420px}
-  .system{padding:38px}
-  .sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
-  .contact{grid-template-columns:1fr 1fr}
-  .contact img{height:100%;min-height:380px}
-  .sale{left:auto;right:20px;bottom:20px;width:378px}
-  .toast{bottom:34px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .marquee{transform:none}
-}
-</style>
-</head>
-<body>
+.rail .ph{flex:0 0 78%;height:380px;scroll-snap-align:start;border-radius:18px}
+.rail .ph:nth-child(even){transform:translateY(26px)}
+.demo{background:#f3e7d3;color:#17100b;border-radius:36px 36px 0 0}.demo .k{color:#b44e14}.demo h2 em{color:#b44e14}.demo .sub{color:#57452f}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 6px}
+.tab{min-height:58px;border:2px solid #17100b;border-radius:999px;background:transparent;font:inherit;font-weight:900;font-size:16px;cursor:pointer;color:#17100b}
+.tab[aria-selected=true]{background:#17100b;color:#f3e7d3}
+fieldset{border:0;padding:0;margin:24px 0 0}legend{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:11px;color:#b44e14}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{min-height:50px;padding:0 18px;border:2px solid #17100b;border-radius:999px;background:transparent;font:inherit;font-weight:900;cursor:pointer;color:#17100b}
+.chip[aria-pressed=true]{background:#e07840;border-color:#e07840}
+input{width:100%;min-height:58px;border:0;border-bottom:2.5px solid #17100b;background:transparent;font:inherit;font-size:19px;font-weight:700;padding:8px 2px;outline:none;color:#17100b}
+.stepper{display:inline-flex;align-items:center;gap:18px;border:2px solid #17100b;border-radius:999px;padding:6px}
+.stepper button{width:50px;height:50px;border-radius:50%;border:0;background:#17100b;color:#f3e7d3;font-size:24px;font-weight:900;cursor:pointer}
+.stepper b{font-size:18px;min-width:92px;text-align:center}
+.map{margin-top:14px;border:2px solid #17100b;border-radius:22px;padding:20px;background:#fff8ec}
+.map .zone{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#b44e14;text-align:center;margin-bottom:16px}
+.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.table{min-height:64px;border:2px solid #17100b;border-radius:14px;background:#fff;font:inherit;font-weight:900;cursor:pointer;color:#17100b;font-size:15px}
+.table small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a7154}
+.table[aria-pressed=true]{background:#e07840}
+.table:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:12px;font-weight:800;color:#57452f}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid #17100b;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .occ i{background:#cbb894}
+.summary{margin-top:28px;border-top:3px solid #17100b;padding-top:16px;display:grid;gap:8px}
+.summary div{display:flex;justify-content:space-between;gap:16px}.summary dt{color:#7a6248;font-weight:700}.summary dd{font-weight:900;text-align:right}
+.send{display:flex;justify-content:center;align-items:center;min-height:60px;margin-top:22px;background:#17100b;color:#f3e7d3;font-weight:900;border-radius:999px;font-size:16px;border:0;width:100%;cursor:pointer;font:inherit;text-align:center;padding:10px 18px}
+.send[aria-disabled=true]{opacity:.35;pointer-events:none}
+.hint{font-size:13px;color:#7a6248;margin-top:12px;text-align:center;font-weight:700;line-height:1.6}
+.menu-cat{font-family:Fraunces,serif;font-style:italic;font-size:26px;color:#b44e14;margin:34px 0 6px}
+.item{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:18px 0;border-top:1.5px solid #d9c6a8}
+.item b{font-size:17px;display:block}.item small{color:#7a6248;font-weight:700;line-height:1.5;display:block;margin-top:3px;max-width:38ch}
+.qty{display:inline-flex;align-items:center;gap:12px}
+.qty button{width:48px;height:48px;border-radius:50%;border:2px solid #17100b;background:transparent;font-size:22px;font-weight:900;cursor:pointer;color:#17100b}
+.qty b{min-width:22px;text-align:center;font-size:18px}
+.selection{margin-top:28px;background:#17100b;color:#f3e7d3;border-radius:22px;padding:22px;line-height:1.7;font-weight:700}
+.selection h3{font-family:Fraunces,serif;font-size:26px;margin-bottom:8px}
+.selection li{list-style:none;display:flex;justify-content:space-between;gap:14px;border-top:1px solid #3a2a1c;padding:8px 0}
+.clear{background:none;border:0;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer;color:#17100b;margin-top:14px}
+.local{font-size:17px;line-height:1.7;font-weight:700}.local a{text-decoration:underline;text-underline-offset:4px}
+.sale{background:#e07840;color:#17100b}.sale .k{color:#17100b}.sale h2 em{color:#17100b}.sale p{line-height:1.65;font-weight:700;max-width:54ch}
+.btn-sale{display:inline-flex;align-items:center;min-height:60px;margin-top:24px;padding:10px 26px;background:#17100b;color:#f3e7d3;font-weight:900;border-radius:999px}
+.fine{font-size:12px;margin-top:20px;opacity:.8}
+footer{padding:28px 20px;font-size:13px;color:#a98f6e;line-height:1.7}
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.2fr;gap:8px;z-index:50}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:#f3e7d3;color:#17100b;font-weight:900;font-size:14px;text-align:center;padding:6px 10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.dock .dock-y{background:#e07840}
+.toast{position:fixed;left:16px;right:16px;bottom:92px;background:#17100b;color:#f3e7d3;border:2px solid #e07840;border-radius:18px;padding:18px;font-weight:800;line-height:1.55;z-index:60;display:none}
+.toast.on{display:block}.toast b{color:#e07840}
+@media(min-width:860px){nav .links{display:flex}.hero,section{padding-left:5vw;padding-right:5vw}.hero-ph{margin-inline:0}.rail .ph{flex-basis:34%}.demo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px}.dock{left:auto;right:24px;width:540px}.toast{left:auto;width:460px}}
+</style></head><body>
 <div class="concept">Site conceito · demonstração Yang Tech · não é o site oficial</div>
-
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#topo">Churrascaria <span>Apaloosas</span><small>Águas da Prata · SP</small></a>
-    <nav aria-label="Navegação">
-      <a href="#rodizio">Rodízio</a><a href="#sistema">Reservar</a><a href="#contato">Contato</a>
-    </nav>
-    <a class="btn small" href="#sistema">Reservar mesa</a>
-  </div>
-</header>
-
-<main id="topo">
-  <!-- HERO -->
-  <div class="hero">
-    <div id="embers" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow hero-in">Rodízio · Brasa · Família</p>
-        <h1>
-          <span class="line"><span>Brasa</span></span>
-          <span class="line"><span>acesa,</span></span>
-          <span class="line"><span><em>mesa farta.</em></span></span>
-        </h1>
-        <p class="lead hero-in">O corte chega à sua mesa, no ponto que você pedir. Reserve pelo celular, monte sua seleção no cardápio e chegue só para aproveitar — sem fila, sem espera.</p>
-        <div class="cta-row hero-in">
-          <a class="btn" href="#sistema">Reservar minha mesa</a>
-          <a class="btn ghost" href="tel:+551936334841">Ligar (19) 3633-4841</a>
-        </div>
-        <div class="meta-row hero-in">
-          <span class="chip"><b>★ 4,3</b> · 128 avaliações</span>
-          <span class="chip">Av. Gélsio Grespan 101</span>
-          <span class="chip">Águas da Prata</span>
-        </div>
-      </div>
-      <div class="hero-media hero-in">
-        <figure>
-          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop"
-               srcset="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=640&auto=format&fit=crop 640w,
-                       https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=960&auto=format&fit=crop 960w,
-                       https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1440&auto=format&fit=crop 1440w"
-               sizes="(min-width:760px) 50vw, 100vw"
-               alt="Costela assada na brasa sendo fatiada (foto ilustrativa)" loading="lazy" decoding="async">
-          <figcaption>Foto ilustrativa · Unsplash</figcaption>
-        </figure>
-        <div class="hero-card">
-          <b>Reserva em menos de 1 minuto</b>
-          <p>Escolha dia, horário e a mesa no mapa — a demonstração está logo abaixo.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
-
-  <!-- RODÍZIO -->
-  <section id="rodizio">
-    <div class="wrap">
-      <p class="eyebrow reveal">O rodízio</p>
-      <h2 class="reveal">Você senta.<br><em>A brasa trabalha.</em></h2>
-      <p class="sub reveal">Três tempos, um ritual: o fogo acende, os cortes circulam e a mesa se enche. Sem pressa — churrasco bom não tem relógio.</p>
-      <div class="grid c3">
-        <article class="card reveal"><span class="num">— 01</span><h3>Cortes na brasa</h3><p>Carnes assadas no fogo e servidas à mesa, fatia a fatia. Malpassado, ao ponto ou bem passado: quem manda é você.</p></article>
-        <article class="card reveal"><span class="num">— 02</span><h3>Acompanhamentos</h3><p>Buffet para montar o prato do seu jeito entre um corte e outro — e voltar quantas vezes quiser.</p></article>
-        <article class="card reveal"><span class="num">— 03</span><h3>Para reunir</h3><p>Almoço de domingo, aniversário, encontro da turma. Reserve a mesa do tamanho do seu grupo e chegue tranquilo.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALERIA -->
-  <section aria-label="Galeria ilustrativa">
-    <div class="wrap">
-      <p class="eyebrow reveal">Da grelha para a mesa</p>
-      <h2 class="reveal">Fogo, fumaça <em>e fartura</em></h2>
-      <p class="rail-hint reveal">Arraste para o lado →</p>
-      <div class="rail" id="rail">
-        <figure class="reveal">
-          <img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=800&auto=format&fit=crop"
-               srcset="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=560&auto=format&fit=crop 560w,
-                       https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=960&auto=format&fit=crop 960w"
-               sizes="(min-width:760px) 38vw, 76vw" alt="Bife grelhando sobre chamas (foto ilustrativa)" loading="lazy" decoding="async">
-          <figcaption>Foto ilustrativa · Unsplash — não é foto do local.</figcaption>
-        </figure>
-        <figure class="reveal">
-          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop"
-               srcset="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=560&auto=format&fit=crop 560w,
-                       https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=960&auto=format&fit=crop 960w"
-               sizes="(min-width:760px) 38vw, 76vw" alt="Espetinhos assando na grelha (foto ilustrativa)" loading="lazy" decoding="async">
-          <figcaption>Foto ilustrativa · Unsplash — não é foto do local.</figcaption>
-        </figure>
-        <figure class="reveal">
-          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=800&auto=format&fit=crop"
-               srcset="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=560&auto=format&fit=crop 560w,
-                       https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=960&auto=format&fit=crop 960w"
-               sizes="(min-width:760px) 38vw, 76vw" alt="Prato de carne fatiada servido à mesa (foto ilustrativa)" loading="lazy" decoding="async">
-          <figcaption>Foto ilustrativa · Unsplash — não é foto do local.</figcaption>
-        </figure>
-        <figure class="reveal">
-          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop"
-               srcset="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=560&auto=format&fit=crop 560w,
-                       https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=960&auto=format&fit=crop 960w"
-               sizes="(min-width:760px) 38vw, 76vw" alt="Salão de restaurante com mesas postas (foto ilustrativa)" loading="lazy" decoding="async">
-          <figcaption>Foto ilustrativa · Unsplash — não é foto do local.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- SISTEMA -->
-  <section id="sistema">
-    <div class="wrap">
-      <p class="eyebrow reveal">Sistema interno · demonstração interativa</p>
-      <h2 class="reveal">Reserve a mesa.<br><em>Monte o pedido.</em></h2>
-      <p class="sub reveal">Teste como seria no site real: escolha a mesa no mapa ou monte sua seleção pelo cardápio. Mesas, horários e itens são exemplos de demonstração — nada é enviado.</p>
-
-      <div class="system reveal">
-        <div class="tabs" role="tablist" aria-label="Reserva e cardápio">
-          <button class="tab" role="tab" id="tab-reserva" aria-selected="true" aria-controls="panel-reserva" data-panel="reserva">Reserva de mesa</button>
-          <button class="tab" role="tab" id="tab-menu" aria-selected="false" aria-controls="panel-menu" data-panel="menu">Cardápio</button>
-        </div>
-
-        <!-- RESERVA -->
-        <div class="panel" id="panel-reserva" role="tabpanel" aria-labelledby="tab-reserva">
-          <div class="sys-grid">
-            <div>
-              <label class="lab" for="rname">Nome da reserva</label>
-              <input type="text" id="rname" placeholder="Ex.: Família Silva" autocomplete="name">
-              <label class="lab" for="rdate">Dia</label>
-              <input type="date" id="rdate">
-              <span class="lab" id="lab-time">Horário (exemplo)</span>
-              <div class="pills" id="rtime" role="group" aria-labelledby="lab-time"></div>
-              <span class="lab" id="lab-people">Quantas pessoas?</span>
-              <div class="stepper" role="group" aria-labelledby="lab-people">
-                <button type="button" id="peopleMinus" aria-label="Menos uma pessoa">−</button>
-                <output id="peopleOut" aria-live="polite">4 pessoas</output>
-                <button type="button" id="peoplePlus" aria-label="Mais uma pessoa">+</button>
-              </div>
-              <span class="lab" id="lab-area">Ambiente (exemplo)</span>
-              <div class="pills" id="rarea" role="group" aria-labelledby="lab-area"></div>
-            </div>
-            <div>
-              <span class="lab" id="lab-tables">Escolha a mesa no mapa (demonstração)</span>
-              <div class="tables" id="tables" role="group" aria-labelledby="lab-tables"></div>
-              <div class="legend">
-                <span>■ livre</span><span>■ ocupada no exemplo</span><span>■ pequena para o grupo</span>
-              </div>
-              <div class="summary" aria-live="polite">
-                <h3>Sua reserva</h3>
-                <dl>
-                  <dt>Nome</dt><dd id="sumName">—</dd>
-                  <dt>Dia</dt><dd id="sumDate">—</dd>
-                  <dt>Horário</dt><dd id="sumTime">—</dd>
-                  <dt>Pessoas</dt><dd id="sumPeople">4 pessoas</dd>
-                  <dt>Ambiente</dt><dd id="sumArea">—</dd>
-                  <dt>Mesa</dt><dd id="sumTable">escolha no mapa</dd>
-                </dl>
-              </div>
-              <button class="btn confirm" id="rconfirm" type="button">Confirmar reserva (demonstração)</button>
-              <div class="result" id="rresult" role="status"></div>
-              <p class="note">Na versão real, a reserva cai direto no sistema da casa e a confirmação volta para o cliente — sem caderno, sem telefonema perdido.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- CARDÁPIO -->
-        <div class="panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" hidden>
-          <div class="menu-tabs pills" id="menuTabs" role="group" aria-label="Categorias do cardápio"></div>
-          <div id="menuList"></div>
-          <div class="selection" aria-live="polite">
-            <h3>Minha seleção <span id="selCount"></span></h3>
-            <div id="selBody"><p class="empty">Nada por aqui ainda. Toque em + nos itens que você quer pedir.</p></div>
-            <div class="sel-actions">
-              <button class="btn" id="sendOrder" type="button">Enviar para a cozinha (demonstração)</button>
-              <button class="btn ghost" id="clearOrder" type="button">Limpar</button>
-            </div>
-            <div class="result" id="orderResult" role="status"></div>
-          </div>
-          <p class="note">Cardápio demonstrativo, sem preços: na versão real entram os itens, valores e a rotina verdadeiros da casa.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTATO -->
-  <section id="contato">
-    <div class="wrap">
-      <p class="eyebrow reveal">Chega mais</p>
-      <h2 class="reveal">A brasa já <em>está acesa</em></h2>
-      <div class="contact reveal">
-        <figure>
-          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=900&auto=format&fit=crop"
-               srcset="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=640&auto=format&fit=crop 640w,
-                       https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1080&auto=format&fit=crop 1080w"
-               sizes="(min-width:760px) 50vw, 100vw" alt="Mesa posta em restaurante à noite (foto ilustrativa)" loading="lazy" decoding="async">
-          <figcaption>Foto ilustrativa · Unsplash</figcaption>
-        </figure>
-        <div class="contact-body">
-          <span class="chip"><b>★ 4,3</b> · 128 avaliações</span>
-          <a class="big" href="tel:+551936334841">(19) 3633-4841</a>
-          <p><b>Churrascaria Apaloosas</b><br>Av. Gélsio Grespan 101<br>Águas da Prata — SP</p>
-          <div class="cta-row" style="margin:0">
-            <a class="btn" href="#sistema">Reservar mesa</a>
-            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Churrascaria+Apaloosas+Av+G%C3%A9lsio+Grespan+101+%C3%81guas+da+Prata" target="_blank" rel="noopener">Como chegar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <b>Churrascaria Apaloosas</b> · Av. Gélsio Grespan 101 — Águas da Prata · (19) 3633-4841<br>
-    Site conceito demonstrativo criado pela Yang Tech — não é o site oficial. Fotos ilustrativas do Unsplash; mesas, horários e cardápio são exemplos fictícios para demonstrar o sistema. Nenhuma reserva ou pedido é enviado por esta página.
-  </div>
-</footer>
-
-<aside class="sale" id="saleCard" aria-label="Proposta Yang Tech">
-  <button class="x" id="saleClose" aria-label="Fechar proposta">×</button>
-  <p class="k">Yang Tech · Site + Sistema</p>
-  <b>Quer um site e um sistema assim para o seu negócio?</b>
-  <p>Este é um conceito demonstrativo. A versão final usa suas fotos, seu cardápio e sua rotina real.</p>
-  <div class="links">
-    <a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20Churrascaria%20Apaloosas%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
-    <a class="alt" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
-  </div>
-</aside>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="../vendor/gsap/gsap.min.js"></script>
-<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<nav><a class="logo" href="#"><small>Churrascaria</small>Apaloosas</a><div class="links"><a href="#rodizio">Rodízio</a><a href="#reservar">Reservar</a><a href="#local">Contato</a></div><span class="k">Águas da Prata · SP</span></nav>
+<header class="hero"><p class="k">Rodízio · Brasa · Família</p>
+<h1>Brasa acesa,<br><em>mesa farta.</em></h1>
+<p class="lead">O corte chega à sua mesa, no ponto que você pedir. Reserve pelo celular, monte sua seleção no cardápio e chegue só para aproveitar — sem fila, sem espera.</p>
+<div class="meta"><span>Avaliação pública 4,3 · 128 avaliações</span><span>Av. Gélsio Grespan 101 · Águas da Prata</span></div>
+<a class="btn" href="#reservar">Reservar minha mesa</a><a class="btn ghost" href="tel:+551936334841">Ligar (19) 3633-4841</a>
+<figure class="ph hero-ph"><img data-p="-6" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1440&auto=format&fit=crop" alt="Carne na brasa — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
+<div class="hero-note"><span><b>Reserva em menos de 1 minuto</b><br>Escolha dia, horário e a mesa no mapa — a demonstração está logo abaixo.</span><span>Arraste, toque,<br>prove o sistema</span></div></header>
+<section id="rodizio"><p class="k" data-r>O rodízio</p><h2 data-r>Você senta.<br><em>A brasa trabalha.</em></h2><p class="sub" data-r>Três tempos, um ritual: o fogo acende, os cortes circulam e a mesa se enche. Sem pressa — churrasco bom não tem relógio.</p>
+<div class="tempos">
+<article data-r><span class="n">— 01</span><div><h3>Cortes na brasa</h3><p>Carnes assadas no fogo e servidas à mesa, fatia a fatia. Malpassado, ao ponto ou bem passado: quem manda é você.</p></div></article>
+<article data-r><span class="n">— 02</span><div><h3>Acompanhamentos</h3><p>Buffet para montar o prato do seu jeito entre um corte e outro — e voltar quantas vezes quiser.</p></div></article>
+<article data-r><span class="n">— 03</span><div><h3>Para reunir</h3><p>Almoço de domingo, aniversário, encontro da turma. Reserve a mesa do tamanho do seu grupo e chegue tranquilo.</p></div></article></div>
+<p class="k" data-r style="margin-top:44px">Da grelha para a mesa · arraste para o lado</p><h2 data-r>Fogo, fumaça<br><em>e fartura</em></h2>
+<div class="rail">
+<figure class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=960&auto=format&fit=crop" alt="Espetinhos na grelha — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash — não é foto do local</figcaption></figure>
+<figure class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=960&auto=format&fit=crop" alt="Corte de carne — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash — não é foto do local</figcaption></figure>
+<figure class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=960&auto=format&fit=crop" alt="Prato servido — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash — não é foto do local</figcaption></figure>
+<figure class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=960&auto=format&fit=crop" alt="Salão de restaurante — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash — não é foto do local</figcaption></figure></div></section>
+<section class="demo" id="reservar"><p class="k">Sistema interno · demonstração interativa</p><h2>Reserve a mesa.<br><em>Monte o pedido.</em></h2><p class="sub">Teste como seria no site real: escolha a mesa no mapa ou monte sua seleção pelo cardápio. Mesas, horários e itens são exemplos de demonstração — nada é enviado.</p>
+<div class="tabs" role="tablist"><button class="tab" id="tab-reserva" role="tab" aria-selected="true">Reserva de mesa</button><button class="tab" id="tab-cardapio" role="tab" aria-selected="false">Cardápio</button></div>
+<div id="panel-reserva"><div class="demo-grid"><div>
+<fieldset><legend>Nome da reserva</legend><input id="r-nome" placeholder="Ex.: Família Silva" autocomplete="name"></fieldset>
+<div id="r-form"></div>
+<fieldset><legend>Quantas pessoas?</legend><div class="stepper"><button type="button" id="p-minus" aria-label="Menos pessoas">−</button><b id="p-count">4 pessoas</b><button type="button" id="p-plus" aria-label="Mais pessoas">+</button></div></fieldset>
+<fieldset><legend>Escolha a mesa no mapa (demonstração)</legend>
+<div class="map"><p class="zone">Salão · exemplo</p><div class="tables" id="tables"></div>
+<div class="legend"><span><i></i>livre</span><span class="occ"><i></i>ocupada no exemplo</span><span>mesas menores que o grupo ficam bloqueadas</span></div></div></fieldset>
+</div><div><dl class="summary" id="r-summary"></dl>
+<button class="send" id="r-send" aria-disabled="true">Confirmar reserva (demonstração)</button>
+<p class="hint">Na versão real, a reserva cai direto no sistema da casa e a confirmação volta para o cliente — sem caderno, sem telefonema perdido.</p></div></div></div>
+<div id="panel-cardapio" hidden><div class="demo-grid"><div id="menu"></div>
+<div><div class="selection"><h3>Minha seleção</h3><ul id="sel-list"><li>Nada por aqui ainda. Toque em + nos itens que você quer pedir.</li></ul></div>
+<button class="send" id="c-send" aria-disabled="true">Enviar para a cozinha (demonstração)</button>
+<button class="clear" id="c-clear">Limpar seleção</button>
+<p class="hint">Cardápio demonstrativo, sem preços: na versão real entram os itens, valores e a rotina verdadeiros da casa.</p></div></div></div></section>
+<section id="local"><p class="k" data-r>Chega mais</p><h2 data-r>A brasa já<br><em>está acesa</em></h2>
+<figure class="ph" data-r style="height:340px;border-radius:20px;margin-bottom:26px"><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1080&auto=format&fit=crop" alt="Mesa posta em restaurante — foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash</figcaption></figure>
+<p class="local" data-r>Churrascaria Apaloosas<br>Av. Gélsio Grespan 101<br>Águas da Prata — SP<br><br>(19) 3633-4841<br>Avaliação pública: 4,3 em 128 avaliações.<br><br><a href="#reservar">Reservar mesa</a> · <a href="https://www.google.com/maps/search/?api=1&query=Churrascaria+Apaloosas+Av.+G%C3%A9lsio+Grespan+101+%C3%81guas+da+Prata" target="_blank" rel="noopener">Como chegar</a></p></section>
+<section class="sale" data-r><p class="k">Yang Tech · site + sistema</p><h2>Quer um site e um sistema assim para o seu negócio?</h2><p>Este é um conceito demonstrativo. A versão final usa suas fotos, seu cardápio e sua rotina real.</p><a class="btn-sale" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20Churrascaria%20Apaloosas%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a><p class="fine">earth.tupa@gmail.com · Conceito demonstrativo criado pela Yang Tech — não é o site oficial. Fotos ilustrativas do Unsplash; mesas, horários e cardápio são exemplos fictícios para demonstrar o sistema. Nenhuma reserva ou pedido é enviado por esta página.</p></section>
+<footer>Churrascaria Apaloosas · Av. Gélsio Grespan 101 — Águas da Prata · (19) 3633-4841<br>Site conceito Yang Tech</footer>
+<div class="dock"><a href="#reservar">Reservar mesa</a><a class="dock-y" href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20Churrascaria%20Apaloosas%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Quero este site · Yang Tech</a></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-(function(){
-"use strict";
-const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-
-/* ---------- toast ---------- */
-let toastTimer;
-function toast(msg){
-  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 3400);
-}
-
-/* ---------- marquee ---------- */
-const words = ["Rodízio","Cortes na brasa","Acompanhamentos","Família reunida","Águas da Prata"];
-const seq = words.map(w=>`<span>${w}</span><i>✦</i>`).join("");
-$("#marqueeTrack").innerHTML = seq + seq;
-
-/* ---------- sale card ---------- */
-$("#saleClose").addEventListener("click", ()=>{
-  const card = $("#saleCard");
-  if(window.gsap && !reduced){
-    gsap.to(card,{y:40,opacity:0,duration:.4,ease:"power3.in",onComplete:()=>card.remove()});
-  } else card.remove();
-  document.body.style.paddingBottom = "40px";
-});
-
-/* ---------- tabs ---------- */
-const tabs = $$(".tab");
-function selectTab(tab){
-  tabs.forEach(t=>t.setAttribute("aria-selected", String(t===tab)));
-  $("#panel-reserva").hidden = tab.dataset.panel !== "reserva";
-  $("#panel-menu").hidden = tab.dataset.panel !== "menu";
-  if(window.gsap && !reduced){
-    gsap.from(tab.dataset.panel==="reserva" ? "#panel-reserva" : "#panel-menu",
-      {y:18,opacity:0,duration:.5,ease:"power3.out"});
-  }
-}
-tabs.forEach(t=>t.addEventListener("click",()=>selectTab(t)));
-
-/* ---------- reserva ---------- */
-const TIMES = ["11:30","12:00","12:30","13:00","19:00","19:30","20:00","20:30"];
-const AREAS = ["Salão","Varanda","Perto da brasa"];
-const TABLES = [
-  {n:1,cap:2},{n:2,cap:2},{n:3,cap:4},{n:4,cap:4},
-  {n:5,cap:6},{n:6,cap:4},{n:7,cap:8},{n:8,cap:6},
-  {n:9,cap:2},{n:10,cap:10},{n:11,cap:4},{n:12,cap:8}
-];
-const OCCUPIED = new Set([3,6,9]); /* exemplo fixo da demonstração */
-const state = { people:4, time:"12:00", area:"Salão", table:null };
-
-function pillGroup(el, items, initial, onPick){
-  el.innerHTML = items.map(v=>
-    `<button type="button" class="pill${v===initial?" on":""}" aria-pressed="${v===initial}">${v}</button>`).join("");
-  el.addEventListener("click", e=>{
-    const b = e.target.closest(".pill"); if(!b) return;
-    [...el.children].forEach(c=>{c.classList.toggle("on",c===b);c.setAttribute("aria-pressed",String(c===b));});
-    onPick(b.textContent.trim());
-  });
-}
-pillGroup($("#rtime"), TIMES, state.time, v=>{ state.time=v; renderSummary(); });
-pillGroup($("#rarea"), AREAS, state.area, v=>{ state.area=v; renderSummary(); });
-
-const dateInput = $("#rdate");
-const today = new Date();
-const iso = d => d.toISOString().slice(0,10);
-dateInput.min = iso(today);
-dateInput.value = iso(today);
-dateInput.addEventListener("change", renderSummary);
-$("#rname").addEventListener("input", renderSummary);
-
-function setPeople(n){
-  state.people = Math.min(20, Math.max(1, n));
-  $("#peopleOut").textContent = state.people + (state.people===1 ? " pessoa" : " pessoas");
-  const chosen = TABLES.find(t=>t.n===state.table);
-  if(chosen && chosen.cap < state.people){
-    state.table = null;
-    toast("A mesa escolhida ficou pequena para o grupo — escolha outra.");
-  }
-  renderTables(); renderSummary();
-}
-$("#peopleMinus").addEventListener("click",()=>setPeople(state.people-1));
-$("#peoplePlus").addEventListener("click",()=>setPeople(state.people+1));
-
-function renderTables(){
-  $("#tables").innerHTML = TABLES.map(t=>{
-    const occupied = OCCUPIED.has(t.n);
-    const small = t.cap < state.people;
-    const disabled = occupied || small;
-    const label = occupied ? "ocupada" : small ? "pequena p/ grupo" : `até ${t.cap} pessoas`;
-    return `<button type="button" class="table-btn${state.table===t.n?" on":""}" data-n="${t.n}" ${disabled?"disabled":""}
-      aria-pressed="${state.table===t.n}" aria-label="Mesa ${t.n}, ${label}">
-      <b>Mesa ${t.n}</b><small>${label}</small></button>`;
-  }).join("");
-}
-$("#tables").addEventListener("click", e=>{
-  const b = e.target.closest(".table-btn:not(:disabled)"); if(!b) return;
-  state.table = Number(b.dataset.n);
-  renderTables(); renderSummary();
-  if(window.gsap && !reduced) gsap.from(b,{scale:.92,duration:.35,ease:"back.out(2.5)"});
-});
-
-function fmtDate(v){
-  if(!v) return "—";
-  const d = new Date(v+"T12:00:00");
-  return d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"});
-}
-function renderSummary(){
-  $("#sumName").textContent = $("#rname").value.trim() || "—";
-  $("#sumDate").textContent = fmtDate(dateInput.value);
-  $("#sumTime").textContent = state.time;
-  $("#sumPeople").textContent = state.people + (state.people===1 ? " pessoa" : " pessoas");
-  $("#sumArea").textContent = state.area;
-  $("#sumTable").textContent = state.table ? "Mesa " + state.table : "escolha no mapa";
-}
-renderTables(); renderSummary();
-
-$("#rconfirm").addEventListener("click", ()=>{
-  const box = $("#rresult");
-  box.classList.add("show");
-  if(!state.table){
-    box.innerHTML = "<p><b>Falta a mesa.</b> Escolha uma mesa livre no mapa para concluir a demonstração.</p>";
-    toast("Escolha uma mesa livre no mapa.");
-    return;
-  }
-  const name = $("#rname").value.trim() || "Cliente";
-  const code = "AP-" + Math.random().toString(36).slice(2,6).toUpperCase();
-  box.innerHTML = "";
-  const codeEl = document.createElement("div"); codeEl.className = "code"; codeEl.textContent = code;
-  const p = document.createElement("p");
-  p.innerHTML = "<b>Reserva demonstrativa confirmada.</b><br>";
-  p.append(`${name} · ${fmtDate(dateInput.value)} às ${state.time} · ${state.people} pessoa(s) · ${state.area} · Mesa ${state.table}.`);
-  const p2 = document.createElement("p");
-  p2.textContent = "Na versão real, esse código chega no WhatsApp do cliente e a mesa fica bloqueada no sistema da casa.";
-  box.append(codeEl, p, p2);
-  if(window.gsap && !reduced) gsap.from(box,{y:16,opacity:0,duration:.55,ease:"power3.out"});
-  toast("Reserva demonstrativa confirmada · " + code);
-});
-
-/* ---------- cardápio ---------- */
-const MENU = {
-  "Rodízio":[
-    {n:"Rodízio completo",d:"Cortes circulando à mesa + buffet de acompanhamentos"},
-    {n:"Rodízio executivo",d:"Versão enxuta para o almoço de semana (exemplo)"}
-  ],
-  "Da brasa":[
-    {n:"Picanha na brasa",d:"Fatiada à mesa, no seu ponto"},
-    {n:"Costela assada",d:"Lenta, macia, soltando do osso"},
-    {n:"Fraldinha",d:"Suculenta, servida em fatias grossas"},
-    {n:"Linguiça artesanal",d:"Para abrir o apetite enquanto o corte vem"},
-    {n:"Frango na brasa",d:"Dourado por fora, macio por dentro"}
-  ],
-  "Acompanhamentos":[
-    {n:"Arroz carreteiro",d:"Clássico de churrascaria"},
-    {n:"Farofa da casa",d:"Crocante, para acompanhar tudo"},
-    {n:"Vinagrete",d:"Fresco, com cebola roxa"},
-    {n:"Mandioca cozida",d:"Manteiga derretendo por cima"},
-    {n:"Saladas do buffet",d:"Folhas e legumes da estação"}
-  ],
-  "Sobremesas & bebidas":[
-    {n:"Sobremesa do dia",d:"Pergunte ao garçom a opção de hoje"},
-    {n:"Suco natural",d:"Frutas da estação"},
-    {n:"Refrigerante",d:"Lata ou garrafa, bem gelado"},
-    {n:"Cerveja gelada",d:"Para acompanhar a brasa"}
-  ]
-};
-const cart = new Map(); /* nome -> qtd */
-let activeCat = Object.keys(MENU)[0];
-
-function renderMenuTabs(){
-  $("#menuTabs").innerHTML = Object.keys(MENU).map(c=>
-    `<button type="button" class="pill${c===activeCat?" on":""}" data-cat="${c}" aria-pressed="${c===activeCat}">${c}</button>`).join("");
-}
-$("#menuTabs").addEventListener("click", e=>{
-  const b = e.target.closest("[data-cat]"); if(!b) return;
-  activeCat = b.dataset.cat; renderMenuTabs(); renderMenu();
-  if(window.gsap && !reduced) gsap.from("#menuList .menu-item",{y:14,opacity:0,duration:.4,stagger:.05,ease:"power3.out"});
-});
-
-function renderMenu(){
-  $("#menuList").innerHTML = MENU[activeCat].map(item=>{
-    const q = cart.get(item.n) || 0;
-    return `<div class="menu-item">
-      <div class="info"><b>${item.n}</b><small>${item.d}</small></div>
-      <div class="qty" role="group" aria-label="Quantidade de ${item.n}">
-        <button type="button" data-act="minus" data-name="${item.n}" aria-label="Tirar um ${item.n}">−</button>
-        <output aria-live="polite">${q}</output>
-        <button type="button" class="add" data-act="plus" data-name="${item.n}" aria-label="Adicionar um ${item.n}">+</button>
-      </div>
-    </div>`;
-  }).join("");
-}
-$("#menuList").addEventListener("click", e=>{
-  const b = e.target.closest("[data-act]"); if(!b) return;
-  const name = b.dataset.name;
-  const q = (cart.get(name)||0) + (b.dataset.act==="plus" ? 1 : -1);
-  if(q <= 0) cart.delete(name); else cart.set(name, q);
-  renderMenu(); renderSelection();
-  if(b.dataset.act==="plus") toast(name + " entrou na sua seleção.");
-});
-
-function renderSelection(){
-  const items = [...cart.entries()];
-  const total = items.reduce((s,[,q])=>s+q,0);
-  $("#selCount").textContent = total ? `· ${total} item(ns)` : "";
-  $("#selBody").innerHTML = items.length
-    ? "<ul>" + items.map(([n,q])=>`<li><span>${n}</span><b>${q}×</b></li>`).join("") + "</ul>"
-    : '<p class="empty">Nada por aqui ainda. Toque em + nos itens que você quer pedir.</p>';
-}
-$("#clearOrder").addEventListener("click", ()=>{
-  cart.clear(); renderMenu(); renderSelection();
-  $("#orderResult").classList.remove("show");
-  toast("Seleção limpa.");
-});
-$("#sendOrder").addEventListener("click", ()=>{
-  const box = $("#orderResult");
-  box.classList.add("show");
-  if(!cart.size){
-    box.innerHTML = "<p><b>Seleção vazia.</b> Adicione ao menos um item do cardápio.</p>";
-    return;
-  }
-  const total = [...cart.values()].reduce((s,q)=>s+q,0);
-  const code = "PED-" + Math.random().toString(36).slice(2,6).toUpperCase();
-  box.innerHTML = `<div class="code">${code}</div>
-    <p><b>Pedido demonstrativo enviado para a cozinha</b> — ${total} item(ns).</p>
-    <p>Na versão real, ele cai direto no sistema da casa, com mesa, horário e status do preparo.</p>`;
-  if(window.gsap && !reduced) gsap.from(box,{y:16,opacity:0,duration:.55,ease:"power3.out"});
-  toast("Pedido demonstrativo enviado · " + code);
-});
-renderMenuTabs(); renderMenu(); renderSelection();
-
-/* ---------- GSAP ---------- */
-if(window.gsap && !reduced){
-  gsap.registerPlugin(ScrollTrigger);
-
-  gsap.from("h1 .line > span",{yPercent:115,duration:1.05,stagger:.13,ease:"power4.out",delay:.1});
-  gsap.from(".hero-in",{y:34,opacity:0,duration:.9,stagger:.1,ease:"power3.out",delay:.35});
-  gsap.from(".hero-media img",{scale:1.16,duration:1.6,ease:"power2.out"});
-  gsap.to(".hero-media img",{yPercent:7,ease:"none",
-    scrollTrigger:{trigger:".hero-media",start:"top bottom",end:"bottom top",scrub:true}});
-  gsap.to("#marqueeTrack",{xPercent:-50,duration:26,repeat:-1,ease:"none"});
-
-  $$(".reveal").forEach(el=>{
-    gsap.from(el,{y:40,opacity:0,duration:.9,ease:"power3.out",
-      scrollTrigger:{trigger:el,start:"top 88%"}});
-  });
-
-  /* brasas subindo no hero */
-  const box = $("#embers");
-  for(let i=0;i<26;i++){
-    const dot = document.createElement("span");
-    dot.className = "ember-dot";
-    const size = 3 + Math.random()*6;
-    dot.style.width = dot.style.height = size + "px";
-    dot.style.left = (Math.random()*100) + "%";
-    box.appendChild(dot);
-    gsap.fromTo(dot,
-      {y:0,x:0,opacity:0},
-      {y:-(320+Math.random()*420), x:(Math.random()*90-45),
-       opacity:.85, duration:3.4+Math.random()*3.6,
-       delay:Math.random()*5, repeat:-1, ease:"power1.out",
-       onRepeat:function(){ gsap.set(dot,{opacity:0}); }});
-  }
-
-  /* cartão de venda entra com atraso */
-  gsap.from("#saleCard",{y:70,opacity:0,duration:.8,ease:"power3.out",delay:1.1});
-}
-})();
-</script>
-</body>
-</html>
+function chipGroup(parent,label,opts,onPick){const fs=document.createElement('fieldset');fs.innerHTML='<legend>'+label+'</legend>';const c=document.createElement('div');c.className='chips';
+opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o;b.setAttribute('aria-pressed','false');
+b.onclick=()=>{c.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));onPick(o)};c.appendChild(b)});
+fs.appendChild(c);parent.appendChild(fs)}
+const R={pessoas:4,mesa:null};const rf=document.getElementById('r-form');
+chipGroup(rf,'Dia',['Hoje','Amanhã','Sábado','Domingo'],v=>{R.dia=v;renderR()});
+chipGroup(rf,'Horário (exemplo)',['11:30','12:30','13:30','19:00','20:00'],v=>{R.horario=v;renderR()});
+chipGroup(rf,'Ambiente (exemplo)',['Salão','Varanda','Sem preferência'],v=>{R.ambiente=v;renderR()});
+const TABLES=[{n:1,cap:2},{n:2,cap:2,occ:true},{n:3,cap:4},{n:4,cap:4},{n:5,cap:6},{n:6,cap:4,occ:true},{n:7,cap:8},{n:8,cap:6}];
+function renderTables(){const el=document.getElementById('tables');el.innerHTML='';
+TABLES.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='table';
+const small=t.occ?'ocupada':t.cap<R.pessoas?'pequena p/ grupo':'até '+t.cap;
+b.innerHTML='Mesa '+t.n+'<small>'+small+'</small>';
+b.disabled=t.occ||t.cap<R.pessoas;b.setAttribute('aria-pressed',R.mesa===t.n);
+b.onclick=()=>{R.mesa=t.n;renderR()};el.appendChild(b)});
+if(R.mesa&&TABLES.find(t=>t.n===R.mesa).cap<R.pessoas)R.mesa=null}
+document.getElementById('p-minus').onclick=()=>{R.pessoas=Math.max(1,R.pessoas-1);renderR()};
+document.getElementById('p-plus').onclick=()=>{R.pessoas=Math.min(12,R.pessoas+1);renderR()};
+function renderR(){renderTables();
+document.getElementById('p-count').textContent=R.pessoas+(R.pessoas>1?' pessoas':' pessoa');
+const nome=document.getElementById('r-nome').value.trim();
+document.getElementById('r-summary').innerHTML=[['Nome',nome||'—'],['Dia',R.dia],['Horário',R.horario],['Pessoas',R.pessoas+(R.pessoas>1?' pessoas':' pessoa')],['Ambiente',R.ambiente],['Mesa',R.mesa?'Mesa '+R.mesa:'escolha no mapa']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+(v||'—')+'</dd></div>').join('');
+document.getElementById('r-send').setAttribute('aria-disabled',!(nome&&R.dia&&R.horario&&R.mesa))}
+document.getElementById('r-nome').addEventListener('input',renderR);
+const toast=document.getElementById('toast');let toastTimer;
+function showToast(html){toast.innerHTML=html;toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('on'),5200)}
+document.getElementById('r-send').onclick=()=>{const nome=document.getElementById('r-nome').value.trim();
+showToast('<b>Reserva demonstrativa registrada.</b><br>'+nome+' · Mesa '+R.mesa+' · '+R.dia+' às '+R.horario+' · '+R.pessoas+' pessoas. Nada foi enviado — é só a demonstração do sistema.')};
+const MENU=[['Cortes na brasa',[['Picanha','O corte da casa, no ponto que você pedir.'],['Fraldinha','Suculenta, fatiada na mesa.'],['Costela','Lenta na brasa, desmanchando.'],['Linguiça artesanal','Para abrir os trabalhos.']]],
+['Acompanhamentos',[['Arroz branco','Soltinho, do buffet.'],['Farofa da casa','Crocante, com manteiga.'],['Vinagrete','Fresco, para cortar a gordura.'],['Mandioca frita','Dourada por fora, macia por dentro.']]],
+['Para reunir',[['Salada completa','Folhas e legumes do dia.'],['Sobremesa do dia','Pergunte ao garçom na versão real.']]]];
+const sel={};const menuEl=document.getElementById('menu');
+MENU.forEach(([cat,items])=>{const h=document.createElement('h3');h.className='menu-cat';h.textContent=cat;menuEl.appendChild(h);
+items.forEach(([nome,desc])=>{const row=document.createElement('div');row.className='item';
+row.innerHTML='<div><b>'+nome+'</b><small>'+desc+'</small></div>';
+const q=document.createElement('div');q.className='qty';
+const minus=document.createElement('button');minus.textContent='−';minus.setAttribute('aria-label','Tirar '+nome);
+const count=document.createElement('b');count.textContent='0';
+const plus=document.createElement('button');plus.textContent='+';plus.setAttribute('aria-label','Adicionar '+nome);
+minus.onclick=()=>{sel[nome]=Math.max(0,(sel[nome]||0)-1);count.textContent=sel[nome];renderSel()};
+plus.onclick=()=>{sel[nome]=(sel[nome]||0)+1;count.textContent=sel[nome];renderSel()};
+q.append(minus,count,plus);row.appendChild(q);menuEl.appendChild(row)})});
+function renderSel(){const entries=Object.entries(sel).filter(([,v])=>v>0);const list=document.getElementById('sel-list');
+list.innerHTML=entries.length?entries.map(([k,v])=>'<li><span>'+k+'</span><span>× '+v+'</span></li>').join(''):'<li>Nada por aqui ainda. Toque em + nos itens que você quer pedir.</li>';
+document.getElementById('c-send').setAttribute('aria-disabled',!entries.length)}
+document.getElementById('c-clear').onclick=()=>{Object.keys(sel).forEach(k=>sel[k]=0);
+menuEl.querySelectorAll('.qty b').forEach(b=>b.textContent='0');renderSel()};
+document.getElementById('c-send').onclick=()=>{const entries=Object.entries(sel).filter(([,v])=>v>0);
+showToast('<b>Pedido demonstrativo enviado para a cozinha.</b><br>'+entries.map(([k,v])=>v+'× '+k).join(' · ')+'. Nada foi enviado de verdade — é só a demonstração.')};
+function openTab(which){document.getElementById('tab-reserva').setAttribute('aria-selected',which==='reserva');document.getElementById('tab-cardapio').setAttribute('aria-selected',which==='cardapio');
+document.getElementById('panel-reserva').hidden=which!=='reserva';document.getElementById('panel-cardapio').hidden=which!=='cardapio'}
+document.getElementById('tab-reserva').onclick=()=>openTab('reserva');
+document.getElementById('tab-cardapio').onclick=()=>openTab('cardapio');
+renderR();
+</script><script src="../vendor/gsap/gsap.min.js"></script><script src="../vendor/gsap/ScrollTrigger.min.js"></script><script>if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('[data-r]').forEach(e=>gsap.from(e,{y:36,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));gsap.utils.toArray('[data-p]').forEach(e=>gsap.to(e,{yPercent:parseFloat(e.dataset.p),ease:'none',scrollTrigger:{trigger:e.parentElement,start:'top bottom',end:'bottom top',scrub:1}}))}</script></body></html>

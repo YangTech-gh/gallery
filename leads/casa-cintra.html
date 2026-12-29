@@ -1,812 +1,216 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Casa Cintra — Site Conceito Yang Tech</title>
-<meta name="description" content="Conceito demonstrativo de site e agenda online para a Casa Cintra, Poços de Caldas: agendamento por profissional e pacotes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa Cintra — conceito Yang Tech</title>
+<meta name="description" content="Conceito demonstrativo Yang Tech para a Casa Cintra, Poços de Caldas: serviços e agenda por profissional. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f7f3ea;--bg2:#efe7d8;--surface:#fffdf7;--ink:#2e3a2c;--ink2:#43543f;
-  --muted:#75816e;--faint:#9aa48f;--line:#e2d9c6;
-  --sage:#7d9b76;--sage2:#a8c3a0;--deep:#3c5a3a;--clay:#c08a5e;--blush:#ecdcc8;
-  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
-  --r:26px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;padding-bottom:196px}
-::selection{background:var(--sage2);color:var(--deep)}
-img{display:block;max-width:100%}
-a{color:inherit}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1160px,100% - 36px);margin-inline:auto}
-
-/* ---------- concept banner ---------- */
-.concept{position:relative;z-index:80;background:var(--deep);color:#eef3e6;text-align:center;font:800 11px/1.45 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px}
-.concept b{color:#cfe3c2}
-
-/* ---------- header ---------- */
-header{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
-.logo{font-family:var(--serif);font-weight:700;font-size:27px;line-height:1;text-decoration:none;color:var(--deep)}
-.logo em{font-style:italic;color:var(--clay)}
-.logo small{display:block;font:800 9px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.nav nav{display:none;gap:26px;font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase}
-.nav nav a{text-decoration:none;color:var(--ink2)}
-.nav nav a:hover{color:var(--deep)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:14px 26px;border:0;border-radius:999px;background:var(--deep);color:#f4f7ec;font:800 14px var(--sans);text-decoration:none;box-shadow:0 14px 32px #3c5a3a33;transition:transform .25s,box-shadow .25s,background .25s}
-.btn:hover{transform:translateY(-2px);background:#2f472d;box-shadow:0 20px 40px #3c5a3a40}
-.btn.ghost{background:transparent;color:var(--deep);border:1px solid #3c5a3a55;box-shadow:none}
-.btn.small{min-height:44px;padding:10px 18px;font-size:13px}
-
-/* ---------- hero ---------- */
-.hero{position:relative;padding:50px 0 26px;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
-  radial-gradient(520px 420px at 92% -6%,#a8c3a055,transparent 65%),
-  radial-gradient(460px 460px at -12% 60%,#ecdcc880,transparent 65%),
-  linear-gradient(180deg,#faf6ec,var(--bg))}
-.leaf{position:absolute;z-index:-1;color:var(--sage);opacity:.5;pointer-events:none}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:800 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--sage)}
-.eyebrow::before{content:"";width:34px;height:1.5px;background:linear-gradient(90deg,transparent,var(--sage))}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(56px,15.5vw,122px);line-height:.94;letter-spacing:-.01em;margin:18px 0 20px;color:var(--deep)}
-h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-h1 .line>span{display:block}
-h1 em{font-style:italic;color:var(--clay)}
-.lead{font-size:17px;line-height:1.75;color:var(--muted);max-width:540px;margin:0}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#ffffffa8;font:700 12.5px var(--sans);color:var(--ink2)}
-.chip b{color:var(--clay)}
-.hero-media{position:relative;margin-top:38px}
-.hero-media .arch{margin:0;border-radius:999px 999px 28px 28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 36px 80px #3c5a3a2e}
-.hero-media .arch img{width:100%;height:min(124vw,580px);object-fit:cover}
-.hero-media .round{position:absolute;left:-6px;bottom:34px;width:38%;max-width:190px;margin:0;border-radius:50%;overflow:hidden;border:6px solid var(--bg);box-shadow:0 24px 50px #3c5a3a38}
-.hero-media .round img{width:100%;aspect-ratio:1;object-fit:cover}
-.hero-media figcaption{position:absolute;right:12px;bottom:12px;background:#2e3a2cd9;color:#eef3e6;backdrop-filter:blur(8px);padding:8px 13px;border-radius:999px;font:700 11px var(--sans);letter-spacing:.05em}
-.hero-card{position:absolute;right:10px;top:22px;max-width:224px;background:#fffdf7e8;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 20px 44px #3c5a3a26}
-.hero-card b{font-family:var(--serif);font-size:21px;line-height:1.15;display:block;color:var(--deep)}
-.hero-card p{margin:7px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
-.figcap{font-size:11px;color:var(--faint);margin-top:8px;letter-spacing:.04em}
-
-/* ---------- marquee ---------- */
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:#fbf7ee;padding:16px 0;margin:40px 0 0}
-.marquee-track{display:flex;width:max-content;white-space:nowrap;font-family:var(--serif);font-style:italic;font-weight:600;font-size:23px;color:var(--ink2)}
-.marquee-track span{padding-right:16px}
-.marquee-track i{color:var(--sage);font-style:normal;padding-right:16px;font-size:15px;align-self:center}
-
-/* ---------- sections ---------- */
-section{padding:60px 0 8px}
-h2{font-family:var(--serif);font-weight:600;font-size:clamp(40px,10.5vw,70px);line-height:.98;margin:14px 0 14px;color:var(--deep)}
-h2 em{font-style:italic;color:var(--clay)}
-.sub{color:var(--muted);font-size:16px;line-height:1.75;max-width:640px;margin:0}
-.grid{display:grid;gap:16px;margin-top:32px}
-.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s,box-shadow .35s}
-.svc:hover{transform:translateY(-5px);box-shadow:0 26px 54px #3c5a3a22}
-.svc figure{margin:0;position:relative}
-.svc img{width:100%;height:230px;object-fit:cover}
-.svc figcaption{position:absolute;left:12px;bottom:12px;background:#2e3a2cd9;color:#eef3e6;padding:7px 12px;border-radius:999px;font:700 10.5px var(--sans)}
-.svc-body{padding:24px}
-.tag{display:inline-block;padding:6px 12px;border-radius:999px;background:#7d9b7622;color:var(--deep);font:800 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-.svc h3{font-family:var(--serif);font-weight:700;font-size:29px;margin:0 0 9px;color:var(--deep);line-height:1.1}
-.svc p{color:var(--muted);line-height:1.7;margin:0 0 18px;font-size:15px}
-.svc .pick{border:1px solid #3c5a3a44;background:transparent;color:var(--deep);min-height:46px;padding:11px 20px;border-radius:999px;font:800 13px var(--sans);transition:.25s}
-.svc .pick:hover{background:var(--deep);color:#f4f7ec}
-
-/* ritual steps */
-.steps{display:grid;gap:14px;margin-top:32px}
-.step{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(150deg,#fffdf7,#f3ecdc);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.step .n{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--sage);color:var(--deep);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:700;font-size:22px;background:#7d9b7614}
-.step h3{font-family:var(--serif);font-size:25px;margin:2px 0 7px;color:var(--deep)}
-.step p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
-
-/* ---------- system / demo ---------- */
-.system{margin-top:32px;background:linear-gradient(170deg,#42563e,#2e3f2c 65%);color:#eef3e6;border-radius:32px;padding:24px 18px;box-shadow:0 40px 90px #2e3f2c45;position:relative;overflow:hidden}
-.system::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 320px at 100% 0%,#a8c3a033,transparent 65%),radial-gradient(420px 320px at 0% 100%,#c08a5e26,transparent 65%);pointer-events:none}
-.system h2{color:#f4f7ec}
-.system .sub{color:#c9d6bd}
-.system .eyebrow{color:var(--sage2)}
-.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#22301f;border:1px solid #ffffff26;border-radius:999px;padding:6px;margin-top:28px}
-.tab{border:0;background:transparent;color:#c9d6bd;min-height:50px;border-radius:999px;font:800 14px var(--sans);transition:.25s}
-.tab[aria-selected="true"]{background:#f4f7ec;color:var(--deep)}
-.panel{position:relative;padding-top:26px}
-label.lab,span.lab{display:block;font:800 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage2);margin:24px 0 11px}
-label.lab:first-child,span.lab:first-child{margin-top:0}
-input[type="text"]{width:100%;min-height:54px;padding:14px 16px;border-radius:14px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font:600 16px var(--sans)}
-input[type="text"]::placeholder{color:#b9c8ab}
+:root{--paper:#f4efe6;--ink:#2b1714;--wine:#6e1423;--olive:#5c6248;--line:#d8cdbb}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}
+.concept{background:var(--ink);color:#f4efe6;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 18px;display:flex;justify-content:space-between;gap:12px}.concept b{color:#e8b4a0}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:18px;border-bottom:1px solid var(--line)}
+.logo{font:600 24px Fraunces,serif}.logo em{font-weight:300}
+nav{display:flex;gap:18px;font-size:13px;font-weight:600}nav a{text-decoration:none}
+.hero{padding:34px 18px 0}.kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--wine)}
+h1{font:300 clamp(58px,17vw,150px)/.92 Fraunces,serif;letter-spacing:-.02em;margin:10px 0 18px}h1 em{font-style:italic;color:var(--wine)}
+.hero-grid{display:grid;gap:22px}.lede{font-size:19px;max-width:34ch}.lede strong{color:var(--wine)}
+.cta{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;font-weight:700;padding:16px 22px;border-radius:999px;margin-top:20px}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:8px}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}.facts b{font-family:Fraunces,serif;font-size:20px}
+figure{position:relative}figure img{width:100%;height:100%;object-fit:cover}
+figcaption{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7a6a58;margin-top:7px}
+.hero-photo{height:62svh;min-height:380px;margin:28px -18px 0}.hero-photo img{filter:saturate(.88)}
+.stamp{position:absolute;right:18px;top:-26px;width:104px;height:104px;border:1px solid var(--wine);border-radius:50%;display:grid;place-items:center;text-align:center;font:italic 500 14px/1.25 Fraunces,serif;color:var(--wine);background:var(--paper);transform:rotate(8deg);padding:12px}
+.words{display:flex;overflow:hidden;border-block:1px solid var(--line);margin-top:44px}
+.words div{display:flex;flex:none;gap:34px;padding:13px 34px 13px 0;font:italic 300 24px Fraunces,serif;white-space:nowrap}
+section{padding:64px 18px}.sec-head{display:grid;gap:14px;margin-bottom:34px}
+h2{font:300 clamp(40px,11vw,76px)/1 Fraunces,serif;letter-spacing:-.015em}h2 em{color:var(--wine)}
+.sec-head p{max-width:46ch;color:#55463c}
+.svc{border-top:1px solid var(--ink)}
+.svc article{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.svc .n{font:italic 300 22px Fraunces,serif;color:var(--wine)}.svc h3{font:600 27px Fraunces,serif}
+.svc p{grid-column:2;color:#55463c;max-width:52ch}.svc img{grid-column:2;width:100%;height:210px;object-fit:cover;margin:10px 0}
+.book-link{grid-column:2;justify-self:start;background:none;border:0;border-bottom:2px solid var(--wine);font-weight:700;padding:4px 0;color:var(--wine)}
+.steps{display:grid;border-top:1px solid var(--line)}
+.steps div{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps b{font:300 42px Fraunces,serif;color:var(--olive)}.steps h3{font-family:Fraunces,serif;font-size:21px}
+.demo{background:var(--ink);color:var(--paper)}.demo .kicker{color:#e8b4a0}.demo h2 em{color:#e8b4a0}.demo .sec-head p{color:#cfc2b2}
+.tabs{display:flex;gap:26px;border-bottom:1px solid #55463c;margin-bottom:28px}
+.tabs button{background:none;border:0;color:#cfc2b2;font:italic 500 21px Fraunces,serif;padding:10px 0}
+.tabs button[aria-selected=true]{color:#fff;box-shadow:inset 0 -3px var(--wine)}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e8b4a0;margin:24px 0 10px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid #ffffff3d;background:#ffffff0d;color:#eef3e6;font:800 14px var(--sans);transition:.2s}
-.pill:hover{border-color:var(--sage2)}
-.pill.on{background:#f4f7ec;color:var(--deep);border-color:#f4f7ec}
-.pros{display:grid;gap:10px}
-.pro{display:flex;align-items:center;gap:15px;text-align:left;width:100%;padding:16px;border-radius:20px;border:1px solid #ffffff2e;background:#ffffff0a;color:#eef3e6;transition:.25s;min-height:76px}
-.pro:hover{border-color:var(--sage2)}
-.pro.on{background:#f4f7ec;color:var(--deep);border-color:#f4f7ec}
-.pro .avatar{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:23px;background:linear-gradient(140deg,var(--sage2),var(--sage));color:#22301f}
-.pro b{font-size:16px;display:block}
-.pro small{display:block;opacity:.75;font-size:13px;margin-top:3px;line-height:1.45}
-.pro .check{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:15px;opacity:.35}
-.pro.on .check{opacity:1;background:var(--deep);color:#f4f7ec;border-color:var(--deep)}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.days::-webkit-scrollbar{display:none}
-.day{flex:none;width:66px;min-height:78px;border-radius:18px;border:1px solid #ffffff3d;background:#ffffff0d;color:#eef3e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:.2s}
-.day small{font:800 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-.day b{font-family:var(--serif);font-size:26px;line-height:1}
-.day.on{background:#f4f7ec;color:var(--deep);border-color:#f4f7ec}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.slot{min-height:52px;border-radius:14px;border:1px solid #ffffff3d;background:#ffffff0d;color:#eef3e6;font:800 14.5px var(--sans);transition:.2s}
-.slot:hover:not(:disabled){border-color:var(--sage2)}
-.slot.on{background:var(--clay);border-color:var(--clay);color:#fff8ef}
-.slot:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
-.summary{margin-top:24px;border:1px dashed #a8c3a080;border-radius:20px;padding:19px;background:#22301f80}
-.summary h3{margin:0 0 11px;font-family:var(--serif);font-size:24px;color:#f4f7ec}
-.summary dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0;font-size:14.5px}
-.summary dt{color:#a9bda0;font-weight:700}
-.summary dd{margin:0;font-weight:800;text-align:right}
-.confirm{width:100%;margin-top:18px;background:#f4f7ec;color:var(--deep)}
-.confirm:hover{background:#fff;color:var(--deep)}
-.result{display:none;margin-top:18px;border-radius:20px;padding:20px;background:#f4f7ec;color:var(--ink)}
-.result.show{display:block}
-.result .code{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--deep)}
-.result p{color:var(--muted);line-height:1.65;margin:8px 0 0;font-size:14.5px}
-.agenda{margin-top:26px}
-.agenda h3{font-family:var(--serif);font-size:25px;margin:0 0 6px;color:#f4f7ec}
-.agenda .empty{color:#b9c8ab;font-size:14.5px;line-height:1.6}
-.booking{display:flex;align-items:center;gap:14px;padding:15px 4px;border-bottom:1px dashed #ffffff30}
-.booking .when{flex:none;text-align:center;background:#ffffff12;border:1px solid #ffffff2b;border-radius:14px;padding:9px 12px;min-width:76px}
-.booking .when b{display:block;font-size:16px}
-.booking .when small{opacity:.75;font-size:11.5px}
-.booking .info{flex:1;min-width:0}
-.booking .info b{display:block;font-size:15.5px}
-.booking .info small{color:#b9c8ab;font-size:13px;line-height:1.5}
-.booking .cancel{flex:none;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid #ffffff44;background:transparent;color:#eef3e6;font:800 12.5px var(--sans)}
-.note{font-size:12.5px;color:#a9bda0;line-height:1.65;margin-top:16px}
-
-/* pacotes */
-.packs{display:grid;gap:14px}
-.pack{text-align:left;width:100%;border-radius:24px;border:1px solid #ffffff30;background:#ffffff0a;color:#eef3e6;padding:24px;transition:.25s;position:relative}
-.pack:hover{border-color:var(--sage2);transform:translateY(-3px)}
-.pack.on{background:#f4f7ec;color:var(--ink);border-color:#f4f7ec}
-.pack .tag{background:#c08a5e2b;color:#e8c9a8}
-.pack.on .tag{color:#9a6538}
-.pack h3{font-family:var(--serif);font-size:31px;margin:0 0 8px;line-height:1.05}
-.pack p{margin:0 0 15px;line-height:1.65;font-size:14.5px;opacity:.82}
-.pack ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
-.pack li{display:flex;gap:10px;align-items:baseline}
-.pack li::before{content:"❀";color:var(--sage2);font-size:12px}
-.pack.on li::before{color:var(--sage)}
-.pack .foot{margin-top:18px;font:800 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
-.builder{margin-top:26px;border:1px dashed #a8c3a080;border-radius:20px;padding:19px;background:#22301f80}
-.builder h3{margin:0 0 6px;font-family:var(--serif);font-size:24px;color:#f4f7ec}
-.builder p{color:#b9c8ab;font-size:14px;line-height:1.6;margin:0 0 14px}
-.progress{height:10px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:14px 0 8px}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage2),var(--clay));border-radius:99px;transition:width .6s cubic-bezier(.2,.9,.3,1)}
-
-/* contact */
-.contact{margin-top:32px;border-radius:32px;overflow:hidden;border:1px solid var(--line);display:grid;background:var(--surface)}
-.contact figure{margin:0;position:relative}
-.contact img{width:100%;height:290px;object-fit:cover}
-.contact figcaption{position:absolute;left:14px;bottom:14px;background:#2e3a2cd9;color:#eef3e6;padding:8px 13px;border-radius:999px;font:700 11px var(--sans)}
-.contact-body{padding:30px 26px}
-.contact-body .big{font-family:var(--serif);font-weight:700;font-size:clamp(34px,9vw,50px);text-decoration:none;display:block;line-height:1.05;margin:14px 0;color:var(--deep)}
-.contact-body p{color:var(--muted);line-height:1.75;margin:0 0 22px}
-footer{margin-top:66px;border-top:1px solid var(--line);padding:34px 0 10px;color:var(--faint);font-size:13px;line-height:1.8}
-footer b{color:var(--ink2)}
-
-/* ---------- sale card ---------- */
-.sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;background:#1d2a1bf2;backdrop-filter:blur(14px);color:#fff;border:1px solid #a8c3a055;border-radius:22px;padding:17px 48px 17px 17px;box-shadow:0 26px 60px #2e3f2c55}
-.sale .k{font:800 10px var(--sans);letter-spacing:.24em;color:var(--sage2);text-transform:uppercase;margin:0 0 5px}
-.sale b{font-size:16px;line-height:1.3;display:block}
-.sale p{margin:6px 0 13px;color:#c9d6bd;font-size:13px;line-height:1.55}
-.sale .links{display:flex;flex-wrap:wrap;gap:8px}
-.sale a{background:#22c55e;color:#052b14;font-weight:800;padding:12px 16px;border-radius:999px;text-decoration:none;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
-.sale a.alt{background:transparent;color:#fff;border:1px solid #ffffff55}
-.sale .x{position:absolute;top:9px;right:9px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:19px}
-.toast{position:fixed;left:50%;bottom:206px;transform:translate(-50%,16px);z-index:95;background:var(--deep);color:#f4f7ec;font:800 14px var(--sans);padding:14px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center;box-shadow:0 18px 44px #2e3f2c55}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media(min-width:760px){
-  body{padding-bottom:40px}
-  .nav nav{display:flex}
-  .hero{padding-top:78px}
-  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
-  .hero-media{margin-top:0}
-  .hero-media .arch img{height:620px}
-  .grid.c3{grid-template-columns:repeat(3,1fr)}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .system{padding:42px}
-  .sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px}
-  .packs{grid-template-columns:repeat(3,1fr)}
-  .contact{grid-template-columns:1fr 1fr}
-  .contact img{height:100%;min-height:400px}
-  .sale{left:auto;right:20px;bottom:20px;width:378px}
-  .toast{bottom:34px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-</style>
-</head>
-<body>
-<div class="concept">Site conceito · demonstração <b>Yang Tech</b> · não é o site oficial</div>
-
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#topo">Casa <em>Cintra</em><small>Beleza · Poços de Caldas</small></a>
-    <nav aria-label="Navegação">
-      <a href="#servicos">Serviços</a><a href="#sistema">Agendar</a><a href="#contato">Contato</a>
-    </nav>
-    <a class="btn small" href="#sistema">Agendar horário</a>
-  </div>
-</header>
-
-<main id="topo">
-  <!-- HERO -->
-  <div class="hero">
-    <svg class="leaf" data-leaf style="top:26px;right:6%" width="54" height="54" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C7 7 4 11 4 15a8 8 0 0 0 16 0c0-4-3-8-8-13zm0 18a1 1 0 0 1-1-1v-6a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1z"/></svg>
-    <svg class="leaf" data-leaf style="top:46%;left:2%" width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C7 7 4 11 4 15a8 8 0 0 0 16 0c0-4-3-8-8-13zm0 18a1 1 0 0 1-1-1v-6a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1z"/></svg>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow hero-in">Beleza com hora marcada</p>
-        <h1>
-          <span class="line"><span>Seu momento,</span></span>
-          <span class="line"><span><em>sem espera.</em></span></span>
-        </h1>
-        <p class="lead hero-in">Escolha o serviço, o profissional e o horário em poucos toques — e chegue sabendo que a sua cadeira já está reservada, no seu nome.</p>
-        <div class="cta-row hero-in">
-          <a class="btn" href="#sistema">Agendar meu horário</a>
-          <a class="btn ghost" href="https://wa.me/5535997330077" target="_blank" rel="noopener">WhatsApp (35) 99733-0077</a>
-        </div>
-        <div class="meta-row hero-in">
-          <span class="chip"><b>★ 4,9</b> · 16 avaliações</span>
-          <span class="chip">R. Dr. Francisco Faria Lobato, 430</span>
-          <span class="chip">Poços de Caldas</span>
-        </div>
-      </div>
-      <div class="hero-media hero-in">
-        <figure class="arch">
-          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=900&auto=format&fit=crop"
-               srcset="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=640&auto=format&fit=crop 640w,
-                       https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=960&auto=format&fit=crop 960w,
-                       https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1440&auto=format&fit=crop 1440w"
-               sizes="(min-width:760px) 50vw, 100vw"
-               alt="Interior luminoso de salão de beleza (foto ilustrativa)" loading="lazy" decoding="async">
-        </figure>
-        <figure class="round">
-          <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=480&auto=format&fit=crop"
-               srcset="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=320&auto=format&fit=crop 320w,
-                       https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=560&auto=format&fit=crop 560w"
-               sizes="190px" alt="Mão segurando muda de planta verde (foto ilustrativa)" loading="lazy" decoding="async">
-        </figure>
-        <figcaption>Fotos ilustrativas · Unsplash</figcaption>
-        <div class="hero-card">
-          <b>Agenda por profissional</b>
-          <p>Você escolhe quem te atende e vê só os horários livres dela — teste abaixo.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
-
-  <!-- SERVIÇOS -->
-  <section id="servicos">
-    <div class="wrap">
-      <p class="eyebrow reveal">Serviços</p>
-      <h2 class="reveal">Escolha como<br>quer <em>se cuidar</em></h2>
-      <p class="sub reveal">Toque em “agendar” em qualquer serviço e a agenda já abre com ele selecionado. Simples assim — como seria no site real.</p>
-      <div class="grid c3">
-        <article class="svc reveal">
-          <figure>
-            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=800&auto=format&fit=crop"
-                 srcset="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=560&auto=format&fit=crop 560w,
-                         https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=960&auto=format&fit=crop 960w"
-                 sizes="(min-width:760px) 33vw, 100vw" alt="Cabelo sendo escovado em salão (foto ilustrativa)" loading="lazy" decoding="async">
-            <figcaption>Foto ilustrativa · Unsplash</figcaption>
-          </figure>
-          <div class="svc-body">
-            <span class="tag">Cabelo</span>
-            <h3>Corte, cor e tratamento</h3>
-            <p>Do corte clássico à transformação completa, sempre com conversa antes de começar.</p>
-            <button class="pick" type="button" data-service="Corte">Agendar cabelo</button>
-          </div>
-        </article>
-        <article class="svc reveal">
-          <figure>
-            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=800&auto=format&fit=crop"
-                 srcset="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=560&auto=format&fit=crop 560w,
-                         https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=960&auto=format&fit=crop 960w"
-                 sizes="(min-width:760px) 33vw, 100vw" alt="Maquiagem sendo aplicada com pincel (foto ilustrativa)" loading="lazy" decoding="async">
-            <figcaption>Foto ilustrativa · Unsplash</figcaption>
-          </figure>
-          <div class="svc-body">
-            <span class="tag">Produção</span>
-            <h3>Maquiagem e penteado</h3>
-            <p>Para festas, fotos e dias em que você quer se sentir ainda mais você.</p>
-            <button class="pick" type="button" data-service="Maquiagem">Agendar produção</button>
-          </div>
-        </article>
-        <article class="svc reveal">
-          <figure>
-            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=800&auto=format&fit=crop"
-                 srcset="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=560&auto=format&fit=crop 560w,
-                         https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=960&auto=format&fit=crop 960w"
-                 sizes="(min-width:760px) 33vw, 100vw" alt="Unhas sendo esmaltadas (foto ilustrativa)" loading="lazy" decoding="async">
-            <figcaption>Foto ilustrativa · Unsplash</figcaption>
-          </figure>
-          <div class="svc-body">
-            <span class="tag">Detalhes</span>
-            <h3>Unhas e sobrancelhas</h3>
-            <p>Acabamento cuidadoso nos detalhes que mudam o conjunto inteiro.</p>
-            <button class="pick" type="button" data-service="Unhas">Agendar detalhes</button>
-          </div>
-        </article>
-      </div>
-
-      <div class="steps">
-        <article class="step reveal"><span class="n">1</span><div><h3>Escolha</h3><p>Serviço e profissional — cada uma com a própria agenda, sem conflito de horários.</p></div></article>
-        <article class="step reveal"><span class="n">2</span><div><h3>Reserve</h3><p>Dia e horário livres aparecem na tela. Confirmou, a cadeira é sua.</p></div></article>
-        <article class="step reveal"><span class="n">3</span><div><h3>Chegue e relaxe</h3><p>Sem espera e sem “só um minutinho”: seu momento começa na hora marcada.</p></div></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SISTEMA -->
-  <section id="sistema">
-    <div class="wrap">
-      <div class="system reveal">
-        <p class="eyebrow">Sistema interno · demonstração interativa</p>
-        <h2>Agenda por<br><em>profissional</em></h2>
-        <p class="sub">Teste como seria agendar de verdade: troque de profissional e veja os horários mudarem, monte um pacote, confirme e cancele. Profissionais, dias e horários são exemplos — nada é enviado.</p>
-
-        <div class="tabs" role="tablist" aria-label="Agendamento e pacotes">
-          <button class="tab" role="tab" id="tab-agenda" aria-selected="true" aria-controls="panel-agenda" data-panel="agenda">Agendar horário</button>
-          <button class="tab" role="tab" id="tab-pacotes" aria-selected="false" aria-controls="panel-pacotes" data-panel="pacotes">Pacotes</button>
-        </div>
-
-        <!-- AGENDA -->
-        <div class="panel" id="panel-agenda" role="tabpanel" aria-labelledby="tab-agenda">
-          <div class="sys-grid">
-            <div>
-              <span class="lab" id="lab-svc">Serviço</span>
-              <div class="pills" id="svcPills" role="group" aria-labelledby="lab-svc"></div>
-              <span class="lab" id="lab-pro">Profissional (exemplos)</span>
-              <div class="pros" id="pros" role="group" aria-labelledby="lab-pro"></div>
-            </div>
-            <div>
-              <span class="lab" id="lab-day">Dia</span>
-              <div class="days" id="days" role="group" aria-labelledby="lab-day"></div>
-              <span class="lab" id="lab-slot">Horários livres (exemplo)</span>
-              <div class="slots" id="slots" role="group" aria-labelledby="lab-slot"></div>
-              <label class="lab" for="client">Seu nome (só para a simulação)</label>
-              <input type="text" id="client" placeholder="Ex.: Maria" autocomplete="name">
-              <div class="summary" aria-live="polite">
-                <h3>Seu agendamento</h3>
-                <dl>
-                  <dt>Serviço</dt><dd id="sumSvc">—</dd>
-                  <dt>Profissional</dt><dd id="sumPro">—</dd>
-                  <dt>Dia</dt><dd id="sumDay">—</dd>
-                  <dt>Horário</dt><dd id="sumSlot">escolha um horário</dd>
-                </dl>
-              </div>
-              <button class="btn confirm" id="book" type="button">Confirmar agendamento (demonstração)</button>
-              <div class="result" id="bookResult" role="status"></div>
-            </div>
-          </div>
-          <div class="agenda">
-            <h3>Agenda da simulação</h3>
-            <div id="bookings"><p class="empty">Nenhum agendamento ainda. Confirme um horário acima e ele aparece aqui — cancelar libera o horário na hora.</p></div>
-          </div>
-          <p class="note">Na versão real, cada profissional vê a própria agenda, a cliente recebe a confirmação e o lembrete, e ninguém marca duas pessoas no mesmo horário.</p>
-        </div>
-
-        <!-- PACOTES -->
-        <div class="panel" id="panel-pacotes" role="tabpanel" aria-labelledby="tab-pacotes" hidden>
-          <div class="packs" id="packs"></div>
-          <div class="builder">
-            <h3>Monte o seu ritual</h3>
-            <p>Prefere do seu jeito? Toque nos serviços e veja o seu pacote se formar. Valores sob consulta — na versão real, os preços da casa entram aqui.</p>
-            <div class="pills" id="builderPills" role="group" aria-label="Serviços para montar o pacote"></div>
-            <div class="progress" aria-hidden="true"><i id="builderBar"></i></div>
-            <p id="builderText" aria-live="polite">Nenhum serviço selecionado ainda.</p>
-            <div class="cta-row" style="margin:18px 0 0">
-              <button class="btn confirm" style="width:auto;margin:0" id="useBuilder" type="button">Agendar com este pacote</button>
-            </div>
-          </div>
-          <p class="note">Pacotes demonstrativos, sem preços inventados: a versão final usa os pacotes e valores reais da Casa Cintra.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALERIA / CONTATO -->
-  <section id="contato">
-    <div class="wrap">
-      <p class="eyebrow reveal">Chegue sem pressa</p>
-      <h2 class="reveal">Um respiro<br>no meio <em>da cidade</em></h2>
-      <div class="contact reveal">
-        <figure>
-          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=900&auto=format&fit=crop"
-               srcset="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=640&auto=format&fit=crop 640w,
-                       https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=1080&auto=format&fit=crop 1080w"
-               sizes="(min-width:760px) 50vw, 100vw" alt="Ambiente de spa com orquídea e pedras (foto ilustrativa)" loading="lazy" decoding="async">
-          <figcaption>Foto ilustrativa · Unsplash</figcaption>
-        </figure>
-        <div class="contact-body">
-          <span class="chip"><b>★ 4,9</b> · 16 avaliações</span>
-          <a class="big" href="https://wa.me/5535997330077" target="_blank" rel="noopener">(35) 99733-0077</a>
-          <p><b>Casa Cintra</b><br>R. Dr. Francisco Faria Lobato, 430<br>Poços de Caldas — MG</p>
-          <div class="cta-row" style="margin:0">
-            <a class="btn" href="#sistema">Agendar horário</a>
-            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=R+Dr+Francisco+Faria+Lobato+430+Po%C3%A7os+de+Caldas" target="_blank" rel="noopener">Como chegar</a>
-          </div>
-        </div>
-      </div>
-      <div class="grid c3">
-        <article class="svc reveal">
-          <figure>
-            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=800&auto=format&fit=crop"
-                 srcset="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=560&auto=format&fit=crop 560w,
-                         https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=960&auto=format&fit=crop 960w"
-                 sizes="(min-width:760px) 33vw, 100vw" alt="Cadeiras de salão em ambiente claro (foto ilustrativa)" loading="lazy" decoding="async">
-            <figcaption>Foto ilustrativa · Unsplash</figcaption>
-          </figure>
-          <div class="svc-body"><span class="tag">O espaço</span><h3>Luz, calma e café</h3><p>Um lugar para desacelerar enquanto se cuida — chegue, respire, sente.</p></div>
-        </article>
-        <article class="svc reveal">
-          <figure>
-            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop"
-                 srcset="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=560&auto=format&fit=crop 560w,
-                         https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=960&auto=format&fit=crop 960w"
-                 sizes="(min-width:760px) 33vw, 100vw" alt="Tratamento facial relaxante (foto ilustrativa)" loading="lazy" decoding="async">
-            <figcaption>Foto ilustrativa · Unsplash</figcaption>
-          </figure>
-          <div class="svc-body"><span class="tag">Cuidado</span><h3>Pele e bem-estar</h3><p>Tratamentos para sair renovada por dentro e por fora.</p></div>
-        </article>
-        <article class="svc reveal">
-          <figure>
-            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop"
-                 srcset="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=560&auto=format&fit=crop 560w,
-                         https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=960&auto=format&fit=crop 960w"
-                 sizes="(min-width:760px) 33vw, 100vw" alt="Massagem relaxante em ambiente de spa (foto ilustrativa)" loading="lazy" decoding="async">
-            <figcaption>Foto ilustrativa · Unsplash</figcaption>
-          </figure>
-          <div class="svc-body"><span class="tag">Ritual</span><h3>Tempo só seu</h3><p>Combine serviços em pacote e transforme a visita num ritual completo.</p></div>
-        </article>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <b>Casa Cintra</b> · R. Dr. Francisco Faria Lobato, 430 — Poços de Caldas · (35) 99733-0077<br>
-    Site conceito demonstrativo criado pela Yang Tech — não é o site oficial. Fotos ilustrativas do Unsplash, que não retratam o local, a equipe ou clientes. Profissionais, horários e pacotes são exemplos fictícios; nenhum agendamento é enviado por esta página.
-  </div>
-</footer>
-
-<aside class="sale" id="saleCard" aria-label="Proposta Yang Tech">
-  <button class="x" id="saleClose" aria-label="Fechar proposta">×</button>
-  <p class="k">Yang Tech · Site + Sistema</p>
-  <b>Quer um site e uma agenda assim para o seu negócio?</b>
-  <p>Este é um conceito demonstrativo. A versão final usa suas fotos, sua equipe e sua rotina real.</p>
-  <div class="links">
-    <a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20Casa%20Cintra%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
-    <a class="alt" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
-  </div>
-</aside>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="../vendor/gsap/gsap.min.js"></script>
-<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+.pill{background:transparent;color:var(--paper);border:1px solid #6b584c;border-radius:999px;padding:11px 16px;min-height:46px;text-align:left}
+.pill[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:700}
+.pill:disabled{opacity:.32;text-decoration:line-through;cursor:not-allowed}.pill small{display:block;font-size:11px;opacity:.75}
+input[type=text]{width:100%;background:transparent;border:0;border-bottom:1px solid #6b584c;color:#fff;font-size:18px;padding:12px 2px;border-radius:0}
+.ledger{margin-top:34px;border:1px solid #55463c;padding:22px;background:#33201b}
+.ledger h3{font:italic 500 24px Fraunces,serif;margin-bottom:14px}
+.ledger dl{display:grid;grid-template-columns:1fr auto;gap:8px 18px;font-size:15px}
+.ledger dt{color:#cfc2b2}.ledger dd{font-weight:700;text-align:right}
+.confirm{width:100%;margin-top:22px;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:17px;font-weight:700;min-height:54px}
+.result{margin-top:16px;color:#f0c9b8;min-height:24px}
+.booking{display:flex;justify-content:space-between;gap:14px;align-items:center;border-top:1px solid #55463c;padding:16px 0}
+.booking button{background:none;border:1px solid #6b584c;color:var(--paper);border-radius:999px;padding:9px 14px}
+.note{font-size:14px;color:#cfc2b2;margin-top:20px;max-width:60ch}
+.pack{border-top:1px solid #55463c;padding:24px 0;display:grid;gap:8px}
+.pack h3{font:600 28px Fraunces,serif}.pack .tag{color:#e8b4a0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.pack ul{list-style:none;padding:0;color:#cfc2b2}.pack li:before{content:"— "}
+.bar{height:3px;background:#55463c;margin:16px 0}.bar i{display:block;height:100%;width:0;background:#e8b4a0;transition:width .5s}
+.atelier{display:grid;gap:36px}.atelier figure:nth-child(2){margin-left:18%}.atelier figure:nth-child(3){margin-right:14%}
+.atelier img{height:320px}.atelier h3{font:600 25px Fraunces,serif;margin-top:12px}
+.contact{background:var(--olive);color:#f7f3e8}.contact .big{font:300 clamp(34px,9vw,64px)/1.05 Fraunces,serif;margin:18px 0}
+.contact a.btn{display:inline-block;background:#f7f3e8;color:var(--ink);text-decoration:none;font-weight:700;border-radius:999px;padding:16px 22px;margin:8px 8px 0 0}
+.contact a.btn.line{background:transparent;color:#f7f3e8;border:1px solid #f7f3e8}
+.sale{padding:64px 18px;background:var(--wine);color:#fff}.sale h2 em{color:#f0c9b8}
+.sale p{max-width:52ch;margin:16px 0 24px;color:#f3ddd4}
+.sale a{display:inline-block;background:#fff;color:var(--wine);font-weight:800;text-decoration:none;padding:17px 24px;border-radius:999px}
+.sale .mail{display:block;margin-top:16px;color:#f3ddd4;background:none;padding:0;font-weight:400}
+footer{padding:28px 18px 110px;font-size:13px;color:#6d5c4e;display:grid;gap:10px}
+.fab{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;text-decoration:none;text-align:center;font-weight:700;padding:16px;border-radius:999px;box-shadow:0 14px 34px rgba(43,23,20,.35);z-index:20}
+[hidden]{display:none!important}
+@media(min-width:820px){header,.hero,section,.sale{padding-left:5vw;padding-right:5vw}.hero-photo{margin-inline:-5vw;height:78svh}
+.hero-grid{grid-template-columns:1.2fr .8fr;align-items:end}.sec-head{grid-template-columns:1.2fr .8fr;align-items:end}
+.svc article{grid-template-columns:70px 1fr 340px}.svc p{grid-column:2}.svc img{grid-column:3;grid-row:1/4;height:240px;margin:0}
+.book-link{grid-column:2}.steps{grid-template-columns:repeat(3,1fr);gap:34px}.steps div{grid-template-columns:1fr}
+.demo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}.ledger{margin-top:0;position:sticky;top:24px}
+.atelier{grid-template-columns:repeat(3,1fr)}.atelier figure:nth-child(2){margin:70px 0 0}.atelier figure:nth-child(3){margin:140px 0 0}
+.fab{left:auto;right:22px;width:300px}footer{padding-inline:5vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="concept"><span>Site conceito · <b>Yang Tech</b></span><span>Não é o oficial</span></div>
+<header><div class="logo">Casa <em>Cintra</em></div><nav><a href="#servicos">Serviços</a><a href="#sistema">Agendar</a><a href="#contato">Contato</a></nav></header>
+<div class="hero">
+<p class="kicker">Beleza · Poços de Caldas</p>
+<h1>Seu momento,<br><em>sem espera.</em></h1>
+<div class="hero-grid"><div>
+<p class="lede">Escolha o serviço, a profissional e o horário em poucos toques — e chegue sabendo que <strong>a sua cadeira já está reservada, no seu nome.</strong></p>
+<a class="cta" href="#sistema">Agendar meu horário</a><a class="cta ghost" href="https://wa.me/5535997330077" target="_blank" rel="noopener">WhatsApp</a>
+</div><div class="facts"><span><b>4,9</b><br>16 avaliações</span><span>R. Dr. Francisco<br>Faria Lobato, 430</span><span>(35) 99733-0077</span></div></div>
+<figure class="hero-photo"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1440&auto=format&fit=crop" alt="Salão de beleza, foto ilustrativa"><div class="stamp">agenda por profissional</div><figcaption style="padding:0 18px">Foto ilustrativa · Unsplash — não retrata o local nem a equipe</figcaption></figure>
+</div>
+<div class="words" aria-hidden="true"><div><span>Cabelo</span><span>Unhas</span><span>Maquiagem</span><span>Sobrancelhas</span><span>Tratamentos</span><span>Pacotes</span></div></div>
+<section id="servicos">
+<div class="sec-head"><div><p class="kicker">Serviços</p><h2>Escolha como<br>quer <em>se cuidar</em></h2></div>
+<p>Toque em “agendar” em qualquer serviço e a agenda já abre com ele selecionado. Simples assim — como seria no site real.</p></div>
+<div class="svc">
+<article><span class="n">nº 1</span><h3>Cabelo</h3><p>Corte, cor e tratamento. Do corte clássico à transformação completa, sempre com conversa antes de começar.</p><img loading="lazy" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=960&auto=format&fit=crop" alt="Cabelo, foto ilustrativa"><button class="book-link" data-book="Corte">Agendar cabelo →</button></article>
+<article><span class="n">nº 2</span><h3>Produção</h3><p>Maquiagem e penteado para festas, fotos e dias em que você quer se sentir ainda mais você.</p><img loading="lazy" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=960&auto=format&fit=crop" alt="Maquiagem, foto ilustrativa"><button class="book-link" data-book="Maquiagem">Agendar produção →</button></article>
+<article><span class="n">nº 3</span><h3>Detalhes</h3><p>Unhas e sobrancelhas. Acabamento cuidadoso nos detalhes que mudam o conjunto inteiro.</p><img loading="lazy" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=960&auto=format&fit=crop" alt="Unhas, foto ilustrativa"><button class="book-link" data-book="Unhas">Agendar detalhes →</button></article>
+</div>
+<p class="note" style="color:#7a6a58">Fotos ilustrativas do Unsplash, uma para cada serviço.</p>
+<div class="steps" style="margin-top:44px">
+<div><b>1</b><div><h3>Escolha</h3><p>Serviço e profissional — cada uma com a própria agenda, sem conflito de horários.</p></div></div>
+<div><b>2</b><div><h3>Reserve</h3><p>Dia e horário livres aparecem na tela. Confirmou, a cadeira é sua.</p></div></div>
+<div><b>3</b><div><h3>Chegue e relaxe</h3><p>Sem espera e sem “só um minutinho”: seu momento começa na hora marcada.</p></div></div>
+</div></section>
+<section class="demo" id="sistema">
+<div class="sec-head"><div><p class="kicker">Sistema interno · demonstração interativa</p><h2>Agenda por<br><em>profissional</em></h2></div>
+<p>Teste como seria agendar de verdade: troque de profissional e veja os horários mudarem, monte um pacote, confirme e cancele. Profissionais, dias e horários são exemplos — nada é enviado.</p></div>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" id="tab-agenda">Agendar horário</button><button role="tab" aria-selected="false" id="tab-pacotes">Pacotes</button></div>
+<div id="panel-agenda" class="demo-grid"><div>
+<label id="lab-svc">Serviço</label><div class="pills" id="svcPills" role="group" aria-labelledby="lab-svc"></div>
+<label id="lab-pro">Profissional (exemplos)</label><div class="pills" id="pros" role="group" aria-labelledby="lab-pro"></div>
+<label id="lab-day">Dia</label><div class="pills" id="days" role="group" aria-labelledby="lab-day"></div>
+<label id="lab-slot">Horários livres (exemplo)</label><div class="pills" id="slots" role="group" aria-labelledby="lab-slot"></div>
+<label for="client">Seu nome (só para a simulação)</label><input type="text" id="client" placeholder="Como te chamamos?" autocomplete="off">
+</div><div>
+<div class="ledger"><h3>Seu agendamento</h3><dl><dt>Serviço</dt><dd id="sumSvc">—</dd><dt>Profissional</dt><dd id="sumPro">—</dd><dt>Dia</dt><dd id="sumDay">—</dd><dt>Horário</dt><dd id="sumSlot">escolha um horário</dd></dl>
+<button class="confirm" id="book">Confirmar agendamento (demonstração)</button><p class="result" id="bookResult" role="status"></p></div>
+<h3 style="font:italic 500 24px Fraunces,serif;margin-top:30px">Agenda da simulação</h3>
+<div id="bookings"></div>
+<p class="note">Na versão real, cada profissional vê a própria agenda, a cliente recebe a confirmação e o lembrete, e ninguém marca duas pessoas no mesmo horário.</p>
+</div></div>
+<div id="panel-pacotes" hidden>
+<div class="sec-head"><div><h2 style="font-size:clamp(34px,9vw,56px)">Monte o <em>seu ritual</em></h2></div>
+<p>Prefere do seu jeito? Toque nos serviços e veja o seu pacote se formar. Valores sob consulta — na versão real, os preços da casa entram aqui.</p></div>
+<div id="packs"></div>
+<label>Ou monte o seu</label><div class="pills" id="builderPills"></div>
+<div class="bar"><i id="builderBar"></i></div><p id="builderText" class="note">Nenhum serviço selecionado ainda.</p>
+<button class="confirm" id="useBuilder" style="max-width:420px">Agendar com este pacote</button>
+<p class="note">Pacotes demonstrativos, sem preços inventados: a versão final usa os pacotes e valores reais da Casa Cintra.</p>
+</div></section>
+<section>
+<div class="sec-head"><div><p class="kicker">Chegue sem pressa</p><h2>Um respiro<br>no meio <em>da cidade</em></h2></div><p>Luz, calma e café. Um lugar para desacelerar enquanto se cuida — chegue, respire, sente.</p></div>
+<div class="atelier">
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=960&auto=format&fit=crop" alt="Interior de salão, foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash</figcaption><h3>O espaço</h3><p>Luz, calma e café.</p></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=960&auto=format&fit=crop" alt="Cuidado com a pele, foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash</figcaption><h3>Pele e bem-estar</h3><p>Tratamentos para sair renovada por dentro e por fora.</p></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=960&auto=format&fit=crop" alt="Momento de relaxamento, foto ilustrativa"><figcaption>Foto ilustrativa · Unsplash</figcaption><h3>Tempo só seu</h3><p>Combine serviços em pacote e transforme a visita num ritual completo.</p></figure>
+</div></section>
+<section class="contact" id="contato">
+<p class="kicker" style="color:#f0c9b8">Contato real</p>
+<p class="big">Casa Cintra<br>R. Dr. Francisco Faria Lobato, 430<br>Poços de Caldas — MG</p>
+<p>4,9 · 16 avaliações · (35) 99733-0077</p>
+<a class="btn" href="https://wa.me/5535997330077" target="_blank" rel="noopener">WhatsApp da Casa Cintra</a>
+<a class="btn line" href="https://www.google.com/maps/search/?api=1&query=R+Dr+Francisco+Faria+Lobato+430+Po%C3%A7os+de+Caldas" target="_blank" rel="noopener">Como chegar</a>
+<a class="btn line" href="#sistema">Agendar horário</a></section>
+<section class="sale">
+<p class="kicker" style="color:#f0c9b8">Yang Tech · Site + Sistema</p>
+<h2>Quer um site e uma agenda <em>assim</em> para o seu negócio?</h2>
+<p>Este é um conceito demonstrativo. A versão final usa suas fotos, sua equipe e sua rotina real.</p>
+<a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20site%20conceito%20da%20Casa%20Cintra%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
+<a class="mail" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></section>
+<footer><span>Casa Cintra · R. Dr. Francisco Faria Lobato, 430 — Poços de Caldas · (35) 99733-0077</span>
+<span>Site conceito demonstrativo criado pela Yang Tech — não é o site oficial. Fotos ilustrativas do Unsplash, que não retratam o local, a equipe ou clientes. Profissionais, horários e pacotes são exemplos fictícios; nenhum agendamento é enviado por esta página.</span></footer>
+<a class="fab" href="#sistema">Agendar horário</a>
+<script src="../vendor/gsap/gsap.min.js"></script><script src="../vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
-(function(){
-"use strict";
-const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-
-/* ---------- toast ---------- */
-let toastTimer;
-function toast(msg){
-  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 3400);
-}
-
-/* ---------- marquee ---------- */
-const words = ["Cabelo","Unhas","Maquiagem","Sobrancelhas","Tratamentos","Pacotes"];
-const seq = words.map(w=>`<span>${w}</span><i>❀</i>`).join("");
-$("#marqueeTrack").innerHTML = seq + seq;
-
-/* ---------- sale card ---------- */
-$("#saleClose").addEventListener("click", ()=>{
-  const card = $("#saleCard");
-  if(window.gsap && !reduced){
-    gsap.to(card,{y:40,opacity:0,duration:.4,ease:"power3.in",onComplete:()=>card.remove()});
-  } else card.remove();
-  document.body.style.paddingBottom = "40px";
-});
-
-/* ---------- tabs ---------- */
-const tabs = $$(".tab");
-function selectTab(panel){
-  tabs.forEach(t=>t.setAttribute("aria-selected", String(t.dataset.panel===panel)));
-  $("#panel-agenda").hidden = panel !== "agenda";
-  $("#panel-pacotes").hidden = panel !== "pacotes";
-  if(window.gsap && !reduced){
-    gsap.from(panel==="agenda" ? "#panel-agenda" : "#panel-pacotes",
-      {y:18,opacity:0,duration:.5,ease:"power3.out"});
-  }
-}
-tabs.forEach(t=>t.addEventListener("click",()=>selectTab(t.dataset.panel)));
-
-/* ---------- agenda ---------- */
-const SERVICES = ["Corte","Coloração","Escova","Unhas","Sobrancelhas","Maquiagem","Tratamento"];
-const PROS = [
-  {id:"a", name:"Profissional A", spec:"Cabelo · corte e cor (exemplo)", initial:"A"},
-  {id:"b", name:"Profissional B", spec:"Unhas e sobrancelhas (exemplo)", initial:"B"},
-  {id:"c", name:"Profissional C", spec:"Maquiagem e produção (exemplo)", initial:"C"}
-];
-const SLOT_TIMES = ["09:00","09:45","10:30","11:15","13:30","14:15","15:00","15:45","16:30","17:15","18:00","18:45"];
-
-/* próximos 7 dias a partir de hoje */
-const DAYS = Array.from({length:7},(_,i)=>{
-  const d = new Date(); d.setDate(d.getDate()+i);
-  return {
-    key: d.toISOString().slice(0,10),
-    dow: d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".",""),
-    num: d.getDate(),
-    label: d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"})
-  };
-});
-
-const state = { service:"Corte", pro:PROS[0], day:DAYS[0], slot:null };
-const bookings = []; /* {id, service, proId, proName, dayKey, dayLabel, slot, client} */
-
-/* ocupação fictícia determinística por profissional+dia+horário */
-function seededBusy(proId, dayKey, slot){
-  const s = proId + dayKey + slot;
-  let h = 0;
-  for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0;
-  return h % 10 < 3; /* ~30% ocupados no exemplo */
-}
-function isBusy(slot){
-  if(bookings.some(b=>b.proId===state.pro.id && b.dayKey===state.day.key && b.slot===slot)) return true;
-  return seededBusy(state.pro.id, state.day.key, slot);
-}
-
-function renderServices(){
-  $("#svcPills").innerHTML = SERVICES.map(s=>
-    `<button type="button" class="pill${s===state.service?" on":""}" data-svc="${s}" aria-pressed="${s===state.service}">${s}</button>`).join("");
-}
-$("#svcPills").addEventListener("click", e=>{
-  const b = e.target.closest("[data-svc]"); if(!b) return;
-  state.service = b.dataset.svc; renderServices(); renderSummary();
-});
-
-function renderPros(){
-  $("#pros").innerHTML = PROS.map(p=>
-    `<button type="button" class="pro${p.id===state.pro.id?" on":""}" data-pro="${p.id}" aria-pressed="${p.id===state.pro.id}">
-       <span class="avatar" aria-hidden="true">${p.initial}</span>
-       <span><b>${p.name}</b><small>${p.spec}</small></span>
-       <span class="check" aria-hidden="true">✓</span>
-     </button>`).join("");
-}
-$("#pros").addEventListener("click", e=>{
-  const b = e.target.closest("[data-pro]"); if(!b) return;
-  state.pro = PROS.find(p=>p.id===b.dataset.pro);
-  if(state.slot && isBusy(state.slot)){
-    state.slot = null;
-    toast("Esse horário não está livre com " + state.pro.name + " — escolha outro.");
-  }
-  renderPros(); renderSlots(); renderSummary();
-});
-
-function renderDays(){
-  $("#days").innerHTML = DAYS.map(d=>
-    `<button type="button" class="day${d.key===state.day.key?" on":""}" data-day="${d.key}"
-       aria-pressed="${d.key===state.day.key}" aria-label="${d.label}">
-       <small>${d.dow}</small><b>${d.num}</b></button>`).join("");
-}
-$("#days").addEventListener("click", e=>{
-  const b = e.target.closest("[data-day]"); if(!b) return;
-  state.day = DAYS.find(d=>d.key===b.dataset.day);
-  if(state.slot && isBusy(state.slot)) state.slot = null;
-  renderDays(); renderSlots(); renderSummary();
-});
-
-function renderSlots(){
-  $("#slots").innerHTML = SLOT_TIMES.map(t=>{
-    const busy = isBusy(t);
-    return `<button type="button" class="slot${t===state.slot?" on":""}" data-slot="${t}"
-      ${busy?"disabled":""} aria-pressed="${t===state.slot}"
-      aria-label="${t}${busy?" ocupado":" livre"}">${t}</button>`;
-  }).join("");
-}
-$("#slots").addEventListener("click", e=>{
-  const b = e.target.closest(".slot:not(:disabled)"); if(!b) return;
-  state.slot = b.dataset.slot; renderSlots(); renderSummary();
-  if(window.gsap && !reduced) gsap.from(b,{scale:.92,duration:.35,ease:"back.out(2.5)"});
-});
-
-function renderSummary(){
-  $("#sumSvc").textContent = state.service;
-  $("#sumPro").textContent = state.pro.name;
-  $("#sumDay").textContent = state.day.label;
-  $("#sumSlot").textContent = state.slot || "escolha um horário";
-}
-
-function renderBookings(){
-  const box = $("#bookings");
-  if(!bookings.length){
-    box.innerHTML = '<p class="empty">Nenhum agendamento ainda. Confirme um horário acima e ele aparece aqui — cancelar libera o horário na hora.</p>';
-    return;
-  }
-  box.innerHTML = "";
-  bookings.forEach(bk=>{
-    const row = document.createElement("div"); row.className = "booking";
-    const when = document.createElement("div"); when.className = "when";
-    const wb = document.createElement("b"); wb.textContent = bk.slot;
-    const ws = document.createElement("small"); ws.textContent = bk.dayLabel;
-    when.append(wb, ws);
-    const info = document.createElement("div"); info.className = "info";
-    const ib = document.createElement("b"); ib.textContent = bk.service + " · " + bk.proName;
-    const is = document.createElement("small"); is.textContent = bk.client + " · código " + bk.id;
-    info.append(ib, is);
-    const cancel = document.createElement("button");
-    cancel.type = "button"; cancel.className = "cancel"; cancel.textContent = "Cancelar";
-    cancel.setAttribute("aria-label", "Cancelar " + bk.service + " às " + bk.slot);
-    cancel.addEventListener("click", ()=>{
-      const i = bookings.indexOf(bk);
-      if(i >= 0) bookings.splice(i,1);
-      renderBookings(); renderSlots();
-      toast("Agendamento cancelado — horário liberado.");
-    });
-    row.append(when, info, cancel);
-    box.appendChild(row);
-  });
-}
-
-$("#book").addEventListener("click", ()=>{
-  const box = $("#bookResult");
-  box.classList.add("show");
-  if(!state.slot){
-    box.innerHTML = "<p><b>Falta o horário.</b> Escolha um horário livre para concluir a demonstração.</p>";
-    toast("Escolha um horário livre.");
-    return;
-  }
-  if(isBusy(state.slot)){
-    box.innerHTML = "<p><b>Esse horário acabou de ser ocupado.</b> Escolha outro horário livre.</p>";
-    state.slot = null; renderSlots(); renderSummary();
-    return;
-  }
-  const client = $("#client").value.trim() || "Cliente (exemplo)";
-  const code = "CC-" + Math.random().toString(36).slice(2,6).toUpperCase();
-  bookings.push({
-    id: code, service: state.service, proId: state.pro.id, proName: state.pro.name,
-    dayKey: state.day.key, dayLabel: state.day.label, slot: state.slot, client
-  });
-  box.innerHTML = "";
-  const codeEl = document.createElement("div"); codeEl.className = "code"; codeEl.textContent = code;
-  const p = document.createElement("p");
-  p.innerHTML = "<b>Agendamento demonstrativo confirmado.</b><br>";
-  p.append(`${client} · ${state.service} com ${state.pro.name} · ${state.day.label} às ${state.slot}.`);
-  const p2 = document.createElement("p");
-  p2.textContent = "Na versão real, a confirmação e o lembrete chegam no WhatsApp da cliente — e o horário some da agenda das outras.";
-  box.append(codeEl, p, p2);
-  state.slot = null;
-  renderSlots(); renderSummary(); renderBookings();
-  if(window.gsap && !reduced){
-    gsap.from(box,{y:16,opacity:0,duration:.55,ease:"power3.out"});
-    const last = $("#bookings .booking:last-child");
-    if(last) gsap.from(last,{x:-26,opacity:0,duration:.5,ease:"power3.out"});
-  }
-  toast("Agendamento demonstrativo confirmado · " + code);
-});
-
-/* atalhos dos cards de serviço */
-$$("[data-service]").forEach(btn=>{
-  btn.addEventListener("click", ()=>{
-    state.service = btn.dataset.service;
-    renderServices(); renderSummary(); selectTab("agenda");
-    document.getElementById("sistema").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
-    toast(state.service + " selecionado na agenda.");
-  });
-});
-
-renderServices(); renderPros(); renderDays(); renderSlots(); renderSummary(); renderBookings();
-
-/* ---------- pacotes ---------- */
-const PACKS = [
-  {name:"Essencial", tag:"Para manter", desc:"O básico bem feito, para a manutenção da semana.",
-   items:["Corte ou escova","Unhas","Sobrancelhas"], service:"Corte"},
-  {name:"Ritual Completo", tag:"Mais pedido no exemplo", desc:"Uma tarde inteira só sua, do cabelo ao acabamento.",
-   items:["Tratamento capilar","Corte e escova","Unhas","Sobrancelhas"], service:"Tratamento"},
-  {name:"Produção de Festa", tag:"Para o grande dia", desc:"Chegue pronta para a festa, a foto e o abraço.",
-   items:["Penteado","Maquiagem","Unhas"], service:"Maquiagem"}
-];
-let activePack = null;
-function renderPacks(){
-  $("#packs").innerHTML = PACKS.map((p,i)=>
-    `<button type="button" class="pack${activePack===i?" on":""}" data-pack="${i}" aria-pressed="${activePack===i}">
-       <span class="tag">${p.tag}</span>
-       <h3>${p.name}</h3>
-       <p>${p.desc}</p>
-       <ul>${p.items.map(it=>`<li>${it}</li>`).join("")}</ul>
-       <div class="foot">${activePack===i ? "Selecionado — toque para agendar" : "Valores sob consulta"}</div>
-     </button>`).join("");
-}
-$("#packs").addEventListener("click", e=>{
-  const b = e.target.closest("[data-pack]"); if(!b) return;
-  const i = Number(b.dataset.pack);
-  if(activePack === i){
-    /* segundo toque: leva para a agenda com o serviço principal do pacote */
-    state.service = PACKS[i].service;
-    renderServices(); renderSummary(); selectTab("agenda");
-    toast("Pacote " + PACKS[i].name + " — escolha profissional e horário.");
-    return;
-  }
-  activePack = i; renderPacks();
-  toast("Pacote " + PACKS[i].name + " selecionado. Toque de novo para agendar.");
-});
-renderPacks();
-
-/* monte seu ritual */
-const builder = new Set();
-function renderBuilder(){
-  $("#builderPills").innerHTML = SERVICES.map(s=>
-    `<button type="button" class="pill${builder.has(s)?" on":""}" data-build="${s}" aria-pressed="${builder.has(s)}">${s}</button>`).join("");
-  const n = builder.size;
-  $("#builderBar").style.width = (n / SERVICES.length * 100) + "%";
-  $("#builderText").textContent = n
-    ? `Seu ritual tem ${n} serviço(s): ${[...builder].join(" · ")}.`
-    : "Nenhum serviço selecionado ainda.";
-}
-$("#builderPills").addEventListener("click", e=>{
-  const b = e.target.closest("[data-build]"); if(!b) return;
-  const s = b.dataset.build;
-  builder.has(s) ? builder.delete(s) : builder.add(s);
-  renderBuilder();
-});
-$("#useBuilder").addEventListener("click", ()=>{
-  if(!builder.size){ toast("Selecione ao menos um serviço para montar o pacote."); return; }
-  state.service = [...builder][0];
-  renderServices(); renderSummary(); selectTab("agenda");
-  toast("Ritual com " + builder.size + " serviço(s) — escolha profissional e horário.");
-});
-renderBuilder();
-
-/* ---------- GSAP ---------- */
-if(window.gsap && !reduced){
-  gsap.registerPlugin(ScrollTrigger);
-
-  gsap.from("h1 .line > span",{yPercent:115,duration:1.1,stagger:.16,ease:"power4.out",delay:.1});
-  gsap.from(".hero-in",{y:34,opacity:0,duration:.95,stagger:.11,ease:"power3.out",delay:.35});
-  gsap.from(".hero-media .arch img",{scale:1.16,duration:1.7,ease:"power2.out"});
-  gsap.to(".hero-media .arch img",{yPercent:7,ease:"none",
-    scrollTrigger:{trigger:".hero-media",start:"top bottom",end:"bottom top",scrub:true}});
-  gsap.to(".hero-media .round",{y:-26,rotation:-4,ease:"none",
-    scrollTrigger:{trigger:".hero-media",start:"top bottom",end:"bottom top",scrub:true}});
-  gsap.to("#marqueeTrack",{xPercent:-50,duration:34,repeat:-1,ease:"none"});
-
-  $$("[data-leaf]").forEach((leaf,i)=>{
-    gsap.to(leaf,{y:i? -18 : 22, rotation:i? -14 : 16, duration:3.6+i, repeat:-1, yoyo:true, ease:"sine.inOut"});
-  });
-
-  $$(".reveal").forEach(el=>{
-    gsap.from(el,{y:42,opacity:0,duration:.95,ease:"power3.out",
-      scrollTrigger:{trigger:el,start:"top 88%"}});
-  });
-
-  gsap.from("#saleCard",{y:70,opacity:0,duration:.8,ease:"power3.out",delay:1.1});
-}
-})();
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SERVICES=["Corte","Coloração","Escova","Unhas","Sobrancelhas","Maquiagem","Tratamento"];
+const PROS=[{id:"a",name:"Profissional A",spec:"Cabelo · corte e cor (exemplo)"},{id:"b",name:"Profissional B",spec:"Unhas e sobrancelhas (exemplo)"},{id:"c",name:"Profissional C",spec:"Maquiagem e produção (exemplo)"}];
+const TIMES=["09:00","09:45","10:30","11:15","13:30","14:15","15:00","15:45","16:30","17:15","18:00","18:45"];
+const DAYS=[];{const f=new Intl.DateTimeFormat("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});
+for(let i=1;DAYS.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!==0)DAYS.push(f.format(d).replace(".",""));}}
+const state={service:"Corte",pro:PROS[0],day:DAYS[0],slot:null};let bookings=[];
+function busy(pro,day,t){let h=0;const s=pro.id+day+t;for(const c of s)h=(h*31+c.charCodeAt(0))%97;return h%3===0}
+function pill(label,pressed,fn,sub,disabled){const b=document.createElement("button");b.className="pill";
+b.innerHTML=label+(sub?`<small>${sub}</small>`:"");b.setAttribute("aria-pressed",pressed);if(disabled)b.disabled=true;b.onclick=fn;return b}
+function render(){
+const sp=$("#svcPills");sp.innerHTML="";SERVICES.forEach(s=>sp.append(pill(s,state.service===s,()=>{state.service=s;render()})));
+const pr=$("#pros");pr.innerHTML="";PROS.forEach(p=>pr.append(pill(p.name,state.pro.id===p.id,()=>{state.pro=p;state.slot=null;render()},p.spec)));
+const dy=$("#days");dy.innerHTML="";DAYS.forEach(d=>dy.append(pill(d,state.day===d,()=>{state.day=d;state.slot=null;render()})));
+const sl=$("#slots");sl.innerHTML="";TIMES.forEach(t=>{const taken=busy(state.pro,state.day,t)||bookings.some(b=>b.pro.id===state.pro.id&&b.day===state.day&&b.slot===t);
+sl.append(pill(t,state.slot===t,()=>{state.slot=t;render()},taken?"ocupado":"",taken));});
+$("#sumSvc").textContent=state.service;$("#sumPro").textContent=state.pro.name;
+$("#sumDay").textContent=state.day;$("#sumSlot").textContent=state.slot||"escolha um horário";
+const bk=$("#bookings");bk.innerHTML=bookings.length?"":"<p class='note'>Nenhum agendamento ainda. Confirme um horário acima e ele aparece aqui — cancelar libera o horário na hora.</p>";
+bookings.forEach((b,i)=>{const d=document.createElement("div");d.className="booking";
+const s=document.createElement("span");s.textContent=`${b.service} com ${b.pro.name} — ${b.day} às ${b.slot}${b.client?" · "+b.client:""}`;d.append(s);
+const x=document.createElement("button");x.textContent="Cancelar";x.onclick=()=>{bookings.splice(i,1);$("#bookResult").textContent="Agendamento cancelado na simulação — horário liberado.";render()};
+d.append(x);bk.append(d);});}
+$("#book").onclick=()=>{if(!state.slot){$("#bookResult").textContent="Escolha um horário livre para confirmar a simulação.";return}
+bookings.push({service:state.service,pro:state.pro,day:state.day,slot:state.slot,client:$("#client").value.trim()});
+$("#bookResult").textContent=`Reservado na simulação: ${state.service} com ${state.pro.name}, ${state.day} às ${state.slot}. Nada foi enviado.`;
+state.slot=null;render();};
+function tab(which){const a=which==="agenda";$("#tab-agenda").setAttribute("aria-selected",a);
+$("#tab-pacotes").setAttribute("aria-selected",!a);$("#panel-agenda").hidden=!a;$("#panel-pacotes").hidden=a;}
+$("#tab-agenda").onclick=()=>tab("agenda");$("#tab-pacotes").onclick=()=>tab("pacotes");
+$$("[data-book]").forEach(b=>b.onclick=()=>{state.service=b.dataset.book;tab("agenda");render();document.querySelector("#sistema").scrollIntoView({behavior:"smooth"});});
+const PACKS=[{name:"Essencial",tag:"Para manter",desc:"O básico bem feito, para a manutenção da semana.",items:["Corte ou escova","Unhas","Sobrancelhas"],service:"Corte"},
+{name:"Ritual Completo",tag:"Mais pedido no exemplo",desc:"Uma tarde inteira só sua, do cabelo ao acabamento.",items:["Tratamento capilar","Corte e escova","Unhas","Sobrancelhas"],service:"Tratamento"},
+{name:"Produção de Festa",tag:"Para o grande dia",desc:"Chegue pronta para a festa, a foto e o abraço.",items:["Penteado","Maquiagem","Unhas"],service:"Maquiagem"}];
+PACKS.forEach(p=>{const d=document.createElement("div");d.className="pack";
+d.innerHTML=`<span class="tag">${p.tag}</span><h3>${p.name}</h3><p>${p.desc}</p><ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+const b=document.createElement("button");b.className="confirm";b.style.maxWidth="420px";b.textContent="Agendar "+p.name+" (demo)";
+b.onclick=()=>{state.service=p.service;tab("agenda");render();document.querySelector("#sistema").scrollIntoView({behavior:"smooth"})};
+d.append(b);$("#packs").append(d);});
+const chosen=new Set();
+function builder(){const bp=$("#builderPills");bp.innerHTML="";
+SERVICES.forEach(s=>bp.append(pill(s,chosen.has(s),()=>{chosen.has(s)?chosen.delete(s):chosen.add(s);builder()})));
+$("#builderBar").style.width=(chosen.size/SERVICES.length*100)+"%";
+$("#builderText").textContent=chosen.size?("Seu pacote: "+[...chosen].join(" + ")+". Valores sob consulta."):"Nenhum serviço selecionado ainda.";}
+$("#useBuilder").onclick=()=>{if(!chosen.size){$("#builderText").textContent="Toque em pelo menos um serviço para montar o pacote.";return}
+state.service=[...chosen][0];tab("agenda");render();document.querySelector("#sistema").scrollIntoView({behavior:"smooth"});};
+render();builder();
+if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+gsap.registerPlugin(ScrollTrigger);
+gsap.from("h1",{y:70,opacity:0,duration:1.1,ease:"power3.out"});
+gsap.from(".hero-photo img",{scale:1.14,duration:1.6,ease:"power2.out"});
+gsap.to(".hero-photo img",{yPercent:8,ease:"none",scrollTrigger:{trigger:".hero-photo",start:"top bottom",end:"bottom top",scrub:true}});
+const w=document.querySelector(".words div");w.parentNode.append(w.cloneNode(true));
+gsap.to(".words div",{xPercent:-100,duration:22,ease:"none",repeat:-1});
+$$("section .sec-head, .svc article, .atelier figure, .pack").forEach(el=>
+gsap.from(el,{y:44,opacity:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));}
+</script></body></html>

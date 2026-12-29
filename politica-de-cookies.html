@@ -1,190 +1,162 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de Cookies — Dr. Franz Maier | Yang Tech</title>
-<meta name="description" content="Política de Cookies do site do Dr. Franz Maier — Medicina Intervencionista da Dor em Poços de Caldas, MG.">
-<meta name="theme-color" content="#06060a">
-<meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306060a' stroke='%23c5ff32' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%23c5ff32' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Quais cookies o site do Dr. Franz Maier usa, para quê, por quanto tempo — e como desativar qualquer um deles no navegador. Base legal: LGPD.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e2a22'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23e8c98a'/%3E%3Ccircle cx='26' cy='27' r='3.4' fill='%230e2a22'/%3E%3Ccircle cx='38' cy='36' r='3.4' fill='%230e2a22'/%3E%3Ccircle cx='37' cy='25' r='2.6' fill='%230e2a22'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;0,900;1,400&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#06060a;--bg2:#0b0b12;--card:#0e0e16;--paper:#f4f3ee;--body:#d9d8d1;--muted:#b3b2aa;--line:rgba(244,243,238,.14);--acid:#c5ff32;--orange:#ff6b35;--radius:20px;--pad:clamp(20px,4.5vw,56px)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;color-scheme:dark}
-body{background:var(--bg);color:var(--body);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--acid);color:#0a0f00}
-:focus-visible{outline:3px solid var(--acid);outline-offset:3px;border-radius:6px}
-a{color:var(--acid);text-underline-offset:3px}a:hover{color:var(--paper)}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acid),var(--orange));z-index:200}
-.skip{position:absolute;left:-999px;top:0;background:var(--acid);color:#0a0f00;padding:12px 18px;font-weight:700;z-index:300;border-radius:0 0 12px 0}
-.skip:focus{left:0}
-header{position:sticky;top:0;z-index:100;background:rgba(6,6,10,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1180px,100%);margin:0 auto;padding:14px var(--pad);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;color:var(--paper);text-decoration:none;font:800 13px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
-.brand b{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--acid);border-radius:50%;color:var(--acid);font-size:16px;flex:none}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em;margin-top:3px}
-.nav nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav nav a{color:var(--muted);text-decoration:none;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;padding:14px 14px;border-radius:99px;border:1px solid transparent;min-height:44px;display:inline-flex;align-items:center}
-.nav nav a:hover{color:var(--paper);border-color:var(--line)}
-.nav nav a.back{color:#0a0f00;background:var(--acid)}
-.nav nav a.back:hover{background:var(--paper)}
-.hero{position:relative;padding:clamp(56px,9vw,104px) 0 clamp(36px,6vw,64px);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:90%;background:radial-gradient(620px 380px at 16% 18%,rgba(197,255,50,.13),transparent 60%),radial-gradient(680px 420px at 86% 8%,rgba(124,140,255,.15),transparent 60%),radial-gradient(480px 320px at 60% 60%,rgba(255,107,53,.09),transparent 60%);pointer-events:none}
-.shell{width:min(1180px,100%);margin:0 auto;padding:0 var(--pad);position:relative}
-.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--acid);font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase}
-.kicker::before{content:"";width:30px;height:1px;background:currentColor}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(40px,6.4vw,76px);line-height:1.04;letter-spacing:-.02em;color:var(--paper);margin:20px 0 18px;max-width:820px}
-h1 em{font-style:italic;color:var(--acid)}
-.lead{color:var(--muted);font-size:clamp(16px,1.8vw,19px);max-width:680px;line-height:1.65}
-.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.meta span{border:1px solid var(--line);border-radius:99px;padding:9px 15px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}
-.meta span strong{color:var(--paper)}
-.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(20px,4vw,44px) 0 clamp(72px,10vw,120px);align-items:start}
-.toc{position:sticky;top:96px;border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--bg2)}
-.toc h2{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--acid);margin-bottom:16px}
-.toc ol{list-style:none;counter-reset:t;display:grid;gap:2px}
-.toc a{display:flex;gap:10px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.45;padding:8px 8px;border-radius:10px;min-height:40px;align-items:center}
-.toc a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font:700 11px ui-monospace,Menlo,monospace;color:var(--acid);flex:none}
-.toc a:hover,.toc a.active{color:var(--paper);background:rgba(197,255,50,.07)}
-.toc-mobile{display:none}
-.doc{display:grid;gap:18px;min-width:0}
-section.clause{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 55%),var(--card);padding:clamp(26px,4vw,42px);scroll-margin-top:100px}
-section.clause h2{font-size:clamp(22px,2.8vw,30px);line-height:1.2;letter-spacing:-.02em;color:var(--paper);margin-bottom:16px;display:flex;gap:14px;align-items:baseline}
-section.clause h2 .n{font:800 13px ui-monospace,Menlo,monospace;color:var(--acid);letter-spacing:.14em;flex:none}
-section.clause h3{font-size:17px;color:var(--paper);margin:26px 0 10px}
-section.clause p{margin-bottom:14px;max-width:72ch}
-section.clause p:last-child{margin-bottom:0}
-section.clause ul{margin:6px 0 16px 0;list-style:none;display:grid;gap:9px}
-section.clause li{padding-left:26px;position:relative;max-width:70ch}
-section.clause li::before{content:"—";position:absolute;left:0;color:var(--acid);font-weight:800}
-strong{color:var(--paper)}
-.callout{border:1px solid rgba(255,107,53,.55);background:rgba(255,107,53,.08);border-radius:16px;padding:20px 22px;margin-bottom:16px}
-.callout strong{color:#ffb59a}
-.note{border:1px dashed rgba(197,255,50,.45);border-radius:16px;padding:20px 22px;color:var(--muted)}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin:14px 0 22px;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
-caption{text-align:left;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acid);padding:16px 18px 4px}
-th{text-align:left;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 18px;border-bottom:1px solid var(--line)}
-td{padding:12px 18px;border-bottom:1px solid rgba(244,243,238,.07);vertical-align:top}
-tr:last-child td{border-bottom:0}
-td code{font:600 13px ui-monospace,Menlo,monospace;color:var(--acid);background:rgba(197,255,50,.08);padding:2px 7px;border-radius:6px;white-space:nowrap}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
-.contact div{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(255,255,255,.025)}
-.contact span{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.contact a,.contact p{font-size:15px;line-height:1.55;margin:0}
-.next{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border-radius:99px;border:1px solid var(--line);color:var(--paper);text-decoration:none;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
-.btn:hover{border-color:var(--paper);color:var(--paper)}
-.btn.primary{background:var(--acid);color:#0a0f00;border-color:var(--acid)}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(197,255,50,.25);color:#0a0f00}
-footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px;background:var(--bg2)}
-.foot{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-.foot nav{display:flex;gap:22px;flex-wrap:wrap}
-.foot a{color:var(--muted);text-decoration:none;padding:10px 0}
-.foot a:hover{color:var(--acid)}
-@media(max-width:900px){
- .layout{grid-template-columns:1fr}
- .toc{display:none}
- .toc-mobile{display:block;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);padding:6px 22px}
- .toc-mobile summary{cursor:pointer;padding:18px 0;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--acid);min-height:44px}
- .toc-mobile ol{list-style:none;counter-reset:t;padding-bottom:18px;display:grid;gap:2px}
- .toc-mobile a{display:flex;gap:10px;color:var(--muted);text-decoration:none;font-size:15px;padding:10px 6px;border-radius:10px;min-height:44px;align-items:center}
- .toc-mobile a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font:700 11px ui-monospace,Menlo,monospace;color:var(--acid)}
-}
-@media(max-width:560px){
- body{font-size:16px}
- .nav{padding:12px 20px}.brand small{display:none}
- .nav nav a{padding:12px 10px;font-size:10px}
- section.clause h2{flex-direction:column;gap:6px}
- .btn{width:100%}
+:root{--bg:#0e2a22;--bg2:#12362b;--cream:#f3ead8;--tan:#e8c98a;--mint:#9fd8b4;--mut:#a9bfae;--rule:#2a5546}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.62;overflow-x:hidden}
+::selection{background:var(--tan);color:var(--bg)}
+img{display:block;max-width:100%}a{color:var(--tan)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+#progress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;background:var(--tan);transform-origin:0 50%;transform:scaleX(0);z-index:80}
+.topbar{border-bottom:1px solid var(--rule);padding:16px 0}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:-.02em;text-decoration:none;color:var(--cream);font-size:20px}
+.brand i{font-family:Fraunces,serif;font-style:italic;color:var(--tan)}
+.brand small{display:block;font-family:"Space Mono",monospace;font-weight:400;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.topnav{display:flex;gap:20px;font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;flex-wrap:wrap}
+.topnav a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--tan)}
+.hero{padding:54px 0 8px;position:relative}
+.eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--mint)}
+h1{font-size:clamp(54px,13vw,142px);font-weight:900;line-height:.9;letter-spacing:-.04em;margin:18px 0}
+h1 .row{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+h1 .row>span{display:inline-block}
+h1 em{font-family:Fraunces,serif;font-style:italic;font-weight:700;color:var(--tan);margin-left:.45em}
+.hero-grid{display:grid;gap:36px;margin-top:26px}
+.lede{font-size:clamp(19px,2.6vw,23px);max-width:50ch;color:#e6dcc4}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--tan);margin-top:34px}
+.meta div{padding:16px 14px 16px 0;border-bottom:1px solid var(--rule)}
+.meta span{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);display:block}
+.meta b{font-size:26px;letter-spacing:-.02em}
+.hero figure{position:relative;overflow:hidden;border:2px solid var(--tan);box-shadow:-12px 12px 0 #081c16}
+.hero figure img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:saturate(.8) hue-rotate(-8deg)}
+.hero figcaption{position:absolute;left:0;bottom:0;background:var(--bg);font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:7px 12px;border-top:2px solid var(--tan);border-right:2px solid var(--tan)}
+.switches{border:2px solid var(--rule);background:var(--bg2);padding:26px;margin-top:44px}
+.switches h2{font-family:Fraunces,serif;font-style:italic;font-weight:700;font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+.switches p.note{color:var(--mut);font-size:14px;font-family:"Space Mono",monospace;margin-bottom:20px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 0;border-top:1px dotted var(--rule)}
+.sw b{display:block;font-size:18px}.sw span{color:var(--mut);font-size:14px}
+.sw button{flex:none;width:66px;height:36px;border-radius:999px;border:2px solid var(--tan);background:transparent;position:relative;cursor:pointer;transition:.3s}
+.sw button::after{content:"";position:absolute;top:3px;left:4px;width:26px;height:26px;border-radius:50%;background:var(--tan);transition:.3s cubic-bezier(.34,1.56,.64,1)}
+.sw button[aria-checked="true"]{background:var(--mint);border-color:var(--mint)}
+.sw button[aria-checked="true"]::after{left:32px;background:var(--bg)}
+.sw button:disabled{opacity:.55;cursor:not-allowed}
+.layout{display:grid;gap:44px;padding:56px 0 90px}
+.toc{font-family:"Space Mono",monospace;font-size:13px}
+.toc p{letter-spacing:.22em;text-transform:uppercase;color:var(--mint);font-size:11px;margin-bottom:14px}
+.toc a{display:flex;gap:14px;padding:10px 4px;border-bottom:1px dotted var(--rule);color:var(--cream);text-decoration:none;transition:.2s}
+.toc a span{color:var(--tan);font-weight:700}
+.toc a:hover,.toc a.act{color:var(--tan);padding-left:10px}
+.search{width:100%;background:var(--bg2);border:2px solid var(--rule);color:var(--cream);font-family:"Space Mono",monospace;font-size:15px;padding:15px 18px;margin:6px 0 8px}
+.search:focus{outline:2px solid var(--tan);border-color:var(--tan)}
+.search::placeholder{color:var(--mut)}
+#searchCount{font-family:"Space Mono",monospace;font-size:12px;color:var(--mut);margin-bottom:6px}
+.clause{padding:38px 0;border-top:1px solid var(--rule);scroll-margin-top:24px}
+.clause h2{font-size:clamp(30px,5.4vw,50px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-bottom:20px}
+.clause h2 .n{display:inline-block;font-family:"Space Mono",monospace;font-size:14px;color:var(--bg);background:var(--tan);padding:4px 10px;margin-right:16px;vertical-align:middle;letter-spacing:.1em}
+.clause h3{font-family:Fraunces,serif;font-style:italic;font-weight:700;font-size:24px;color:var(--tan);margin:28px 0 10px}
+.clause p{margin-bottom:16px;max-width:68ch;color:#e9dfc9}
+.clause ul{margin:0 0 18px 22px;max-width:64ch;color:#e9dfc9}
+.clause li{margin-bottom:8px}
+.table-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+caption{text-align:left;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);padding:14px 16px;background:var(--bg2);border-bottom:1px solid var(--rule)}
+th{text-align:left;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:12px 16px;border-bottom:2px solid var(--tan)}
+td{padding:13px 16px;border-bottom:1px dotted var(--rule);vertical-align:top}
+tbody tr:hover td{background:rgba(232,201,138,.07)}
+code{font-family:"Space Mono",monospace;color:var(--tan);font-size:14px}
+.contact{display:grid;border-top:2px solid var(--tan)}
+.contact div{padding:16px 0;border-bottom:1px solid var(--rule)}
+.contact span{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.contact p{margin:2px 0 0;font-size:19px}
+.next{display:flex;flex-wrap:wrap;gap:14px;padding:10px 0 70px}
+.next a{font-weight:700;text-decoration:none;border:2px solid var(--tan);color:var(--tan);padding:15px 22px;transition:.25s}
+.next a:hover{background:var(--tan);color:var(--bg);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--mint)}
+footer{background:#081c16;padding:48px 0 130px;border-top:2px solid var(--tan)}
+footer .big{font-size:clamp(34px,6.5vw,62px);font-weight:900;letter-spacing:-.03em;line-height:1;max-width:16ch}
+footer .big em{font-family:Fraunces,serif;font-style:italic;color:var(--tan)}
+.footlinks{display:flex;flex-wrap:wrap;gap:12px 28px;font-family:"Space Mono",monospace;font-size:13px;margin:28px 0}
+.footlinks a{color:var(--cream)}
+.legal{color:var(--mut);font-size:14px;border-top:1px solid var(--rule);padding-top:18px}
+.sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:var(--cream);color:var(--bg);display:flex;align-items:center;gap:14px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.5);transform:translateY(150%);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.sale.on{transform:none}
+.sale .txt{flex:1;min-width:0}.sale .txt b{display:block;font-family:Fraunces,serif;font-style:italic;font-size:19px;line-height:1.1}
+.sale .txt span{font-family:"Space Mono",monospace;font-size:11px;color:#4c5a50}
+.sale a{background:#128c4b;color:#fff;font-weight:900;text-decoration:none;padding:13px 18px;white-space:nowrap}
+.sale .x{background:none;border:0;color:#4c5a50;font-size:18px;cursor:pointer;padding:6px}
+.reveal{opacity:0}
+@media(min-width:900px){
+ .hero-grid{grid-template-columns:1.05fr .95fr;align-items:start}
+ .layout{grid-template-columns:300px 1fr;gap:70px}
+ .toc{position:sticky;top:28px;align-self:start}
+ .contact{grid-template-columns:1fr 1fr;column-gap:44px}
+ .sale{left:auto;right:22px;bottom:22px;width:430px}
+ footer{padding-bottom:56px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.hero-strip{position:relative;margin-top:36px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.hero-strip img{display:block;width:100%;height:clamp(140px,24vw,220px);object-fit:cover;filter:saturate(.82) brightness(.86)}
-.hero-strip figcaption{position:absolute;left:14px;bottom:14px;background:rgba(6,6,10,.86);color:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
-.yang-strip{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;border:1px dashed rgba(197,255,50,.45);border-radius:var(--radius);padding:20px 24px;margin-top:28px;color:var(--muted)}
-.yang-strip strong{color:var(--paper)}
-.yang-strip a{font-weight:700}
-
-/* Mobile/perf: 360/390 sem overflow, alvos 44px, tabelas/TOC com scroll proprio */
-html,body{overflow-x:clip}img,svg,video{max-width:100%;height:auto}
-#progress{width:100%;transform:scaleX(0);transform-origin:0 50%}
-.brand,.foot a,.contact a,.yang-strip a{min-height:44px}
-.foot a,.yang-strip a{display:inline-flex;align-items:center}
-.contact a{display:inline-flex;align-items:center;overflow-wrap:anywhere}
-.toc a{min-height:44px}
-section.clause p,section.clause li,td,.lead{overflow-wrap:break-word}
-section.clause a{overflow-wrap:anywhere}
-.table-wrap{max-width:100%;overscroll-behavior-x:contain;scrollbar-gutter:stable}
-.table-wrap:focus-visible{outline:3px solid var(--acid);outline-offset:2px}
-pre,code.snippet{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
-section.clause{content-visibility:auto;contain-intrinsic-size:auto 560px}
-@media(max-width:640px){
- header{background:rgba(6,6,10,.96);backdrop-filter:blur(8px)}
- .nav{flex-wrap:nowrap;gap:10px;padding:10px 16px}
- .brand{flex:none}.brand small{display:none}
- .nav nav{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:auto;padding-bottom:2px}
- .nav nav::-webkit-scrollbar{display:none}
- .nav nav a{flex:none;white-space:nowrap;padding:12px 11px}
- .shell{padding-inline:16px}
- .hero{padding-top:44px}h1{font-size:clamp(38px,11.5vw,52px)}
- .kicker{letter-spacing:.14em;flex-wrap:wrap}
- .meta span{padding:8px 11px}
- .layout{gap:16px}
- .toc-mobile{padding:4px 16px}
- section.clause{padding:24px 18px;contain-intrinsic-size:auto 640px}
- .contact{grid-template-columns:1fr}
- .table-wrap{margin-inline:-4px}
- th,td{padding:11px 13px}
- .yang-strip{padding:16px}.yang-strip>span{min-width:0;overflow-wrap:anywhere}
- .foot{gap:8px 24px}
-}
-@media(hover:none){.btn.primary:hover{transform:none;box-shadow:none}}
-@media print{header,#progress,.next,.toc,.toc-mobile,.hero-strip,.yang-strip{display:none}body{background:#fff;color:#111}section.clause{border-color:#ccc;background:#fff}h1,section.clause h2,strong{color:#000}.lead,.meta span{color:#333}}
-</style>
-</head>
-<body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div id="progress" aria-hidden="true"></div>
-<header>
- <div class="nav">
-  <a class="brand" href="index.html" aria-label="Yang Tech — voltar para a galeria"><b aria-hidden="true">Y</b><span>Yang Tech<small>Documento legal</small></span></a>
-  <nav aria-label="Navegação principal">
-   <a class="back" href="index.html">← Galeria</a>
-   <a href="franz-maier.html">Conceito Franz Maier</a>
-   <a href="licenca.html">Licença e Termos de Uso</a>
-  </nav>
+</style></head><body>
+<div id="progress"></div>
+<header class="topbar"><div class="wrap">
+ <a class="brand" href="index.html">YANG<i>·</i>TECH<small>Documento legal · redesenhado</small></a>
+ <nav class="topnav"><a href="index.html">← Galeria</a><a href="franz-maier.html">Conceito Franz Maier</a><a href="licenca.html">Licença e Termos</a></nav>
+</div></header>
+<main><div class="wrap">
+ <div class="hero">
+  <p class="eyebrow">Legal · Política de Cookies</p>
+  <h1><span class="row"><span>Política de</span></span><span class="row"><span><em>Cookies</em></span></span></h1>
+  <div class="hero-grid">
+   <div>
+    <p class="lede">Quais cookies o site do Dr. Franz Maier usa, para quê, por quanto tempo — e como você desativa qualquer um deles no seu navegador, quando quiser.</p>
+    <div class="meta">
+     <div><span>Última atualização</span><b>30/08/2026</b></div>
+     <div><span>Base legal</span><b>LGPD</b></div>
+     <div><span>Cookies listados</span><b>15</b></div>
+     <div><span>Leitura</span><b>≈ 5 min</b></div>
+    </div>
+   </div>
+   <figure><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1100&q=80" alt="Circuito e cadeado digital — imagem ilustrativa de banco"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
+  </div>
+  <div class="switches reveal">
+   <h2>As categorias, em interruptores.</h2>
+   <p class="note">Demonstração visual das categorias da seção 05 — mexer aqui não altera cookies; o controle real é no seu navegador (seção 07).</p>
+   <div class="sw"><div><b>Técnicos / funcionais</b><span>Sem eles o site não funciona direito. Não pedem consentimento.</span></div><button role="switch" aria-checked="true" disabled aria-label="Cookies técnicos, sempre ativos"></button></div>
+   <div class="sw"><div><b>Estatísticas</b><span>Entender como o site é usado, para otimizar. Pedem permissão.</span></div><button role="switch" aria-checked="false" data-sw aria-label="Alternar demonstração de cookies de estatísticas"></button></div>
+   <div class="sw"><div><b>Publicidade</b><span>Medir resultado de campanha. Pedem permissão.</span></div><button role="switch" aria-checked="false" data-sw aria-label="Alternar demonstração de cookies de publicidade"></button></div>
+   <div class="sw"><div><b>Marketing / rastreamento</b><span>Perfis e anúncios entre sites. Pedem permissão.</span></div><button role="switch" aria-checked="false" data-sw aria-label="Alternar demonstração de cookies de marketing"></button></div>
+  </div>
  </div>
-</header>
-<main id="conteudo">
- <div class="hero"><div class="shell">
-  <span class="kicker">Legal · Política de Cookies</span>
-  <h1>Política de<br><em>Cookies</em></h1>
-  <p class="lead">Quais cookies o site do Dr. Franz Maier usa, para quê, por quanto tempo — e como você desativa qualquer um deles no seu navegador, quando quiser.</p>
-  <div class="meta"><span>Última atualização <strong>30/08/2026</strong></span><span>Base legal <strong>LGPD</strong></span><span>Cookies listados <strong>15</strong></span><span>Leitura <strong>≈ 5 min</strong></span></div>
-
-  <figure class="hero-strip"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=75" srcset="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=75 800w,https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=78 1200w,https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80 1600w" sizes="(max-width:640px) calc(100vw - 32px),(max-width:1180px) calc(100vw - 80px),1100px" width="1600" height="900" fetchpriority="low" alt="Circuito digital em tela escura (imagem ilustrativa de banco)" style="object-position:50% 50%" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa de banco</figcaption></figure>
- </div></div>
- <div class="shell"><div class="layout">
-  <aside class="toc" aria-label="Índice"><h2>Nesta página</h2><ol><li><a href="#introducao">Introdução</a></li><li><a href="#o-que-sao-cookies">O que são cookies?</a></li><li><a href="#scripts">O que são scripts?</a></li><li><a href="#web-beacon">O que é um web beacon?</a></li><li><a href="#tipos">Cookies que utilizamos</a></li><li><a href="#detalhados">Cookies detalhados</a></li><li><a href="#gerenciar">Ativação, desativação e exclusão</a></li><li><a href="#direitos">Seus direitos (LGPD)</a></li><li><a href="#contato">Detalhes de contato</a></li></ol></aside>
-  <div class="doc">
-   <details class="toc-mobile"><summary>Índice desta página</summary><ol><li><a href="#introducao">Introdução</a></li><li><a href="#o-que-sao-cookies">O que são cookies?</a></li><li><a href="#scripts">O que são scripts?</a></li><li><a href="#web-beacon">O que é um web beacon?</a></li><li><a href="#tipos">Cookies que utilizamos</a></li><li><a href="#detalhados">Cookies detalhados</a></li><li><a href="#gerenciar">Ativação, desativação e exclusão</a></li><li><a href="#direitos">Seus direitos (LGPD)</a></li><li><a href="#contato">Detalhes de contato</a></li></ol></details>
-   <section class="clause" id="introducao"><h2><span class="n">01</span>Introdução</h2>
+ <div class="layout">
+  <aside class="toc"><p>Nesta página</p><a href="#introducao"><span>01</span>Introdução</a>
+<a href="#o-que-sao-cookies"><span>02</span>O que são cookies?</a>
+<a href="#scripts"><span>03</span>O que são scripts?</a>
+<a href="#web-beacon"><span>04</span>O que é um web beacon?</a>
+<a href="#tipos"><span>05</span>Cookies que utilizamos</a>
+<a href="#detalhados"><span>06</span>Cookies detalhados</a>
+<a href="#gerenciar"><span>07</span>Ativação, desativação e exclusão de cookies</a>
+<a href="#direitos"><span>08</span>Seus direitos em relação aos dados pessoais</a>
+<a href="#contato"><span>09</span>Detalhes de contato</a></aside>
+  <div>
+   <label for="cookieSearch" style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint)">Buscar um cookie na lista</label>
+   <input class="search" id="cookieSearch" type="search" placeholder="ex.: _ga, IDE, wa_ul…" autocomplete="off">
+   <p id="searchCount">15 cookies listados na seção 06</p>
+   <section class="clause reveal" id="introducao"><h2><span class="n">01</span>Introdução</h2>
 <p>Este site, <a href="https://drfranzmaier.com.br" rel="noopener">https://drfranzmaier.com.br</a> (doravante: “o site”), usa cookies e outras tecnologias relacionadas para melhorar sua experiência de navegação. Nos documentos abaixo, informamos sobre o uso de cookies no nosso site, seus tipos, finalidades e como você pode gerenciá-los.</p>
    </section>
-   <section class="clause" id="o-que-sao-cookies"><h2><span class="n">02</span>O que são cookies?</h2>
+<section class="clause reveal" id="o-que-sao-cookies"><h2><span class="n">02</span>O que são cookies?</h2>
 <p>Um cookie é um pequeno arquivo simples enviado junto com as páginas deste site e armazenado pelo seu navegador no disco rígido do seu computador ou em outro dispositivo. As informações armazenadas nele podem ser retornadas aos nossos servidores, ou aos servidores de terceiros relevantes, durante um acesso posterior.</p>
    </section>
-   <section class="clause" id="scripts"><h2><span class="n">03</span>O que são scripts?</h2>
+<section class="clause reveal" id="scripts"><h2><span class="n">03</span>O que são scripts?</h2>
 <p>Um script é um trecho de código de programa, usado para fazer com que nosso site funcione de forma adequada e interativa. Esse código é executado em nosso servidor ou no seu dispositivo.</p>
    </section>
-   <section class="clause" id="web-beacon"><h2><span class="n">04</span>O que é um web beacon?</h2>
+<section class="clause reveal" id="web-beacon"><h2><span class="n">04</span>O que é um web beacon?</h2>
 <p>Um web beacon (ou pixel de rastreamento) é um pequeno trecho invisível de texto ou imagem em um site, usado para monitorar o tráfego. Para isso, vários dados sobre você são armazenados usando web beacons.</p>
    </section>
-   <section class="clause" id="tipos"><h2><span class="n">05</span>Cookies que utilizamos</h2>
+<section class="clause reveal" id="tipos"><h2><span class="n">05</span>Cookies que utilizamos</h2>
 <h3>5.1 Cookies técnicos ou funcionais</h3>
 <p>Alguns cookies garantem que determinadas partes do site funcionem corretamente e que suas preferências de usuário sejam armazenadas. Ao inserir cookies funcionais, facilitamos seu acesso ao nosso site. Assim, você não precisa inserir repetidamente as mesmas informações ao acessar nosso site. Podemos inserir esses cookies sem seu consentimento.</p>
 <h3>5.2 Cookies de estatísticas</h3>
@@ -196,10 +168,10 @@ section.clause{content-visibility:auto;contain-intrinsic-size:auto 560px}
 <h3>5.5 Redes sociais</h3>
 <p>Em nosso site, incluímos conteúdo de WhatsApp, Instagram e Facebook para promover páginas da internet ou compartilhar em redes sociais. Esse conteúdo é incorporado com código derivado dessas plataformas e insere cookies.</p>
    </section>
-   <section class="clause" id="detalhados"><h2><span class="n">06</span>Cookies detalhados</h2>
+<section class="clause reveal" id="detalhados"><h2><span class="n">06</span>Cookies detalhados</h2>
 <p>A lista abaixo detalha os cookies conhecidos deste site, com tempo de expiração e finalidade de cada um.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Tabela com rolagem horizontal"><table><caption>Google Analytics</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>_ga</code></td><td>2 anos</td><td>Armazenar identificador de visitante único</td></tr><tr><td><code>_ga_*</code></td><td>2 anos</td><td>Manter estado da sessão</td></tr><tr><td><code>_gid</code></td><td>24 horas</td><td>Armazenar identificador de visitante único</td></tr><tr><td><code>_gat</code></td><td>1 minuto</td><td>Controlar taxa de requisições</td></tr></tbody></table></div><div class="table-wrap" tabindex="0" role="region" aria-label="Tabela com rolagem horizontal"><table><caption>Google Ads</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>_gcl_au</code></td><td>3 meses</td><td>Armazenar e rastrear conversões</td></tr><tr><td><code>IDE</code></td><td>13 meses</td><td>Habilitar funcionalidade de remarketing</td></tr><tr><td><code>NID</code></td><td>6 meses</td><td>Armazenar preferências e informações</td></tr><tr><td><code>test_cookie</code></td><td>15 minutos</td><td>Verificar se o navegador suporta cookies</td></tr></tbody></table></div><div class="table-wrap" tabindex="0" role="region" aria-label="Tabela com rolagem horizontal"><table><caption>Facebook / Meta</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>_fbp</code></td><td>3 meses</td><td>Armazenar e rastrear visitas entre sites</td></tr><tr><td><code>_fbc</code></td><td>2 anos</td><td>Armazenar última visita</td></tr><tr><td><code>fr</code></td><td>3 meses</td><td>Habilitar entrega de anúncios</td></tr></tbody></table></div><div class="table-wrap" tabindex="0" role="region" aria-label="Tabela com rolagem horizontal"><table><caption>WhatsApp</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>wa_lang_pref</code></td><td>6 dias</td><td>Armazenar configurações de idioma</td></tr><tr><td><code>wa_ul</code></td><td>Sessão</td><td>Conceder acesso</td></tr></tbody></table></div><div class="table-wrap" tabindex="0" role="region" aria-label="Tabela com rolagem horizontal"><table><caption>Funcionais (internos)</caption><thead><tr><th scope="col">Nome</th><th scope="col">Expiração</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>fm-theme</code></td><td>Persistente</td><td>Armazenar preferência de tema (claro/escuro)</td></tr><tr><td><code>cmplz_*</code></td><td>365 dias</td><td>Gerenciar consentimento de cookies</td></tr></tbody></table></div>
    </section>
-   <section class="clause" id="gerenciar"><h2><span class="n">07</span>Ativação, desativação e exclusão de cookies</h2>
+<section class="clause reveal" id="gerenciar"><h2><span class="n">07</span>Ativação, desativação e exclusão de cookies</h2>
 <p>Você pode usar seu navegador para excluir cookies automática ou manualmente. Você também pode especificar que determinados cookies não podem ser inseridos. Outra opção é alterar as configurações do navegador para que você receba uma mensagem sempre que um cookie for inserido.</p>
 <div class="note"><p><strong>Observe:</strong> nosso site pode não funcionar corretamente se todos os cookies estiverem desativados. Se você excluir os cookies do seu navegador, eles serão inseridos novamente, após seu consentimento, quando você acessar nosso site novamente.</p></div>
 <h3>Onde gerenciar, por navegador</h3>
@@ -208,7 +180,7 @@ section.clause{content-visibility:auto;contain-intrinsic-size:auto 560px}
 <li><strong>Safari:</strong> Preferências → Privacidade → Gerenciar dados do site</li>
 <li><strong>Edge:</strong> Configurações → Privacidade, pesquisa e serviços → Cookies</li></ul>
    </section>
-   <section class="clause" id="direitos"><h2><span class="n">08</span>Seus direitos em relação aos dados pessoais</h2>
+<section class="clause reveal" id="direitos"><h2><span class="n">08</span>Seus direitos em relação aos dados pessoais</h2>
 <p>Você tem os seguintes direitos em relação aos seus dados pessoais:</p>
 <ul><li>Confirmação da existência do processamento;</li>
 <li>Acesso aos dados;</li>
@@ -225,7 +197,7 @@ section.clause{content-visibility:auto;contain-intrinsic-size:auto 560px}
 <div><span>Canal oficial</span><p><a href="https://www.gov.br/anpd/pt-br/canais_atendimento/" rel="noopener">Site da ANPD</a></p></div>
 </div>
    </section>
-   <section class="clause" id="contato"><h2><span class="n">09</span>Detalhes de contato</h2>
+<section class="clause reveal" id="contato"><h2><span class="n">09</span>Detalhes de contato</h2>
 <div class="contact">
 <div><span>Titular</span><p><strong>Dr. Franz Maier</strong><br>CRM/MG 61337 · RQE 38385</p></div>
 <div><span>Endereço</span><p>Rua Ceará, Nº 500, Centro<br>Poços de Caldas, MG · CEP 37.701-712</p></div>
@@ -234,37 +206,58 @@ section.clause{content-visibility:auto;contain-intrinsic-size:auto 560px}
 <div><span>Telefone</span><p><a href="tel:+553537142601">(35) 3714-2601</a></p></div>
 </div><p style="margin-top:20px">Esta política de cookies foi elaborada com base na legislação brasileira (LGPD) e nas melhores práticas de privacidade digital.</p>
    </section>
-   <div class="next">
-    <a class="btn primary" href="index.html">← Voltar para a galeria Yang Tech</a>
-    <a class="btn" href="licenca.html">Ler: Licença e Termos de Uso</a>
-   </div>
   </div>
- </div></div>
-</main>
-<footer><div class="shell"><div class="foot">
- <span>© 2026 Dr. Franz Maier · Todos os direitos reservados<br>Página redesenhada pela Yang Tech — o conteúdo legal é do titular indicado acima.</span>
- <nav aria-label="Rodapé">
-  <a href="index.html">Galeria Yang Tech</a>
-  <a href="franz-maier.html">Conceito Franz Maier</a>
-  <a href="licenca.html">Licença</a>
-  <a href="politica-de-cookies.html">Cookies</a>
- </nav>
-</div><div class="yang-strip"><span><strong>Página redesenhada pela Yang Tech.</strong> Quer um site assim para a sua clínica ou empresa?</span><span><a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20legal%20na%20galeria%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a> · <a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></span></div></div></footer>
+ </div>
+ <nav class="next"><a href="index.html">← Voltar para a galeria Yang Tech</a><a href="licenca.html">Ler: Licença e Termos de Uso →</a></nav>
+</div></main>
+<footer><div class="wrap">
+ <p class="big">Página redesenhada pela <em>Yang Tech.</em></p>
+ <div class="footlinks"><a href="index.html">Galeria Yang Tech</a><a href="franz-maier.html">Conceito Franz Maier</a><a href="licenca.html">Licença</a><a href="politica-de-cookies.html">Cookies</a><a href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></div>
+ <p class="legal">© 2026 Dr. Franz Maier · Todos os direitos reservados · O conteúdo legal é do titular indicado acima.</p>
+</div></footer>
 
+<aside class="sale" id="sale" aria-label="Pedir site pelo WhatsApp">
+ <div class="txt"><b>Quer um site assim?</b><span>Yang Tech · WhatsApp +55 19 99914-8596</span></div>
+ <a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20legal%20na%20galeria%20da%20Yang%20Tech%20e%20quero%20um%20site%20assim.">WhatsApp ↗</a>
+ <button class="x" id="saleX" aria-label="Fechar">✕</button>
+</aside>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script>
 (function(){
- var bar=document.getElementById('progress'),raf=0;
- function paint(){raf=0;var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';}
- function onScroll(){if(!raf)raf=requestAnimationFrame(paint);}
- addEventListener('scroll',onScroll,{passive:true});paint();
- var links=[].slice.call(document.querySelectorAll('.toc a'));
- if('IntersectionObserver' in window&&links.length){
-  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active');});var a=map[e.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-30% 0px -60% 0px'});
-  document.querySelectorAll('section.clause').forEach(function(s){io.observe(s);});
- }
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var sale=document.getElementById("sale"),off=false;
+document.getElementById("saleX").addEventListener("click",function(){off=true;sale.style.display="none"});
+addEventListener("scroll",function(){var h=document.documentElement;
+ document.getElementById("progress").style.transform="scaleX("+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+")";
+ if(!off&&h.scrollTop>480)sale.classList.add("on");
+ /* toc active */
+ var cur=null;document.querySelectorAll(".clause").forEach(function(s){if(s.getBoundingClientRect().top<220)cur=s.id});
+ document.querySelectorAll(".toc a").forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+cur)});
+},{passive:true});
+if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);
+ gsap.from(".hero h1 .row > span",{yPercent:112,duration:1,stagger:.12,ease:"power4.out",delay:.1});
+ gsap.from(".hero .lede,.hero .meta div",{y:24,opacity:0,duration:.85,stagger:.09,ease:"power3.out",delay:.5});
+ gsap.from(".hero figure",{clipPath:"inset(0 0 100% 0)",duration:1.15,ease:"power3.inOut",delay:.35});
+ document.querySelectorAll(".reveal").forEach(function(el){
+  gsap.fromTo(el,{y:36,opacity:0},{y:0,opacity:1,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%",once:true}});});
+}else{document.querySelectorAll(".reveal").forEach(function(e){e.style.opacity=1});sale.classList.add("on")}
 })();
 </script>
-
-</body>
-</html>
+<script>
+document.querySelectorAll("[data-sw]").forEach(function(b){b.addEventListener("click",function(){
+ var on=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",on);
+ if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches)gsap.fromTo(b,{scale:.92},{scale:1,duration:.45,ease:"elastic.out(1,.5)"});
+})});
+var inp=document.getElementById("cookieSearch");
+inp.addEventListener("input",function(){
+ var q=inp.value.trim().toLowerCase(),n=0,total=0;
+ document.querySelectorAll("#detalhados tbody tr").forEach(function(tr){total++;
+  var show=!q||tr.textContent.toLowerCase().indexOf(q)>-1;tr.style.display=show?"":"none";if(show)n++});
+ document.querySelectorAll("#detalhados .table-wrap").forEach(function(w){
+  var any=[].some.call(w.querySelectorAll("tbody tr"),function(tr){return tr.style.display!=="none"});
+  w.style.display=any?"":"none"});
+ document.getElementById("searchCount").textContent=q?(n+" de "+total+" cookies com “"+inp.value.trim()+"” — role até a seção 06"):(total+" cookies listados na seção 06");
+});
+</script>
+</body></html>

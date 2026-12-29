@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && cp ../oral-harmony-dist/index.html ./index.html && rm -rf ./assets && cp -r ../oral-harmony-dist/assets ./assets",
     "preview": "vite preview"
   },
   "dependencies": {

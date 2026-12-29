@@ -1,555 +1,410 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Laboratório interativo de motion da Yang Tech: 10 demos reais de GSAP rodando nesta página — playground com controles, ScrollTrigger, Flip, Draggable, MotionPath, DrawSVG e mais, com a biblioteca em arquivos locais (sem CDN de biblioteca).">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GSAP Lab — Motion interativo | Yang Tech</title>
-<meta name="theme-color" content="#06060a">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="Laboratório de motion da Yang Tech: 10 demos GSAP rodando ao vivo nesta página, com a biblioteca servida dos arquivos locais do projeto, sem CDN.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd21f'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23141414' stroke-width='5'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='32' font-weight='bold' fill='%23141414' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306060a' stroke='%23c5ff32' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%23c5ff32' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#06060a;--bg2:#0b0b12;--card:#0e0e16;--paper:#f4f3ee;--body:#d9d8d1;--muted:#b3b2aa;--line:rgba(244,243,238,.14);--acid:#c5ff32;--orange:#ff6b35;--blue:#8b9bff;--radius:22px;--pad:clamp(20px,4.5vw,56px)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;color-scheme:dark}
-body{background:var(--bg);color:var(--body);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--acid);color:#0a0f00}
-:focus-visible{outline:3px solid var(--acid);outline-offset:3px;border-radius:6px}
-a{color:inherit}
-.shell{width:min(1240px,100%);margin:0 auto;padding:0 var(--pad)}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acid),var(--orange));z-index:200}
-header{position:fixed;inset:0 0 auto;z-index:100;background:rgba(6,6,10,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1240px,100%);margin:0 auto;padding:14px var(--pad);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper);font:800 13px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
-.brand b{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--acid);border-radius:50%;color:var(--acid);font-size:16px;flex:none}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em;margin-top:3px}
-.nav nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav nav a{color:var(--muted);text-decoration:none;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;padding:14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;border:1px solid transparent}
-.nav nav a:hover{color:var(--paper);border-color:var(--line)}
-.nav nav a.back{color:#0a0f00;background:var(--acid)}
-.nav nav a.back:hover{background:var(--paper)}
-.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--acid);font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase}
-.kicker::before{content:"";width:30px;height:1px;background:currentColor}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--paper);text-decoration:none;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:border-color .25s,background .25s,color .25s}
-.btn:hover{border-color:var(--paper)}
-.btn.primary{background:var(--acid);color:#0a0f00;border-color:var(--acid)}
-.btn.primary:hover{background:var(--paper)}
-.btn.small{min-height:44px;padding:11px 18px;font-size:11px}
-.btn.active{background:var(--acid);color:#0a0f00;border-color:var(--acid)}
-.hero{position:relative;padding:clamp(140px,18vh,190px) 0 0;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:85%;background:radial-gradient(640px 400px at 16% 18%,rgba(197,255,50,.14),transparent 60%),radial-gradient(720px 440px at 86% 8%,rgba(124,140,255,.16),transparent 60%),radial-gradient(520px 340px at 60% 58%,rgba(255,107,53,.10),transparent 60%);pointer-events:none}
-.hero-grid-bg{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 82%);-webkit-mask-image:linear-gradient(to bottom,black,transparent 82%);pointer-events:none}
-.hero-inner{position:relative}
-.hero h1{font-size:clamp(58px,11vw,150px);font-weight:850;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;color:var(--paper);margin:24px 0 26px}
-.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-.hero h1 .line>span{display:inline-block;will-change:transform}
-.hero h1 em{font-style:normal;color:var(--acid)}
-.hero h1 .thin{font-weight:250;color:var(--muted)}
-.hero p.sub{font-size:clamp(16px,1.9vw,20px);color:var(--muted);max-width:640px}
-.hero p.sub strong{color:var(--paper)}
-.ctas{display:flex;flex-wrap:wrap;gap:14px;margin:36px 0 20px}
-.hero-stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
-.hero-stats div strong{display:block;font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.02em;color:var(--paper)}
-.hero-stats div span{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.orbit{position:absolute;right:2vw;top:16vh;width:min(30vw,380px);aspect-ratio:1;pointer-events:none;opacity:.95}
-.orbit svg{width:100%;height:100%;overflow:visible}
-.orbit-path{fill:none;stroke:rgba(244,243,238,.28);stroke-width:1;stroke-dasharray:2 9}
-.orbit-dot{fill:var(--acid)}
-.orbit-dot2{fill:var(--orange)}
-.marquee{margin-top:clamp(52px,8vw,84px);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;background:rgba(255,255,255,.02)}
-.marquee-track{display:inline-flex;gap:52px;padding-right:52px;will-change:transform;font:700 clamp(13px,1.6vw,18px) ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.marquee-track i{color:var(--acid);font-style:normal}
-.photo-strip{display:grid;grid-template-columns:1.35fr .85fr 1fr;gap:16px;align-items:start;padding:clamp(36px,6vw,64px) 0 0}
-.photo-strip figure{position:relative;margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
-.photo-strip img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.photo-strip figure:hover img{transform:scale(1.05)}
-.photo-strip .wide{aspect-ratio:16/10}.photo-strip .tall{aspect-ratio:4/5;margin-top:34px}.photo-strip .square{aspect-ratio:1}
-.photo-strip figcaption{position:absolute;left:14px;bottom:14px;background:rgba(6,6,10,.86);color:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
-.photo-strip figcaption b{color:var(--acid)}
-@media(max-width:760px){.photo-strip{grid-template-columns:1fr}.photo-strip .tall{margin-top:0;aspect-ratio:16/10}.photo-strip .square{aspect-ratio:16/10}}
-section.lab{padding:clamp(72px,10vw,120px) 0;border-top:1px solid var(--line)}
-section.lab.alt{background:var(--bg2)}
-.sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end;margin-bottom:44px}
-.sec-head h2{font-size:clamp(34px,5vw,62px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--paper);margin-top:18px}
-.sec-head h2 em{font-style:normal;color:var(--acid)}
-.sec-head p{color:var(--muted);font-size:15.5px;max-width:420px;justify-self:end}
-.panel{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 55%),var(--card);padding:clamp(22px,3.5vw,38px);overflow:hidden}
-.panel-label{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.panel-label b{color:var(--acid)}
-.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
-.readout{font:600 12px ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.06em}
-code.snippet{display:block;margin-top:20px;background:#08080f;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font:500 13px/1.7 ui-monospace,Menlo,monospace;color:#cfe8a8;overflow-x:auto;white-space:pre}
-.pg{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:stretch}
-.pg.two{grid-template-columns:1fr 1fr}
-.pg-controls{display:grid;gap:20px;align-content:start}
-.field label{display:flex;justify-content:space-between;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.field label output{color:var(--acid)}
-.field input[type=range]{width:100%;accent-color:var(--acid);min-height:44px;cursor:pointer}
-.field select{width:100%;min-height:52px;background:#08080f;color:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-content:center;min-height:340px}
-.tile{aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,var(--acid),#5d7a1e);display:grid;place-items:center;font:800 11px ui-monospace,Menlo,monospace;color:#0a0f00;will-change:transform,opacity}
-.tile:nth-child(3n){background:linear-gradient(135deg,var(--blue),#39438f);color:#fff}
-.tile:nth-child(4n){background:linear-gradient(135deg,var(--orange),#8f3a1a);color:#fff}
-.scroll-stage{position:relative;min-height:520px;display:grid;place-items:center;background:radial-gradient(600px 360px at 50% 50%,rgba(124,140,255,.14),transparent 65%)}
-.orb{width:min(36vw,380px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--acid) 10%,#7f65ff 42%,#171233 72%,transparent 73%);will-change:transform}
-.ring{position:absolute;width:min(46vw,500px);aspect-ratio:1;border:1px solid rgba(197,255,50,.55);border-radius:50%;will-change:transform}
-.scroll-copy{position:absolute;left:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,44px);max-width:360px}
-.scroll-copy h3{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1.05;color:var(--paper);margin-bottom:10px}
-.scroll-copy p{color:var(--muted);font-size:14.5px}
-.batch{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
-.batch div{border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(255,255,255,.025)}
-.batch strong{display:block;color:var(--paper);font-size:17px;margin-bottom:6px}
-.batch span{color:var(--muted);font-size:13.5px}
-.flip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;min-height:300px;align-content:center}
+:root{--paper:#f2f0e6;--ink:#141414;--yel:#ffd21f;--red:#e4572e;--grn:#1e7a4f;--grid:#ddd8c4;--mut:#5d5a4e}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:34px 34px}
+::selection{background:var(--yel)}
+img{display:block;max-width:100%}a{color:inherit}
+.mono{font-family:"Space Mono",monospace}
+.wrap{width:min(1240px,100% - 36px);margin-inline:auto}
+#progress{position:fixed;inset:0 auto auto 0;height:5px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:80}
+header{border-bottom:3px solid var(--ink);background:var(--yel);position:relative;z-index:50}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:21px;text-decoration:none;letter-spacing:-.02em}
+.brand span{background:var(--ink);color:var(--yel);padding:2px 9px;margin-right:9px;font-family:"Space Mono",monospace}
+.brand small{display:block;font-family:"Space Mono",monospace;font-weight:400;font-size:10px;letter-spacing:.24em;text-transform:uppercase;margin-top:5px}
+.topnav{display:flex;gap:18px;font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;flex-wrap:wrap}
+.topnav a{text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:1px}
+.topnav a:hover{background:var(--ink);color:var(--yel)}
+.hero{padding:52px 0 30px;position:relative}
+.eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;display:inline-block;background:var(--ink);color:var(--paper);padding:6px 12px}
+h1{font-size:clamp(54px,13vw,150px);font-weight:700;line-height:.9;letter-spacing:-.04em;margin:22px 0}
+h1 .row{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+h1 .row>span{display:inline-block}
+h1 .hl{background:var(--yel);box-shadow:.08em 0 0 var(--yel),-.08em 0 0 var(--yel);padding:0 .04em}
+h1 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.lede{font-size:clamp(18px,2.5vw,22px);max-width:58ch}
+.lede code{font-family:"Space Mono",monospace;font-size:.86em;background:#fff;border:1px solid var(--ink);padding:1px 7px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:15px 24px;border:3px solid var(--ink);font-size:16px;cursor:pointer;font-family:inherit;transition:.2s}
+.btn:hover{background:var(--red);border-color:var(--ink);transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.btn.yel{background:var(--yel);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:10px 16px;font-size:14px;border-width:2px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border:3px solid var(--ink);background:#fff;margin-top:42px;box-shadow:10px 10px 0 var(--ink)}
+.stat{padding:20px;border-bottom:1px solid var(--grid)}
+.stat b{font-size:clamp(32px,5vw,50px);letter-spacing:-.03em;display:block;line-height:1}
+.stat span{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.strip figure{border:3px solid var(--ink);background:#fff;overflow:hidden}
+.strip figure:nth-child(2){transform:translateY(22px) rotate(1.2deg)}
+.strip figure:nth-child(1){transform:rotate(-1.4deg)}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.85)}
+.strip figcaption{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:9px 12px;border-top:3px solid var(--ink)}
+.marquee{margin-top:64px;border-block:3px solid var(--ink);background:var(--ink);color:var(--yel);overflow:hidden;padding:11px 0;transform:rotate(-.6deg) scale(1.02)}
+.mq-track{display:flex;width:max-content;will-change:transform}
+.mq-track span{font-family:"Space Mono",monospace;font-weight:700;font-size:17px;padding:0 16px;white-space:nowrap}
+section.demo{padding:78px 0 10px}
+.demo-head{display:grid;gap:14px;margin-bottom:34px}
+.demo-no{font-family:"Space Mono",monospace;font-weight:700;background:var(--red);color:#fff;justify-self:start;padding:5px 12px;letter-spacing:.14em;font-size:13px}
+h2{font-size:clamp(40px,8vw,84px);font-weight:700;line-height:.95;letter-spacing:-.035em}
+h2 .hl{background:var(--yel);padding:0 .06em}
+.demo-head p{max-width:62ch;color:#333126;font-size:18px}
+.demo-head code,.stage code{font-family:"Space Mono",monospace;font-size:.85em;background:#fff;border:1px solid var(--ink);padding:1px 6px}
+.stage{border:3px solid var(--ink);background:#fff;box-shadow:10px 10px 0 var(--ink);padding:24px;position:relative}
+.stage-label{position:absolute;top:-15px;left:18px;background:var(--paper);border:2px solid var(--ink);font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 11px;z-index:2}
+.controls{display:grid;gap:18px;margin-bottom:24px}
+.controls label{font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em;display:grid;gap:8px}
+.controls label b{color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--red);height:32px;cursor:pointer}
+select{font-family:"Space Mono",monospace;font-size:15px;padding:12px;border:2px solid var(--ink);background:var(--paper);width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:11px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.tile{aspect-ratio:1;display:grid;place-items:center;font-family:"Space Mono",monospace;font-weight:700;font-size:14px;border:2px solid var(--ink);background:var(--yel)}
+.tile:nth-child(3n){background:var(--paper)}
+.tile:nth-child(4n){background:var(--red);color:#fff}
+.tile:nth-child(5n){background:var(--grn);color:#fff}
+.codebox{margin-top:22px;background:var(--ink);color:#b7f0c9;font-family:"Space Mono",monospace;font-size:13.5px;line-height:1.65;padding:18px 20px;overflow-x:auto;white-space:pre}
+.orb-zone{display:grid;gap:24px;align-items:center}
+.orb{width:150px;height:150px;margin-inline:auto;border:3px solid var(--ink);border-radius:50%;background:conic-gradient(var(--yel) 0 25%,#fff 0 50%,var(--red) 0 75%,#fff 0);position:relative}
+.orb::after{content:"";position:absolute;inset:34%;background:var(--ink);border-radius:50%}
+.bigpct{font-size:clamp(56px,10vw,96px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.batch{display:grid;gap:14px;margin-top:26px}
+.bcard{border:2px solid var(--ink);padding:20px;background:var(--paper)}
+.bcard b{font-size:21px;display:block;margin-bottom:5px}
+.bcard p{color:#3d3a2e}
+.flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:22px}
 .flip-grid.list{grid-template-columns:1fr}
-.flip-card{display:grid;place-items:center;min-height:88px;border-radius:16px;background:linear-gradient(135deg,var(--acid),#5d7a1e);color:#0a0f00;font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;padding:14px;text-align:center}
-.flip-card[data-cat=scroll]{background:linear-gradient(135deg,var(--blue),#39438f);color:#fff}
-.flip-card[data-cat=pointer]{background:linear-gradient(135deg,var(--orange),#8f3a1a);color:#fff}
-.flip-grid.list .flip-card{min-height:52px;justify-items:start;padding-left:22px}
-.drag-track{position:relative;min-height:360px;border:1px dashed rgba(197,255,50,.4);border-radius:18px;display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(197,255,50,.05) 0 1px,transparent 1px 14px)}
-.drag-card{width:min(250px,70%);aspect-ratio:1.3;display:grid;place-items:center;align-content:center;gap:6px;border:1px solid var(--acid);border-radius:18px;background:#141b0d;color:var(--acid);text-transform:uppercase;letter-spacing:.16em;font:800 12px ui-monospace,Menlo,monospace;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;text-align:center;padding:18px}
+.fcard{border:2px solid var(--ink);padding:17px 15px;font-family:"Space Mono",monospace;font-weight:700;font-size:15px;background:var(--paper)}
+.fcard[data-cat=scroll]{background:var(--yel)}
+.fcard[data-cat=pointer]{background:#fff}
+.fcard[data-cat=texto]{background:var(--ink);color:var(--yel)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{font-family:"Space Mono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.07em;border:2px solid var(--ink);background:transparent;padding:9px 15px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--yel)}
+.drag-zone{height:340px;border:3px dashed var(--ink);position:relative;background:repeating-linear-gradient(45deg,#fff 0 16px,var(--paper) 16px 32px);overflow:hidden;touch-action:none}
+.drag-card{position:absolute;left:50%;top:50%;width:190px;margin:-62px 0 0 -95px;background:var(--red);color:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:24px 18px;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none}
 .drag-card:active{cursor:grabbing}
-.drag-card small{color:var(--muted);letter-spacing:.1em;font-weight:600}
-.svg-stage{display:grid;place-items:center;min-height:340px}
-.svg-stage svg{width:min(88%,560px);overflow:visible}
-.mp-path{fill:none;stroke:rgba(244,243,238,.3);stroke-width:1.5;stroke-dasharray:3 8}
-.mp-dot{fill:var(--orange)}
-.draw-path{fill:none;stroke:var(--acid);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-input[type=range].scrub{width:min(420px,100%);accent-color:var(--acid);min-height:44px;cursor:pointer}
-.scramble-word{font-size:clamp(38px,7vw,84px);font-weight:850;letter-spacing:-.03em;text-transform:uppercase;color:var(--paper);line-height:1.05;min-height:1.1em;word-break:break-word;cursor:pointer}
-.type-line{font:600 clamp(15px,2vw,19px) ui-monospace,Menlo,monospace;color:var(--muted);margin-top:18px;min-height:1.6em;word-break:break-word}
-.type-line::after{content:"▌";color:var(--acid);animation:blink 1s steps(1) infinite}
+.drag-card b{font-size:24px;display:block}
+.drag-card span{font-family:"Space Mono",monospace;font-size:12px}
+.coords{font-family:"Space Mono",monospace;font-size:14px;margin-top:16px}
+.svg-duo{display:grid;gap:26px}
+.svg-box{border:2px solid var(--ink);background:var(--paper);padding:18px}
+.svg-box h3{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between}
+.svg-box svg{width:100%;height:auto;display:block}
+.scramble-word{font-size:clamp(44px,10vw,92px);font-weight:700;letter-spacing:-.03em;line-height:1;cursor:pointer;background:none;border:0;font-family:inherit;text-align:left;padding:0}
+.scramble-word:hover{color:var(--red)}
+.typed{font-family:"Space Mono",monospace;font-size:clamp(17px,3.4vw,24px);margin-top:22px;min-height:2.6em}
+.typed::after{content:"▌";color:var(--red);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.pointer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:900px}
-.tilt{border:1px solid var(--line);border-radius:18px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.03);will-change:transform;transform-style:preserve-3d}
-.tilt strong{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.03em;color:var(--paper)}
-.tilt span{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.magnet-wrap{display:grid;place-items:center;min-height:170px;margin-top:14px;border:1px dashed var(--line);border-radius:18px;padding:20px}
-.race{display:grid;gap:16px}
-.lane{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
-.lane span{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right}
-.track{position:relative;height:44px;border-bottom:1px solid var(--line)}
-.ball{position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--acid);will-change:transform}
-.ball.b2{background:var(--orange)}.ball.b3{background:var(--blue)}.ball.b4{background:var(--paper)}
-.h-wrap{height:260vh;position:relative}
-.h-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.h-track{display:flex;gap:18px;padding:0 var(--pad);will-change:transform;width:max-content}
-.h-card{width:min(72vw,430px);min-height:340px;border:1px solid var(--line);border-radius:26px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,rgba(197,255,50,.10),transparent 55%),var(--card)}
-.h-card:nth-child(2n){background:linear-gradient(160deg,rgba(139,155,255,.14),transparent 55%),var(--card)}
-.h-card:nth-child(3n){background:linear-gradient(160deg,rgba(255,107,53,.12),transparent 55%),var(--card)}
-.h-card .num{font:800 12px ui-monospace,Menlo,monospace;color:var(--acid);letter-spacing:.2em}
-.h-card h3{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em;line-height:1.02;color:var(--paper)}
-.h-card p{color:var(--muted);font-size:15px}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}
-th{text-align:left;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:16px 18px;border-bottom:1px solid var(--line)}
-td{padding:14px 18px;border-bottom:1px solid rgba(244,243,238,.07);vertical-align:top;color:var(--body)}
-tr:last-child td{border-bottom:0}
-td code{font:600 13px ui-monospace,Menlo,monospace;color:var(--acid);background:rgba(197,255,50,.08);padding:2px 7px;border-radius:6px;white-space:nowrap}
-.pill{display:inline-block;border-radius:99px;padding:5px 12px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.pill.yes{background:rgba(197,255,50,.14);color:var(--acid);border:1px solid rgba(197,255,50,.5)}
-.pill.no{color:var(--muted);border:1px solid var(--line)}
-.note{margin-top:24px;border:1px dashed rgba(197,255,50,.45);border-radius:18px;padding:22px 24px;color:var(--muted);font-size:15px}
-.note strong{color:var(--paper)}
-#fallback{display:none;margin:120px var(--pad) 0;border:1px solid rgba(255,107,53,.6);background:rgba(255,107,53,.1);border-radius:18px;padding:22px 24px;color:var(--paper)}
-footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px;background:var(--bg2)}
-.foot{display:flex;flex-wrap:wrap;gap:18px 44px;justify-content:space-between;align-items:center}
-.foot nav{display:flex;gap:22px;flex-wrap:wrap}
-.foot a{color:var(--muted);text-decoration:none;padding:10px 0}
-.foot a:hover{color:var(--acid)}
-@media(max-width:960px){
- .sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}
- .pg,.pg.two{grid-template-columns:1fr}
- .batch{grid-template-columns:repeat(2,1fr)}
- .orbit{display:none}
+.tilt-row{display:grid;gap:16px;perspective:900px}
+.tilt{border:3px solid var(--ink);background:var(--yel);padding:28px 24px;min-height:150px;will-change:transform}
+.tilt:nth-child(2){background:#fff}
+.tilt:nth-child(3){background:var(--ink);color:var(--yel)}
+.tilt b{font-size:27px;display:block}
+.tilt span{font-family:"Space Mono",monospace;font-size:13px}
+.lane{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:14px;padding:13px 0;border-bottom:1px dotted var(--grid)}
+.lane label{font-family:"Space Mono",monospace;font-size:13px;font-weight:700}
+.track{height:38px;border:2px solid var(--ink);background:var(--paper);position:relative}
+.ball{position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:var(--yel)}
+.lane:nth-child(2) .ball{background:var(--red)}
+.lane:nth-child(3) .ball{background:var(--grn)}
+.lane:nth-child(4) .ball{background:var(--ink)}
+.hwrap{overflow:hidden;border-block:3px solid var(--ink);background:var(--ink);color:var(--paper)}
+.hhead{padding:56px 0 6px}
+.hhead h2{color:var(--paper)} .hhead h2 .hl{color:var(--ink)}
+.htrack{display:flex;gap:22px;width:max-content;padding:36px max(18px,4vw) 64px;will-change:transform}
+.hpanel{width:min(78vw,430px);flex:none;border:3px solid var(--paper);padding:30px 28px;min-height:300px;display:flex;flex-direction:column}
+.hpanel .n{font-family:"Space Mono",monospace;color:var(--yel);font-weight:700;letter-spacing:.14em}
+.hpanel h3{font-size:clamp(30px,5vw,44px);line-height:1;letter-spacing:-.03em;margin:16px 0 12px}
+.hpanel p{color:#d8d4c2}
+.hpanel:nth-child(2){background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.hpanel:nth-child(2) .n{color:var(--red)} .hpanel:nth-child(2) p{color:#333126}
+.hpanel:nth-child(4){background:var(--red);border-color:var(--red)}
+.hpanel:nth-child(4) .n{color:#fff} .hpanel:nth-child(4) p{color:#ffe9e0}
+.catalog{padding:84px 0}
+.table-wrap{overflow-x:auto;border:3px solid var(--ink);background:#fff;box-shadow:10px 10px 0 var(--ink)}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+th{text-align:left;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--yel);padding:14px 16px}
+td{padding:13px 16px;border-bottom:1px dotted var(--grid);vertical-align:top}
+td code{font-family:"Space Mono",monospace;font-weight:700;font-size:13.5px}
+.yes{font-family:"Space Mono",monospace;font-weight:700;color:var(--grn)}
+.no{font-family:"Space Mono",monospace;color:var(--mut)}
+.credits{margin-top:26px;max-width:72ch;color:#333126}
+.final{background:var(--yel);border-top:3px solid var(--ink);padding:80px 0 110px}
+.final h2{font-size:clamp(44px,9vw,104px)}
+.final p{max-width:52ch;font-size:20px;margin:24px 0 32px}
+footer{background:var(--ink);color:var(--paper);padding:48px 0 130px}
+.footlinks{display:flex;flex-wrap:wrap;gap:12px 28px;font-family:"Space Mono",monospace;font-size:13px;margin:24px 0}
+.footlinks a{color:var(--yel)}
+.legal{color:#a49f8c;font-size:14px;border-top:1px solid #333;padding-top:18px}
+.sale{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:var(--ink);color:var(--paper);border:3px solid var(--yel);display:flex;align-items:center;gap:14px;padding:12px 14px;box-shadow:8px 8px 0 rgba(20,20,20,.35);transform:translateY(150%);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.sale.on{transform:none}
+.sale .txt{flex:1;min-width:0}.sale .txt b{display:block;font-size:18px;line-height:1.15}
+.sale .txt span{font-family:"Space Mono",monospace;font-size:11px;color:#c9c4ae}
+.sale a{background:#25d366;color:#0b2e18;font-weight:700;text-decoration:none;padding:13px 18px;white-space:nowrap}
+.sale .x{background:none;border:0;color:#c9c4ae;font-size:18px;cursor:pointer;padding:6px}
+.reveal{opacity:0}
+#noload{display:none;border:3px solid var(--red);background:#fff;padding:22px;margin-top:34px;font-size:16px}
+@media(min-width:860px){
+ .stats{grid-template-columns:repeat(4,1fr)} .stat{border-bottom:0;border-right:1px solid var(--grid)}
+ .controls{grid-template-columns:repeat(4,1fr)} .tiles{grid-template-columns:repeat(8,1fr)}
+ .orb-zone{grid-template-columns:1fr 1fr} .batch{grid-template-columns:repeat(2,1fr)}
+ .flip-grid{grid-template-columns:repeat(4,1fr)} .svg-duo{grid-template-columns:1fr 1fr}
+ .tilt-row{grid-template-columns:repeat(3,1fr)}
+ .demo-head{grid-template-columns:auto 1fr;column-gap:30px}
+ .demo-head .demo-no{grid-row:span 2}
+ .demo-head p{grid-column:2}
+ .sale{left:auto;right:22px;bottom:22px;width:440px}
+ footer{padding-bottom:56px}
 }
-@media(max-width:640px){
- .brand small{display:none}
- .nav{padding:12px 20px}.nav nav a{padding:12px 9px;font-size:10px}
- .tiles{grid-template-columns:repeat(4,1fr);min-height:280px}
- .flip-grid{grid-template-columns:repeat(2,1fr)}
- .pointer-grid{grid-template-columns:1fr}
- .batch{grid-template-columns:1fr}
- .lane{grid-template-columns:78px minmax(0,1fr)}
- .scroll-stage{min-height:440px}
- .controls .btn,.ctas .btn{flex:1 1 auto}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.type-line::after{animation:none}}
-/* Mobile/perf: 360/390, 44px, scroll proprio em tabela/codigo, menos animacao/blur */
-html,body{overflow-x:clip}img,svg,video{max-width:100%}
-#progress{width:100%;transform:scaleX(0);transform-origin:0 50%}
-.brand,.foot a{min-height:44px}.foot a{display:inline-flex;align-items:center}
-.table-wrap,code.snippet{max-width:100%;overscroll-behavior-x:contain;scrollbar-gutter:stable}
-.table-wrap:focus-visible,code.snippet:focus-visible{outline:3px solid var(--acid);outline-offset:2px}
-.sec-head p,.panel,.note,.h-card p{overflow-wrap:break-word}
-.note a{overflow-wrap:anywhere}
-@media(max-width:760px){
- header{background:rgba(6,6,10,.96);backdrop-filter:blur(8px)}
- .nav{flex-wrap:nowrap;gap:10px;padding:10px 16px}
- .brand{flex:none}.brand small{display:none}
- .nav nav{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:auto;padding-bottom:2px}
- .nav nav::-webkit-scrollbar{display:none}
- .nav nav a{flex:none;white-space:nowrap;padding:12px 11px}
- .shell{padding-inline:16px}
- .hero{padding-top:118px}
- .hero h1{font-size:clamp(42px,13vw,58px)}
- .kicker{letter-spacing:.13em;flex-wrap:wrap}
- .ctas .btn{flex:1 1 100%}
- .hero-stats{gap:14px 26px}
- section.lab{padding:56px 0}
- .sec-head h2{font-size:clamp(30px,9vw,40px)}
- .panel{padding:20px 16px}
- .tiles{gap:7px}.tile{border-radius:10px;font-size:10px}
- .scroll-copy{left:16px;right:16px;bottom:16px}
- .orb{width:min(62vw,300px)}.ring{width:min(78vw,380px)}
- .drag-track{min-height:300px}.drag-card{width:min(230px,78%)}
- .svg-stage{min-height:240px}
- .scramble-word{font-size:clamp(30px,9.5vw,40px);min-height:44px}
- .controls{gap:10px}.controls .btn{flex:1 1 auto}
- input[type=range].scrub{flex:1 1 100%;width:100%}
- .h-wrap{height:220vh}.h-card{width:min(82vw,360px);min-height:300px;padding:26px}
- .h-track{padding-inline:16px}
- th,td{padding:12px 13px}
- .tile,.tilt,.flip-card{will-change:auto}
-}
-@media(hover:none){.photo-strip figure:hover img{transform:none}.btn:hover{border-color:var(--line)}}
-
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.typed::after{animation:none}}
 </style>
 </head>
 <body>
-<div id="progress" aria-hidden="true"></div>
-<header>
- <div class="nav">
-  <a class="brand" href="../index.html" aria-label="Yang Tech — voltar para a galeria"><b aria-hidden="true">Y</b><span>Yang Tech<small>GSAP Lab</small></span></a>
-  <nav aria-label="Navegação principal">
-   <a class="back" href="../index.html">← Galeria</a>
-   <a href="#playground">Playground</a>
-   <a href="#demos">Demos</a>
-   <a href="#catalogo">Catálogo</a>
-  </nav>
- </div>
-</header>
-<div id="fallback" role="alert"><strong>GSAP não carregou.</strong> Os arquivos locais em <code>../vendor/gsap/</code> não foram encontrados ou o JavaScript está desativado. O conteúdo continua legível e alguns controles têm comportamento básico em CSS/JS puro, mas as animações avançadas ficam desligadas.</div>
-<noscript><style>#fallback{display:block}</style></noscript>
+<div id="progress"></div>
+<header><div class="wrap topbar">
+ <a class="brand" href="../index.html"><span>Y</span>Yang Tech<small>GSAP Lab · laboratório de motion</small></a>
+ <nav class="topnav"><a href="../index.html">← Galeria</a><a href="#playground">Playground</a><a href="#demos">Demos</a><a href="#catalogo">Catálogo</a></nav>
+</div></header>
+
 <main>
-<div class="hero" id="top">
- <div class="hero-grid-bg" aria-hidden="true"></div>
- <div class="orbit" aria-hidden="true">
-  <svg viewBox="0 0 200 200">
-   <path class="orbit-path" id="orbitPath" d="M100,14 a86,86 0 1,1 -0.01,0"/>
-   <path class="orbit-path" id="orbitPath2" d="M100,42 a58,58 0 1,0 0.01,0"/>
-   <circle class="orbit-dot" id="orbitDot" r="6" cx="100" cy="14"/>
-   <circle class="orbit-dot2" id="orbitDot2" r="4" cx="100" cy="42"/>
-  </svg>
+<div class="wrap hero">
+ <p class="eyebrow">Laboratório de motion · GSAP local</p>
+ <h1><span class="row"><span>Motion</span></span><span class="row"><span class="hl">interativo</span></span><span class="row"><span class="out">de verdade.</span></span></h1>
+ <p class="lede">Nada de vídeo nem promessa: <b>10 demos rodando nesta página</b>, com GSAP <span id="gsapVer">3.15.0</span> servido dos arquivos locais do projeto (<code>vendor/gsap/</code>) — <b>sem CDN de biblioteca</b> (só as fotos ilustrativas vêm do Unsplash). Mexa nos controles, arraste, role e veja o código de cada efeito.</p>
+ <div class="hero-cta">
+  <a class="btn" href="#playground">Abrir o playground</a>
+  <a class="btn ghost" href="#demos">Ver as demos</a>
+  <button class="btn yel" id="replay" type="button">↻ Repetir abertura</button>
  </div>
- <div class="shell hero-inner">
-  <span class="kicker">Laboratório de motion · GSAP local</span>
-  <h1 id="heroTitle">
-   <span class="line"><span>Motion</span></span>
-   <span class="line"><span><em>interativo</em></span></span>
-   <span class="line"><span class="thin" id="splitLine">de verdade.</span></span>
-  </h1>
-  <p class="sub">Nada de vídeo nem promessa: <strong>10 demos rodando nesta página</strong>, com GSAP 3.15.0 servido dos arquivos locais do projeto (<code>vendor/gsap/</code>) — <strong>sem CDN de biblioteca</strong> (só as fotos ilustrativas vêm do Unsplash). Mexa nos controles, arraste, role e veja o código de cada efeito.</p>
-  <div class="ctas">
-   <a class="btn primary magnetic" href="#playground">Abrir o playground</a>
-   <a class="btn magnetic" href="#demos">Ver as demos</a>
-   <button class="btn" id="replayHero" type="button">↻ Repetir abertura</button>
-  </div>
-  <div class="hero-stats">
-   <div><strong data-count="10">10</strong><span>demos nesta página</span></div>
-   <div><strong id="pluginCount">—</strong><span>arquivos GSAP carregados</span></div>
-   <div><strong>Local</strong><span>biblioteca em vendor/gsap/</span></div>
-   <div><strong>3.15.0</strong><span>versão local do GSAP</span></div>
-  </div>
+ <div id="noload"><b>GSAP não carregou.</b> Os arquivos locais em <code class="mono">../vendor/gsap/</code> não foram encontrados ou o JavaScript está desativado. O conteúdo continua legível e alguns controles têm comportamento básico, mas as animações avançadas ficam desligadas.</div>
+ <div class="stats">
+  <div class="stat"><b>10</b><span>demos nesta página</span></div>
+  <div class="stat"><b id="filesCount">—</b><span>arquivos GSAP carregados</span></div>
+  <div class="stat"><b>Local</b><span>biblioteca em vendor/gsap/</span></div>
+  <div class="stat"><b>3.15.0</b><span>versão local do GSAP</span></div>
  </div>
- <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+ <div class="strip">
+  <figure><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Placa de circuito — imagem ilustrativa de banco"><figcaption>Hardware · imagem ilustrativa</figcaption></figure>
+  <figure><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80" alt="Mesa de design com esboços — imagem ilustrativa de banco"><figcaption>Design · imagem ilustrativa</figcaption></figure>
+  <figure><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="Parede de post-its de planejamento — imagem ilustrativa de banco"><figcaption>Interface · imagem ilustrativa</figcaption></figure>
+ </div>
 </div>
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
 
-<div class="shell"><div class="photo-strip" aria-label="Fotos ilustrativas de tecnologia e design">
- <figure class="wide"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=75" srcset="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=78 800w,https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=78 1200w" sizes="(max-width:760px) calc(100vw - 32px),560px" width="1200" height="750" fetchpriority="low" alt="Placa de circuito em detalhe (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption><b>Hardware</b> · imagem ilustrativa</figcaption></figure>
- <figure class="tall"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=75" srcset="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=78 800w,https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=78 800w" sizes="(max-width:760px) calc(100vw - 32px),360px" width="800" height="1000" fetchpriority="low" alt="Mão desenhando em tablet com caneta digital (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption><b>Design</b> · imagem ilustrativa</figcaption></figure>
- <figure class="square"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=75" srcset="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=78 800w,https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=78 900w" sizes="(max-width:760px) calc(100vw - 32px),420px" width="900" height="900" fetchpriority="low" alt="Wireframes de interface fixados em um quadro (imagem ilustrativa de banco)" loading="lazy" decoding="async"><figcaption><b>Interface</b> · imagem ilustrativa</figcaption></figure>
-</div></div>
-
-<section class="lab" id="playground">
- <div class="shell">
-  <div class="sec-head">
-   <div><span class="kicker">01 · Playground</span><h2>Você controla<br>o <em>stagger</em>.</h2></div>
-   <p>Timeline real do GSAP: ajuste duração, atraso entre elementos, easing e padrão de entrada. Depois dê play, reverta ou arraste o scrub — o código abaixo muda junto.</p>
+<section class="demo" id="playground"><div class="wrap">
+ <div class="demo-head"><span class="demo-no">01 · PLAYGROUND</span><h2>Você controla o <span class="hl">stagger</span>.</h2>
+ <p>Timeline real do GSAP: ajuste duração, atraso entre elementos, easing e padrão de entrada. Depois dê play, reverta ou arraste o scrub — o código abaixo muda junto.</p></div>
+ <div class="stage"><span class="stage-label">Palco · 24 elementos · gsap.to + stagger</span>
+  <div class="controls">
+   <label>Duração <b id="durVal">0.70s</b><input type="range" id="dur" min="0.2" max="2" step="0.05" value="0.7"></label>
+   <label>Stagger <b id="stagVal">0.05s</b><input type="range" id="stag" min="0" max="0.25" step="0.01" value="0.05"></label>
+   <label>Easing<select id="ease"><option>power3.out</option><option>back.out(1.7)</option><option>elastic.out(1, 0.45)</option><option>bounce.out</option><option>expo.out</option><option>sine.inOut</option></select></label>
+   <label>Padrão de entrada<select id="from"><option value="start">Da esquerda (start)</option><option value="center">Do centro (center)</option><option value="edges">Das bordas (edges)</option><option value="random">Aleatório (random)</option><option value="grid">Grade 2D (grid)</option></select></label>
   </div>
-  <div class="pg">
-   <div class="panel pg-controls">
-    <div class="panel-label"><span>Controles</span><b>Timeline</b></div>
-    <div class="field">
-     <label for="pgDuration">Duração <output id="pgDurationOut">0.70s</output></label>
-     <input type="range" id="pgDuration" min="0.2" max="2" step="0.05" value="0.7">
-    </div>
-    <div class="field">
-     <label for="pgStagger">Stagger <output id="pgStaggerOut">0.05s</output></label>
-     <input type="range" id="pgStagger" min="0" max="0.3" step="0.01" value="0.05">
-    </div>
-    <div class="field">
-     <label for="pgEase">Easing</label>
-     <select id="pgEase">
-      <option value="power3.out" selected>power3.out</option>
-      <option value="back.out(1.7)">back.out(1.7)</option>
-      <option value="elastic.out(1, 0.45)">elastic.out(1, 0.45)</option>
-      <option value="bounce.out">bounce.out</option>
-      <option value="expo.out">expo.out</option>
-      <option value="sine.inOut">sine.inOut</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="pgFrom">Padrão de entrada</label>
-     <select id="pgFrom">
-      <option value="start" selected>Da esquerda (start)</option>
-      <option value="center">Do centro (center)</option>
-      <option value="edges">Das bordas (edges)</option>
-      <option value="random">Aleatório (random)</option>
-      <option value="grid">Grade 2D (grid)</option>
-     </select>
-    </div>
-    <div class="controls" style="margin-top:4px">
-     <button class="btn primary small" id="pgPlay" type="button">▶ Play</button>
-     <button class="btn small" id="pgReverse" type="button">◀ Reverter</button>
-     <button class="btn small" id="pgRestart" type="button">↻ Restart</button>
-    </div>
-    <div class="field">
-     <label for="pgScrub">Scrub da timeline <output id="pgScrubOut">100%</output></label>
-     <input type="range" id="pgScrub" min="0" max="1000" step="1" value="1000">
-    </div>
-   </div>
-   <div class="panel">
-    <div class="panel-label"><span>Palco · 24 elementos</span><b>gsap.to + stagger</b></div>
-    <div class="tiles" id="tiles" aria-hidden="true"></div>
-    <code class="snippet" id="pgCode" tabindex="0" role="region" aria-label="Código da demo, com rolagem horizontal"></code>
-   </div>
+  <div class="btnrow" style="margin-bottom:22px">
+   <button class="btn small" id="pgPlay" type="button">▶ Play</button>
+   <button class="btn small ghost" id="pgRev" type="button">◀ Reverter</button>
+   <button class="btn small yel" id="pgRestart" type="button">↻ Restart</button>
+   <label class="mono" style="font-size:12px;flex:1;min-width:180px">Scrub da timeline <b id="scrubVal">100%</b><input type="range" id="pgScrub" min="0" max="100" value="100"></label>
   </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="codebox" id="pgCode" aria-live="polite"></div>
  </div>
-</section>
+</div></section>
 
-<section class="lab alt" id="demos">
- <div class="shell">
-  <div class="sec-head">
-   <div><span class="kicker">02 · ScrollTrigger</span><h2>Role.<br>A página <em>responde</em>.</h2></div>
-   <p>O orbe gira e cresce amarrado ao seu scroll (scrub), e os cards abaixo entram em lote com <code>ScrollTrigger.batch</code>. Sem scroll-jacking: a rolagem continua sua.</p>
-  </div>
-  <div class="panel scroll-stage" id="scrollStage">
-   <div class="ring" id="scrollRing" aria-hidden="true"></div>
-   <div class="orb" id="scrollOrb" aria-hidden="true"></div>
-   <div class="scroll-copy">
-    <h3>Scrub em <span id="scrollPct">0%</span></h3>
-    <p>Este percentual é o progresso real do ScrollTrigger desta seção, atualizado a cada frame de rolagem.</p>
-   </div>
+<section class="demo" id="demos"><div class="wrap">
+ <div class="demo-head"><span class="demo-no">02 · SCROLLTRIGGER</span><h2>Role. A página <span class="hl">responde</span>.</h2>
+ <p>O orbe gira e cresce amarrado ao seu scroll (scrub), e os cards abaixo entram em lote com <code>ScrollTrigger.batch</code>. Sem scroll-jacking: a rolagem continua sua.</p></div>
+ <div class="stage"><span class="stage-label">Scrub ao vivo</span>
+  <div class="orb-zone">
+   <div class="orb" id="orb" aria-hidden="true"></div>
+   <div><p class="bigpct"><span id="scrubPct">0</span>%</p>
+   <p>Este percentual é o progresso real do ScrollTrigger desta seção, atualizado a cada frame de rolagem.</p></div>
   </div>
   <div class="batch" id="batch">
-   <div><strong>Entrada em lote</strong><span>Cards revelados juntos quando entram na tela.</span></div>
-   <div><strong>Uma vez só</strong><span>Depois de revelados, não somem ao rolar de volta.</span></div>
-   <div><strong>Stagger curto</strong><span>0,08s entre cada card — ritmo sem espera.</span></div>
-   <div><strong>Respeita reduced-motion</strong><span>Quem pede menos movimento vê tudo parado, já visível.</span></div>
+   <article class="bcard"><b>Entrada em lote</b><p>Cards revelados juntos quando entram na tela.</p></article>
+   <article class="bcard"><b>Uma vez só</b><p>Depois de revelados, não somem ao rolar de volta.</p></article>
+   <article class="bcard"><b>Stagger curto</b><p>0,08s entre cada card — ritmo sem espera.</p></article>
+   <article class="bcard"><b>Respeita reduced-motion</b><p>Quem pede menos movimento vê tudo parado, já visível.</p></article>
   </div>
  </div>
-</section>
+</div></section>
 
-<section class="lab">
- <div class="shell">
-  <div class="sec-head">
-   <div><span class="kicker">03 · Flip</span><h2>Layout muda,<br><em>ninguém teleporta</em>.</h2></div>
-   <p>O plugin Flip mede a posição de cada card antes e depois da mudança de layout e anima a diferença. Alterne grade/lista, embaralhe ou filtre por categoria.</p>
-  </div>
-  <div class="panel">
-   <div class="panel-label"><span>Palco · Flip</span><b>Flip.getState + Flip.from</b></div>
-   <div class="flip-grid" id="flipGrid"></div>
-   <div class="controls">
-    <button class="btn small active" id="flipGridBtn" type="button">Grade</button>
-    <button class="btn small" id="flipListBtn" type="button">Lista</button>
-    <button class="btn small" id="flipShuffle" type="button">⇄ Embaralhar</button>
-    <button class="btn small active" data-filter="all" type="button">Todos</button>
-    <button class="btn small" data-filter="scroll" type="button">Scroll</button>
-    <button class="btn small" data-filter="pointer" type="button">Pointer</button>
-    <button class="btn small" data-filter="texto" type="button">Texto</button>
+<section class="demo"><div class="wrap">
+ <div class="demo-head"><span class="demo-no">03 · FLIP</span><h2>Layout muda, ninguém <span class="hl">teleporta</span>.</h2>
+ <p>O plugin Flip mede a posição de cada card antes e depois da mudança de layout e anima a diferença. Alterne grade/lista, embaralhe ou filtre por categoria.</p></div>
+ <div class="stage"><span class="stage-label">Palco · Flip.getState + Flip.from</span>
+  <div class="btnrow" style="margin-bottom:16px">
+   <div class="chips" id="flipLayout">
+    <button data-v="grid" aria-pressed="true" type="button">Grade</button>
+    <button data-v="list" aria-pressed="false" type="button">Lista</button>
    </div>
+   <button class="btn small yel" id="flipShuffle" type="button">⇄ Embaralhar</button>
+   <div class="chips" id="flipFilter">
+    <button data-v="todos" aria-pressed="true" type="button">Todos</button>
+    <button data-v="scroll" aria-pressed="false" type="button">Scroll</button>
+    <button data-v="pointer" aria-pressed="false" type="button">Pointer</button>
+    <button data-v="texto" aria-pressed="false" type="button">Texto</button>
+   </div>
+  </div>
+  <div class="flip-grid" id="flipGrid"></div>
+ </div>
+</div></section>
+
+<section class="demo"><div class="wrap">
+ <div class="demo-head"><span class="demo-no">04 · DRAGGABLE + INERTIA</span><h2>Arraste. Solte <span class="hl">com força</span>.</h2>
+ <p>Card arrastável com limites na caixa tracejada e inércia ao soltar (plugin Inertia). Funciona com mouse e toque; o botão devolve o card ao centro.</p></div>
+ <div class="stage"><span class="stage-label">Palco · arraste o card</span>
+  <div class="drag-zone" id="dragZone">
+   <div class="drag-card" id="dragCard"><b>Arraste-me</b><span>Draggable + Inertia</span></div>
+  </div>
+  <div class="btnrow" style="margin-top:18px">
+   <button class="btn small" id="dragCenter" type="button">Centralizar card</button>
+   <span class="coords" id="coords">x 0 · y 0</span>
+   <span class="mono" style="font-size:13px;color:var(--mut)">Dica: jogue o card contra a borda e veja a resistência.</span>
   </div>
  </div>
-</section>
+</div></section>
 
-<section class="lab alt">
- <div class="shell">
-  <div class="sec-head">
-   <div><span class="kicker">04 · Draggable + Inertia</span><h2>Arraste.<br><em>Solte com força.</em></h2></div>
-   <p>Card arrastável com limites na caixa tracejada e inércia ao soltar (plugin Inertia). Funciona com mouse e toque; o botão devolve o card ao centro.</p>
+<section class="demo"><div class="wrap">
+ <div class="demo-head"><span class="demo-no">05 · MOTIONPATH · 06 · DRAWSVG</span><h2>SVG que se <span class="hl">desenha</span>.</h2>
+ <p>À esquerda, um ponto percorre o caminho tracejado (MotionPath) com play e scrub. À direita, um traço é desenhado na tela (DrawSVG) — o mesmo recurso usado para assinar, sublinhar e revelar logos.</p></div>
+ <div class="svg-duo">
+  <div class="stage"><span class="stage-label">MotionPath · <span id="mpPct">0%</span></span>
+   <div class="svg-box" style="border:0;padding:6px 0">
+    <svg viewBox="0 0 520 260" role="img" aria-label="Caminho curvo tracejado com ponto animado">
+     <path id="mpPath" d="M30,220 C120,40 200,240 290,90 S450,30 490,120" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="8 9"/>
+     <circle id="mpDot" r="16" fill="#e4572e" stroke="#141414" stroke-width="3"/>
+    </svg>
+   </div>
+   <div class="btnrow"><button class="btn small" id="mpPlay" type="button">▶ Percorrer</button>
+   <input type="range" id="mpScrub" min="0" max="100" value="0" style="flex:1;min-width:150px" aria-label="Scrub do MotionPath"></div>
   </div>
-  <div class="panel">
-   <div class="panel-label"><span>Palco · arraste o card</span><b id="dragReadout">x 0 · y 0</b></div>
-   <div class="drag-track" id="dragTrack">
-    <div class="drag-card" id="dragCard" role="button" tabindex="0" aria-label="Card arrastável de demonstração">Arraste-me<small>Draggable + Inertia</small></div>
+  <div class="stage"><span class="stage-label">DrawSVG · traço animado</span>
+   <div class="svg-box" style="border:0;padding:6px 0">
+    <svg viewBox="0 0 520 260" role="img" aria-label="Assinatura desenhada progressivamente">
+     <path id="drawPath" d="M40,190 C90,60 130,60 150,150 C165,215 210,215 235,120 C255,45 300,50 320,130 C335,190 380,200 420,110 C445,55 480,70 495,95" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/>
+     <path id="drawLine" d="M40,228 H495" fill="none" stroke="#e4572e" stroke-width="5" stroke-linecap="round"/>
+    </svg>
    </div>
-   <div class="controls">
-    <button class="btn small" id="dragReset" type="button">Centralizar card</button>
-    <span class="readout">Dica: jogue o card contra a borda e veja a resistência.</span>
-   </div>
+   <div class="btnrow"><button class="btn small yel" id="drawAgain" type="button">✎ Desenhar de novo</button>
+   <span class="mono" style="font-size:12px;color:var(--mut)">Plugin local: DrawSVGPlugin.min.js</span></div>
   </div>
  </div>
-</section>
+</div></section>
 
-<section class="lab">
- <div class="shell">
-  <div class="sec-head">
-   <div><span class="kicker">05 · MotionPath · 06 · DrawSVG</span><h2>SVG que<br><em>se desenha</em>.</h2></div>
-   <p>À esquerda, um ponto percorre o caminho tracejado (MotionPath) com play e scrub. À direita, um traço é desenhado na tela (DrawSVG) — o mesmo recurso usado para assinar, sublinhar e revelar logos.</p>
+<section class="demo"><div class="wrap">
+ <div class="demo-head"><span class="demo-no">07 · SCRAMBLETEXT · 08 · TEXTPLUGIN</span><h2>Texto com <span class="hl">personalidade</span>.</h2>
+ <p>ScrambleText embaralha os caracteres até a palavra se formar; o TextPlugin digita frases letra a letra. Clique na palavra ou deixe o ciclo automático rodar.</p></div>
+ <div class="stage"><span class="stage-label">Palco · texto · clique para embaralhar</span>
+  <button class="scramble-word" id="scramble" type="button" aria-label="Embaralhar palavra">Yang Tech</button>
+  <p class="typed" id="typed" aria-live="polite"></p>
+ </div>
+</div></section>
+
+<section class="demo"><div class="wrap">
+ <div class="demo-head"><span class="demo-no">09 · POINTER + QUICKTO</span><h2>Cards que seguem <span class="hl">o cursor</span>.</h2>
+ <p>Tilt 3D e botão magnético com <code>gsap.quickTo</code> — interpolação suave a cada movimento do mouse, sem travar a rolagem no toque.</p></div>
+ <div class="tilt-row">
+  <article class="tilt" data-tilt><b>Tilt 01</b><span>Passe o mouse · rotateX / rotateY</span></article>
+  <article class="tilt" data-tilt><b>Tilt 02</b><span>Perspectiva real · transformPerspective</span></article>
+  <article class="tilt" data-tilt><b>Tilt 03</b><span>Volta suave · elastic ao sair</span></article>
+ </div>
+ <div style="margin-top:30px"><a class="btn yel" data-magnet href="../index.html">Botão magnético → galeria</a></div>
+</div></section>
+
+<section class="demo"><div class="wrap">
+ <div class="demo-head"><span class="demo-no">10 · EASINGS</span><h2>Corrida de <span class="hl">curvas</span>.</h2>
+ <p>Quatro bolas, mesma distância e duração — só muda o easing. É a diferença entre um site que “anda” e um que tem ritmo. Aperte e compare.</p></div>
+ <div class="stage"><span class="stage-label">Palco · easings · mesma duração: 1.6s</span>
+  <div id="lanes">
+   <div class="lane"><label>linear</label><div class="track"><div class="ball" data-ease="none"></div></div></div>
+   <div class="lane"><label>power3.out</label><div class="track"><div class="ball" data-ease="power3.out"></div></div></div>
+   <div class="lane"><label>back.out</label><div class="track"><div class="ball" data-ease="back.out(1.7)"></div></div></div>
+   <div class="lane"><label>elastic.out</label><div class="track"><div class="ball" data-ease="elastic.out(1, 0.45)"></div></div></div>
   </div>
-  <div class="pg two">
-   <div class="panel">
-    <div class="panel-label"><span>MotionPath</span><b id="mpPct">0%</b></div>
-    <div class="svg-stage">
-     <svg viewBox="0 0 520 300" aria-hidden="true">
-      <path class="mp-path" id="mpPath" d="M30,250 C120,60 210,290 290,140 S450,40 490,120"/>
-      <circle class="mp-dot" id="mpDot" r="11" cx="30" cy="250"/>
-     </svg>
-    </div>
-    <div class="controls">
-     <button class="btn primary small" id="mpPlay" type="button">▶ Percorrer</button>
-     <input type="range" class="scrub" id="mpScrub" min="0" max="1000" value="0" aria-label="Progresso do MotionPath">
-    </div>
-   </div>
-   <div class="panel">
-    <div class="panel-label"><span>DrawSVG</span><b>traço animado</b></div>
-    <div class="svg-stage">
-     <svg viewBox="0 0 520 300" aria-hidden="true">
-      <path class="draw-path" id="drawPath" d="M40,220 C110,90 150,90 190,190 S270,270 320,150 S420,60 480,140 M60,258 C200,282 360,282 470,246"/>
-     </svg>
-    </div>
-    <div class="controls">
-     <button class="btn primary small" id="drawPlay" type="button">✎ Desenhar de novo</button>
-     <span class="readout" id="drawNote">Plugin local: DrawSVGPlugin.min.js</span>
-    </div>
-   </div>
+  <div class="btnrow" style="margin-top:20px">
+   <button class="btn small" id="race" type="button">▶ Largar</button>
+   <button class="btn small ghost" id="raceReset" type="button">Voltar ao início</button>
   </div>
  </div>
-</section>
+</div></section>
 
-<section class="lab alt">
- <div class="shell">
-  <div class="sec-head">
-   <div><span class="kicker">07 · ScrambleText · 08 · TextPlugin</span><h2>Texto com<br><em>personalidade</em>.</h2></div>
-   <p>ScrambleText embaralha os caracteres até a palavra se formar; o TextPlugin digita frases letra a letra. Clique nas palavras ou deixe o ciclo automático rodar.</p>
-  </div>
-  <div class="panel">
-   <div class="panel-label"><span>Palco · texto</span><b>clique para embaralhar</b></div>
-   <div class="scramble-word" id="scrambleWord" role="button" tabindex="0" aria-label="Palavra animada — clique para trocar">Yang Tech</div>
-   <p class="type-line" id="typeLine"></p>
-   <div class="controls" id="scrambleBtns"></div>
-  </div>
+<div class="hwrap" id="hwrap">
+ <div class="wrap hhead">
+  <p class="eyebrow" style="background:var(--yel);color:var(--ink)">Bônus · Scroll horizontal</p>
+  <h2>Continue rolando —<br>o trilho anda <span class="hl">de lado</span>.</h2>
  </div>
-</section>
-
-<section class="lab">
- <div class="shell">
-  <div class="sec-head">
-   <div><span class="kicker">09 · Pointer + quickTo</span><h2>Cards que<br><em>seguem o cursor</em>.</h2></div>
-   <p>Tilt 3D e botão magnético com <code>gsap.quickTo</code> — interpolação suave a cada movimento do mouse, sem travar a rolagem no toque.</p>
-  </div>
-  <div class="pointer-grid" id="tiltGrid">
-   <div class="tilt"><span>Tilt 01</span><strong>Passe o mouse</strong><span>rotateX / rotateY</span></div>
-   <div class="tilt"><span>Tilt 02</span><strong>Perspectiva real</strong><span>transformPerspective</span></div>
-   <div class="tilt"><span>Tilt 03</span><strong>Volta suave</strong><span>elastic ao sair</span></div>
-  </div>
-  <div class="magnet-wrap">
-   <a class="btn primary magnetic" href="../index.html">Botão magnético → galeria</a>
-  </div>
- </div>
-</section>
-
-<section class="lab alt">
- <div class="shell">
-  <div class="sec-head">
-   <div><span class="kicker">10 · Easings</span><h2>Corrida de<br><em>curvas</em>.</h2></div>
-   <p>Quatro bolas, mesma distância e duração — só muda o easing. É a diferença entre um site que “anda” e um que tem ritmo. Aperte e compare.</p>
-  </div>
-  <div class="panel">
-   <div class="panel-label"><span>Palco · easings</span><b>mesma duração: 1.6s</b></div>
-   <div class="race" id="race">
-    <div class="lane"><span>linear</span><div class="track"><div class="ball" data-ease="none"></div></div></div>
-    <div class="lane"><span>power3.out</span><div class="track"><div class="ball b2" data-ease="power3.out"></div></div></div>
-    <div class="lane"><span>back.out</span><div class="track"><div class="ball b3" data-ease="back.out(1.7)"></div></div></div>
-    <div class="lane"><span>elastic.out</span><div class="track"><div class="ball b4" data-ease="elastic.out(1, 0.4)"></div></div></div>
-   </div>
-   <div class="controls">
-    <button class="btn primary small" id="racePlay" type="button">▶ Largar</button>
-    <button class="btn small" id="raceReset" type="button">Voltar ao início</button>
-   </div>
-  </div>
- </div>
-</section>
-
-<div class="h-wrap" id="hWrap">
- <div class="h-sticky">
-  <div class="shell" style="margin-bottom:36px">
-   <span class="kicker">Bônus · Scroll horizontal</span>
-   <h2 style="font-size:clamp(32px,4.6vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--paper);margin-top:16px">Continue rolando —<br>o trilho anda <em style="font-style:normal;color:var(--acid)">de lado</em>.</h2>
-  </div>
-  <div class="h-track" id="hTrack">
-   <article class="h-card"><span class="num">01 / SCROLLTRIGGER</span><h3>Hero que entra</h3><p>Título revelado linha a linha, órbita em MotionPath e marquee infinito — tudo na abertura desta página.</p></article>
-   <article class="h-card"><span class="num">02 / TIMELINE</span><h3>Playground ao vivo</h3><p>Controles reais de duração, stagger e easing, com o código gerado na hora para copiar a ideia.</p></article>
-   <article class="h-card"><span class="num">03 / FLIP + DRAG</span><h3>Layout e toque</h3><p>Cards que trocam de lugar sem teleportar e um card que você arrasta e joga com inércia.</p></article>
-   <article class="h-card"><span class="num">04 / SVG + TEXTO</span><h3>Traço e palavra</h3><p>DrawSVG desenhando, ScrambleText embaralhando e TextPlugin digitando — demos 05 a 08 acima.</p></article>
-   <article class="h-card"><span class="num">05 / LOCAL</span><h3>Biblioteca local</h3><p>Os arquivos do GSAP vêm de vendor/gsap/ dentro do próprio projeto — sem CDN de biblioteca. Só as fotos ilustrativas são externas (Unsplash).</p></article>
-  </div>
+ <div class="htrack" id="htrack">
+  <article class="hpanel"><span class="n">01 / SCROLLTRIGGER</span><h3>Hero que entra</h3><p>Título revelado linha a linha, marquee infinito e fotos em camadas — tudo na abertura desta página.</p></article>
+  <article class="hpanel"><span class="n">02 / TIMELINE</span><h3>Playground ao vivo</h3><p>Controles reais de duração, stagger e easing, com o código gerado na hora para copiar a ideia.</p></article>
+  <article class="hpanel"><span class="n">03 / FLIP + DRAG</span><h3>Layout e toque</h3><p>Cards que trocam de lugar sem teleportar e um card que você arrasta e joga com inércia.</p></article>
+  <article class="hpanel"><span class="n">04 / SVG + TEXTO</span><h3>Traço e palavra</h3><p>DrawSVG desenhando, ScrambleText embaralhando e TextPlugin digitando — demos 05 a 08 acima.</p></article>
+  <article class="hpanel"><span class="n">05 / LOCAL</span><h3>Biblioteca local</h3><p>Os arquivos do GSAP vêm de vendor/gsap/ dentro do próprio projeto — sem CDN de biblioteca. Só as fotos ilustrativas são externas (Unsplash).</p></article>
  </div>
 </div>
 
-<section class="lab" id="catalogo">
- <div class="shell">
-  <div class="sec-head">
-   <div><span class="kicker">Catálogo honesto</span><h2>O que está<br><em>na pasta</em>.</h2></div>
-   <p>Estes são os arquivos que existem hoje em <code>vendor/gsap/</code>. A coluna da direita diz, sem enfeite, o que esta página realmente carrega e usa.</p>
-  </div>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela com rolagem horizontal"><table>
-   <thead><tr><th scope="col">Arquivo local</th><th scope="col">Para quê serve</th><th scope="col">Usado aqui?</th></tr></thead>
-   <tbody id="catalogBody"></tbody>
-  </table></div>
-  <div class="note"><strong>Créditos e licença:</strong> GSAP é da GreenSock (Webflow). Os arquivos locais trazem o cabeçalho de licença padrão do GSAP — termos em <a href="https://gsap.com/standard-license" rel="noopener" style="color:var(--acid)">gsap.com/standard-license</a>. Esta página é uma demonstração técnica da Yang Tech: nenhuma demo aqui promete resultado comercial, só mostra o comportamento real de cada efeito no seu navegador.</div>
-  <div class="note" style="border-style:solid"><strong>Quer motion assim no seu site?</strong> Este laboratório é uma demonstração da Yang Tech — sem estatísticas inventadas: o que você viu rodando aqui é o que entregamos. <a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20GSAP%20Lab%20da%20Yang%20Tech%20e%20quero%20motion%20assim%20no%20meu%20site." target="_blank" rel="noopener" style="color:var(--acid);font-weight:700">WhatsApp +55 19 99914-8596</a> · <a href="mailto:earth.tupa@gmail.com" style="color:var(--acid);font-weight:700">earth.tupa@gmail.com</a></div>
-  <div class="controls" style="margin-top:28px">
-   <a class="btn primary" href="../index.html">← Voltar para a galeria Yang Tech</a>
-   <a class="btn" href="#top">↑ Voltar ao topo</a>
-  </div>
+<section class="catalog" id="catalogo"><div class="wrap">
+ <div class="demo-head"><span class="demo-no">CATÁLOGO HONESTO</span><h2>O que está <span class="hl">na pasta</span>.</h2>
+ <p>Estes são os arquivos que existem hoje em <code>vendor/gsap/</code>. A coluna da direita diz, sem enfeite, o que esta página realmente carrega e usa.</p></div>
+ <div class="table-wrap" tabindex="0" role="region" aria-label="Catálogo de arquivos GSAP locais">
+  <table><thead><tr><th>Arquivo local</th><th>Para quê serve</th><th>Usado aqui?</th></tr></thead><tbody id="catalogBody"></tbody></table>
  </div>
-</section>
-</main>
-<footer><div class="shell"><div class="foot">
- <span><strong style="color:var(--paper)">Yang Tech</strong> · GSAP Lab — motion demonstrado ao vivo, sem CDN.</span>
- <nav aria-label="Rodapé">
-  <a href="../index.html">Galeria</a>
-  <a href="#playground">Playground</a>
-  <a href="#demos">Demos</a>
-  <a href="#catalogo">Catálogo</a>
- </nav>
-</div></div></footer>
+ <p class="credits"><b>Créditos e licença:</b> GSAP é da GreenSock (Webflow). Os arquivos locais trazem o cabeçalho de licença padrão do GSAP — termos em <a href="https://gsap.com/standard-license" rel="noopener">gsap.com/standard-license</a>. Esta página é uma demonstração técnica da Yang Tech: nenhuma demo aqui promete resultado comercial, só mostra o comportamento real de cada efeito no seu navegador.</p>
+</div></section>
 
-<script defer src="../vendor/gsap/gsap.min.js"></script>
-<script defer src="../vendor/gsap/ScrollTrigger.min.js"></script>
-<script defer src="../vendor/gsap/Flip.min.js"></script>
-<script defer src="../vendor/gsap/Draggable.min.js"></script>
-<script defer src="../vendor/gsap/InertiaPlugin.min.js"></script>
-<script defer src="../vendor/gsap/MotionPathPlugin.min.js"></script>
-<script defer src="../vendor/gsap/DrawSVGPlugin.min.js"></script>
-<script defer src="../vendor/gsap/ScrambleTextPlugin.min.js"></script>
-<script defer src="../vendor/gsap/TextPlugin.min.js"></script>
-<script defer src="../vendor/gsap/SplitText.min.js"></script>
+<section class="final"><div class="wrap">
+ <p class="eyebrow">Próximo passo</p>
+ <h2>Quer motion assim<br>no seu site?</h2>
+ <p>Este laboratório é uma demonstração da Yang Tech — sem estatísticas inventadas: o que você viu rodando aqui é o que entregamos.</p>
+ <a class="btn" data-magnet href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20GSAP%20Lab%20da%20Yang%20Tech%20e%20quero%20motion%20assim%20no%20meu%20site.">WhatsApp +55 19 99914-8596 ↗</a>
+ <a class="mono" style="margin-left:16px" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p style="font-size:clamp(30px,5vw,48px);font-weight:700;letter-spacing:-.03em">Yang Tech <span style="color:var(--yel)">· GSAP Lab</span></p>
+ <p style="color:#c9c4ae;margin-top:10px">Motion demonstrado ao vivo, sem CDN de biblioteca.</p>
+ <div class="footlinks"><a href="../index.html">← Voltar para a galeria Yang Tech</a><a href="#playground">Playground</a><a href="#demos">Demos</a><a href="#catalogo">Catálogo</a><a href="#" id="toTop">↑ Voltar ao topo</a></div>
+ <p class="legal">© 2026 Yang Tech · Fotos: banco de imagem, ilustrativas · GSAP © GreenSock (Webflow)</p>
+</div></footer>
+
+<aside class="sale" id="sale" aria-label="Pedir motion pelo WhatsApp">
+ <div class="txt"><b>Motion assim no seu site?</b><span>Yang Tech · WhatsApp +55 19 99914-8596</span></div>
+ <a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20GSAP%20Lab%20da%20Yang%20Tech%20e%20quero%20motion%20assim%20no%20meu%20site.">WhatsApp ↗</a>
+ <button class="x" id="saleX" aria-label="Fechar">✕</button>
+</aside>
+
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="../vendor/gsap/Flip.min.js"></script>
+<script src="../vendor/gsap/Draggable.min.js"></script>
+<script src="../vendor/gsap/InertiaPlugin.min.js"></script>
+<script src="../vendor/gsap/MotionPathPlugin.min.js"></script>
+<script src="../vendor/gsap/DrawSVGPlugin.min.js"></script>
+<script src="../vendor/gsap/ScrambleTextPlugin.min.js"></script>
+<script src="../vendor/gsap/TextPlugin.min.js"></script>
+<script src="../vendor/gsap/SplitText.min.js"></script>
 <script>
-/* vendor com defer: inicializa apos DOMContentLoaded, quando o GSAP ja executou */
-addEventListener("DOMContentLoaded",function(){
 (function(){
 "use strict";
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var mobile=matchMedia("(max-width:760px),(pointer:coarse)").matches;
-var $=function(s,c){return (c||document).querySelector(s);};
-var $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s));};
-var plugins=["ScrollTrigger","Flip","Draggable","Inertia","MotionPath","DrawSVG","ScrambleText","TextPlugin","SplitText","Timeline","Stagger","quickTo"];
-var track=$("#marquee");
-track.innerHTML=plugins.concat(plugins).map(function(p){return "<span>"+p+"</span><i>◆</i>";}).join("");
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+/* catalog (real folder contents) */
 var catalog=[
  ["gsap.min.js","Núcleo: tweens, timelines, stagger, easings",true],
  ["ScrollTrigger.min.js","Animações amarradas ao scroll (scrub, batch, horizontal)",true],
@@ -572,267 +427,203 @@ var catalog=[
  ["Physics2DPlugin.min.js","Física 2D (gravidade, velocidade, ângulo)",false]
 ];
 $("#catalogBody").innerHTML=catalog.map(function(r){
- return "<tr><td><code>"+r[0]+"</code></td><td>"+r[1]+"</td><td>"+(r[2]?'<span class="pill yes">Sim, nesta página</span>':'<span class="pill no">Na pasta, não carregado</span>')+"</td></tr>";
+ return "<tr><td><code>"+r[0]+"</code></td><td>"+r[1]+"</td><td>"+(r[2]?'<span class="yes">Sim, nesta página</span>':'<span class="no">Na pasta, não carregado</span>')+"</td></tr>";
 }).join("");
-var bar=$("#progress"),barRaf=0;
-function paintBar(){barRaf=0;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
- bar.style.transform="scaleX("+(max>0?Math.min(1,h.scrollTop/max):0)+")";}
-addEventListener("scroll",function(){if(!barRaf)barRaf=requestAnimationFrame(paintBar);},{passive:true});paintBar();
+var plugins=["ScrollTrigger","Flip","Draggable","Inertia","MotionPath","DrawSVG","ScrambleText","TextPlugin","SplitText","Timeline","Stagger","quickTo"];
+var seq=plugins.map(function(p){return "<span>"+p+" ◆</span>"}).join("");
+$("#mq").innerHTML=seq+seq;
+/* tiles + flip cards (static content, works without GSAP) */
 var tilesEl=$("#tiles"),tiles=[];
-for(var i=0;i<24;i++){var t=document.createElement("div");t.className="tile";t.textContent=String(i+1).padStart(2,"0");tilesEl.appendChild(t);tiles.push(t);}
+for(var i=0;i<24;i++){var t=document.createElement("div");t.className="tile";t.textContent=String(i+1).padStart(2,"0");tilesEl.appendChild(t);tiles.push(t)}
 var flipData=[["ScrollTrigger","scroll"],["Scrub","scroll"],["Batch","scroll"],["Horizontal","scroll"],["Draggable","pointer"],["Tilt 3D","pointer"],["Magnético","pointer"],["Inércia","pointer"],["Scramble","texto"],["SplitText","texto"],["TextPlugin","texto"],["DrawSVG","texto"]];
-var flipGrid=$("#flipGrid");
-flipData.forEach(function(d){var c=document.createElement("div");c.className="flip-card";c.dataset.cat=d[1];c.textContent=d[0];flipGrid.appendChild(c);});
-if(!window.gsap){
- $("#fallback").style.display="block";
- $("#pluginCount").textContent="0";
- $("#flipListBtn").addEventListener("click",function(){flipGrid.classList.add("list");});
- $("#flipGridBtn").addEventListener("click",function(){flipGrid.classList.remove("list");});
- $("#pgCode").textContent="// GSAP não carregou — veja o aviso no topo da página.";
- return;
+$("#flipGrid").innerHTML=flipData.map(function(d){return '<div class="fcard" data-cat="'+d[1]+'">'+d[0]+'</div>'}).join("");
+/* sale + progress + top */
+var sale=$("#sale"),saleOff=false;
+$("#saleX").addEventListener("click",function(){saleOff=true;sale.style.display="none"});
+$("#toTop").addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:reduced?"auto":"smooth"})});
+addEventListener("scroll",function(){var h=document.documentElement;
+ $("#progress").style.transform="scaleX("+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+")";
+ if(!saleOff&&h.scrollTop>560)sale.classList.add("on");
+},{passive:true});
+if(!window.gsap){$("#noload").style.display="block";$$(".reveal").forEach(function(e){e.style.opacity=1});sale.classList.add("on");return}
+var loaded=["gsap","ScrollTrigger","Flip","Draggable","InertiaPlugin","MotionPathPlugin","DrawSVGPlugin","ScrambleTextPlugin","TextPlugin","SplitText"]
+ .filter(function(n){return !!window[n]});
+$("#filesCount").textContent=loaded.length;
+if(gsap.version)$("#gsapVer").textContent=gsap.version;
+var toReg=[window.ScrollTrigger,window.Flip,window.Draggable,window.InertiaPlugin,window.MotionPathPlugin,window.DrawSVGPlugin,window.ScrambleTextPlugin,window.TextPlugin,window.SplitText].filter(Boolean);
+if(toReg.length)gsap.registerPlugin.apply(gsap,toReg);
+if(reduced){$$(".reveal").forEach(function(e){e.style.opacity=1});sale.classList.add("on");
+ $("#typed").textContent="Motion que prende a atenção — sem prender a rolagem.";return}
+/* hero intro */
+function intro(){
+ gsap.fromTo("h1 .row > span",{yPercent:115},{yPercent:0,duration:1,stagger:.13,ease:"power4.out"});
+ gsap.fromTo(".hero .lede,.hero-cta,.stats",{y:28,opacity:0},{y:0,opacity:1,duration:.9,stagger:.13,ease:"power3.out",delay:.45});
+ gsap.fromTo(".strip figure",{y:50,opacity:0},{y:0,opacity:1,duration:.9,stagger:.14,ease:"power3.out",delay:.7,clearProps:"opacity"});
 }
-var loaded=0;
-[window.ScrollTrigger,window.Flip,window.Draggable,window.InertiaPlugin,window.MotionPathPlugin,
- window.DrawSVGPlugin,window.ScrambleTextPlugin,window.TextPlugin,window.SplitText].forEach(function(p){
-  if(p){gsap.registerPlugin(p);loaded++;}
-});
-$("#pluginCount").textContent=String(loaded+1);
-var D=reduced?0.01:1;
-var splitChars=null;
-if(window.SplitText&&!reduced){
- try{splitChars=new SplitText("#splitLine",{type:"chars"}).chars;}catch(e){splitChars=null;}
-}
-var heroTl;
-function buildHero(){
- if(heroTl)heroTl.kill();
- gsap.set("#heroTitle .line > span",{yPercent:115});
- heroTl=gsap.timeline({defaults:{ease:"power4.out"}});
- heroTl.to("#heroTitle .line > span",{yPercent:0,duration:1.05*D,stagger:0.13*D},0.1);
- if(splitChars)heroTl.from(splitChars,{yPercent:60,opacity:0,duration:.7*D,stagger:.035*D,ease:"back.out(2)"},0.75*D);
- heroTl
-       .from(".hero .kicker",{y:16,opacity:0,duration:.7*D},0.1)
-       .from(".hero p.sub",{y:24,opacity:0,duration:.8*D},0.55*D)
-       .from(".hero .ctas .btn",{y:20,opacity:0,duration:.6*D,stagger:.08*D},0.7*D)
-       .from(".hero-stats div",{y:18,opacity:0,duration:.6*D,stagger:.07*D},0.85*D);
- return heroTl;
-}
-buildHero();
-$("#replayHero").addEventListener("click",buildHero);
-$$(".hero-stats strong[data-count]").forEach(function(el){
- var end=+el.dataset.count,obj={v:0};
- gsap.to(obj,{v:end,duration:1.4*D,ease:"power2.out",onUpdate:function(){el.textContent=Math.round(obj.v);}});
-});
-if(window.MotionPathPlugin&&!reduced&&matchMedia("(min-width:961px)").matches){
- gsap.to("#orbitDot",{motionPath:{path:"#orbitPath",align:"#orbitPath",alignOrigin:[.5,.5]},duration:14,repeat:-1,ease:"none"});
- gsap.to("#orbitDot2",{motionPath:{path:"#orbitPath2",align:"#orbitPath2",alignOrigin:[.5,.5]},duration:9,repeat:-1,ease:"none"});
-}
-if(!reduced){
- var half=track.scrollWidth/2;
- var marqueeTween=gsap.to(track,{x:-half,duration:mobile?44:26,ease:"none",repeat:-1,modifiers:{x:gsap.utils.unitize(function(x){return parseFloat(x)%half;})}});
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!document.hidden)marqueeTween.play();else marqueeTween.pause();});}).observe(track);
- document.addEventListener("visibilitychange",function(){if(document.hidden)marqueeTween.pause();});
-}
-var pg={duration:.7,stagger:.05,ease:"power3.out",from:"start"},pgTl=null,pgScrubbing=false;
+intro();
+$("#replay").addEventListener("click",intro);
+gsap.to("#mq",{xPercent:-50,duration:24,ease:"none",repeat:-1});
+/* 01 playground */
+var pgTl=null;
+function pgParams(){return{dur:parseFloat($("#dur").value),stag:parseFloat($("#stag").value),ease:$("#ease").value,from:$("#from").value}}
 function pgCode(){
- var from=pg.from==="grid"?"{grid:[4,6],from:'center'}":"'"+pg.from+"'";
- $("#pgCode").textContent=
- "gsap.fromTo('.tile',\n"+
- "  {scale:0, opacity:0, rotation:-40, y:34},\n"+
- "  {scale:1, opacity:1, rotation:0, y:0,\n"+
- "   duration:"+pg.duration.toFixed(2)+", ease:'"+pg.ease+"',\n"+
- "   stagger:{each:"+pg.stagger.toFixed(2)+", from:"+from+"}});";
+ var p=pgParams();
+ var stag=p.from==="grid"?("{each:"+p.stag.toFixed(2)+", grid:[3,8], from:\"center\"}"):("{each:"+p.stag.toFixed(2)+", from:\""+p.from+"\"}");
+ $("#pgCode").textContent="gsap.fromTo(\".tile\",\n  {y:70, opacity:0, scale:.6, rotate:-8},\n  {y:0, opacity:1, scale:1, rotate:0,\n   duration:"+p.dur.toFixed(2)+", ease:\""+p.ease+"\",\n   stagger:"+stag+"});";
+ $("#durVal").textContent=p.dur.toFixed(2)+"s";$("#stagVal").textContent=p.stag.toFixed(2)+"s";
 }
-function buildPg(play){
+function pgBuild(progress){
+ var p=pgParams();
  if(pgTl)pgTl.kill();
- var st=pg.from==="grid"?{each:pg.stagger,grid:[4,6],from:"center"}:{each:pg.stagger,from:pg.from};
+ var stag=p.from==="grid"?{each:p.stag,grid:[3,8],from:"center"}:{each:p.stag,from:p.from};
  pgTl=gsap.timeline({paused:true,onUpdate:function(){
-   if(!pgScrubbing){var p=Math.round(pgTl.progress()*1000);$("#pgScrub").value=p;$("#pgScrubOut").textContent=Math.round(p/10)+"%";}
- }});
- pgTl.fromTo(tiles,{scale:0,opacity:0,rotation:-40,y:34},
-   {scale:1,opacity:1,rotation:0,y:0,duration:pg.duration*D,ease:pg.ease,stagger:st});
+   var v=Math.round(pgTl.progress()*100);$("#pgScrub").value=v;$("#scrubVal").textContent=v+"%";}});
+ pgTl.fromTo(tiles,{y:70,opacity:0,scale:.6,rotate:-8},
+  {y:0,opacity:1,scale:1,rotate:0,duration:p.dur,ease:p.ease,stagger:stag});
+ pgTl.progress(progress==null?1:progress);
  pgCode();
- if(play)pgTl.play(0);else pgTl.progress(1);
 }
-buildPg(false);
-function bindRange(id,out,key,fmt){
- $(id).addEventListener("input",function(e){pg[key]=+e.target.value;$(out).textContent=fmt(pg[key]);buildPg(true);});
-}
-bindRange("#pgDuration","#pgDurationOut","duration",function(v){return v.toFixed(2)+"s";});
-bindRange("#pgStagger","#pgStaggerOut","stagger",function(v){return v.toFixed(2)+"s";});
-$("#pgEase").addEventListener("change",function(e){pg.ease=e.target.value;buildPg(true);});
-$("#pgFrom").addEventListener("change",function(e){pg.from=e.target.value;buildPg(true);});
-$("#pgPlay").addEventListener("click",function(){if(pgTl.progress()===1)pgTl.play(0);else pgTl.play();});
-$("#pgReverse").addEventListener("click",function(){pgTl.reverse();});
-$("#pgRestart").addEventListener("click",function(){pgTl.restart();});
-$("#pgScrub").addEventListener("input",function(e){
- pgScrubbing=true;pgTl.pause();pgTl.progress(+e.target.value/1000);
- $("#pgScrubOut").textContent=Math.round(+e.target.value/10)+"%";
-});
-$("#pgScrub").addEventListener("change",function(){pgScrubbing=false;});
+pgBuild(1);
+["dur","stag","ease","from"].forEach(function(id){$("#"+id).addEventListener("input",function(){pgBuild(pgTl?pgTl.progress():1)})});
+$("#pgPlay").addEventListener("click",function(){if(pgTl.progress()===1)pgTl.restart();else pgTl.play()});
+$("#pgRev").addEventListener("click",function(){pgTl.reverse()});
+$("#pgRestart").addEventListener("click",function(){pgTl.restart()});
+$("#pgScrub").addEventListener("input",function(){pgTl.pause();pgTl.progress(this.value/100)});
+/* 02 scrolltrigger */
 if(window.ScrollTrigger){
- gsap.to("#scrollOrb",{scale:1.35,rotation:140,ease:"none",
-  scrollTrigger:{trigger:"#scrollStage",start:"top 85%",end:"bottom 20%",scrub:reduced?false:0.6,
-   onUpdate:function(self){$("#scrollPct").textContent=Math.round(self.progress*100)+"%";}}});
- gsap.to("#scrollRing",{rotation:-90,scale:.82,ease:"none",
-  scrollTrigger:{trigger:"#scrollStage",start:"top 85%",end:"bottom 20%",scrub:reduced?false:0.6}});
- if(!reduced){
-  gsap.set("#batch div",{y:44,opacity:0});
-  ScrollTrigger.batch("#batch div",{start:"top 88%",once:true,
-   onEnter:function(els){gsap.to(els,{y:0,opacity:1,duration:.8,stagger:.08,ease:"power3.out"});}});
-  $$(".sec-head").forEach(function(el){
-   gsap.from(el,{y:36,opacity:0,duration:.9,ease:"power3.out",
-    scrollTrigger:{trigger:el,start:"top 86%",once:true}});
-  });
- }
- var hTrack=$("#hTrack");
- gsap.to(hTrack,{x:function(){return -(hTrack.scrollWidth-innerWidth+40);},ease:"none",
-  scrollTrigger:{trigger:"#hWrap",start:"top top",end:"bottom bottom",scrub:reduced?false:0.6,invalidateOnRefresh:true}});
+ gsap.to("#orb",{rotate:360,scale:1.45,ease:"none",
+  scrollTrigger:{trigger:"#demos .stage",start:"top 85%",end:"bottom 35%",scrub:.6,
+   onUpdate:function(self){$("#scrubPct").textContent=Math.round(self.progress*100)}}});
+ gsap.set("#batch .bcard",{y:46,opacity:0});
+ ScrollTrigger.batch("#batch .bcard",{start:"top 90%",once:true,
+  onEnter:function(els){gsap.to(els,{y:0,opacity:1,duration:.8,stagger:.08,ease:"power3.out"})}});
+ $$(".demo-head,.stage,.tilt,.catalog .table-wrap").forEach(function(el){
+  gsap.fromTo(el,{y:40,opacity:0},{y:0,opacity:1,duration:.9,ease:"power3.out",
+   scrollTrigger:{trigger:el,start:"top 90%",once:true}});});
 }
-function flipTo(mutate){
- var cards=$$(".flip-card",flipGrid);
- if(window.Flip&&!reduced){
-  var state=Flip.getState(cards);
-  mutate();
-  Flip.from(state,{duration:.7,ease:"power3.inOut",stagger:.02,absolute:true,
-   onEnter:function(els){return gsap.fromTo(els,{opacity:0,scale:.8},{opacity:1,scale:1,duration:.5});},
-   onLeave:function(els){return gsap.to(els,{opacity:0,scale:.8,duration:.35});}});
- }else{mutate();}
+/* 03 flip */
+var flipGrid=$("#flipGrid");
+function flipTo(mutator){
+ if(!window.Flip){mutator();return}
+ var state=Flip.getState(".fcard");
+ mutator();
+ Flip.from(state,{duration:.75,ease:"power3.inOut",stagger:.02,absolute:true,
+  onEnter:function(els){return gsap.fromTo(els,{opacity:0,scale:.7},{opacity:1,scale:1,duration:.5})},
+  onLeave:function(els){return gsap.to(els,{opacity:0,scale:.7,duration:.35})}});
 }
-$("#flipListBtn").addEventListener("click",function(){
- $("#flipListBtn").classList.add("active");$("#flipGridBtn").classList.remove("active");
- flipTo(function(){flipGrid.classList.add("list");});
-});
-$("#flipGridBtn").addEventListener("click",function(){
- $("#flipGridBtn").classList.add("active");$("#flipListBtn").classList.remove("active");
- flipTo(function(){flipGrid.classList.remove("list");});
-});
+$$("#flipLayout button").forEach(function(b){b.addEventListener("click",function(){
+ $$("#flipLayout button").forEach(function(x){x.setAttribute("aria-pressed","false")});
+ b.setAttribute("aria-pressed","true");
+ flipTo(function(){flipGrid.classList.toggle("list",b.dataset.v==="list")});
+})});
 $("#flipShuffle").addEventListener("click",function(){
  flipTo(function(){
-  var cards=$$(".flip-card",flipGrid);
-  cards.sort(function(){return Math.random()-.5;}).forEach(function(c){flipGrid.appendChild(c);});
+  var cards=$$(".fcard",flipGrid);
+  for(var i=cards.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=cards[i];cards[i]=cards[j];cards[j]=tmp}
+  cards.forEach(function(c){flipGrid.appendChild(c)});
  });
 });
-$$("[data-filter]").forEach(function(btn){
- btn.addEventListener("click",function(){
-  $$("[data-filter]").forEach(function(b){b.classList.remove("active");});
-  btn.classList.add("active");
-  var f=btn.dataset.filter;
-  flipTo(function(){
-   $$(".flip-card",flipGrid).forEach(function(c){
-    c.style.display=(f==="all"||c.dataset.cat===f)?"":"none";
-   });
-  });
- });
-});
+$$("#flipFilter button").forEach(function(b){b.addEventListener("click",function(){
+ $$("#flipFilter button").forEach(function(x){x.setAttribute("aria-pressed","false")});
+ b.setAttribute("aria-pressed","true");
+ flipTo(function(){$$(".fcard",flipGrid).forEach(function(c){
+   c.style.display=(b.dataset.v==="todos"||c.dataset.cat===b.dataset.v)?"":"none"})});
+})});
+/* 04 draggable */
+var dragCard=$("#dragCard");
+function setCoords(x,y){$("#coords").textContent="x "+Math.round(x)+" · y "+Math.round(y)}
 if(window.Draggable){
- var readout=$("#dragReadout");
- Draggable.create("#dragCard",{
-  type:"x,y",bounds:"#dragTrack",inertia:!!window.InertiaPlugin,edgeResistance:.72,
-  onDrag:function(){readout.textContent="x "+Math.round(this.x)+" · y "+Math.round(this.y);},
-  onThrowUpdate:function(){readout.textContent="x "+Math.round(this.x)+" · y "+Math.round(this.y);}
- });
- $("#dragReset").addEventListener("click",function(){
-  gsap.to("#dragCard",{x:0,y:0,duration:.7*D,ease:"elastic.out(1,0.55)",
-   onComplete:function(){readout.textContent="x 0 · y 0";}});
- });
+ Draggable.create(dragCard,{type:"x,y",bounds:"#dragZone",inertia:!!window.InertiaPlugin,edgeResistance:.72,
+  onDrag:function(){setCoords(this.x,this.y)},
+  onThrowUpdate:function(){setCoords(this.x,this.y)}});
 }
+$("#dragCenter").addEventListener("click",function(){
+ gsap.to(dragCard,{x:0,y:0,duration:.8,ease:"elastic.out(1,.55)",onUpdate:function(){
+  setCoords(gsap.getProperty(dragCard,"x"),gsap.getProperty(dragCard,"y"))}});});
+/* 05 motionpath */
+var mpTl=null;
 if(window.MotionPathPlugin){
- var mpTl=gsap.timeline({paused:true,onUpdate:function(){
-   var p=mpTl.progress();$("#mpPct").textContent=Math.round(p*100)+"%";
-   if(document.activeElement!==$("#mpScrub"))$("#mpScrub").value=Math.round(p*1000);
- }});
- mpTl.to("#mpDot",{motionPath:{path:"#mpPath",align:"#mpPath",alignOrigin:[.5,.5]},duration:3.2*D,ease:"power1.inOut"});
- $("#mpPlay").addEventListener("click",function(){mpTl.restart();});
- $("#mpScrub").addEventListener("input",function(e){mpTl.pause();mpTl.progress(+e.target.value/1000);});
+ mpTl=gsap.timeline({paused:true,onUpdate:function(){
+   var v=Math.round(mpTl.progress()*100);$("#mpScrub").value=v;$("#mpPct").textContent=v+"%";}});
+ mpTl.to("#mpDot",{duration:2.6,ease:"power1.inOut",
+  motionPath:{path:"#mpPath",align:"#mpPath",alignOrigin:[.5,.5]}});
+ mpTl.progress(0);
+ $("#mpPlay").addEventListener("click",function(){if(mpTl.progress()===1)mpTl.restart();else mpTl.play()});
+ $("#mpScrub").addEventListener("input",function(){mpTl.pause();mpTl.progress(this.value/100)});
+ if(window.ScrollTrigger)ScrollTrigger.create({trigger:"#mpPath",start:"top 80%",once:true,onEnter:function(){mpTl.play()}});
 }
+/* 06 drawsvg */
 function drawIt(){
  if(window.DrawSVGPlugin){
-  gsap.fromTo("#drawPath",{drawSVG:"0%"},{drawSVG:"100%",duration:2.2*D,ease:"power2.inOut"});
+  gsap.fromTo(["#drawPath","#drawLine"],{drawSVG:"0%"},{drawSVG:"100%",duration:2,stagger:.35,ease:"power2.inOut"});
  }else{
-  var p=$("#drawPath"),len=p.getTotalLength();
-  gsap.fromTo(p,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:2.2*D,ease:"power2.inOut"});
-  $("#drawNote").textContent="DrawSVG indisponível — fallback strokeDashoffset.";
+  ["#drawPath","#drawLine"].forEach(function(sel){
+   var p=$(sel),len=p.getTotalLength();
+   p.style.strokeDasharray=len;p.style.strokeDashoffset=len;
+   gsap.to(p,{strokeDashoffset:0,duration:2,ease:"power2.inOut"});});
  }
 }
-$("#drawPlay").addEventListener("click",drawIt);
-if(window.ScrollTrigger&&!reduced){
- ScrollTrigger.create({trigger:"#drawPath",start:"top 85%",once:true,onEnter:drawIt});
-}else{drawIt();}
-var words=["Yang Tech","Motion","ScrollTrigger","Playground","GSAP local"];
-var wordEl=$("#scrambleWord"),wi=0;
-function scrambleTo(w){
- wi=words.indexOf(w);
- if(window.ScrambleTextPlugin&&!reduced){
-  gsap.to(wordEl,{duration:.9,scrambleText:{text:w,chars:"upperAndLowerCase",speed:.55}});
- }else{wordEl.textContent=w;}
- $$("#scrambleBtns .btn").forEach(function(b){b.classList.toggle("active",b.dataset.word===w);});
+$("#drawAgain").addEventListener("click",drawIt);
+if(window.ScrollTrigger)ScrollTrigger.create({trigger:"#drawPath",start:"top 82%",once:true,onEnter:drawIt});
+else drawIt();
+/* 07 scramble + 08 text */
+var words=["Yang Tech","PRENDEM","Motion","Agendamento","WhatsApp","Conceito grátis"],wi=0;
+function scrambleNext(){
+ wi=(wi+1)%words.length;
+ if(window.ScrambleTextPlugin)
+  gsap.to("#scramble",{duration:1.1,scrambleText:{text:words[wi],chars:"upperAndLowerCase",speed:.55}});
+ else $("#scramble").textContent=words[wi];
 }
-words.forEach(function(w){
- var b=document.createElement("button");
- b.type="button";b.className="btn small"+(w===words[0]?" active":"");b.dataset.word=w;b.textContent=w;
- b.addEventListener("click",function(){scrambleTo(w);});
- $("#scrambleBtns").appendChild(b);
-});
-function nextWord(){scrambleTo(words[(wi+1)%words.length]);}
-wordEl.addEventListener("click",nextWord);
-wordEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();nextWord();}});
-if(!reduced&&!mobile)setInterval(function(){if(!document.hidden)nextWord();},4200);
-var phrases=[
- "gsap.to('.card', {y:0, opacity:1, stagger:0.08});",
- "ScrollTrigger: a animação segue o seu scroll.",
- "Flip: o layout muda, ninguém teleporta.",
- "GSAP servido de vendor/gsap/ — sem CDN de biblioteca."
-];
-if(window.TextPlugin&&!reduced&&!mobile){
- var typeTl=gsap.timeline({repeat:-1});
- phrases.forEach(function(ph){
-  typeTl.to("#typeLine",{duration:Math.max(1,ph.length*0.045),text:ph,ease:"none"})
-        .to({},{duration:1.6})
-        .to("#typeLine",{duration:.45,text:"",ease:"none"});
- });
-}else{$("#typeLine").textContent=phrases[0];}
-if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduced){
- $$(".tilt").forEach(function(card){
+$("#scramble").addEventListener("click",scrambleNext);
+setInterval(function(){if(!document.hidden)scrambleNext()},4200);
+var phrases=["Motion que prende a atenção — sem prender a rolagem.",
+ "Hero que entra linha a linha, CTA que responde ao toque.",
+ "O que você viu rodando aqui é o que entregamos."],pi=0;
+function typeNext(){
+ var el=$("#typed");
+ if(window.TextPlugin){
+  gsap.timeline({onComplete:function(){pi=(pi+1)%phrases.length;gsap.delayedCall(2.4,typeNext)}})
+   .to(el,{duration:.4,text:{value:""},ease:"none"})
+   .to(el,{duration:phrases[pi].length*.045,text:{value:phrases[pi]},ease:"none"});
+ }else{el.textContent=phrases[pi];pi=(pi+1)%phrases.length;setTimeout(typeNext,4200)}
+}
+typeNext();
+/* 09 tilt + magnetic */
+if(matchMedia("(pointer:fine)").matches){
+ $$("[data-tilt]").forEach(function(card){
+  gsap.set(card,{transformPerspective:800});
   var rX=gsap.quickTo(card,"rotationX",{duration:.5,ease:"power3"}),
       rY=gsap.quickTo(card,"rotationY",{duration:.5,ease:"power3"});
-  gsap.set(card,{transformPerspective:900});
-  card.addEventListener("pointermove",function(e){
-   var r=card.getBoundingClientRect(),
-       px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
-   rY(px*16);rX(-py*16);
-  });
-  card.addEventListener("pointerleave",function(){
-   gsap.to(card,{rotationX:0,rotationY:0,duration:.9,ease:"elastic.out(1,0.45)"});
-  });
+  card.addEventListener("mousemove",function(e){
+   var r=card.getBoundingClientRect();
+   rY(((e.clientX-r.left)/r.width-.5)*18);
+   rX(-((e.clientY-r.top)/r.height-.5)*18);});
+  card.addEventListener("mouseleave",function(){
+   gsap.to(card,{rotationX:0,rotationY:0,duration:.9,ease:"elastic.out(1,.45)"});});
  });
- $$(".magnetic").forEach(function(el){
-  var xTo=gsap.quickTo(el,"x",{duration:.4,ease:"power3"}),
-      yTo=gsap.quickTo(el,"y",{duration:.4,ease:"power3"});
-  el.addEventListener("pointermove",function(e){
-   var r=el.getBoundingClientRect();
-   xTo((e.clientX-r.left-r.width/2)*.32);yTo((e.clientY-r.top-r.height/2)*.32);
-  });
-  el.addEventListener("pointerleave",function(){
-   gsap.to(el,{x:0,y:0,duration:.8,ease:"elastic.out(1,0.4)"});
-  });
+ $$("[data-magnet]").forEach(function(el){
+  var xTo=gsap.quickTo(el,"x",{duration:.4,ease:"power3"}),yTo=gsap.quickTo(el,"y",{duration:.4,ease:"power3"});
+  el.addEventListener("mousemove",function(e){var r=el.getBoundingClientRect();
+   xTo((e.clientX-r.left-r.width/2)*.28);yTo((e.clientY-r.top-r.height/2)*.38)});
+  el.addEventListener("mouseleave",function(){xTo(0);yTo(0)});
  });
 }
-$("#racePlay").addEventListener("click",function(){
- $$("#race .ball").forEach(function(ball){
-  var dist=Math.max(0,ball.parentElement.clientWidth-ball.offsetWidth);
-  gsap.fromTo(ball,{x:0},{x:dist,duration:1.6*D,ease:ball.dataset.ease});
- });
-});
+/* 10 easings race */
+function raceDist(ball){return ball.parentElement.clientWidth-ball.offsetWidth-8}
+$("#race").addEventListener("click",function(){
+ $$(".ball").forEach(function(ball){
+  gsap.fromTo(ball,{x:0},{x:raceDist(ball),duration:1.6,ease:ball.dataset.ease});});});
 $("#raceReset").addEventListener("click",function(){
- gsap.to("#race .ball",{x:0,duration:.6*D,ease:"power3.out"});
-});
-var resizeT=0,lastW=innerWidth;
-addEventListener("resize",function(){
- if(innerWidth===lastW)return;lastW=innerWidth;
- clearTimeout(resizeT);resizeT=setTimeout(function(){if(window.ScrollTrigger)ScrollTrigger.refresh();},200);
-},{passive:true});
+ gsap.to(".ball",{x:0,duration:.6,ease:"power3.inOut"});});
+/* bonus horizontal */
+if(window.ScrollTrigger){
+ var track=$("#htrack");
+ var getDist=function(){return Math.max(0,track.scrollWidth-innerWidth+40)};
+ gsap.to(track,{x:function(){return -getDist()},ease:"none",
+  scrollTrigger:{trigger:"#hwrap",start:"top top",end:function(){return "+="+getDist()},
+   scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
+}
 })();
-});
 </script>
 </body>
 </html>

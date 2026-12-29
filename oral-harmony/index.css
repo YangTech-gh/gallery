@@ -48,8 +48,7 @@ h1 em,h2 em{font-style:italic;color:var(--petal)}
 .hero-img figcaption{position:absolute;z-index:2;left:1.4rem;bottom:1.3rem;color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .hero-ghost{position:absolute;z-index:-1;left:-.5rem;bottom:-.35em;font-family:var(--serif);font-style:italic;font-size:clamp(7rem,18vw,17rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(185,96,117,.22);pointer-events:none;white-space:nowrap}
 .marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--cream);padding:1rem 0}
-.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,2rem);color:var(--petal-dark);white-space:nowrap}
-@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee-track{display:flex;width:max-content;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,2rem);color:var(--petal-dark);white-space:nowrap}
 .section{width:min(100%,1440px);margin:0 auto;padding:clamp(4rem,9vw,8rem) clamp(1.2rem,5vw,4.5rem)}
 .meta{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;margin-bottom:clamp(2rem,4vw,3.5rem);border-bottom:1px solid var(--line);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,5rem);align-items:start}
@@ -125,8 +124,6 @@ figure{margin:0}.parallax{overflow:hidden;border-radius:22px;position:relative}
 /* ===== Camada rica interativa (explorador, seletor, timeline, lightbox, hero em camadas) ===== */
 .scroll-progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:90;background:linear-gradient(90deg,var(--petal),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
 .header.scrolled{box-shadow:0 14px 40px rgba(61,34,43,.10)}
-.motion-ok [data-reveal]{opacity:0;transform:translateY(42px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
-.motion-ok [data-reveal].in{opacity:1;transform:none}
 @keyframes riseIn{from{transform:translateY(115%)}to{transform:translateY(0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -134,15 +131,6 @@ figure{margin:0}.parallax{overflow:hidden;border-radius:22px;position:relative}
 @keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.995)}to{opacity:1;transform:none}}
 @keyframes wordIn{from{opacity:0;transform:translateY(.45em) rotate(2deg)}to{opacity:1;transform:none}}
 @keyframes cueDrop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.motion-ok .hero-line>span{animation:riseIn 1.05s cubic-bezier(.22,1,.36,1) both}
-.motion-ok .hero-line:nth-child(2)>span{animation-delay:.14s}
-.motion-ok .hero-line:nth-child(3)>span{animation-delay:.28s}
-.motion-ok .hero-fade{animation:fadeUp .9s ease both}
-.motion-ok .hero-copy>*:nth-child(1){animation-delay:.45s}
-.motion-ok .hero-copy>*:nth-child(3){animation-delay:.6s}
-.motion-ok .hero-copy>*:nth-child(4){animation-delay:.72s}
-.motion-ok .hero-copy>*:nth-child(5){animation-delay:.84s}
-.motion-ok .hero-copy>*:nth-child(6){animation-delay:.96s}
 /* Hero em camadas */
 .hero{--mx:0;--my:0}
 .hero-orb{position:absolute;border-radius:50%;filter:blur(50px);pointer-events:none;transition:transform .8s ease-out}
@@ -331,7 +319,7 @@ figure{margin:0}.parallax{overflow:hidden;border-radius:22px;position:relative}
 }
 @media (prefers-reduced-motion:reduce){
   .hero-chip,.hero-badge svg:first-child,.scroll-cue span,.explorer-progress{animation:none!important}
-  .motion-ok [data-reveal]{opacity:1;transform:none}
+  
 }
 
 /* ===== Mobile/perf: 360/390, 44px, sale card compacto, menos animacao/blur ===== */
@@ -354,8 +342,7 @@ html,body{overflow-x:clip}
  .orb-b{display:none}
  .hero-chip{animation:none;backdrop-filter:blur(6px)}
  .hero-badge svg:first-child{animation:none}
- .marquee-track{animation-duration:46s}
- .motion-ok [data-reveal]{transform:translateY(16px);transition-duration:.55s}
+ 
  .areas-tabs button{padding:.95rem .8rem;gap:.55rem;min-height:64px}
  .areas-tabs button b{font-size:1.12rem}
  .areas-tabs button small{font-size:.58rem;letter-spacing:.07em}

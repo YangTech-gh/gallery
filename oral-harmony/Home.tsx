@@ -8,6 +8,10 @@
  * Contatos da clínica a confirmar; venda do conceito: Yang Tech.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 import {
   ArrowDownRight,
   ArrowLeft,
@@ -174,21 +178,38 @@ export default function Home() {
     document.querySelector(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, []);
 
-  /* Reveal on scroll + parallax + header/progress — sem biblioteca, respeita reduced-motion */
+  /* GSAP: hero, reveals, parallax, marquee + header/progresso (reduced-motion respeitado) */
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const el = root.current;
     if (!el) return;
-    if (!reduced) el.classList.add("motion-ok");
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-    );
-    el.querySelectorAll("[data-reveal]").forEach((n) => io.observe(n));
-
-    const parallaxImgs = reduced || window.matchMedia("(max-width: 760px), (pointer: coarse)").matches
-      ? []
-      : Array.from(el.querySelectorAll<HTMLElement>(".parallax img"));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ctx: ReturnType<typeof gsap.context> | undefined;
+    if (!reduced) {
+      ctx = gsap.context(() => {
+        gsap.from(".hero-line > span", { yPercent: 115, duration: 1.05, stagger: 0.13, ease: "power4.out", delay: 0.12 });
+        gsap.from(".hero-fade", { y: 28, autoAlpha: 0, duration: 0.9, stagger: 0.1, ease: "power3.out", delay: 0.5 });
+        gsap.from(".hero-visual", { y: 70, autoAlpha: 0, duration: 1.1, ease: "power3.out", delay: 0.3 });
+        gsap.to(".hero-img img", {
+          yPercent: -8, ease: "none",
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+        });
+        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((node) => {
+          gsap.from(node, {
+            y: 44, autoAlpha: 0, duration: 0.95, ease: "power3.out",
+            scrollTrigger: { trigger: node, start: "top 88%" },
+          });
+        });
+        gsap.utils.toArray<HTMLElement>(".parallax img").forEach((img) => {
+          if (img.closest(".hero")) return;
+          gsap.fromTo(img, { yPercent: -6 }, {
+            yPercent: 6, ease: "none",
+            scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+          });
+        });
+        const track = el.querySelector(".marquee-track");
+        if (track) gsap.to(track, { xPercent: -50, duration: 28, ease: "none", repeat: -1 });
+      }, el);
+    }
     let raf = 0;
     let wasScrolled = false;
     const onScroll = () => {
@@ -202,19 +223,11 @@ export default function Home() {
         if (progressRef.current) {
           progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
         }
-        if (parallaxImgs.length) {
-          parallaxImgs.forEach((img) => {
-            const r = img.parentElement!.getBoundingClientRect();
-            if (r.bottom < 0 || r.top > window.innerHeight) return;
-            const off = ((r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight) * -34;
-            img.style.transform = `translateY(${off.toFixed(1)}px)`;
-          });
-        }
       });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+    return () => { ctx?.revert(); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   /* Rotator de palavra do hero */
@@ -596,7 +609,7 @@ export default function Home() {
               <a className="btn btn-outline-light" href="https://www.instagram.com/oral.harmony/" target="_blank" rel="noreferrer"><InstagramIcon /> @oral.harmony</a>
             </div>
             <div className="contact-cards" data-reveal>
-              <div><MapPin size={18} /><span><b>Poços de Caldas, MG</b><br />Endereço a confirmar com a clínica</span></div>
+              <div><MapPin size={18} /><span><b>Jardim São Paulo · Poços de Caldas, MG</b><br />Endereço a confirmar com a clínica</span></div>
               <div><Clock3 size={18} /><span><b>Hora marcada</b><br />Horários a confirmar</span></div>
               <div><InstagramIcon size={18} /><span><b>@oral.harmony</b><br />Acompanhe o trabalho</span></div>
             </div>
