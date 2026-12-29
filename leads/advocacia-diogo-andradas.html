@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Advocacia Juliana Sayuri Dias Diogo e Claudio Jose Diogo — conceito Yang Tech</title>
+<meta name="description" content="Conceito demonstrativo Yang Tech para Advocacia Juliana Sayuri Dias Diogo e Claudio Jose Diogo, Andradas/MG: Agendamento de consulta + triagem + prazos internos. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#f7f4ee;--ink:#1a2436;--acc:#8a6d3b;--acc2:#2c3e63;--dark:#121a2a;--serif:'Playfair Display',serif;--sans:'Source Sans 3',sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit}button{font:inherit;cursor:pointer}img{display:block;max-width:100%}
+.concept{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;display:flex;justify-content:space-between;gap:10px}
+.concept b{color:var(--acc2)}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px}
+.logo{font:700 19px/1.15 var(--serif)}.logo small{display:block;font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin-top:3px}
+.hdr-wa{background:var(--acc);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:12px 18px;border-radius:999px;white-space:nowrap}
+.hero{padding:34px 18px 0;position:relative}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+h1{font:600 clamp(44px,13vw,104px)/1.02 var(--serif);margin:14px 0 18px;letter-spacing:-.01em}
+h1 em{color:var(--acc);font-style:italic}
+.lede{font-size:18px;max-width:46ch;opacity:.92}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cta{display:inline-block;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;padding:16px 24px;border-radius:999px}
+.cta.line{background:transparent;color:var(--ink);border:2px solid currentColor}
+.hero-photo{margin:34px -18px 0;height:52svh;min-height:320px;position:relative;overflow:hidden}
+.hero-photo img{width:100%;height:115%;object-fit:cover}
+.photo-tag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);color:#191919;padding:11px 15px;font-size:12px;font-weight:700;max-width:calc(100% - 28px);border-radius:12px}
+figcaption{font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.facts{display:grid;gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 2px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);align-items:baseline}
+.facts b{font:italic 600 24px var(--serif);color:var(--acc)}
+section{padding:58px 18px}
+.num{font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
+h2{font:600 clamp(36px,10vw,64px)/1.05 var(--serif);margin:10px 0 12px}h2 em{color:var(--acc);font-style:italic}
+.sec-p{opacity:.78;max-width:52ch;margin-bottom:26px}
+.demo{background:color-mix(in srgb,var(--bg) 55%,#fff);color:#1c1c1e;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:22px;padding:22px 18px;box-shadow:0 24px 50px rgba(0,0,0,.10)}
+.demo h3{font:600 26px/1.15 var(--serif);margin-bottom:6px}
+.demo .hint{font-size:14px;opacity:.7;margin-bottom:18px}
+.q{margin:20px 0}.q>p,.flabel{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:10px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1.5px solid #d8d4cc;border-radius:999px;padding:12px 16px;min-height:48px;font-weight:700;color:#1c1c1e;transition:.2s}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-2px)}
+input[type=text],input[type=tel]{width:100%;padding:15px;border:1.5px solid #d8d4cc;border-radius:14px;font:inherit;background:#fff;min-height:54px;color:#1c1c1e}
+.field{margin:16px 0}
+.progress{height:8px;background:#e7e2d8;border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.summary{background:#141416;color:#f5f2ea;border-radius:16px;padding:18px;margin-top:22px;font-size:15px;white-space:pre-line;min-height:64px}
+.summary b{color:var(--acc2)}
+.send{display:block;text-align:center;background:#1faa55;color:#fff;font-weight:900;text-decoration:none;padding:18px;border-radius:999px;margin-top:14px;font-size:17px}
+.send.off{opacity:.45;pointer-events:none}
+.note{font-size:13px;opacity:.65;margin-top:10px;text-align:center}
+.catalog{display:grid;gap:14px}
+.prop{background:#fff;color:#1c1c1e;border:1px solid #e3ded2;border-radius:18px;padding:20px}
+.prop .tag{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.prop h4{font:600 26px var(--serif);margin:4px 0}.prop p{opacity:.72;font-size:15px}
+.prop button{margin-top:14px;width:100%;padding:14px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font-weight:800;min-height:50px}
+.prop button[aria-pressed=true]{background:var(--acc);color:#fff}
+.kanban{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -18px 0;padding:4px 18px 14px}
+.col{flex:0 0 76%;max-width:300px;scroll-snap-align:start;background:var(--dark);color:#f2efe8;border-radius:18px;padding:18px}
+.col h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between}
+.col h4 span{color:var(--acc2)}
+.lead{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px;margin-top:12px;font-size:14px}
+.lead button{margin-top:10px;background:var(--acc2);border:0;color:#191919;font-weight:800;border-radius:999px;padding:10px 16px;min-height:44px}
+.check{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #e0dbcf;border-radius:14px;padding:15px;margin-top:10px;font-weight:700;color:#1c1c1e;width:100%;text-align:left}
+.check .box{flex:0 0 26px;height:26px;border:2px solid #b9b2a4;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:900}
+.check[aria-pressed=true]{border-color:var(--acc2)}
+.check[aria-pressed=true] .box{background:var(--acc2);border-color:var(--acc2)}
+.metro{display:flex;align-items:center;gap:16px;background:#141416;color:#f5efe4;border-radius:18px;padding:20px;margin-bottom:20px}
+.metro .dot{flex:0 0 54px;height:54px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:900;color:#141416}
+.metro button{background:transparent;border:2px solid var(--acc);color:var(--acc);border-radius:999px;padding:11px 18px;font-weight:800;min-height:48px}
+.metro input{accent-color:var(--acc);width:110px}
+.steps{display:grid;border-top:2px solid var(--ink)}
+.steps div{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.steps b{font:italic 600 28px var(--serif);color:var(--acc)}.steps p{opacity:.75}
+.contact .big{font:600 clamp(34px,9.5vw,62px)/1.1 var(--serif);margin:14px 0;word-break:break-word}
+.contact a.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;padding:16px 24px;border-radius:999px;margin:8px 8px 0 0}
+.contact a.btn.line{background:transparent;color:var(--ink);border:2px solid currentColor}
+.sale{background:var(--dark);color:#f5f2ea;padding:58px 18px;border-radius:28px 28px 0 0}
+.sale .kicker{color:var(--acc2)}.sale h2 em{color:var(--acc2)}
+.sale p{opacity:.82;max-width:52ch;margin-bottom:22px}
+.sale a{display:inline-block;background:var(--acc2);color:#191919;font-weight:900;text-decoration:none;padding:17px 26px;border-radius:999px}
+.sale .mail{display:block;background:none;color:#f5f2ea;padding:0;margin-top:16px;font-weight:600;text-decoration:underline}
+footer{padding:26px 18px 118px;font-size:13px;opacity:.72;display:grid;gap:8px;background:var(--dark);color:#f5f2ea}
+.fab{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:#1faa55;color:#fff;text-align:center;font-weight:900;text-decoration:none;padding:17px;border-radius:999px;z-index:40;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.marquee{overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink);padding:10px 0;margin-top:44px;font:700 15px var(--serif);letter-spacing:.06em;text-transform:uppercase}
+.marquee span{display:inline-block;padding-right:28px}
+/* layout variants */
+body.stage h1{letter-spacing:.01em;text-transform:uppercase}body.stage h1 em{font-style:normal}
+body.stage .hero-photo{filter:saturate(1.1) contrast(1.05)}body.stage .cta,body.stage .chip{border-radius:6px}
+body.rainbow h1 em{background:linear-gradient(90deg,#e4572e,#f2a007,#2a9d8f,#4361ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.rainbow .demo{border-radius:34px;border:3px dashed var(--acc2)}body.rainbow .chip{border-radius:18px}
+body.lux header{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+body.lux .cta,body.lux .chip,body.lux .send{border-radius:2px}body.lux .demo{border-radius:4px}
+body.dashboard .demo{border-radius:18px}body.dashboard h1 em{font-style:normal}
+body.cmyk .hero{background:linear-gradient(180deg,#fff 60%,#ffe9f5)}body.cmyk h1{text-transform:uppercase}
+body.cmyk .chip:nth-child(4n+1)[aria-pressed=true]{background:#e5007d}body.cmyk .chip:nth-child(4n+2)[aria-pressed=true]{background:#009fe3}
+body.cmyk .chip:nth-child(4n+3)[aria-pressed=true]{background:#f2c200;color:#141414}body.cmyk .chip:nth-child(4n)[aria-pressed=true]{background:#141414}
+body.wood .hero-photo{border-radius:26px;margin-inline:0}body.wood figcaption{margin-left:2px}
+body.steel h1{text-transform:uppercase}body.steel .demo{border-radius:6px;border:2px solid var(--ink)}
+body.steel .chip,body.steel .cta{border-radius:4px}
+body.sticker h1 em{background:var(--acc2);color:#191919;padding:0 14px;border-radius:14px;display:inline-block;transform:rotate(-1.5deg);font-style:normal}
+body.sticker .demo{border:3px solid #191919;box-shadow:8px 8px 0 #191919}
+body.notebook .hero{background:repeating-linear-gradient(180deg,transparent 0 35px,rgba(38,34,28,.07) 35px 36px)}
+body.sober header{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+body.sober .cta,body.sober .chip{border-radius:3px}
+@media(min-width:860px){
+ header,.hero,section,.sale,footer{padding-left:6vw;padding-right:6vw}
+ .hero-photo{margin-inline:-6vw;height:68svh}body.wood .hero-photo{margin-inline:0}
+ .facts{grid-template-columns:repeat(3,1fr);gap:28px}.facts div{grid-template-columns:1fr}
+ .catalog{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(3,1fr);gap:30px}
+ .steps div{grid-template-columns:1fr}.fab{left:auto;right:22px;width:330px}
+ .demo{padding:34px}.kanban{overflow:visible}.col{flex:1;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body class="sober">
+<div class="concept"><span>Conceito demonstrativo · <b>Yang Tech</b></span><span>Não é o oficial</span></div>
+<header><div class="logo">Advocacia Juliana Sayuri Dias Diogo e Claudio Jose Diogo<small>Advocacia · Andradas/MG</small></div>
+<a class="hdr-wa" href="https://wa.me/5535984545933" target="_blank" rel="noopener">WhatsApp</a></header>
+<div class="hero">
+<p class="kicker">Advocacia · Andradas/MG</p>
+<h1>Advocacia com<br><em>hora marcada.</em></h1>
+<p class="lede">Escritório de advocacia na Praça 22 de Fevereiro, em Andradas. Neste conceito: triagem inicial discreta, consulta agendada pelo celular e prazos internos organizados — sem promessas, só clareza no primeiro contato.</p>
+<div class="cta-row"><a class="cta" href="#demo">Testar a demonstração</a>
+<a class="cta line" href="https://wa.me/5535984545933" target="_blank" rel="noopener">(35) 98454-5933</a></div>
+<figure class="hero-photo"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=1440&auto=format&fit=crop" alt="Foto ilustrativa relacionada a advocacia">
+<div class="photo-tag">Advocacia Juliana Sayuri Dias Diogo e Claudio Jose Diogo<br>Praça 22 de Fevereiro, 62 - sala 15 · Andradas/MG</div></figure>
+<figcaption>Foto ilustrativa · Unsplash — não retrata o local, a equipe ou clientes</figcaption>
+<div class="facts"><div><b>1</b><p>Escritório de advocacia em Andradas</p></div><div><b>2</b><p>Praça 22 de Fevereiro, 62 - sala 15</p></div><div><b>3</b><p>Seg a Sex, 9h às 17h · (35) 98454-5933</p></div></div>
+<div class="marquee" aria-hidden="true"><div><span>Advocacia · Andradas/MG · Agendamento de consulta + triagem + prazos internos ·</span><span>Advocacia · Andradas/MG · Agendamento de consulta + triagem + prazos internos ·</span></div></div>
+</div>
+<section>
+<p class="num">01 — Sistema demonstrativo</p>
+<h2>Agendamento de consulta<br><em>direto do celular</em></h2>
+<p class="sec-p">Sistema proposto para este negócio: agendamento de consulta + triagem + prazos internos. Abaixo, uma versão clicável — do jeito que o cliente usaria, com o resumo caindo no WhatsApp (35) 98454-5933.</p>
+<div class="demo" id="demo"><h3>Solicite uma consulta (demo)</h3><p class="hint">Demonstração interativa: escolha, veja o resumo e envie para o WhatsApp do negócio. Itens marcados como exemplo são fictícios; nenhum preço é exibido.</p><div class="q"><p>Assunto (triagem inicial)</p><div class="chips" data-group="0"></div></div><div class="q"><p>Horário preferido (demo)</p><div class="chips" data-group="1"></div></div><div class="field"><label class="flabel" for="f-nome">Seu nome</label><input id="f-nome" type="text" data-field="nome" autocomplete="off" placeholder="Seu nome"></div><div class="progress"><i id="bar"></i></div><div class="summary" id="summary" role="status"></div><a class="send off" id="send" href="#" target="_blank" rel="noopener">Solicitar pelo WhatsApp</a><p class="note">Ao tocar, o WhatsApp abre com o resumo preenchido — você revisa antes de enviar.</p></div>
+</section>
+<section style="padding-top:0">
+<p class="num">02 — Como funciona</p>
+<h2>Do clique<br><em>ao atendimento</em></h2>
+<div class="steps">
+<div><b>1</b><div><h3>Cliente escolhe</h3><p>Opções claras no celular, sem precisar ligar ou esperar resposta para começar.</p></div></div>
+<div><b>2</b><div><h3>Resumo organizado</h3><p>As escolhas viram uma mensagem completa, pronta para enviar no WhatsApp do negócio.</p></div></div>
+<div><b>3</b><div><h3>Equipe responde</h3><p>Atendimento humano de Advocacia Juliana Sayuri Dias Diogo e Claudio Jose Diogo, com tudo já triado desde a primeira mensagem.</p></div></div>
+</div>
+</section>
+<section class="contact" id="contato" style="padding-top:0">
+<p class="kicker">Contato real</p>
+<p class="big">(35) 98454-5933<br>Advocacia Juliana Sayuri Dias Diogo e Claudio Jose Diogo</p>
+<p>Praça 22 de Fevereiro, 62 - sala 15, Andradas/MG<br>Seg a Sex · 9h às 17h<br>Ficha pública: sem site na ficha — por isso este conceito.</p>
+<a class="btn" href="https://wa.me/5535984545933" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Advocacia+Juliana+Sayuri+Dias+Diogo+e+Claudio+Jose+Diogo+Praça+22+de+Fevereiro,+62+-+sala+15+Andradas/MG" target="_blank" rel="noopener">Como chegar</a>
+</section>
+<section class="sale">
+<p class="kicker">Yang Tech · Conceito</p><h2>Gostou deste <em>conceito?</em></h2>
+<p>Transformamos esta demonstração no site + sistema reais do seu negócio: agendamento de consulta + triagem + prazos internos, com seus dados, suas fotos e seu WhatsApp.</p>
+<a href="https://wa.me/5519999148596?text=Ol%C3%A1!%20Vi%20o%20conceito%20advocacia-diogo-andradas%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp +55 19 99914-8596</a>
+<a class="mail" href="mailto:earth.tupa@gmail.com">earth.tupa@gmail.com</a></section>
+<footer><span>Advocacia Juliana Sayuri Dias Diogo e Claudio Jose Diogo · Praça 22 de Fevereiro, 62 - sala 15, Andradas/MG · (35) 98454-5933</span>
+<span>Site-conceito criado pela Yang Tech para demonstração — não é o site oficial. Dados de contato, endereço e horários vêm da ficha pública do negócio; itens da demonstração marcados como exemplo são fictícios e nenhum preço é exibido. Foto: Unsplash, apenas ilustrativa.</span></footer>
+<a class="fab" href="#demo">Testar demonstração ↓</a>
+<script type="application/json" id="demo-data">{"name": "Advocacia Juliana Sayuri Dias Diogo e Claudio Jose Diogo", "digits": "5535984545933", "groups": [{"label": "Assunto (triagem inicial)", "options": ["Consulta inicial", "Documentos / contrato", "Acompanhar meu caso", "Outro assunto"]}, {"label": "Horário preferido (demo)", "options": ["Seg 10h", "Ter 14h", "Qua 10h", "Qui 15h", "Sex 10h"]}], "fields": [["nome", "Seu nome"]]}</script>
+<script src="../vendor/gsap/gsap.min.js"></script><script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<script>
+const D=JSON.parse(document.getElementById('demo-data').textContent);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const sel={},fields={};
+function chipGroup(el,key,opts){el.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o;
+b.setAttribute('aria-pressed',sel[key]===o);b.onclick=()=>{sel[key]=sel[key]===o?undefined:o;chipGroup(el,key,opts);update();
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.fromTo(b,{scale:.92},{scale:1,duration:.35,ease:'back.out(3)'});};el.append(b);});}
+$$('[data-group]').forEach(el=>{const g=D.groups[+el.dataset.group];chipGroup(el,g.label,g.options);});
+$$('[data-field]').forEach(inp=>inp.addEventListener('input',()=>{fields[inp.dataset.field]=inp.value.trim();update();}));
+$$('.check').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!on);
+b.querySelector('.box').textContent=on?'':'✓';update();});
+let interest='';
+$$('.prop button').forEach(b=>b.onclick=()=>{interest=b.dataset.item;$$('.prop button').forEach(x=>x.setAttribute('aria-pressed',x===b));addLead(interest);update();});
+$$('[data-filter]').forEach(b=>b.onclick=()=>{$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+$$('.prop').forEach(p=>p.style.display=(b.dataset.filter==='Todos'||p.dataset.type===b.dataset.filter)?'':'none');});
+const cols=['Novo interesse','Visita / conversa','Proposta','Fechado'];
+let leads=[{t:'Lead de exemplo A',s:'chegou pelo catálogo (demo)',c:0},{t:'Lead de exemplo B',s:'pediu visita (demo)',c:1}];
+function renderKanban(){const k=$('#kanban');if(!k)return;k.innerHTML=cols.map((c,i)=>
+`<div class="col"><h4>${c}<span>${leads.filter(l=>l.c===i).length}</span></h4>`+
+(leads.filter(l=>l.c===i).map(l=>`<div class="lead"><b>${l.t}</b><br>${l.s}${i<3?`<br><button data-adv="${leads.indexOf(l)}">Avançar →</button>`:''}</div>`).join('')||'<div class="lead">Nenhum lead aqui (demo)</div>')+'</div>').join('');
+$$('[data-adv]').forEach(b=>b.onclick=()=>{leads[+b.dataset.adv].c++;renderKanban();});}
+function addLead(item){if(leads.some(l=>l.s.includes(item)))return;leads.unshift({t:'Você (demo)',s:'interesse: '+item,c:0});renderKanban();
+const k=$('#kanban');if(k&&window.gsap)gsap.from(k,{y:16,opacity:.4,duration:.5,ease:'power2.out'});}
+renderKanban();
+const bpmEl=$('#bpm'),dot=$('#metroDot');let timer=null;
+if(bpmEl){const show=()=>{$('#bpmVal').textContent=bpmEl.value+' BPM';};bpmEl.oninput=show;show();
+$('#metroBtn').onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='▶ Ligar metrônomo';return;}
+e.target.textContent='■ Parar';const tick=()=>{if(window.gsap)gsap.fromTo(dot,{scale:1.35,backgroundColor:'#ff5c28'},{scale:1,backgroundColor:'#ffb000',duration:.28});};
+tick();timer=setInterval(tick,60000/+bpmEl.value);};}
+function lines(){const out=[];D.groups.forEach(g=>{if(sel[g.label])out.push(g.label+': '+sel[g.label]);});
+if(interest)out.push('Interesse: '+interest);
+const done=$$('.check[aria-pressed="true"]').map(b=>b.dataset.item);
+if(done.length)out.push('Documentos prontos: '+done.join(', '));
+D.fields.forEach(f=>{if(fields[f[0]])out.push(f[1]+': '+fields[f[0]]);});return out;}
+function update(){const ls=lines();const total=D.groups.length+(D.fields.length?1:0);
+const filled=D.groups.filter(g=>sel[g.label]).length+(D.fields.some(f=>fields[f[0]])?1:0);
+const bar=$('#bar');if(bar)bar.style.width=Math.round(filled/Math.max(total,1)*100)+'%';
+const sum=$('#summary');sum.innerHTML=ls.length?'<b>Resumo que vai para o WhatsApp:</b>\n'+ls.join('\n'):'Escolha as opções acima — o resumo aparece aqui, pronto para enviar.';
+const a=$('#send');const ready=ls.length>0;a.classList.toggle('off',!ready);
+a.href='https://wa.me/'+D.digits+'?text='+encodeURIComponent('Olá, '+D.name+'! Vim pelo conceito Yang Tech.\n'+ls.join('\n')); }
+update();
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+gsap.registerPlugin(ScrollTrigger);
+gsap.from('h1',{y:44,opacity:0,duration:1,ease:'power3.out'});
+gsap.from('.lede,.cta-row',{y:26,opacity:0,duration:.8,stagger:.14,delay:.25,ease:'power3.out'});
+gsap.to('.hero-photo img',{yPercent:-10,ease:'none',scrollTrigger:{trigger:'.hero-photo',start:'top bottom',end:'bottom top',scrub:true}});
+$$('section,.facts div,.steps div').forEach(el=>gsap.from(el,{y:34,opacity:0,duration:.75,ease:'power2.out',
+scrollTrigger:{trigger:el,start:'top 88%'}}));
+const mq=$('.marquee div');if(mq)gsap.to(mq,{xPercent:-50,repeat:-1,duration:22,ease:'none'});
+}
+</script>
+</body></html>

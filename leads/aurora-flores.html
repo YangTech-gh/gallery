@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aurora Flores — Poços de Caldas · MG · conceito Yang Tech</title>
+<meta name="description" content="Conceito demonstrativo Yang Tech para Aurora Flores (Poços de Caldas · MG): pedido de buquê com ocasião, cartão e horário de entrega chegando organizado no WhatsApp. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana:wght@500;600;700&family=Jost:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf6f2;--ink:#40262e;--accent:#c24d6d;--accent2:#5d7a4e;--soft:#f3ddd4;--card:color-mix(in srgb,var(--bg) 82%,#fff)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Jost",sans-serif;overflow-x:hidden}
+a{color:inherit}button{font:inherit;cursor:pointer}img{display:block;max-width:100%}
+.concept{background:var(--ink);color:var(--bg);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding:9px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.concept b{color:var(--accent2)}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.logo{font:700 21px/1.15 "Italiana",serif;max-width:62%}.logo small{display:block;font:700 10.5px "Jost";letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:3px}
+.tel{font-weight:800;font-size:13.5px;text-decoration:none;border:1.5px solid var(--ink);padding:9px 14px;border-radius:99px;white-space:nowrap}
+.hero{padding:40px 18px 8px;position:relative}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(44px,12.5vw,104px)/1.02 "Italiana",serif;margin:14px 0 16px}
+.lede{font-size:17.5px;max-width:46ch;margin-inline:auto}.hero[style] .lede{margin-inline:0}
+.cta{display:inline-block;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;padding:16px 26px;border-radius:99px;margin-top:24px}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:8px}
+.hero-meta{display:flex;gap:12px 26px;flex-wrap:wrap;justify-content:center;margin-top:26px;font-size:13.5px;font-weight:600}
+.hero-img{overflow:hidden;position:relative}.hero-img img{width:100%;height:112%;object-fit:cover}
+.hero-img figcaption,.gallery figcaption{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-top:6px;text-align:left}
+.marquee{overflow:hidden;border-block:1px solid color-mix(in srgb,var(--ink) 20%,transparent);margin-top:36px;padding:11px 0}
+.marquee-track{display:flex;width:max-content;font:600 19px "Italiana",serif;white-space:nowrap}
+.marquee-track span{padding-right:14px}
+section{padding:56px 18px;max-width:1080px;margin-inline:auto}
+h2{font:600 clamp(34px,9vw,58px)/1.08 "Italiana",serif;margin-bottom:12px}
+.sub{opacity:.82;max-width:52ch;margin-bottom:26px}
+.gallery{display:grid;gap:18px}.gallery img{width:100%;height:250px;object-fit:cover;border-radius:14px}
+.cards{display:grid;gap:14px;margin-top:26px}
+.card{background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:22px}
+.card .no{font:600 15px "Italiana",serif;color:var(--accent)}
+.card h3{font:600 23px "Italiana",serif;margin:6px 0 8px}.card p{font-size:15px;opacity:.86}
+.demo{background:var(--soft);border-radius:24px;padding:30px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
+.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:.2s}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.04)}
+.fld{display:block;font-weight:700;font-size:13.5px;letter-spacing:.02em;margin:18px 0}
+.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:8px;padding:14px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:500}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row .fld{margin:6px 0}
+.checks{display:grid;gap:10px;margin:16px 0}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;background:var(--bg);padding:13px 15px;border-radius:12px;cursor:pointer}
+.check input{width:19px;height:19px;accent-color:var(--accent)}
+.items{display:grid;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);padding:14px 16px;border-radius:14px;font-weight:700}
+.item.sel{outline:2px solid var(--accent)}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:19px;font-weight:800}
+.qty b{min-width:20px;text-align:center;font-size:17px}
+.summary{background:var(--ink);color:var(--bg);border-radius:16px;padding:20px;margin-top:24px;font-size:15px}
+.summary h3{font:600 20px "Italiana",serif;margin-bottom:10px}.summary .muted{opacity:.6}
+.send{display:block;text-align:center;background:#1faa55;color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:18px;border-radius:99px;margin-top:16px}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:flex;gap:16px;align-items:flex-start}.step i{counter-increment:s;font:700 15px "Jost";background:var(--accent);color:#fff;width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.step i:before{content:counter(s)}.step p{opacity:.86;font-size:15px}
+.sale{background:var(--ink);color:var(--bg);border-radius:24px;padding:32px 22px;text-align:center}
+.sale .tag{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);font-weight:800}
+.sale h2{margin:12px 0}.sale p{opacity:.85;max-width:48ch;margin:0 auto 22px}
+.sale a{display:inline-block;background:var(--accent2);color:#141414;font-weight:800;text-decoration:none;padding:16px 26px;border-radius:99px}
+footer{padding:34px 18px 46px;font-size:12.5px;opacity:.75;max-width:1080px;margin-inline:auto;line-height:1.7}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(3,1fr)}.demo{padding:44px}.row{grid-template-columns:repeat(3,1fr)}.items{grid-template-columns:1fr 1fr}h1{max-width:12ch}.hero{text-align:left}.lede{margin-inline:0}.hero-meta{justify-content:flex-start}}
+.hero{text-align:center;padding-top:56px}h1{letter-spacing:.01em}.hero-img{height:54svh;border-radius:200px 200px 24px 24px;margin:28px 12px 0}.card{border-radius:22px}
+</style></head>
+<body data-demo="flores" data-wa="5535998247312" data-name="Aurora Flores">
+<div class="concept"><span>Conceito demonstrativo · <b>Yang Tech</b></span><span>não é o site oficial</span></div>
+<header><div class="logo">Aurora Flores<small>Floricultura · Poços de Caldas · MG</small></div><a class="tel" href="https://wa.me/5535998247312" target="_blank" rel="noopener">(35) 99824-7312</a></header>
+<main>
+<div class="hero">
+<p class="kicker reveal">Floricultura — Poços de Caldas · MG</p>
+<h1 class="reveal">Flores que chegam dizendo tudo.</h1>
+<p class="lede reveal">Buquês prontos, vasos de flores e presentes para todas as ocasiões na Rua Correa Neto, 56 — como a Aurora se apresenta. Monte o pedido e a loja confirma pelo WhatsApp.</p>
+<div class="reveal"><a class="cta" href="#demo">Montar pedido</a><a class="cta ghost" href="https://wa.me/5535998247312" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="hero-meta reveal"><span>R. Correa Neto, 56 — Poços de Caldas/MG</span><span>(35) 99824-7312</span></div>
+<figure class="hero-img"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1400&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Foto ilustrativa do Unsplash — não retrata o local real</figcaption></figure>
+</div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Floricultura · Poços de Caldas · MG · pedido direto no WhatsApp · Pedidos online + entrega agendada · Floricultura · Poços de Caldas · MG · pedido direto no WhatsApp · Pedidos online + entrega agendada · </span><span>Floricultura · Poços de Caldas · MG · pedido direto no WhatsApp · Pedidos online + entrega agendada · Floricultura · Poços de Caldas · MG · pedido direto no WhatsApp · Pedidos online + entrega agendada · </span></div></div>
+<section>
+<p class="kicker reveal">O sistema por trás</p>
+<h2 class="reveal">Pedidos online + entrega agendada</h2>
+<p class="sub reveal">Hoje a ficha pública de Aurora Flores está só Instagram na ficha. Este conceito mostra pedido de buquê com ocasião, cartão e horário de entrega chegando organizado no WhatsApp — sem comissão de plataforma e com a conversa já organizada quando chega no celular da equipe.</p>
+<div class="gallery"><figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure><figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure><figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa"><figcaption>Imagem ilustrativa (Unsplash)</figcaption></figure></div>
+<div class="cards">
+<article class="card"><span class="no">01</span><h3>Cliente monta sozinho</h3><p>Escolhas, datas e quantidades numa tela só, pensada para o celular — onde o cliente já está.</p></article>
+<article class="card"><span class="no">02</span><h3>Chega pronto no WhatsApp</h3><p>Nada de “oi, tem vaga?” perdido: o pedido chega estruturado, pronto para confirmar.</p></article>
+<article class="card"><span class="no">03</span><h3>Sem comissão</h3><p>Relação direta com o cliente, lista própria de contatos e retorno sem pagar plataforma.</p></article>
+</div>
+</section>
+<section id="demo"><div class="demo">
+<h2>Monte seu pedido</h2><p class="sub">Ocasião, tipo e cartão — a floricultura confirma e combina a entrega.</p>
+    <label class="fld">O que você procura<div class="chips" data-single><button type="button" class="chip" data-v="Buquê pronto">Buquê pronto</button><button type="button" class="chip" data-v="Vaso de flores">Vaso de flores</button><button type="button" class="chip" data-v="Arranjo para presente">Arranjo para presente</button><button type="button" class="chip" data-v="Cesta com flores">Cesta com flores</button></div></label>
+    <div class="row"><label class="fld">Data da entrega<input type="date" id="f-ini"></label>
+    <label class="fld">Horário<input type="time" id="f-fim"></label>
+    <label class="fld">Quantidade<input type="number" id="f-qtd" min="1" max="60" value="2" inputmode="numeric"></label></div>
+    <label class="fld">Mensagem do cartão<textarea id="f-msg" rows="2" placeholder="Escreva aqui a mensagem…"></textarea></label><label class="fld">Ocasião<select id="f-ocas"><option>Aniversário</option><option>Romântico</option><option>Agradecimento</option><option>Condolências</option><option>Outra</option></select></label><div class="checks"><label class="check"><input type="checkbox" value="Cartão com mensagem"> Cartão com mensagem</label><label class="check"><input type="checkbox" value="Entrega agendada"> Entrega agendada</label><label class="check"><input type="checkbox" value="Retirar na loja"> Retirar na loja</label><label class="check"><input type="checkbox" value="Foto antes da entrega"> Foto antes da entrega</label></div>
+<label class="fld">Seu nome<input type="text" id="f-nome" placeholder="Como podemos te chamar?" autocomplete="name"></label>
+<div class="summary"><h3>Resumo do pedido</h3><div id="summary"></div></div>
+<a class="send" id="send" href="https://wa.me/5535998247312" target="_blank" rel="noopener">Enviar para Aurora Flores no WhatsApp →</a>
+<p style="font-size:12.5px;opacity:.7;margin-top:12px;text-align:center">Demonstração: nada é cobrado aqui. Disponibilidade e valores reais são confirmados direto com o negócio.</p>
+</div></section>
+<section>
+<p class="kicker reveal">Como funcionaria</p><h2 class="reveal">Três passos, zero fricção</h2>
+<div class="steps">
+<div class="step reveal"><i></i><p><b>Cliente escolhe</b> no site — datas, itens ou medidas, do celular, em menos de um minuto.</p></div>
+<div class="step reveal"><i></i><p><b>Pedido chega organizado</b> no WhatsApp de Aurora Flores ((35) 99824-7312), com tudo que a equipe precisa para responder.</p></div>
+<div class="step reveal"><i></i><p><b>Equipe confirma</b> disponibilidade e valor na mesma conversa — e o histórico fica salvo para a próxima vez.</p></div>
+</div>
+</section>
+<section><div class="sale reveal">
+<p class="tag">Conceito Yang Tech · à venda</p>
+<h2>Gostou? Esse site pode ser de Aurora Flores.</h2>
+<p>Conceito criado pela Yang Tech para demonstração. Com cores, fotos e textos reais do negócio, domínio próprio e o sistema de pedidos online + entrega agendada funcionando de verdade.</p>
+<a href="https://wa.me/5519999148596?text=Ol%C3%A1%20Tup%C3%A3%21%20Vi%20o%20conceito%20aurora-flores%20da%20Yang%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com Tupã · +55 19 99914-8596</a>
+</div></section>
+</main>
+<footer>Conceito demonstrativo criado pela Yang Tech — não é o site oficial de Aurora Flores. Dados públicos da ficha do negócio: R. Correa Neto, 56 — Poços de Caldas/MG · (35) 99824-7312 · só Instagram na ficha. Fotos do Unsplash, apenas ilustrativas: não retratam o local, produtos ou equipe reais. Itens, opções e a simulação são exemplos; disponibilidade e valores são confirmados direto com o negócio.</footer>
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let chosen='';
+$$('.chips[data-single] .chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');chosen=c.dataset.v;update()});
+$$('.item').forEach(it=>{let n=0;const b=it.querySelector('b');it.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{n=Math.max(0,Math.min(99,n+ +btn.dataset.d));b.textContent=n;it.classList.toggle('sel',n>0);if(window.gsap)gsap.fromTo(b,{scale:1.5},{scale:1,duration:.35,ease:'back.out(2)'});update()})});
+$$('input,select,textarea').forEach(el=>el.addEventListener('input',update));
+function fmtDate(v){if(!v)return'';const[a,m,d]=v.split('-');return d+'/'+m+'/'+a}
+function collect(){
+ const lines=[];const demo=document.body.dataset.demo;
+ if(chosen)lines.push('• '+(demo==='orcamento'?'Ambiente: ':'Escolha: ')+chosen);
+ const ini=$('#f-ini'),fim=$('#f-fim'),qtd=$('#f-qtd');
+ if(ini&&ini.value)lines.push('• Data: '+fmtDate(ini.value)+(fim&&fim.value?(fim.type==='date'?' até '+fmtDate(fim.value)+' ('+Math.max(0,(new Date(fim.value)-new Date(ini.value))/864e5)+' noite(s))':' às '+fim.value):''));
+ if(qtd)lines.push('• Quantidade/pessoas: '+qtd.value);
+ const larg=$('#f-larg'),alt=$('#f-alt'),acab=$('#f-acab');
+ if(larg&&(larg.value||alt.value))lines.push('• Medidas aprox.: '+(larg.value||'?')+' m × '+(alt.value||'?')+' m');
+ if(acab)lines.push('• Acabamento: '+acab.value);
+ const ocas=$('#f-ocas');if(ocas)lines.push('• Ocasião: '+ocas.value);
+ const msg=$('#f-msg');if(msg&&msg.value.trim())lines.push('• Cartão: "'+msg.value.trim()+'"');
+ $$('.item.sel').forEach(it=>lines.push('• '+it.querySelector('span').textContent+' × '+it.querySelector('b').textContent));
+ const ex=$$('.check input:checked').map(i=>i.value);if(ex.length)lines.push('• Extras: '+ex.join(', '));
+ const nome=$('#f-nome');if(nome&&nome.value.trim())lines.push('• Nome: '+nome.value.trim());
+ return lines;
+}
+function update(){const l=collect();$('#summary').innerHTML=l.length?l.map(x=>'<div>'+x+'</div>').join(''):'<div class="muted">Suas escolhas aparecem aqui…</div>';
+ $('#send').href='https://wa.me/'+document.body.dataset.wa+'?text='+encodeURIComponent('Olá, '+document.body.dataset.name+'! Vim pelo site-conceito e quero:\n'+(l.join('\n')||'(a definir)')+'\nPodem me confirmar disponibilidade e valores?');}
+update();
+if(window.gsap){gsap.registerPlugin(ScrollTrigger);
+ gsap.from('.hero .reveal',{y:44,opacity:0,duration:1,stagger:.12,ease:'power3.out'});
+ gsap.to('.hero-img img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}});
+ $$('.card,section .reveal').forEach(el=>gsap.from(el,{y:36,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ gsap.to('.marquee-track',{xPercent:-50,duration:22,ease:'none',repeat:-1});
+}
+</script>
+</body></html>
